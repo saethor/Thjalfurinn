@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Þjálfurinn: frumgerð</title>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M4 5.6v12.8c0 .8.9 1.2 1.5.7l8.3-6.4a.9.9 0 0 0 0-1.4L5.5 4.9C4.9 4.4 4 4.8 4 5.6z" fill="currentColor"/><rect x="16" y="4.5" width="3.6" height="15" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  </svg>
+
+  <nav class="proto-nav" aria-label="Frumgerð">
+    <a href="#build">Setja saman</a>
+    <a href="#run">Í gangi</a>
+    <a href="#score">Stig</a>
+    <a href="#card">Spjaldið</a>
+  </nav>
+
+  <!-- Session builder -->
+  <main class="screen" id="screen-build" hidden>
+    <div class="build">
+      <h1>Ný síða</h1>
+      <div class="seg" role="group" aria-label="Ákefð">
+        <button data-int="0" aria-pressed="false">Létt<small>30 s · hvíld 20</small></button>
+        <button data-int="1" aria-pressed="true">Miðlungs<small>45 s · hvíld 15</small></button>
+        <button data-int="2" aria-pressed="false">Erfitt<small>60 s · hvíld 15</small></button>
+      </div>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <p class="sum" id="sum"></p>
+      <div class="filters" id="filters" role="group" aria-label="Sía eftir hæfni"></div>
+      <div class="lib" id="lib"></div>
+      <div class="locked-head" id="locked-head"><svg class="icon"><use href="#i-lock"/></svg>Framhald <span>opnast eftir 4 síður í viðbót</span></div>
+      <div class="lib" id="lib-locked"></div>
+    </div>
+    <div class="tray">
+      <div class="mini" id="mini" aria-label="Valdar æfingar"></div>
+      <a class="go" id="go" href="#run"><svg class="icon"><use href="#i-play"/></svg>Byrja</a>
+    </div>
+  </main>
+
+  <!-- Session Run -->
+  <main class="screen run" id="screen-run" hidden>
+    <header class="run-top">
+      <span class="album">Síða Ólivers</span>
+      <span class="intensity" id="run-int">Miðlungs</span>
+      <div class="controls">
+        <button class="round-btn" id="pause" aria-label="Gera hlé"><svg class="icon"><use href="#i-pause"/></svg></button>
+        <button class="round-btn" id="skip" aria-label="Sleppa æfingu"><svg class="icon"><use href="#i-skip"/></svg></button>
+      </div>
+    </header>
+    <div class="sticker run-sticker" id="run-sticker">
+      <div class="face" id="run-face"><span class="no" id="run-no">#03</span><div class="fig" id="run-fig"></div><div class="plate" id="run-name">Króketta</div></div>
+    </div>
+    <section class="run-info" aria-live="polite">
+      <div class="time" id="run-time">0:45</div>
+      <div class="phase" id="run-phase" hidden>Hvíld · næst</div>
+      <ul class="steps" id="run-steps"></ul>
+      <div class="chips" id="run-chips"></div>
+      <div class="run-bar"><i id="run-bar"></i></div>
+    </section>
+    <footer class="slots" id="slots"></footer>
+  </main>
+
+  <!-- Scoring -->
+  <main class="screen" id="screen-score" hidden>
+    <div class="score">
+      <h1 id="score-title">Síðan er full!</h1>
+      <div class="sheet">
+        <div class="page-grid" id="page-grid"></div>
+        <div class="score-foot">
+          <div class="tallies" id="tallies"></div>
+          <p class="total-line" id="total-line"></p>
+        </div>
+      </div>
+      <a class="big-action" href="#card">Sjá spjaldið mitt</a>
+    </div>
+  </main>
+
+  <!-- Player Card -->
+  <main class="screen" id="screen-card" hidden>
+    <div class="card-screen">
+      <div class="pcard">
+        <div class="inner">
+          <div class="photo">
+            <span class="ph">Mynd frá foreldri</span>
+            <svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="62" r="38" fill="#0d0f1a"/><path d="M22 180c4-46 36-72 78-72s74 26 78 72z" fill="#0d0f1a"/></svg>
+            <div class="ovr"><b id="ovr">41</b><span>HEILD</span></div>
+          </div>
+          <div class="nameplate"><b>Óliver</b><span>34</span></div>
+        </div>
+        <span class="tier">Silfur</span>
+      </div>
+      <div class="card-side">
+        <h1>Óliver Snær</h1>
+        <p class="tier-line">Silfur · 1.860 af 3.000 stigum í Gull</p>
+        <div class="tier-bar"><i></i></div>
+        <div class="ratings" id="ratings"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

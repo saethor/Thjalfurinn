@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T22:32:56+00:00",
+  "title": "Design System: Þjálfurinn",
+  "extensions": {
+    "colorMeta": {
+      "album-cobalt": {
+        "role": "primary",
+        "displayName": "Album Cobalt",
+        "canonical": "oklch(38.6% 0.192 268)",
+        "tonalRamp": [
+          "oklch(15% 0.087 268)",
+          "oklch(27% 0.119 268)",
+          "oklch(39% 0.150 268)",
+          "oklch(51% 0.181 268)",
+          "oklch(63% 0.171 268)",
+          "oklch(75% 0.140 268)",
+          "oklch(86% 0.111 268)",
+          "oklch(95% 0.087 268)"
+        ]
+      },
+      "album-cobalt-deep": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "oklch(33.1% 0.168 268)",
+        "tonalRamp": [
+          "oklch(15% 0.077 268)",
+          "oklch(27% 0.104 268)",
+          "oklch(39% 0.132 268)",
+          "oklch(51% 0.159 268)",
+          "oklch(63% 0.150 268)",
+          "oklch(75% 0.122 268)",
+          "oklch(86% 0.097 268)",
+          "oklch(95% 0.077 268)"
+        ]
+      },
+      "cobalt-ink-tint": {
+        "role": "neutral",
+        "displayName": "Cobalt Ink Tint",
+        "canonical": "oklch(87.2% 0.063 276)",
+        "tonalRamp": [
+          "oklch(15% 0.029 276)",
+          "oklch(27% 0.039 276)",
+          "oklch(39% 0.049 276)",
+          "oklch(51% 0.060 276)",
+          "oklch(63% 0.056 276)",
+          "oklch(75% 0.046 276)",
+          "oklch(86% 0.036 276)",
+          "oklch(95% 0.029 276)"
+        ]
+      },
+      "print-ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "oklch(17.2% 0.023 276)",
+        "tonalRamp": [
+          "oklch(15% 0.011 276)",
+          "oklch(27% 0.014 276)",
+          "oklch(39% 0.018 276)",
+          "oklch(51% 0.022 276)",
+          "oklch(63% 0.021 276)",
+          "oklch(75% 0.017 276)",
+          "oklch(86% 0.013 276)",
+          "oklch(95% 0.011 276)"
+        ]
+      },
+      "sticker-white": {
+        "role": "neutral",
+        "displayName": "Sticker White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "peel-grey": {
+        "role": "neutral",
+        "displayName": "Peel Grey",
+        "canonical": "oklch(84.4% 0.015 264)",
+        "tonalRamp": [
+          "oklch(15% 0.007 264)",
+          "oklch(27% 0.009 264)",
+          "oklch(39% 0.012 264)",
+          "oklch(51% 0.014 264)",
+          "oklch(63% 0.013 264)",
+          "oklch(75% 0.011 264)",
+          "oklch(86% 0.009 264)",
+          "oklch(95% 0.007 264)"
+        ]
+      },
+      "skill-boltastjorn": {
+        "role": "secondary",
+        "displayName": "Boltastjórn Orange",
+        "canonical": "oklch(72.4% 0.187 49)",
+        "tonalRamp": [
+          "oklch(15% 0.085 49)",
+          "oklch(27% 0.115 49)",
+          "oklch(39% 0.146 49)",
+          "oklch(51% 0.177 49)",
+          "oklch(63% 0.166 49)",
+          "oklch(75% 0.136 49)",
+          "oklch(86% 0.108 49)",
+          "oklch(95% 0.085 49)"
+        ]
+      },
+      "skill-rekjur": {
+        "role": "secondary",
+        "displayName": "Rekjur Green",
+        "canonical": "oklch(67.6% 0.160 156)",
+        "tonalRamp": [
+          "oklch(15% 0.073 156)",
+          "oklch(27% 0.099 156)",
+          "oklch(39% 0.125 156)",
+          "oklch(51% 0.151 156)",
+          "oklch(63% 0.142 156)",
+          "oklch(75% 0.116 156)",
+          "oklch(86% 0.092 156)",
+          "oklch(95% 0.073 156)"
+        ]
+      },
+      "skill-gabb": {
+        "role": "secondary",
+        "displayName": "Gabb Pink",
+        "canonical": "oklch(68.8% 0.215 4)",
+        "tonalRamp": [
+          "oklch(15% 0.098 4)",
+          "oklch(27% 0.133 4)",
+          "oklch(39% 0.168 4)",
+          "oklch(51% 0.203 4)",
+          "oklch(63% 0.192 4)",
+          "oklch(75% 0.156 4)",
+          "oklch(86% 0.124 4)",
+          "oklch(95% 0.098 4)"
+        ]
+      },
+      "skill-snerpa": {
+        "role": "secondary",
+        "displayName": "Snerpa Yellow",
+        "canonical": "oklch(87.7% 0.174 93)",
+        "tonalRamp": [
+          "oklch(15% 0.079 93)",
+          "oklch(27% 0.108 93)",
+          "oklch(39% 0.136 93)",
+          "oklch(51% 0.165 93)",
+          "oklch(63% 0.155 93)",
+          "oklch(75% 0.127 93)",
+          "oklch(86% 0.101 93)",
+          "oklch(95% 0.079 93)"
+        ]
+      },
+      "skill-spyrnur": {
+        "role": "secondary",
+        "displayName": "Spyrnur Cyan",
+        "canonical": "oklch(70.6% 0.128 219)",
+        "tonalRamp": [
+          "oklch(15% 0.058 219)",
+          "oklch(27% 0.079 219)",
+          "oklch(39% 0.100 219)",
+          "oklch(51% 0.121 219)",
+          "oklch(63% 0.114 219)",
+          "oklch(75% 0.093 219)",
+          "oklch(86% 0.074 219)",
+          "oklch(95% 0.058 219)"
+        ]
+      },
+      "skill-vinstri": {
+        "role": "secondary",
+        "displayName": "Vinstri Violet",
+        "canonical": "oklch(61.5% 0.231 293)",
+        "tonalRamp": [
+          "oklch(15% 0.105 293)",
+          "oklch(27% 0.143 293)",
+          "oklch(39% 0.180 293)",
+          "oklch(51% 0.218 293)",
+          "oklch(63% 0.206 293)",
+          "oklch(75% 0.168 293)",
+          "oklch(86% 0.133 293)",
+          "oklch(95% 0.105 293)"
+        ]
+      },
+      "tier-silfur": {
+        "role": "tertiary",
+        "displayName": "Tier Silfur",
+        "canonical": "oklch(90.0% 0.015 264)",
+        "tonalRamp": [
+          "oklch(15% 0.007 264)",
+          "oklch(27% 0.009 264)",
+          "oklch(39% 0.011 264)",
+          "oklch(51% 0.014 264)",
+          "oklch(63% 0.013 264)",
+          "oklch(75% 0.011 264)",
+          "oklch(86% 0.008 264)",
+          "oklch(95% 0.007 264)"
+        ]
+      },
+      "tier-gull": {
+        "role": "tertiary",
+        "displayName": "Tier Gull",
+        "canonical": "oklch(87.3% 0.160 89)",
+        "tonalRamp": [
+          "oklch(15% 0.073 89)",
+          "oklch(27% 0.099 89)",
+          "oklch(39% 0.125 89)",
+          "oklch(51% 0.151 89)",
+          "oklch(63% 0.143 89)",
+          "oklch(75% 0.117 89)",
+          "oklch(86% 0.092 89)",
+          "oklch(95% 0.073 89)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Countdown",
+        "purpose": "Session Run countdown only."
+      },
+      "headline": {
+        "displayName": "Screen Title",
+        "purpose": "One uppercase title per screen."
+      },
+      "title": {
+        "displayName": "Name Plate",
+        "purpose": "Exercise names on sticker plates and the next Exercise."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Skill Ratings, Overall Rating, shirt, slot and sticker numbers."
+      },
+      "body": {
+        "displayName": "Step",
+        "purpose": "The two short Exercise steps on Session Run, normal width, max 26ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Skill chips, filters, Difficulty meta."
+      }
+    },
+    "surfaces": {
+      "page-dot-screen": "background-color:#1b2fa8; background-image: radial-gradient(rgba(255,255,255,0.07) 1.6px, transparent 1.8px); background-size: 20px 20px",
+      "foil": "linear-gradient(115deg, #7f889b 0%, #dfe4ec 12%, #a99fd0 24%, #ffffff 30%, #9fd3e3 36%, #707a8f 50%, #e6d79a 63%, #9aa3b6 76%, #e4e8f0 88%, #848da0 100%) at background-size 260% 100%, resting at position 100% 0; dark silver stops, one narrow white specular (30%), one gold band (63%); Player Card Tier frame only",
+      "peel-corner": "linear-gradient(135deg, transparent 50%, #c7ccd6 50%), 13% of sticker width, bottom right",
+      "locked-back": "#14238a with repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 8px, transparent 8px 16px), 6px white border",
+      "focus-ring": "outline: 4px solid #ffd21f; outline-offset: 3px",
+      "album-sheet": "background:#14238a with radial-gradient(rgba(255,255,255,0.06) 1.6px, transparent 1.8px) at 20px 20px; border-radius:20px; padding:3.4vh 2.2vw; flat (printed), no shadow",
+      "now-mark": "current slot: border 5px solid #fff, translateY(-6px); selected sticker: outline 4px solid #fff, outline-offset 3px"
+    },
+    "shadows": [
+      {
+        "name": "sticker-lift",
+        "value": "0 6px 14px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)",
+        "purpose": "Anything stuck onto the page: stickers, sticker backs, the big action, the Tier pill."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 14px 30px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3)",
+        "purpose": "The Player Card only."
+      },
+      {
+        "name": "tray-cast",
+        "value": "0 -8px 20px rgba(0,0,0,0.35)",
+        "purpose": "Fixed bottom tray in the Session builder."
+      }
+    ],
+    "motion": [
+      {
+        "name": "slap",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The system's one easing: sticker landings, hovers, timeline re-timing, foil sweep."
+      },
+      {
+        "name": "slap-slot",
+        "value": "240ms slap; from scale(1.25) rotate(-6deg) to none",
+        "purpose": "A finished Exercise's slot fills white."
+      },
+      {
+        "name": "slap-sticker",
+        "value": "240ms slap; from rotate(-9deg) scale(1.12) to rotate(-2deg) scale(1)",
+        "purpose": "The Run sticker landing on Exercise change."
+      },
+      {
+        "name": "page-deal",
+        "value": "slot-slap keyframes (from scale(1.25) rotate(-6deg)) at 360ms slap on each slot wrapper, staggered 90ms from 120ms; the sticker inside keeps its tilt",
+        "purpose": "Scoring sheet slots dealt in order."
+      },
+      {
+        "name": "retime",
+        "value": "400ms slap on flex-grow",
+        "purpose": "Intensity change re-times every timeline block at once."
+      },
+      {
+        "name": "foil-sweep",
+        "value": "1600ms slap, 200ms delay, once",
+        "purpose": "One foil sweep across the Player Card frame on view; none under reduced motion (frame rests at its end position)."
+      },
+      {
+        "name": "press",
+        "value": "150ms",
+        "purpose": "Hover lift and colour inversion on controls."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Drops slaps, page deal, foil sweep and re-timing; Exercise animations follow their own rule."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px",
+        "purpose": "Builder tray wraps; Go spans full width."
+      },
+      {
+        "name": "narrow",
+        "value": "760px",
+        "purpose": "Player Card stacks; scoring grid drops to 4 columns; ratings single column."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Exercise Sticker",
+      "kind": "card",
+      "refersTo": "sticker",
+      "description": "The atom: an Exercise as a die-cut sticker with Skill-hue face, ink line animation, number, ink name plate and peel corner.",
+      "html": "<div class=\"ds-sticker\"><div class=\"ds-face\"><span class=\"ds-no\">#04</span><svg viewBox=\"0 0 260 260\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#0d0f1a\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"130\" cy=\"40\" r=\"21\"/><path d=\"M130 61 L128 132 M128 80 L92 112 M128 80 L166 104 M128 132 L111 180 L98 226 M128 132 L150 180 L160 226\"/></g><circle cx=\"130\" cy=\"232\" r=\"17\" fill=\"#fff\" stroke=\"#0d0f1a\" stroke-width=\"6\"/></svg><div class=\"ds-plate\">Króketta</div></div></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-sticker{font-family:Archivo,system-ui,sans-serif;position:relative;width:180px;aspect-ratio:5/6;background:var(--paper);border-radius:14px;padding:8px;box-shadow:var(--lift);color:var(--ink);transform:rotate(-1.5deg);transition:transform .15s var(--slap)}.ds-sticker:hover{transform:rotate(-1.5deg) translateY(-2px)}.ds-sticker::after{content:'';position:absolute;right:0;bottom:0;width:13%;aspect-ratio:1;background:linear-gradient(135deg,transparent 50%,var(--peel) 50%);border-bottom-right-radius:14px}.ds-face{position:relative;height:100%;border-radius:8px;overflow:hidden;background:var(--rek);display:flex;flex-direction:column}.ds-face svg{flex:1;min-height:0;width:100%;padding:12% 10% 4%}.ds-no{position:absolute;top:6px;right:10px;font-weight:900;font-stretch:110%}.ds-plate{background:var(--ink);color:var(--paper);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:15px;line-height:1;padding:7px 8px}"
+    },
+    {
+      "name": "Album Slots",
+      "kind": "custom",
+      "refersTo": "slot-filled",
+      "description": "The Session as numbered slots: filled white, current a heavier white border lifted, empty dashed.",
+      "html": "<div class=\"ds-slots\"><div class=\"ds-slot ds-done\">1</div><div class=\"ds-slot ds-done\">2</div><div class=\"ds-slot ds-now\">3</div><div class=\"ds-slot\">4</div><div class=\"ds-slot\">5</div></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-slots{align-items:flex-end;font-family:Archivo,system-ui,sans-serif;display:flex;gap:10px;padding:16px;background:var(--page)}.ds-slot{width:64px;aspect-ratio:96/116;border-radius:10px;border:3px dashed rgba(255,255,255,.55);display:grid;place-items:center;color:var(--paper);font-size:24px;font-weight:900;font-stretch:115%}.ds-done{background:var(--paper);border:3px solid var(--paper);color:var(--page);animation:ds-slap 240ms var(--slap)}.ds-now{border:5px solid var(--paper);color:var(--paper);transform:translateY(-6px)}@keyframes ds-slap{from{transform:scale(1.25) rotate(-6deg)}to{transform:none}}@media (prefers-reduced-motion:reduce){.ds-done{animation:none}}"
+    },
+    {
+      "name": "Album Sheet",
+      "kind": "custom",
+      "refersTo": "album-sheet",
+      "description": "Scoring: a recessed Deep Cobalt sheet with stickers, printed slot numbers, a dashed rule, Skill tallies and one total line.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-sheet\"><div class=\"ds-grid\"><div class=\"ds-slotw\"><div class=\"ds-st\" style=\"transform:rotate(-1.8deg)\"><div class=\"ds-face\" style=\"background:var(--rek)\"><span class=\"ds-no\">#04</span><div class=\"ds-plate\">Króketta</div></div></div><span class=\"ds-sn\">1</span></div><div class=\"ds-slotw\" style=\"animation-delay:210ms\"><div class=\"ds-st\" style=\"transform:rotate(1.4deg)\"><div class=\"ds-face\" style=\"background:var(--sne)\"><span class=\"ds-no\">#11</span><div class=\"ds-plate\">Hliðarskref</div></div></div><span class=\"ds-sn\">2</span></div><div class=\"ds-slotw\" style=\"animation-delay:300ms\"><div class=\"ds-st\" style=\"transform:rotate(-1.8deg)\"><div class=\"ds-face\" style=\"background:var(--gab)\"><span class=\"ds-no\">#07</span><div class=\"ds-plate\">Skæri</div></div></div><span class=\"ds-sn\">3</span></div></div><div class=\"ds-foot\"><span class=\"ds-tally\" style=\"background:var(--rek)\">Rekjur <b>+27</b></span><span class=\"ds-tally\" style=\"background:var(--sne)\">Snerpa <b>+18</b></span><p class=\"ds-total\">Samtals <b>+45</b></p></div></div></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--gab:#ff4f8b;--sne:#ffd21f;--spy:#00b2d6;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page);font-family:Archivo,system-ui,sans-serif}.ds-sheet{background:var(--page-deep) radial-gradient(rgba(255,255,255,.06) 1.6px,transparent 1.8px) 0 0/20px 20px;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:20px}.ds-grid{display:grid;grid-template-columns:repeat(3,110px);gap:16px}.ds-slotw{display:grid;gap:8px;justify-items:center;animation:ds-deal 360ms var(--slap) 120ms backwards}@keyframes ds-deal{from{transform:scale(1.25) rotate(-6deg)}to{transform:none}}.ds-st{position:relative;width:100%;aspect-ratio:5/6.2;background:var(--paper);border-radius:12px;padding:6px;box-shadow:var(--lift)}.ds-st::after{content:\"\";position:absolute;right:0;bottom:0;width:13%;aspect-ratio:1;background:linear-gradient(135deg,transparent 50%,var(--peel) 50%);border-bottom-right-radius:12px}.ds-face{position:relative;height:100%;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.ds-no{position:absolute;top:5px;right:8px;font-size:13px;font-weight:900;font-stretch:110%;color:var(--ink)}.ds-plate{background:var(--ink);color:var(--paper);font-size:12px;font-weight:900;font-stretch:118%;text-transform:uppercase;padding:7px 6px;line-height:1}.ds-sn{font-size:18px;font-weight:900;font-stretch:115%;color:var(--page-ink)}.ds-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;border-top:2px dashed rgba(255,255,255,.25);padding-top:16px}.ds-tally{display:inline-flex;gap:.4em;align-items:baseline;padding:.4em .9em;border-radius:12px;color:var(--ink);font-size:18px;font-weight:800}.ds-tally b{font-weight:900;font-stretch:120%}.ds-total{margin:0;font-size:20px;font-weight:700;color:var(--page-ink)}.ds-total b{color:var(--paper);font-weight:900;font-stretch:120%;font-size:1.5em}@media (prefers-reduced-motion:reduce){.ds-slotw{animation:none}}"
+    },
+    {
+      "name": "Round Control",
+      "kind": "button",
+      "refersTo": "button-round",
+      "description": "Pause and skip on Session Run: white ring, filled icon, inverts on hover.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-round\" aria-label=\"Gera hlé\"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\"><rect x=\"6\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"14\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1.2\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page)}.ds-round{width:88px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px solid var(--paper);background:none;color:var(--paper);font-size:36px;cursor:pointer;transition:background .15s,color .15s}.ds-round:hover{background:var(--paper);color:var(--page)}.ds-round:focus-visible{outline:4px solid var(--sne);outline-offset:3px}"
+    },
+    {
+      "name": "Big Action",
+      "kind": "button",
+      "refersTo": "button-big-action",
+      "description": "The one primary action on a screen: white sticker-like button with cobalt text.",
+      "html": "<div class=\"ds-wrap\"><a class=\"ds-big\" href=\"#\">Sjá spjaldið mitt</a></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page)}.ds-big{font-family:Archivo,system-ui,sans-serif;display:inline-flex;padding:.7em 1.3em;border-radius:14px;background:var(--paper);color:var(--page);font-size:24px;font-weight:900;font-stretch:110%;text-transform:uppercase;text-decoration:none;box-shadow:var(--lift);transition:transform .15s var(--slap)}.ds-big:hover{transform:translateY(-2px)}.ds-big:focus-visible{outline:4px solid var(--sne);outline-offset:3px}"
+    },
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Starts a Session from the builder tray: white with cobalt text.",
+      "html": "<div class=\"ds-tray\"><a class=\"ds-go\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\"><path d=\"M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z\" fill=\"currentColor\"/></svg>Byrja</a></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-tray{padding:12px 16px;background:var(--ink)}.ds-go{font-family:Archivo,system-ui,sans-serif;display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border-radius:12px;background:var(--paper);color:var(--page);font-weight:900;font-stretch:110%;font-size:18px;text-transform:uppercase;text-decoration:none}.ds-go:focus-visible{outline:4px solid var(--sne);outline-offset:3px}"
+    },
+    {
+      "name": "Skill Chip",
+      "kind": "chip",
+      "refersTo": "skill-chip",
+      "description": "Names a Skill in its own hue with ink text.",
+      "html": "<div class=\"ds-wrap\"><span class=\"ds-chip\" style=\"background:#ffd21f\">Snerpa</span> <span class=\"ds-chip\" style=\"background:#19b36b\">Rekjur</span></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page);display:flex;gap:10px}.ds-chip{font-family:Archivo,system-ui,sans-serif;display:inline-flex;padding:.3em .75em;border-radius:99px;font-size:17px;font-weight:800;font-stretch:105%;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Builder Skill filter: outlined pill, solid white when on.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-f\" aria-pressed=\"true\">Allt</button><button class=\"ds-f\" aria-pressed=\"false\">Gabb</button></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page);display:flex;gap:8px}.ds-f{font-family:Archivo,system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:2px solid rgba(255,255,255,.4);background:none;color:var(--paper);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}.ds-f[aria-pressed=true]{border-color:var(--paper);background:var(--paper);color:var(--page)}.ds-f:focus-visible{outline:4px solid var(--sne);outline-offset:3px}"
+    },
+    {
+      "name": "Intensity Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented-on",
+      "description": "Picks Létt, Miðlungs or Erfitt with work and rest times beneath.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-seg\"><button aria-pressed=\"false\">Létt<small>30 s · hvíld 20</small></button><button aria-pressed=\"true\">Miðlungs<small>45 s · hvíld 15</small></button><button aria-pressed=\"false\">Erfitt<small>60 s · hvíld 15</small></button></div></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:16px;background:var(--page)}.ds-seg{font-family:Archivo,system-ui,sans-serif;display:flex;background:var(--page-deep);border-radius:12px;padding:4px;max-width:520px}.ds-seg button{flex:1;padding:10px 6px;border:0;border-radius:9px;background:none;color:var(--paper);font:inherit;font-weight:800;font-size:16px;cursor:pointer}.ds-seg small{display:block;font-size:12px;font-weight:600;color:var(--page-ink);margin-top:2px}.ds-seg [aria-pressed=true]{background:var(--paper);color:var(--page)}.ds-seg [aria-pressed=true] small{color:var(--page)}.ds-seg button:focus-visible{outline:4px solid var(--sne);outline-offset:3px}"
+    },
+    {
+      "name": "Player Card",
+      "kind": "card",
+      "refersTo": "tier-pill",
+      "description": "The foil-framed football card: photo, Overall Rating, ink name plate, Tier pill. Only place foil appears.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-pc\"><div class=\"ds-in\"><div class=\"ds-ph\"><div class=\"ds-ovr\"><b>41</b>HEILD</div></div><div class=\"ds-np\"><b>Óliver</b><span>34</span></div></div><span class=\"ds-tier\">Silfur</span></div></div>",
+      "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:24px 24px 40px;background:var(--page)}.ds-pc{font-family:Archivo,system-ui,sans-serif;position:relative;width:240px;aspect-ratio:5/7;border-radius:22px;padding:14px;background:linear-gradient(115deg,#7f889b 0%,#dfe4ec 12%,#a99fd0 24%,#ffffff 30%,#9fd3e3 36%,#707a8f 50%,#e6d79a 63%,#9aa3b6 76%,#e4e8f0 88%,#848da0 100%);background-size:260% 100%;background-position:100% 0;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);animation:ds-foil 1600ms var(--slap) 200ms both}@keyframes ds-foil{from{background-position:0 0}to{background-position:100% 0}}.ds-in{height:100%;border-radius:12px;background:var(--page);overflow:hidden;display:grid;grid-template-rows:1fr auto}.ds-ph{position:relative;background:#8e98ad}.ds-ovr{position:absolute;top:8px;right:10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--ink);line-height:.9}.ds-ovr b{display:block;font-size:44px;font-weight:900;font-stretch:125%;letter-spacing:0}.ds-np{background:var(--ink);color:var(--paper);padding:10px 12px;display:flex;align-items:baseline}.ds-np b{font-size:22px;font-weight:900;font-stretch:120%;text-transform:uppercase}.ds-np span{margin-left:auto;font-size:26px;font-weight:900;font-stretch:125%}.ds-tier{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--ink);color:#d9dee8;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:var(--lift)}@media (prefers-reduced-motion:reduce){.ds-pc{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Player's Own Sticker Album",
+    "overview": "Every surface is a page of a tournament sticker album: a cobalt page with a printed dot screen, Exercises as white die-cut stickers with a peel corner, a Session as numbered slots that fill as the Player trains, and the Player Card as the foil shiny. The system is loud, flat-coloured and chunky because it is read from three metres by an early reader. Each Skill owns one full-strength hue everywhere. Archivo is pushed to its widest black cut for names and numbers and kept at normal width for steps. It rejects the dark neon game UI with gold glow and the rounded progress-ring timer.",
+    "keyCharacteristics": [
+      "Cobalt album page with a printed dot screen",
+      "White die-cut stickers with a peel corner, slightly tilted, softly lifted",
+      "One hue per Skill, everywhere the Skill appears",
+      "Archivo expanded black for names and numbers; normal width for steps",
+      "Empty is dashed white, done is solid white, now is a heavier white border lifted",
+      "Foil only on the Player Card's Tier frame"
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Per Skill Rule",
+        "body": "A Skill's hue is its identity; anywhere a Skill is named, shown or counted it wears its hue as a solid fill, and nothing else borrows a Skill hue for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Colour Rule",
+        "body": "Text on a Skill hue is Print Ink; text on white is Album Cobalt (or Print Ink on a sticker); never white on a Skill hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rest Is Yellow Rule",
+        "body": "During rest the countdown and progress bar turn Snerpa yellow; work is white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Now Is White Rule",
+        "body": "The current or selected thing is marked in Sticker White, never a hue: current slot 5px white border lifted 6px, selected sticker 4px white outline, status tags and start actions white with cobalt text. A hue means a Skill; the only built exceptions are Snerpa yellow for rest and the focus ring, not precedent for new states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wide For Names Rule",
+        "body": "Names and numbers are expanded black; instructions are normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Steps Rule",
+        "body": "Session Run shows at most two short steps under 26ch; the animation teaches.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stuck Or Printed Rule",
+        "body": "An element is printed flat on the page or stuck onto it with Sticker lift; there is no third elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every Exercise on a sticker: white border, Skill-hue face, ink line animation, ink name plate, peel corner.",
+      "Do colour every Skill by its own hue as a solid fill with ink text.",
+      "Do show empty as a dashed white outline and done as solid white.",
+      "Do mark the current or selected item in Sticker White (heavier border, lift, or outline).",
+      "Do use the 240ms slap on cubic-bezier(0.16, 1, 0.3, 1) when a sticker lands; drop it under reduced motion.",
+      "Do set names and numbers in Archivo 900 at 115-125% width and steps at normal width.",
+      "Do keep the Run countdown at least 110px and controls at least 64px."
+    ],
+    "donts": [
+      "Don't use a dark or neon game palette, gold glows or coloured shadows.",
+      "Don't show time or progress as a ring.",
+      "Don't apply foil anywhere except the Player Card's Tier frame.",
+      "Don't put white text on a Skill hue or tint a Skill hue to a pastel.",
+      "Don't give now, selected or start its own hue; any hue reads as a Skill.",
+      "Don't add a third elevation.",
+      "Don't tilt stickers more than 2 degrees at rest."
+    ]
+  }
+}

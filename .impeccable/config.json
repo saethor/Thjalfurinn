@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "prototypes/design/index.html"
+        ],
+        "createdAt": "2026-12-01T21:58:58.165Z",
+        "reason": "model triage: only hit is the 'stig' label, measured while its screen is hidden; renders ~31px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypes/design/index.html"
+        ],
+        "createdAt": "2026-12-01T21:58:58.184Z",
+        "reason": "model triage: only hit is .pcard .photo, an image region whose one text element is inset 12px"
+      }
+    ]
+  }
+}
