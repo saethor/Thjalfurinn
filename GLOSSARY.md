@@ -1,0 +1,115 @@
+# Þjálfurinn
+
+A gamified football training app for children. Players work through timed **Sessions** of indoor exercises they can do in the living room, earn points, and level up their profile.
+
+## Language
+
+### People
+
+**Player**:
+A child who trains in the app. Has their own profile and their own progress.
+_Avoid_: Kid, user, athlete
+
+**Parent**:
+An adult responsible for one or more **Players**: creates and owns their profiles.
+_Avoid_: Guardian, owner
+
+**Player Mode**:
+The state of a device after a **Player** has picked their **Player Card** and entered their PIN. The app acts as that **Player** until a **Parent** confirms leaving it.
+_Avoid_: Kid mode, child view
+
+**Coach**:
+An adult who builds **Sessions** for the **Players** they coach. The same adult can also be a **Parent**.
+_Avoid_: Trainer
+
+**Admin**:
+The person who curates the shared **Exercise** library.
+_Avoid_: Owner, superuser
+
+### Training
+
+**Exercise**:
+One item in the shared library: an animated, explained activity a **Player** can do in a living room. Is either a **Drill** or a **Fitness Exercise**.
+_Avoid_: Workout, activity
+
+**Drill**:
+An **Exercise** done with a ball.
+_Avoid_: Ball exercise
+
+**Fitness Exercise**:
+An **Exercise** done without a ball, such as strength, power or speed work.
+_Avoid_: Workout, physical exercise
+
+**Skill**:
+A football ability that an **Exercise** trains, such as Speed, Dribbling or Tricks. An **Exercise** has one or more.
+_Avoid_: Category, tag
+
+**Difficulty**:
+How hard an **Exercise** is: Beginner, Intermediate or Advanced. Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**.
+_Avoid_: Level, tier, stage
+
+**Collection**:
+An unordered, themed group of **Exercises**, such as the moves of a **Hero**.
+_Avoid_: Category, pack, playlist
+
+**Hero**:
+A real footballer a **Player** wants to be like, from a list the **Admin** curates. Each **Player** picks one, and **Exercises** can explain why that **Hero** trains them.
+_Avoid_: Idol, role model
+
+**Session**:
+An ordered list of **Exercises**, run at one **Intensity**, that a **Player** goes through from start to finish. Can be saved and repeated. Built by the **Admin** (built-in, visible to everyone), by a **Parent** (for their own **Players**), by a **Coach** (shared with chosen **Players**) or by a **Player** (for themselves).
+_Avoid_: Playlist, workout, program
+
+**Intensity**:
+How hard a **Session** is run: Létt, Miðlungs or Erfitt. Sets the work and rest times and multiplies the **Skill Points** earned.
+_Avoid_: Level, difficulty, mode
+
+**Session Run**:
+One time a **Player** goes through a **Session**. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
+_Avoid_: Attempt, play, workout
+
+**Video**:
+A recording a **Player** makes of themselves doing an **Exercise**, to compare with its animation. Only the **Player** and their **Parent** can see it by default.
+_Avoid_: Clip, recording
+
+### Progress
+
+**Skill Points**:
+Points a **Player** earns towards one **Skill** by completing **Exercises** that train it. Limited by a **Daily Cap**.
+_Avoid_: XP, score, stars
+
+**Daily Cap**:
+The most **Skill Points** a **Player** can earn in one day.
+_Avoid_: Limit, max
+
+**Skill Rating**:
+A 0–99 number for one **Skill**, derived from the **Player's** **Skill Points** in it.
+_Avoid_: Skill level, stat
+
+**Overall Rating**:
+The average of a **Player's** **Skill Ratings**.
+_Avoid_: OVR, total rating
+
+**Tier**:
+The rank of a **Player Card**, from Brons through Silfur, Gull, Platína and Demantur to Goðsögn, reached by total **Skill Points**. Going up a Tier is what "leveling up" means.
+_Avoid_: Level, rank, league
+
+**Player Card**:
+A **Player's** identity in the app: their photo framed by their **Tier**, with their number, **Skill Ratings** and **Overall Rating**.
+_Avoid_: Avatar, profile card
+
+**Weekly Goal**:
+The number of days a **Player** should train in a week, set by their **Parent**.
+_Avoid_: Streak, target
+
+**Badge**:
+An achievement a **Player** earns once by meeting a condition.
+_Avoid_: Trophy, medal, achievement
+
+**Weekly Challenge**:
+A counted **Exercise** with a time limit and a goal ("how many in 30 seconds?") that changes each week.
+_Avoid_: Contest, quest
+
+**Record**:
+A **Player's** best count in a counted **Exercise**, such as juggling.
+_Avoid_: Met, high score, personal best

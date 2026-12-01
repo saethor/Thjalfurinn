@@ -1,0 +1,39 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Dependencies and build output
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# Environment (see .env.example)
+.env
+.env.*
+!.env.example
+
+# Local file storage (storage adapter in development)
+.data/
+
+# Lingui compiles the catalogs at build time
+apps/web/src/locales/*.js
+
+# Playwright
+apps/e2e/test-results/
+apps/e2e/playwright-report/
+apps/e2e/blob-report/
+
+# Vite PWA dev output
+dev-dist/
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/worktrees/
+
+# Logs
+*.log
