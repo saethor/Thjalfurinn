@@ -75,7 +75,7 @@ Review only.
 
 ### Time and IDs come from ports
 
-`domain` and `application` code never call `new Date()`, `Date.now()`, `crypto.randomUUID()` or `Math.random()`. Time comes from the `clock` adapter and IDs (UUIDv7) from the `ids` adapter, so a test controls both without faking timers. The Daily Cap and the Weekly Goal depend on what "today" is; they get it from the clock, never from the machine.
+`domain` and `application` code never call `new Date()`, `Date.now()`, `crypto.randomUUID()` or `Math.random()`. Time comes from the `clock` adapter and IDs (UUIDv7) from the `ids` adapter, so a test controls both without faking timers. The Daily Cap and the Weekly Goal depend on what "today" is; they get the instant from the clock, never from the machine.
 
 Enforced by dependency-cruiser for `crypto` (a Node built-in); review for `Date` and `Math.random`.
 
@@ -89,7 +89,7 @@ Review only.
 
 ### A Session Run can arrive late and twice
 
-A Session Run can finish offline and sync later. Its ID is made on the device, so sending it again is a no-op, and it carries the time it actually happened; the Daily Cap counts it on that day, not the day it arrived.
+A Session Run can finish offline and sync later. Its ID is made on the device, so sending it again is a no-op, and it carries the instant it actually happened and the device's IANA time zone. Its **Day** is the local date of that instant in that zone, and the Daily Cap and Weekly Goal count it on that **Day**, never on the day it arrived or in the server's zone. A day is never computed with the server's local time or a fixed offset.
 
 Review only.
 

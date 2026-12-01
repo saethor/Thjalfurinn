@@ -74,12 +74,16 @@ _Avoid_: Clip, recording
 
 ### Progress
 
+**Day**:
+A calendar day in the time zone of the device a **Session Run** happened on. Each **Session Run** belongs to the **Day** it happened, wherever the **Player** was.
+_Avoid_: Date, 24 hours
+
 **Skill Points**:
 Points a **Player** earns towards one **Skill** by completing **Exercises** that train it. Limited by a **Daily Cap**.
 _Avoid_: XP, score, stars
 
 **Daily Cap**:
-The most **Skill Points** a **Player** can earn in one day.
+The most **Skill Points** a **Player** can earn in one **Day**.
 _Avoid_: Limit, max
 
 **Skill Rating**:
@@ -99,7 +103,7 @@ A **Player's** identity in the app: their photo framed by their **Tier**, with t
 _Avoid_: Avatar, profile card
 
 **Weekly Goal**:
-The number of days a **Player** should train in a week, set by their **Parent**.
+The number of **Days** in a week (Monday to Sunday) a **Player** should train, set by their **Parent**.
 _Avoid_: Streak, target
 
 **Badge**:
