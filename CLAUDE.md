@@ -8,3 +8,17 @@ Read before changing code:
 - [`docs/adr/`](./docs/adr/): why things are the way they are. Don't undo a decision recorded there without a new ADR.
 
 Run `pnpm check` before calling work done.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `saethor/Thjalfurinn`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
