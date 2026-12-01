@@ -15,8 +15,9 @@
     "test:e2e": "turbo run test:e2e",
     "lint": "biome check .",
     "format": "biome check --write .",
+    "lint:vocabulary": "sh scripts/check-vocabulary.sh",
     "depcruise": "depcruise apps packages",
-    "check": "pnpm lint && pnpm depcruise && pnpm typecheck && pnpm test",
+    "check": "pnpm lint && pnpm lint:vocabulary && pnpm depcruise && pnpm typecheck && pnpm test",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down"
   },

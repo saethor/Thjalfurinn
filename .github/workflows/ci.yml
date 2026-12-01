@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec biome ci .
+      - run: pnpm lint:vocabulary
+      - run: sh scripts/check-vocabulary.test.sh
+      - run: pnpm depcruise
+      # Add `pnpm i18n:compile` here once apps/web has Lingui.
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  adapters:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: thjalfurinn
+          POSTGRES_PASSWORD: thjalfurinn
+          POSTGRES_DB: thjalfurinn
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U thjalfurinn"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # The suites migrate it themselves. A throwaway service, so the default database will do.
+      TEST_DATABASE_URL: postgres://thjalfurinn:thjalfurinn@localhost:5432/thjalfurinn
+      BETTER_AUTH_SECRET: ci-only-secret-of-at-least-32-characters
+      BETTER_AUTH_URL: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:adapters
+
+  # An `e2e` job (Playwright on Chromium, traces uploaded on failure) is added with the first
+  # end-to-end flow in apps/e2e.
