@@ -1,0 +1,13 @@
+{
+  "name": "@thjalfurinn/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./lib/*": "./src/lib/*.ts",
+    "./components/*": "./src/components/*.tsx"
+  },
+  "devDependencies": {
+    "@thjalfurinn/config": "workspace:*"
+  }
+}

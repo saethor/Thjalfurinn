@@ -1,0 +1,8 @@
+{
+  "name": "@thjalfurinn/api",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@thjalfurinn/config": "workspace:*"
+  }
+}

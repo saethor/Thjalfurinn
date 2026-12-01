@@ -1,0 +1,21 @@
+{
+  "name": "@thjalfurinn/contract",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@thjalfurinn/family": "workspace:*",
+    "@thjalfurinn/library": "workspace:*",
+    "@thjalfurinn/progress": "workspace:*",
+    "@thjalfurinn/shared": "workspace:*",
+    "@thjalfurinn/training": "workspace:*"
+  },
+  "devDependencies": {
+    "@thjalfurinn/config": "workspace:*"
+  }
+}

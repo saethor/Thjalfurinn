@@ -1,0 +1,17 @@
+# Local development services. Start with `pnpm db:up`.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: thjalfurinn
+      POSTGRES_PASSWORD: thjalfurinn
+      POSTGRES_DB: thjalfurinn
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+      # Creates thjalfurinn_test, the test suites' database (first start only).
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres:

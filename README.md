@@ -80,6 +80,32 @@ Modelled on [VArda](https://github.com/saethor/VArda) ([ADR 0003](./docs/adr/000
 - **Quality:** Biome, dependency-cruiser, a vocabulary check against the glossary, and Vitest (fakes / adapters) + Playwright
 - **Hosting:** everything in the EU ([ADR 0005](./docs/adr/0005-eu-hosting-on-railway.md)). The app and Postgres run on Railway (Amsterdam), files on Cloudflare R2 (EU jurisdiction), email through Resend (EU) and errors in Sentry (EU). The site is `thjalfurinn.saethor.is`. Deploys run through GitHub Actions, with a weekly `pg_dump` to R2.
 
+## Repository layout
+
+```
+apps/
+  api/        Hono + oRPC server; wires contexts to adapters, owns Better Auth
+  web/        Vite + React SPA (routes, sign-in, player-mode, session-run, i18n)
+  e2e/        Playwright tests
+packages/
+  shared/     the kernel every context may use
+  family/     Parents, Players, invites, Player Mode
+  library/    Exercises, Skills, Collections, Heroes, built-in Sessions
+  training/   Sessions and Session Runs
+  progress/   Skill Points, ratings, Tiers, unlocking, Weekly Goal
+  contract/   composes each context's contract.ts into one API contract
+  ui/         shadcn components and the Tailwind theme
+  config/     shared tsconfigs
+```
+
+Each context package is laid out as `src/{domain,application,adapters/<role>,testing}`, with `index.ts` (public to the API) and `contract.ts` (public to the web app). `.dependency-cruiser.cjs` enforces these boundaries.
+
+```sh
+pnpm install
+pnpm db:up      # local Postgres (plus thjalfurinn_test) in Docker
+pnpm check      # lint, boundaries, typecheck, tests
+```
+
 ## Status and roadmap
 
 1. ✅ Domain modeling: [GLOSSARY.md](./GLOSSARY.md), [docs/adr/](./docs/adr/)
