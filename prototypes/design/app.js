@@ -102,7 +102,7 @@ function renderBuilder() {
   const n = state.session.length;
   $('timeline').innerHTML = state.session.map((id, i) => `<i style="flex-grow:${I.work};background:${hueOf(byId(id))}">${i + 1}</i>${i < n - 1 ? `<i class="r" style="flex-grow:${I.rest}"></i>` : ''}`).join('');
   const secs = n * I.work + Math.max(0, n - 1) * I.rest;
-  $('sum').textContent = n ? `${n} æfingar á síðunni · um ${Math.round(secs / 60)} mín` : 'Veldu límmiða til að setja á síðuna';
+  $('sum').textContent = n ? `${n} æfingar í settinu · um ${Math.round(secs / 60)} mín` : 'Veldu æfingar í æfingasettið';
 
   const filters = [['ALL', 'Allt'], ...Object.entries(SKILLS).map(([k, s]) => [k, s.name])];
   $('filters').innerHTML = filters.map(([k, label]) => `<button data-f="${k}" aria-pressed="${state.filter === k}">${label}</button>`).join('');
@@ -202,7 +202,7 @@ function renderSlots() {
     const o = run.outcome[i];
     const cls = o === 'done' ? 'done' : o === 'skipped' ? 'skipped' : (s.kind === 'work' && s.i === i) || (s.kind === 'rest' && s.i + 1 === i) ? 'now' : '';
     return `<div class="slot ${cls}" data-i="${i}" aria-label="Æfing ${i + 1}: ${ex.name}">${i + 1}</div>`;
-  }).join('') + (nextEx ? `<div class="next">Næst<b>${nextEx.name}</b></div>` : s.kind === 'work' ? '<div class="next">Síðasta<b>Klára síðuna!</b></div>' : '');
+  }).join('') + (nextEx ? `<div class="next">Næst<b>${nextEx.name}</b></div>` : s.kind === 'work' ? '<div class="next">Síðasta<b>Klára settið!</b></div>' : '');
 }
 
 function renderClock() {
@@ -273,7 +273,7 @@ function finish() {
 function renderScore() {
   const list = state.session.map(byId);
   const r = state.result || scoreSession(list, list.map(() => 'done'), state.intensity);
-  $('score-title').textContent = r.done === r.list.length ? 'Síðan er full!' : `${r.done} af ${r.list.length} límmiðum`;
+  $('score-title').textContent = r.done === r.list.length ? 'Settið er klárað!' : `${r.done} af ${r.list.length} límmiðum`;
   $('page-grid').innerHTML = r.list.map((ex, i) => (r.outcome[i] === 'done'
     ? `<div>${stickerHTML(ex)}<span class="slot-no">${i + 1}</span></div>`
     : `<div><div class="empty">${i + 1}</div><span class="slot-no">${i + 1}</span></div>`)).join('');

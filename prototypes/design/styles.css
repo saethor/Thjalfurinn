@@ -49,8 +49,8 @@ body {
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
 }
-::selection { background: var(--sne); color: var(--ink); }
-:focus-visible { outline: 4px solid var(--sne); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--paper); color: var(--page); }
+:focus-visible { outline: 4px solid var(--paper); outline-offset: 3px; border-radius: 6px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 svg.icon { width: 1em; height: 1em; display: block; }
 [hidden] { display: none !important; }

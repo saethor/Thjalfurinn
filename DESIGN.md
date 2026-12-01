@@ -270,7 +270,7 @@ The atom of the whole system: anything that represents an Exercise.
 - **Round (Session Run):** a white 4px ring, 64–96px, with a filled white icon; hover inverts to a white disc with a cobalt icon. Only pause and skip use it.
 - **Big action:** white fill, cobalt expanded black uppercase text at 24px, 14px corners, Sticker lift; hover rises 2px. One per screen.
 - **Go ("Byrja"):** white fill, cobalt expanded black uppercase text, 12px corners, play icon; disabled at 40% opacity. Starts a Session from the builder tray.
-- **Focus:** every focusable element gets a 4px Snerpa-yellow outline with 3px offset.
+- **Focus:** every focusable element gets a 4px Sticker White outline with 3px offset (white, never a Skill hue).
 
 ### Chips and tallies
 - **Skill chip:** pill, solid Skill hue, ink uppercase label. Read-only; it names a Skill.

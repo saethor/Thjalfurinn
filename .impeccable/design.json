@@ -246,7 +246,7 @@
       "foil": "linear-gradient(115deg, #7f889b 0%, #dfe4ec 12%, #a99fd0 24%, #ffffff 30%, #9fd3e3 36%, #707a8f 50%, #e6d79a 63%, #9aa3b6 76%, #e4e8f0 88%, #848da0 100%) at background-size 260% 100%, resting at position 100% 0; dark silver stops, one narrow white specular (30%), one gold band (63%); Player Card Tier frame only",
       "peel-corner": "linear-gradient(135deg, transparent 50%, #c7ccd6 50%), 13% of sticker width, bottom right",
       "locked-back": "#14238a with repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 8px, transparent 8px 16px), 6px white border",
-      "focus-ring": "outline: 4px solid #ffd21f; outline-offset: 3px",
+      "focus-ring": "outline: 4px solid #ffffff; outline-offset: 3px",
       "album-sheet": "background:#14238a with radial-gradient(rgba(255,255,255,0.06) 1.6px, transparent 1.8px) at 20px 20px; border-radius:20px; padding:3.4vh 2.2vw; flat (printed), no shadow",
       "now-mark": "current slot: border 5px solid #fff, translateY(-6px); selected sticker: outline 4px solid #fff, outline-offset 3px"
     },

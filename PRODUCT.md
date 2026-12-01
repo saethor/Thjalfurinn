@@ -33,7 +33,7 @@ A football coach for the living room, built around one child's goal of playing l
 
 ## Capabilities and Constraints
 
-- Terms are defined in `GLOSSARY.md`; the UI uses their Icelandic forms (e.g. Intensity: Létt, Miðlungs, Erfitt; Tiers: Brons, Silfur, Gull, Platína, Demantur, Goðsögn).
+- Terms are defined in `GLOSSARY.md`; the UI uses their Icelandic forms (e.g. Session: Æfingasett; Exercise: Æfing; Intensity: Létt, Miðlungs, Erfitt; Tiers: Brons, Silfur, Gull, Platína, Demantur, Goðsögn).
 - Icelandic is the default language, English available; every person-facing string is translatable, and Exercise content falls back to Icelandic.
 - Exercises: Drills (with ball) and Fitness Exercises (no ball, after the MVP), each with one Difficulty (Beginner, Intermediate, Advanced) and one or more Skills (Boltastjórn, Rekjur, Gabb, Snerpa, Spyrnur, Vinstri; later Styrkur, Kraftur). Harder Difficulties are locked until earned.
 - Exercise animations are 2D Rive animations of one stylised figure, mirrorable for the other foot (ADR 0002).
