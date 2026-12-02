@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignedInRouteImport } from './routes/_signed-in'
 import { Route as PersonuverndRouteImport } from './routes/personuvernd'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrototypePlayerProgressRouteImport } from './routes/prototype-player-progress'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignedInParentRouteImport } from './routes/_signed-in/_parent'
 import { Route as SignedInPlayerRouteImport } from './routes/_signed-in/_player'
@@ -39,6 +40,11 @@ const PersonuverndRoute = PersonuverndRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrototypePlayerProgressRoute = PrototypePlayerProgressRouteImport.update({
+  id: '/prototype-player-progress',
+  path: '/prototype-player-progress',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInRoute = SignInRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
   '/passkey': typeof SignedInParentPasskeyRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
   '/passkey': typeof SignedInParentPasskeyRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/_signed-in': typeof SignedInRouteWithChildren
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/_signed-in/_parent': typeof SignedInParentRouteWithChildren
   '/_signed-in/_player': typeof SignedInPlayerRouteWithChildren
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-player-progress'
     | '/sign-in'
     | '/devices'
     | '/passkey'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-player-progress'
     | '/sign-in'
     | '/devices'
     | '/passkey'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/_signed-in'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-player-progress'
     | '/sign-in'
     | '/_signed-in/_parent'
     | '/_signed-in/_player'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   SignedInRoute: typeof SignedInRouteWithChildren
   PersonuverndRoute: typeof PersonuverndRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrototypePlayerProgressRoute: typeof PrototypePlayerProgressRoute
   SignInRoute: typeof SignInRoute
 }
 
@@ -249,6 +262,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prototype-player-progress': {
+      id: '/prototype-player-progress'
+      path: '/prototype-player-progress'
+      fullPath: '/prototype-player-progress'
+      preLoaderRoute: typeof PrototypePlayerProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-in': {
@@ -412,6 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignedInRoute: SignedInRouteWithChildren,
   PersonuverndRoute: PersonuverndRoute,
   PrivacyRoute: PrivacyRoute,
+  PrototypePlayerProgressRoute: PrototypePlayerProgressRoute,
   SignInRoute: SignInRoute,
 }
 export const routeTree = rootRouteImport
