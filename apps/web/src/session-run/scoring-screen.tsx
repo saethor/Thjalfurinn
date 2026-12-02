@@ -9,8 +9,11 @@ import { localized } from '../i18n/localized.ts';
 import { skillNames } from '../i18n/skill-names.ts';
 import { tierNames } from '../i18n/tier-names.ts';
 import { orpc } from '../lib/orpc.ts';
+import { scoreboardQuery } from '../progress/kept-scoreboard.ts';
 import { OpenLockIcon } from '../progress/lock-icons.tsx';
+import { Scoreboard } from '../progress/scoreboard.tsx';
 import { markSeen } from '../progress/seen-difficulty.ts';
+import { celebratesWeekMet, todayHere } from '../progress/week.ts';
 import { ExerciseStill } from './exercise-still.tsx';
 import type { OutboxRun } from './outbox.ts';
 import { outboxQuery } from './outbox-store.ts';
@@ -56,6 +59,7 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
         </p>
       ) : (
         <>
+          <ScoredScoreboard playerId={run.plan.playerId} result={scored.result} />
           <p className="text-xl font-extrabold">
             {runCounted(facts) ? (
               <Trans>The run counted.</Trans>
@@ -169,6 +173,24 @@ function Unlocked({
         <Trans>Onwards</Trans>
       </button>
     </section>
+  );
+}
+
+/**
+ * The Player's scoreboard above the album sheet, once the run's result is in, so never for a run
+ * scored offline. The run that met this week slaps in "✓ Náð"; a late run that met a week that has
+ * ended celebrates nothing. Meeting the week earns no Skill Points.
+ */
+function ScoredScoreboard({ playerId, result }: { playerId: string; result: RunResult | undefined }) {
+  const awarded = result?.status === 'awarded' ? result : null;
+  const scoreboard = useQuery({ ...scoreboardQuery(playerId), enabled: awarded !== null });
+  if (awarded === null || !scoreboard.data) return null;
+  return (
+    <Scoreboard
+      scoreboard={scoreboard.data}
+      nudged={0}
+      celebrateWeek={celebratesWeekMet(awarded.weekMet, todayHere())}
+    />
   );
 }
 

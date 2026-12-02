@@ -19,6 +19,7 @@ function awarded(change: Partial<AwardedRun>): AwardedRun {
     before: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
     after: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
     opened: null,
+    weekMet: null,
     ...change,
   };
 }

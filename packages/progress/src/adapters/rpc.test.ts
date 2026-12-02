@@ -83,6 +83,7 @@ describe("a run's result on the scoring screen", () => {
         tier: 'bronze',
       },
       opened: null,
+      weekMet: null,
     });
   });
 
@@ -467,6 +468,60 @@ describe('the Difficulty a run opened, on its scoring screen', () => {
     const late = recorded(sara, { startedAt: march(2) });
 
     expect(await openedBy({ as }, [third.id, late.id])).toEqual(['intermediate', null]);
+  });
+});
+
+describe('the week a run met, on its scoring screen', () => {
+  /** Each run's `weekMet`, in the order given. */
+  const weekMetBy = async ({ as }: Pick<ReturnType<typeof progress>, 'as'>, runIds: string[]) =>
+    await Promise.all(
+      runIds.map(async (runId) => {
+        const result = await as(sara).runResult({ runId });
+        return result.status === 'awarded' ? result.weekMet : result.status;
+      }),
+    );
+
+  it("reports the week's Monday on the run of its 3rd Trained Day, and nothing on the runs after", async () => {
+    const { as, recorded } = progress();
+    const runIds = [2, 4, 6, 7, 9].map((day) => recorded(sara, { startedAt: march(day) }).id);
+
+    expect(await weekMetBy({ as }, runIds)).toEqual([null, null, '2026-03-02', null, null]);
+  });
+
+  it('reports nothing for a second run on the Day that met the week', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: march(2) });
+    recorded(sara, { startedAt: march(3) });
+    const meeting = recorded(sara, { startedAt: new Date('2026-03-04T09:00:00Z') });
+    const again = recorded(sara, { startedAt: new Date('2026-03-04T17:00:00Z') });
+
+    expect(await weekMetBy({ as }, [meeting.id, again.id])).toEqual(['2026-03-02', null]);
+  });
+
+  it("reports nothing for a run that wasn't completed", async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: march(2) });
+    recorded(sara, { startedAt: march(3) });
+    const stopped = recorded(sara, {
+      startedAt: march(4),
+      exercises: [
+        { exerciseId: 'toe-taps', plannedSeconds: 45, doneSeconds: 5 },
+        { exerciseId: 'inside-outside', plannedSeconds: 45, doneSeconds: 5 },
+      ],
+    });
+
+    expect(await weekMetBy({ as }, [stopped.id])).toEqual([null]);
+  });
+
+  it('reports a run that synced late and met a week that has ended', async () => {
+    const { as, recorded, now } = progress();
+    now(march(10));
+    for (const day of [2, 3]) recorded(sara, { startedAt: march(day) });
+    recorded(sara, { startedAt: march(10) });
+    // Last Sunday's run, sent on Tuesday.
+    const late = recorded(sara, { startedAt: march(8) });
+
+    expect(await weekMetBy({ as }, [late.id])).toEqual(['2026-03-02']);
   });
 });
 

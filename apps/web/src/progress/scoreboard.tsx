@@ -8,16 +8,25 @@ import { CheckIcon, PennantIcon } from './week-icons.tsx';
 /**
  * The scoreboard band under the Player's name, on the Player Mode home and the start screen: a black
  * band of cells, Vikan, Markmiði náð and Næst opnast. `nudged` counts taps on locked cards: each one
- * pulses the Næst opnast cell again. Missed weeks are never shown: no gaps, no weeks in a row.
+ * pulses the Næst opnast cell again. `celebrateWeek`, on the scoring screen of the run that met this
+ * week, slaps in the "✓ Náð" tag. Missed weeks are never shown: no gaps, no weeks in a row.
  */
-export function Scoreboard({ scoreboard, nudged }: { scoreboard: ScoreboardAnswer; nudged: number }) {
+export function Scoreboard({
+  scoreboard,
+  nudged,
+  celebrateWeek,
+}: {
+  scoreboard: ScoreboardAnswer;
+  nudged: number;
+  celebrateWeek: boolean;
+}) {
   const { t } = useLingui();
   return (
     <section
       aria-label={t`Scoreboard`}
       className="grid grid-cols-1 divide-y-2 divide-sticker-white/15 rounded-[14px] bg-print-ink sm:grid-cols-[1.25fr_0.75fr_1.2fr] sm:divide-x-2 sm:divide-y-0"
     >
-      <WeekCell week={scoreboard.week} />
+      <WeekCell week={scoreboard.week} celebrate={celebrateWeek} />
       <WeeksMetCell weeksMet={scoreboard.weeksMet} />
       <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} />
     </section>
@@ -26,7 +35,7 @@ export function Scoreboard({ scoreboard, nudged }: { scoreboard: ScoreboardAnswe
 
 const bigNumeral = 'text-[clamp(48px,9vh,84px)] leading-none font-black tabular-nums';
 
-function WeekCell({ week }: { week: Week }) {
+function WeekCell({ week, celebrate }: { week: Week; celebrate: boolean }) {
   const { i18n, t } = useLingui();
   const letter = new Intl.DateTimeFormat(i18n.locale, { weekday: 'narrow', timeZone: 'UTC' });
   const name = new Intl.DateTimeFormat(i18n.locale, { weekday: 'long', timeZone: 'UTC' });
@@ -41,7 +50,9 @@ function WeekCell({ week }: { week: Week }) {
           <span className="text-cobalt-ink-tint">/{week.goal}</span>
         </span>
         {week.met && (
-          <span className="flex items-center gap-1.5 rounded-[8px] bg-sticker-white px-3 py-1.5 text-xl font-black text-album-cobalt uppercase">
+          <span
+            className={`flex items-center gap-1.5 rounded-[8px] bg-sticker-white px-3 py-1.5 text-xl font-black text-album-cobalt uppercase ${celebrate ? 'motion-safe:animate-slap' : ''}`}
+          >
             <CheckIcon className="size-6" /> <Trans>Reached</Trans>
           </span>
         )}

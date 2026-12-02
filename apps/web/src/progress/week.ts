@@ -20,6 +20,21 @@ export function weekdays(week: Pick<Week, 'monday' | 'trainedDays'>, today: stri
   });
 }
 
+/**
+ * Whether the scoring screen celebrates the week a run met (`runResult.weekMet`, its Monday): only
+ * when it is this device's current week. A late run that met a week that has ended celebrates nothing.
+ */
+export function celebratesWeekMet(weekMet: string | null, today: string): boolean {
+  return weekMet !== null && weekMet === mondayOf(today);
+}
+
+/** The Monday of the Monday–Sunday week a Day falls in. */
+function mondayOf(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
 /** Today's Day, `YYYY-MM-DD`, on this device's clock and in its time zone. */
 export function todayHere(): string {
   const parts = new Intl.DateTimeFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(

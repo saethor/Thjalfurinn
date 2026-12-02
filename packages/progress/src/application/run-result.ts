@@ -1,18 +1,32 @@
 import type { PlayerId } from '@thjalfurinn/shared';
 import { RunNotFound } from '../domain/errors.ts';
-import { type Difficulty, openedWith } from '../domain/game-rules.ts';
+import {
+  type Day,
+  DEFAULT_WEEKLY_GOAL,
+  type Difficulty,
+  openedWith,
+  type TrainingRun,
+  weekMetWith,
+} from '../domain/game-rules.ts';
 import { type RunAward, type Standing, standingAfter } from '../domain/standing.ts';
 import { awardPendingRuns } from './award-pending-runs.ts';
 import type { ProgressAdapters } from './progress-adapters.ts';
 
 /**
  * What the scoring screen shows once a run is recorded: its award, where the Player stood before and
- * after it (ADR 0008), and the Difficulty training opened with it, if any (ADR 0020). `pending` while
- * another catch-up is still awarding it.
+ * after it (ADR 0008), the Difficulty training opened with it, if any (ADR 0020), and the week it met,
+ * by its Monday, if any. `pending` while another catch-up is still awarding it.
  */
 export type RunResult =
   | { status: 'pending' }
-  | { status: 'awarded'; award: RunAward; before: Standing; after: Standing; opened: Difficulty | null };
+  | {
+      status: 'awarded';
+      award: RunAward;
+      before: Standing;
+      after: Standing;
+      opened: Difficulty | null;
+      weekMet: Day | null;
+    };
 
 /** The result of one of the Player's own runs. Any other run is `RunNotFound`. */
 export async function runResult(adapters: ProgressAdapters, player: PlayerId, runId: string): Promise<RunResult> {
@@ -26,22 +40,29 @@ export async function runResult(adapters: ProgressAdapters, player: PlayerId, ru
     if (pending.some((run) => run.id === runId)) return { status: 'pending' };
     throw new RunNotFound(runId);
   }
+  const { before, run } = await runsUpTo(adapters, player, award);
   return {
     status: 'awarded',
     award,
     before: standingAfter(awards.slice(0, index)),
     after: standingAfter(awards.slice(0, index + 1)),
-    opened: await openedByRun(adapters, player, award),
+    opened: openedWith(before, run),
+    // Every Player's goal is the default until a Parent can set it.
+    weekMet: weekMetWith(before, run, () => DEFAULT_WEEKLY_GOAL),
   };
 }
 
-/** Judged in recorded order, like the Tier: against the runs recorded before this one, late or not. */
-async function openedByRun(adapters: ProgressAdapters, player: PlayerId, award: RunAward): Promise<Difficulty | null> {
+/**
+ * The awarded run and the runs recorded before it. What a run opened and met is judged in recorded
+ * order, like the Tier: against the runs recorded before this one, late or not.
+ */
+async function runsUpTo(
+  adapters: ProgressAdapters,
+  player: PlayerId,
+  award: RunAward,
+): Promise<{ before: TrainingRun[]; run: TrainingRun }> {
   const runs = await adapters.sessionRuns.recordedAfter(player, 0);
   const run = runs.find(({ id }) => id === award.runId);
   if (run === undefined) throw new Error('An awarded run is a recorded run.');
-  return openedWith(
-    runs.filter(({ sequence }) => sequence < award.sequence),
-    run,
-  );
+  return { before: runs.filter(({ sequence }) => sequence < award.sequence), run };
 }

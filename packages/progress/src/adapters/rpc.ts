@@ -25,6 +25,7 @@ export function createProgressRouter(adapters: ProgressAdapters) {
           before: shown(result.before),
           after: shown(result.after),
           opened: result.opened,
+          weekMet: result.weekMet,
         };
       } catch (error) {
         if (error instanceof RunNotFound) throw errors.RunNotFound();
