@@ -49,6 +49,15 @@ export const WEEKLY_GOAL_RANGE = { min: 1, max: 7 } as const;
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
 export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
+/**
+ * A Parent's "opened up to" setting (ADR 0019): nothing above Byrjandi, Miðstig, or Framhald (which
+ * opens Miðstig with it).
+ */
+export type OpenedUpTo = 'none' | 'intermediate' | 'advanced';
+
+/** The Difficulties, easiest first. */
+const DIFFICULTIES: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced'];
+const rank = (difficulty: Difficulty) => DIFFICULTIES.indexOf(difficulty);
 
 export interface RunExercise {
   plannedSeconds: number;
@@ -169,6 +178,35 @@ export function openedByTraining(days: number): { open: Difficulty; next: NextDi
   return { open, next: null };
 }
 
+/** The Trained Days that open each Difficulty above Byrjandi. */
+export function unlockThresholds(): { intermediate: number; advanced: number } {
+  const [intermediate, advanced] = UNLOCK_THRESHOLDS;
+  return { intermediate: intermediate.from, advanced: advanced.from };
+}
+
+/** The highest Difficulty a Parent's setting opens: Byrjandi is always open. */
+function openedBy(openedUpTo: OpenedUpTo): Difficulty {
+  return openedUpTo === 'none' ? 'beginner' : openedUpTo;
+}
+
+/**
+ * The open Difficulties (ADR 0019): the higher of what training opened with this many Trained Days and
+ * the Parent's setting. The next is the next locked one, with its span as training counts it.
+ */
+export function openDifficulties(
+  days: number,
+  openedUpTo: OpenedUpTo,
+): { open: Difficulty; next: NextDifficulty | null } {
+  const earned = openedByTraining(days).open;
+  const open = rank(earned) >= rank(openedBy(openedUpTo)) ? earned : openedBy(openedUpTo);
+  let spanFrom = 0;
+  for (const { difficulty, from } of UNLOCK_THRESHOLDS) {
+    if (rank(difficulty) > rank(open)) return { open, next: { difficulty, threshold: from, spanFrom } };
+    spanFrom = from;
+  }
+  return { open, next: null };
+}
+
 /**
  * The Monday of the Monday–Sunday week a Day falls in. A Day is already local to its run's time zone,
  * so its week needs no time zone of its own.
@@ -202,13 +240,17 @@ export function weeksMet(days: ReadonlySet<Day>, goalOf: (monday: Day) => number
 
 /**
  * The Difficulty training opened with a run, worked out like a Tier change (ADR 0020): open with the
- * runs recorded before it and with it, compared. `null` when it opened nothing. Training only: the
- * Parent's setting plays no part here.
+ * runs recorded before it and with it, compared. `null` when it opened nothing, or when the Parent's
+ * setting already opens it: a Parent's unlock is never a run's (ADR 0019).
  */
-export function openedWith(before: readonly TrainingRun[], run: TrainingRun): Difficulty | null {
+export function openedWith(
+  before: readonly TrainingRun[],
+  run: TrainingRun,
+  openedUpTo: OpenedUpTo,
+): Difficulty | null {
   const was = openedByTraining(trainedDays(before).size).open;
   const is = openedByTraining(trainedDays([...before, run]).size).open;
-  return is === was ? null : is;
+  return is === was || rank(is) <= rank(openedBy(openedUpTo)) ? null : is;
 }
 
 /**

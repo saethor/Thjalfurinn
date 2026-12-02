@@ -46,7 +46,8 @@ export async function runResult(adapters: ProgressAdapters, player: PlayerId, ru
     award,
     before: standingAfter(awards.slice(0, index)),
     after: standingAfter(awards.slice(0, index + 1)),
-    opened: openedWith(before, run),
+    // Judged against the Parent's setting now, not when the run was recorded.
+    opened: openedWith(before, run, await adapters.openedUpTo.latest(player)),
     // Every Player's goal is the default until a Parent can set it.
     weekMet: weekMetWith(before, run, () => DEFAULT_WEEKLY_GOAL),
   };

@@ -1,16 +1,34 @@
 import { type Skill, systemClock } from '@thjalfurinn/shared';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import type { Awards, OwnProgressAdapters } from '../../application/progress-adapters.ts';
+import type { Awards, OpenedUpToChanges, OwnProgressAdapters } from '../../application/progress-adapters.ts';
 import type { RunAward } from '../../domain/standing.ts';
-import { players, runAwards, skillAwards } from './schema.ts';
+import { openedUpToChanges, players, runAwards, skillAwards } from './schema.ts';
 
 /**
  * Progress's real adapters, on the connection main.ts opens. `sessionRuns` and `exercises` are other
  * contexts' published readers, which apps/api wires in.
  */
 export function createProgressAdapters({ db }: { db: NodePgDatabase }): OwnProgressAdapters {
-  return { awards: createAwards(db), clock: systemClock };
+  return { awards: createAwards(db), openedUpTo: createOpenedUpTo(db), clock: systemClock };
+}
+
+function createOpenedUpTo(db: NodePgDatabase): OpenedUpToChanges {
+  return {
+    async latest(player) {
+      const [row] = await db
+        .select({ openedUpTo: openedUpToChanges.openedUpTo })
+        .from(openedUpToChanges)
+        .where(eq(openedUpToChanges.playerId, player))
+        .orderBy(desc(openedUpToChanges.id))
+        .limit(1);
+      return row?.openedUpTo ?? 'none';
+    },
+
+    async add(player, openedUpTo, at) {
+      await db.insert(openedUpToChanges).values({ playerId: player, openedUpTo, changedAt: at });
+    },
+  };
 }
 
 function createAwards(db: NodePgDatabase): Awards {

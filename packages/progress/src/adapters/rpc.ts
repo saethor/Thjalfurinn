@@ -5,8 +5,9 @@ import { playerCard } from '../application/player-card.ts';
 import type { ProgressAdapters } from '../application/progress-adapters.ts';
 import { runResult } from '../application/run-result.ts';
 import { scoreboard } from '../application/scoreboard.ts';
+import { setOpenedUpTo } from '../application/set-opened-up-to.ts';
 import { progressContract } from '../contract.ts';
-import { RunNotFound } from '../domain/errors.ts';
+import { NotYourPlayer, RunNotFound } from '../domain/errors.ts';
 import type { Standing } from '../domain/standing.ts';
 
 const os = implement(progressContract).$context<SharedContext>();
@@ -41,6 +42,15 @@ export function createProgressRouter(adapters: ProgressAdapters) {
     familyProgress: os.familyProgress
       .use(parentAudience)
       .handler(async ({ context, input }) => await familyProgress(adapters, context.parent, input.timeZone)),
+
+    setOpenedUpTo: os.setOpenedUpTo.use(parentAudience).handler(async ({ context, input, errors }) => {
+      try {
+        await setOpenedUpTo(adapters, context.parent, input.playerId, input.openedUpTo);
+      } catch (error) {
+        if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
+        throw error;
+      }
+    }),
 
     playerCard: os.playerCard
       .use(playerAudience)

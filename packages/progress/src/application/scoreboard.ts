@@ -7,6 +7,8 @@ import {
   isWeekMet,
   mondayOf,
   type NextDifficulty,
+  type OpenedUpTo,
+  openDifficulties,
   openedByTraining,
   trainedDays,
   trainedDaysByWeek,
@@ -28,7 +30,7 @@ export type Scoreboard = {
   /** The weeks met, all-time. */
   weeksMet: number;
   difficulties: {
-    /** The highest open Difficulty: every one up to it is open. */
+    /** The highest open Difficulty, by training or the Parent: every one up to it is open. */
     open: Difficulty;
     trainedDays: number;
     /** The next locked Difficulty, or null when all are open. */
@@ -48,12 +50,15 @@ export async function scoreboard(adapters: ProgressAdapters, player: PlayerId, t
   return (await progressOf(adapters, player, timeZone)).scoreboard;
 }
 
-/** The Player's scoreboard, and what training alone has opened, as `scoreboard` works them out. */
+/**
+ * The Player's scoreboard, what training alone has opened, and the Parent's "opened up to" setting,
+ * as `scoreboard` works them out. Open Difficulties are the higher of training and the setting.
+ */
 export async function progressOf(
   adapters: ProgressAdapters,
   player: PlayerId,
   timeZone: string,
-): Promise<{ scoreboard: Scoreboard; earned: Earned }> {
+): Promise<{ scoreboard: Scoreboard; earned: Earned; openedUpTo: OpenedUpTo }> {
   await awardPendingRuns(adapters, player);
   const days = trainedDays(await adapters.sessionRuns.recordedAfter(player, 0));
   const monday = mondayOf(dayOf({ startedAt: adapters.clock.now(), timeZone }));
@@ -61,13 +66,14 @@ export async function progressOf(
   // Every Player's goal is the default until a Parent can set it.
   const goal = DEFAULT_WEEKLY_GOAL;
   const earned = { ...openedByTraining(days.size), trainedDays: days.size };
+  const openedUpTo = await adapters.openedUpTo.latest(player);
   return {
     scoreboard: {
       week: { monday, trainedDays: thisWeek, goal, met: isWeekMet(thisWeek.length, goal) },
       weeksMet: weeksMet(days, () => goal),
-      // Until a Parent can open Difficulties sooner, what is open is what training earned.
-      difficulties: earned,
+      difficulties: { ...openDifficulties(days.size, openedUpTo), trainedDays: days.size },
     },
     earned,
+    openedUpTo,
   };
 }

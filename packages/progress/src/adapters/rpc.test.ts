@@ -476,6 +476,17 @@ describe('the Difficulty a run opened, on its scoring screen', () => {
 
     expect(await openedBy({ as }, [third.id, late.id])).toEqual(['intermediate', null]);
   });
+
+  it('reports nothing for a Difficulty the Parent had already opened, and still what they had not', async () => {
+    const { as, asParent, family, recorded } = progress();
+    family('parent-anna', sara);
+    await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: 'intermediate' });
+    const runIds = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((day) => recorded(sara, { startedAt: march(day) }).id);
+
+    const opened = await openedBy({ as }, runIds);
+
+    expect([opened[2], opened[9]]).toEqual([null, 'advanced']);
+  });
 });
 
 describe("the Parent's view of each of their Players", () => {
@@ -499,6 +510,8 @@ describe("the Parent's view of each of their Players", () => {
         },
         settings: {
           weeklyGoal: { thisWeek: 3 },
+          openedUpTo: 'none',
+          thresholds: { intermediate: 3, advanced: 10 },
           earned: {
             open: 'intermediate',
             trainedDays: 3,
@@ -517,9 +530,30 @@ describe("the Parent's view of each of their Players", () => {
         },
         settings: {
           weeklyGoal: { thisWeek: 3 },
+          openedUpTo: 'none',
+          thresholds: { intermediate: 3, advanced: 10 },
           earned: { open: 'beginner', trainedDays: 0, next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 } },
         },
       },
+    ]);
+  });
+
+  it("gives the Parent's setting, beside what training alone opened and where training opens each", async () => {
+    const { asParent, family, recorded } = progress();
+    family('parent-anna', sara, jon);
+    for (const day of [2, 3, 4]) recorded(sara, { startedAt: march(day) });
+    await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: 'advanced' });
+
+    const [saras, jons] = await asParent('parent-anna').familyProgress(reykjavik);
+
+    expect([saras?.difficulties.open, saras?.settings, jons?.settings.openedUpTo]).toMatchObject([
+      'advanced',
+      {
+        openedUpTo: 'advanced',
+        earned: { open: 'intermediate', trainedDays: 3 },
+        thresholds: { intermediate: 3, advanced: 10 },
+      },
+      'none',
     ]);
   });
 
@@ -582,6 +616,75 @@ describe('the week a run met, on its scoring screen', () => {
     const late = recorded(sara, { startedAt: march(8) });
 
     expect(await weekMetBy({ as }, [late.id])).toEqual(['2026-03-02']);
+  });
+});
+
+describe("the Parent's setting for how far a Player's Difficulties are open", () => {
+  it('opens the Difficulties in order, up to the one chosen', async () => {
+    const { as, asParent, family } = progress();
+    family('parent-anna', sara);
+    const openedUpTo = async (setting: 'none' | 'intermediate' | 'advanced') => {
+      await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: setting });
+      return (await as(sara).scoreboard(reykjavik)).difficulties;
+    };
+
+    expect([await openedUpTo('intermediate'), await openedUpTo('advanced'), await openedUpTo('none')]).toEqual([
+      { open: 'intermediate', trainedDays: 0, next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 } },
+      { open: 'advanced', trainedDays: 0, next: null },
+      { open: 'beginner', trainedDays: 0, next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 } },
+    ]);
+  });
+
+  it('leaves the Trained Days alone, so Framhald still opens on the 10th after Miðstig was opened by hand', async () => {
+    const { as, asParent, family, recorded } = progress();
+    family('parent-anna', sara);
+    recorded(sara, { startedAt: march(2) });
+    await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: 'intermediate' });
+    const after = async (days: number[]) => {
+      for (const day of days) recorded(sara, { startedAt: march(day) });
+      return (await as(sara).scoreboard(reykjavik)).difficulties;
+    };
+
+    expect([await after([]), await after([3, 4, 5, 6, 7, 8, 9, 10]), await after([11])]).toEqual([
+      { open: 'intermediate', trainedDays: 1, next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 } },
+      { open: 'intermediate', trainedDays: 9, next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 } },
+      { open: 'advanced', trainedDays: 10, next: null },
+    ]);
+  });
+
+  it('never closes what training opened when the Parent lowers it', async () => {
+    const { as, asParent, family, recorded } = progress();
+    family('parent-anna', sara);
+    await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: 'advanced' });
+    for (const day of [2, 3, 4]) recorded(sara, { startedAt: march(day) });
+
+    await asParent('parent-anna').setOpenedUpTo({ playerId: sara, openedUpTo: 'none' });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties).toEqual({
+      open: 'intermediate',
+      trainedDays: 3,
+      next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 },
+    });
+  });
+
+  it("refuses another family's Player, and changes nothing for them", async () => {
+    const { as, asParent, family } = progress();
+    family('parent-anna', sara);
+    family('parent-bjorn', jon);
+
+    await expect(
+      asParent('parent-bjorn').setOpenedUpTo({ playerId: sara, openedUpTo: 'advanced' }),
+    ).rejects.toMatchObject({ code: 'NotYourPlayer' });
+    expect((await as(sara).scoreboard(reykjavik)).difficulties.open).toBe('beginner');
+  });
+
+  it('is refused in Player Mode', async () => {
+    const { as, family } = progress();
+    family('parent-anna', sara);
+
+    await expect(as(sara).setOpenedUpTo({ playerId: sara, openedUpTo: 'advanced' })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    });
   });
 });
 

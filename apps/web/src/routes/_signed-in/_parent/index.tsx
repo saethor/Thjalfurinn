@@ -197,9 +197,19 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
         <SettingRow label={<Trans>Weekly Goal</Trans>}>
           {progress && <Plural value={progress.settings.weeklyGoal.thisWeek} one="# day" other="# days" />}
         </SettingRow>
-        <SettingRow label={<Trans>Difficulty</Trans>}>
-          {progress && i18n._(openUpTo[progress.difficulties.open])}
-        </SettingRow>
+        <Link
+          to="/players/$playerId/difficulty"
+          params={{ playerId: player.id }}
+          className="flex items-center justify-between gap-3 border-t-2 border-print-ink/10 px-4 py-3.5"
+        >
+          <span className="font-extrabold">
+            <Trans>Difficulty</Trans>
+          </span>
+          <span className="flex items-center gap-1.5 text-right font-semibold text-album-cobalt">
+            {progress && i18n._(openUpTo[progress.difficulties.open])}
+            <ChevronIcon className="size-4 shrink-0" />
+          </span>
+        </Link>
         <Link
           to="/players/$playerId"
           params={{ playerId: player.id }}

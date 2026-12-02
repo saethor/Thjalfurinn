@@ -31,8 +31,8 @@ msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilrau
 msgid "{browser} on {system}"
 msgstr "{browser} á {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:184
-#: src/routes/_signed-in/_player/player.tsx:208
+#: src/routes/_signed-in/_player/player.tsx:186
+#: src/routes/_signed-in/_player/player.tsx:210
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 
@@ -44,9 +44,25 @@ msgstr "{count} af 4 tölustöfum komnir"
 msgid "{daysLeft, plural, one {# more day} other {# more days}}"
 msgstr "{daysLeft, plural, one {# dagur í viðbót} other {# dagar í viðbót}}"
 
-#: src/routes/_signed-in/_player/player.tsx:175
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:147
+msgid "{done} of {of} training days"
+msgstr "{done} af {of} æfingadögum"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:145
+msgid "{done} of {of} training days · you opened"
+msgstr "{done} af {of} æfingadögum · þú opnaðir"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:70
+msgid "{name} opens Difficulties by training. You can open them sooner. What training has opened stays open."
+msgstr "{name} opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr. Það sem æfingin hefur opnað helst opið."
+
+#: src/routes/_signed-in/_player/player.tsx:177
 msgid "{name}, locked until {difficulty} opens"
 msgstr "{name}, læst þar til {difficulty} opnast"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:143
+msgid "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
+msgstr "{of, plural, one {Opnaðist með æfingu eftir # dag} other {Opnaðist með æfingu eftir # daga}}"
 
 #: src/routes/_signed-in/_player/card.tsx:139
 msgid "{points} Skill Points"
@@ -93,7 +109,7 @@ msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "Foreldri þarf að staðfesta til að fara úr leikmannsham á þessu tæki."
 
 #: src/routes/_signed-in/_player/player.tsx:59
-#: src/routes/_signed-in/_player/player.tsx:92
+#: src/routes/_signed-in/_player/player.tsx:94
 msgid "A Parent needs to sign in"
 msgstr "Foreldri þarf að skrá sig inn"
 
@@ -131,14 +147,15 @@ msgstr "Snerpa"
 msgid "All open"
 msgstr "Allt opið"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:75
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:75
 #: src/routes/_signed-in/_parent/players/new.tsx:67
 msgid "Another of your Players already has that name."
 msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 
 #: src/routes/_signed-in/_parent/devices.tsx:35
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:33
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:45
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:55
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:33
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
 #: src/routes/_signed-in/_player/card.tsx:28
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:65
@@ -163,7 +180,7 @@ msgstr "Brons"
 msgid "Continue"
 msgstr "Halda áfram"
 
-#: src/routes/_signed-in/_player/player.tsx:106
+#: src/routes/_signed-in/_player/player.tsx:108
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:154
 msgid "Continue the run"
 msgstr "Halda æfingunni áfram"
@@ -186,7 +203,8 @@ msgstr "Ekki tókst að búa til leikmanninn. Reyndu aftur."
 msgid "Diamond"
 msgstr "Demantur"
 
-#: src/routes/_signed-in/_parent/index.tsx:200
+#: src/routes/_signed-in/_parent/index.tsx:206
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:67
 msgid "Difficulty"
 msgstr "Erfiðleikastig"
 
@@ -291,7 +309,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Síðast notað {lastUsed}, skráð inn {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:127
+#: src/routes/_signed-in/_player/player.tsx:129
 msgid "Leave Player Mode"
 msgstr "Fara úr leikmannsham"
 
@@ -323,7 +341,7 @@ msgstr "Miðlungs"
 msgid "Name"
 msgstr "Nafn"
 
-#: src/routes/_signed-in/_parent/index.tsx:208
+#: src/routes/_signed-in/_parent/index.tsx:218
 msgid "Name, number and PIN"
 msgstr "Nafn, númer og PIN"
 
@@ -332,7 +350,7 @@ msgstr "Nafn, númer og PIN"
 msgid "Needs a connection"
 msgstr "Þarf netsamband"
 
-#: src/routes/_signed-in/_player/player.tsx:203
+#: src/routes/_signed-in/_player/player.tsx:205
 msgid "New"
 msgstr "Nýtt"
 
@@ -374,12 +392,17 @@ msgid "Not now"
 msgstr "Ekki núna"
 
 #: src/routes/_signed-in/_parent/index.tsx:176
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:22
 msgid "Only Beginner"
 msgstr "Bara Byrjandi"
 
 #: src/session-run/scoring-screen.tsx:173
 msgid "Onwards"
 msgstr "Áfram"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:76
+msgid "Open up to"
+msgstr "Opið upp í"
 
 #: src/routes/_signed-in/_player/card.tsx:62
 msgid "Overall"
@@ -409,7 +432,7 @@ msgstr "Platína"
 msgid "Play the animation"
 msgstr "Spila hreyfimyndina"
 
-#: src/routes/_signed-in/_player/player.tsx:99
+#: src/routes/_signed-in/_player/player.tsx:101
 msgid "Player Card"
 msgstr "Leikmannaspjald"
 
@@ -425,7 +448,7 @@ msgstr "Stig upp í næsta þrep"
 msgid "Reached"
 msgstr "Náð"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:101
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:101
 msgid "Reset PIN"
 msgstr "Nýtt PIN"
 
@@ -433,11 +456,12 @@ msgstr "Nýtt PIN"
 msgid "Rest · next {name}"
 msgstr "Hvíld · næst {name}"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:82
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:82
 msgid "Save"
 msgstr "Vista"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:77
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:88
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:77
 msgid "Saving failed. Try again."
 msgstr "Ekki tókst að vista. Reyndu aftur."
 
@@ -459,11 +483,11 @@ msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
 msgid "Session over"
 msgstr "Settinu er lokið"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:115
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:115
 msgid "Set new PIN"
 msgstr "Vista nýtt PIN"
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:111
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:111
 msgid "Setting the PIN failed. Try again."
 msgstr "Ekki tókst að vista PIN-ið. Reyndu aftur."
 
@@ -549,7 +573,7 @@ msgstr "Vera áfram í leikmannsham"
 msgid "Stop"
 msgstr "Hætta"
 
-#: src/routes/_signed-in/_player/player.tsx:123
+#: src/routes/_signed-in/_player/player.tsx:125
 msgid "Switch Player"
 msgstr "Skipta um leikmann"
 
@@ -565,7 +589,7 @@ msgstr "Þessi leikmaður er ekki einn af þínum."
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið notaður. Biddu um nýjan."
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:106
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:106
 msgid "The new PIN is set."
 msgstr "Nýja PIN-ið er komið."
 
@@ -603,7 +627,7 @@ msgstr "Skjárinn gæti sofnað"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettið. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/player.tsx:153
+#: src/routes/_signed-in/_player/player.tsx:155
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettin. Reyndu aftur."
 
@@ -644,7 +668,12 @@ msgstr "Sláðu inn PIN-númerið þitt"
 msgid "Unknown device"
 msgstr "Óþekkt tæki"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:24
+msgid "Up to Advanced"
+msgstr "Upp í Framhald"
+
 #: src/routes/_signed-in/_parent/index.tsx:177
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:23
 msgid "Up to Intermediate"
 msgstr "Upp í Miðstig"
 
@@ -680,7 +709,8 @@ msgstr "Hver ætlar að æfa?"
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "Með aðgangslykli skráirðu þig inn með lás tækisins í stað þess að opna tölvupóstinn. Hann er líka fljótlegasta leiðin úr leikmannsham."
 
-#: src/routes/_signed-in/_parent/players/$playerId.tsx:30
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:53
+#: src/routes/_signed-in/_parent/players/$playerId/index.tsx:30
 msgid "You have no such Player."
 msgstr "Þú átt engan slíkan leikmann."
 

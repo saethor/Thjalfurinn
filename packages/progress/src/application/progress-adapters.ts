@@ -1,5 +1,5 @@
 import type { Clock, ParentId, PlayerId, Skill } from '@thjalfurinn/shared';
-import type { Difficulty, Intensity } from '../domain/game-rules.ts';
+import type { Difficulty, Intensity, OpenedUpTo } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 /**
@@ -9,6 +9,7 @@ import type { RunAward } from '../domain/standing.ts';
  */
 export type ProgressAdapters = {
   awards: Awards;
+  openedUpTo: OpenedUpToChanges;
   players: ParentsPlayers;
   sessionRuns: RecordedRuns;
   exercises: ScoredExercises;
@@ -17,7 +18,7 @@ export type ProgressAdapters = {
 };
 
 /** The ports Progress keeps itself: the rest read other contexts. */
-export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards' | 'clock'>;
+export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards' | 'openedUpTo' | 'clock'>;
 
 /** The Skill Points each Session Run earned, stored once when it was awarded (ADR 0007). */
 export type Awards = {
@@ -31,6 +32,14 @@ export type Awards = {
    * whether it did.
    */
   add(player: PlayerId, from: number, awards: readonly RunAward[]): Promise<boolean>;
+};
+
+/** The Parents' "opened up to" changes, one per change, never rewritten (ADR 0019). */
+export type OpenedUpToChanges = {
+  /** The Player's latest setting, or `none` before any change. */
+  latest(player: PlayerId): Promise<OpenedUpTo>;
+  /** Stores a change, made at `at`. */
+  add(player: PlayerId, openedUpTo: OpenedUpTo, at: Date): Promise<void>;
 };
 
 /** `family`'s Players of a Parent. */

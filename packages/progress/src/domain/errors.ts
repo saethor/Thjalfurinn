@@ -1,3 +1,12 @@
+/** The Player doesn't exist, or isn't one of the signed-in Parent's: the two are never told apart. */
+export class NotYourPlayer extends Error {
+  override name = 'NotYourPlayer';
+
+  constructor(playerId: string) {
+    super(`Player ${playerId} isn't one of this Parent's Players.`);
+  }
+}
+
 /** No Session Run of this Player's has this id: it was never recorded, or it is another Player's. */
 export class RunNotFound extends Error {
   override name = 'RunNotFound';

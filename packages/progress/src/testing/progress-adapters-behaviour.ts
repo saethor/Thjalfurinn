@@ -6,7 +6,10 @@ import type { RunAward } from '../domain/standing.ts';
  * The Progress ports' behaviour, held by the fakes and by the real adapters alike. The real
  * database keeps rows between runs, so every id here is new to the run.
  */
-export function describeProgressAdapters(name: string, make: () => Pick<OwnProgressAdapters, 'awards'>): void {
+export function describeProgressAdapters(
+  name: string,
+  make: () => Pick<OwnProgressAdapters, 'awards' | 'openedUpTo'>,
+): void {
   describe(name, () => {
     const prefix = Math.floor(Math.random() * 0xffff_ffff)
       .toString(16)
@@ -58,6 +61,17 @@ export function describeProgressAdapters(name: string, make: () => Pick<OwnProgr
         [first],
         1,
       ]);
+    });
+
+    it('reads back a Player\'s latest "opened up to", and `none` before any change', async () => {
+      const { openedUpTo } = make();
+      const player = newId();
+      const before = await openedUpTo.latest(player);
+      await openedUpTo.add(player, 'advanced', new Date('2026-03-02T17:00:00Z'));
+      await openedUpTo.add(player, 'intermediate', new Date('2026-03-03T17:00:00Z'));
+      await openedUpTo.add(newId(), 'advanced', new Date('2026-03-04T17:00:00Z'));
+
+      expect([before, await openedUpTo.latest(player)]).toEqual(['none', 'intermediate']);
     });
   });
 }
