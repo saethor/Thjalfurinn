@@ -7,18 +7,78 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/routes/index.tsx:12
-msgid "Football training for the living room."
-msgstr "Football training for the living room."
+#: src/routes/_signed-in/index.tsx:36
+msgid "Create Player"
+msgstr "Create Player"
+
+#: src/routes/sign-in.tsx:54
+msgid "Email"
+msgstr "Email"
+
+#: src/routes/sign-in.tsx:75
+msgid "Email me a sign-in link"
+msgstr "Email me a sign-in link"
+
+#: src/routes/sign-in.tsx:50
+msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+msgstr "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+
+#: src/routes/sign-in.tsx:82
+msgid "How we look after your data"
+msgstr "How we look after your data"
 
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
 msgstr "Language"
 
+#: src/routes/_signed-in/index.tsx:29
+msgid "No Players yet. Create one so they can start training."
+msgstr "No Players yet. Create one so they can start training."
+
+#: src/routes/sign-in.tsx:70
+msgid "Sending the link failed. Try again."
+msgstr "Sending the link failed. Try again."
+
+#: src/routes/sign-in.tsx:31
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/routes/_signed-in/index.tsx:44
+msgid "Sign out"
+msgstr "Sign out"
+
+#: src/routes/_signed-in/index.tsx:48
+msgid "Signing out failed. Try again."
+msgstr "Signing out failed. Try again."
+
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."
 msgstr "Something went wrong."
 
+#: src/routes/sign-in.tsx:46
+msgid "That sign-in link has expired or was already used. Ask for a new one."
+msgstr "That sign-in link has expired or was already used. Ask for a new one."
+
+#: src/routes/sign-in.tsx:68
+msgid "Too many sign-in links were asked for. Try again in a few minutes."
+msgstr "Too many sign-in links were asked for. Try again in a few minutes."
+
 #: src/routes/__root.tsx:39
 msgid "Try again"
 msgstr "Try again"
+
+#: src/routes/sign-in.tsx:98
+msgid "Use another email"
+msgstr "Use another email"
+
+#: src/routes/sign-in.tsx:93
+msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+
+#: src/routes/sign-in.tsx:61
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#: src/routes/_signed-in/index.tsx:26
+msgid "Your Players"
+msgstr "Your Players"

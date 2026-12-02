@@ -12,11 +12,14 @@ import { createLibraryAdapters } from '@thjalfurinn/library';
 import { createProgressAdapters } from '@thjalfurinn/progress';
 import { createSharedAdapters } from '@thjalfurinn/shared';
 import { createTrainingAdapters } from '@thjalfurinn/training';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import { afterAll } from 'vitest';
-import type { AppAdapters } from './adapters.ts';
+import type { AppAdapters, MagicLinkEmail } from './adapters.ts';
 import { createApp } from './app.ts';
+import { createBetterAuthAdapter } from './auth/better-auth.ts';
+import * as authSchema from './auth/schema.ts';
 import { createLoggedErrorReports } from './error-reports.ts';
 import { createBuiltWebApp } from './web-app.ts';
 
@@ -25,7 +28,12 @@ export type RealApp = {
   app: ReturnType<typeof createApp>;
   /** The typed oRPC client over the real app. */
   client: ContractRouterClient<Contract>;
+  /** Emails the app sent, in order. */
+  emails: MagicLinkEmail[];
 };
+
+/** The account created with this email is the Admin. */
+export const realAppAdminEmail = 'owner@example.com';
 
 /** Builds the real app. Its connection pool closes, and its empty web build is removed, after the file's tests. */
 export function createRealApp(): RealApp {
@@ -35,12 +43,24 @@ export function createRealApp(): RealApp {
   afterAll(() => rmSync(webDist, { recursive: true, force: true }));
 
   const db = drizzle({ client: pool });
+  const emails: MagicLinkEmail[] = [];
   const adapters: AppAdapters = {
     shared: createSharedAdapters({ db }),
     family: createFamilyAdapters({ db }),
     library: createLibraryAdapters({ db }),
     training: createTrainingAdapters({ db }),
     progress: createProgressAdapters({ db }),
+    auth: createBetterAuthAdapter({
+      database: drizzleAdapter(db, { provider: 'pg', schema: authSchema }),
+      secret: 'adapter-test-secret-of-at-least-32-characters',
+      baseURL: 'http://localhost:4000',
+      adminEmail: realAppAdminEmail,
+      email: {
+        sendMagicLink: async (email) => {
+          emails.push(email);
+        },
+      },
+    }),
     webApp: createBuiltWebApp(webDist),
     errorReports: createLoggedErrorReports(),
   };
@@ -48,5 +68,5 @@ export function createRealApp(): RealApp {
   const client: ContractRouterClient<Contract> = createORPCClient(
     new RPCLink({ url: 'http://localhost:4000/rpc', fetch: async (request) => await app.fetch(request) }),
   );
-  return { adapters, app, client };
+  return { adapters, app, client, emails };
 }

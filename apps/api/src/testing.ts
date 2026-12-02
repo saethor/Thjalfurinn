@@ -8,8 +8,10 @@ import { createLibraryFakes } from '@thjalfurinn/library/testing';
 import { createProgressFakes } from '@thjalfurinn/progress/testing';
 import { createSharedFakes } from '@thjalfurinn/shared/testing';
 import { createTrainingFakes } from '@thjalfurinn/training/testing';
-import type { AppAdapters, ErrorReports, WebApp } from './adapters.ts';
+import type { AppAdapters, Auth, Email, ErrorReports, MagicLinkEmail, WebApp } from './adapters.ts';
 import { createApp } from './app.ts';
+import { createBetterAuthAdapter } from './auth/better-auth.ts';
+import { inMemoryAuthDatabase } from './auth/memory.ts';
 
 export type TestApp = {
   /** The typed oRPC client, the same interface the web app calls. Assert through this. */
@@ -18,23 +20,33 @@ export type TestApp = {
   fakes: AppAdapters;
   /** Errors the app reported, in order. */
   reported: unknown[];
+  /** Emails the app sent, in order. */
+  emails: MagicLinkEmail[];
   app: ReturnType<typeof createApp>;
 };
 
 export type TestAppOptions = {
   /** The built web app's files, by URL path. */
   webFiles?: Record<string, string>;
+  /** ADMIN_EMAIL: the account created with this email is the Admin. */
+  adminEmail?: string;
   overrides?: Partial<AppAdapters>;
 };
 
-export function createTestApp({ webFiles = {}, overrides = {} }: TestAppOptions = {}): TestApp {
+export function createTestApp({
+  webFiles = {},
+  adminEmail = 'admin@example.com',
+  overrides = {},
+}: TestAppOptions = {}): TestApp {
   const reported: unknown[] = [];
+  const emails: MagicLinkEmail[] = [];
   const fakes: AppAdapters = {
     shared: createSharedFakes(),
     family: createFamilyFakes(),
     library: createLibraryFakes(),
     training: createTrainingFakes(),
     progress: createProgressFakes(),
+    auth: createInMemoryAuth({ adminEmail, email: createListedEmail(emails) }),
     webApp: createInMemoryWebApp(webFiles),
     errorReports: createListedErrorReports(reported),
     ...overrides,
@@ -43,7 +55,7 @@ export function createTestApp({ webFiles = {}, overrides = {} }: TestAppOptions 
   const client: ContractRouterClient<Contract> = createORPCClient(
     new RPCLink({ url: 'http://api.test/rpc', fetch: async (request) => await app.fetch(request) }),
   );
-  return { client, fakes, reported, app };
+  return { client, fakes, reported, emails, app };
 }
 
 /** The built web app in memory: each file is text, served as HTML or JavaScript by its extension. */
@@ -61,4 +73,23 @@ function createInMemoryWebApp(files: Record<string, string>): WebApp {
 
 function createListedErrorReports(reported: unknown[]): ErrorReports {
   return { report: (error) => reported.push(error) };
+}
+
+/** The real Better Auth, on its in-memory database: signing in works as in production. */
+function createInMemoryAuth({ adminEmail, email }: { adminEmail: string; email: Email }): Auth {
+  return createBetterAuthAdapter({
+    database: inMemoryAuthDatabase(),
+    secret: 'test-secret-of-at-least-32-characters',
+    baseURL: 'http://localhost:4000',
+    adminEmail,
+    email,
+  });
+}
+
+function createListedEmail(sent: MagicLinkEmail[]): Email {
+  return {
+    sendMagicLink: async (email) => {
+      sent.push(email);
+    },
+  };
 }

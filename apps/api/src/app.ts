@@ -23,9 +23,12 @@ export function createApp(adapters: AppAdapters): Hono {
   // Railway's health check: a new version takes traffic only once this answers.
   app.get('/health', (c) => c.json({ ok: true }));
 
+  // Signing up, in and out: Better Auth's endpoints.
+  app.on(['GET', 'POST'], '/api/auth/*', (c) => adapters.auth.handle(c.req.raw));
+
   app.use('/rpc/*', async (c, next) => {
-    // Nobody is signed in until Better Auth fills this from the session (#40).
-    const { matched, response } = await rpc.handle(c.req.raw, { prefix: '/rpc', context: { signedIn: null } });
+    const signedIn = await adapters.auth.signedInFor(c.req.raw);
+    const { matched, response } = await rpc.handle(c.req.raw, { prefix: '/rpc', context: { signedIn } });
     if (matched) return c.newResponse(response.body, response);
     await next();
   });

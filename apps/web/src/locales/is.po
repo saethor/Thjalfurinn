@@ -7,18 +7,78 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: is\n"
 
-#: src/routes/index.tsx:12
-msgid "Football training for the living room."
-msgstr "Fótboltaæfingar fyrir stofuna."
+#: src/routes/_signed-in/index.tsx:36
+msgid "Create Player"
+msgstr "Búa til leikmann"
+
+#: src/routes/sign-in.tsx:54
+msgid "Email"
+msgstr "Netfang"
+
+#: src/routes/sign-in.tsx:75
+msgid "Email me a sign-in link"
+msgstr "Senda mér innskráningarhlekk"
+
+#: src/routes/sign-in.tsx:50
+msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+msgstr "Sláðu inn netfangið þitt og við sendum þér hlekk til að skrá þig inn. Í fyrsta sinn hér? Sami hlekkur stofnar aðganginn þinn."
+
+#: src/routes/sign-in.tsx:82
+msgid "How we look after your data"
+msgstr "Hvernig við förum með gögnin þín"
 
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
 msgstr "Tungumál"
 
+#: src/routes/_signed-in/index.tsx:29
+msgid "No Players yet. Create one so they can start training."
+msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa."
+
+#: src/routes/sign-in.tsx:70
+msgid "Sending the link failed. Try again."
+msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
+
+#: src/routes/sign-in.tsx:31
+msgid "Sign in"
+msgstr "Innskráning"
+
+#: src/routes/_signed-in/index.tsx:44
+msgid "Sign out"
+msgstr "Skrá út"
+
+#: src/routes/_signed-in/index.tsx:48
+msgid "Signing out failed. Try again."
+msgstr "Ekki tókst að skrá út. Reyndu aftur."
+
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."
 msgstr "Eitthvað fór úrskeiðis."
 
+#: src/routes/sign-in.tsx:46
+msgid "That sign-in link has expired or was already used. Ask for a new one."
+msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið notaður. Biddu um nýjan."
+
+#: src/routes/sign-in.tsx:68
+msgid "Too many sign-in links were asked for. Try again in a few minutes."
+msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar mínútur."
+
 #: src/routes/__root.tsx:39
 msgid "Try again"
 msgstr "Reyna aftur"
+
+#: src/routes/sign-in.tsx:98
+msgid "Use another email"
+msgstr "Nota annað netfang"
+
+#: src/routes/sign-in.tsx:93
+msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+msgstr "Við sendum innskráningarhlekk á <0>{email}</0>. Opnaðu hann í tækinu sem þú vilt skrá þig inn á."
+
+#: src/routes/sign-in.tsx:61
+msgid "you@example.com"
+msgstr "thu@daemi.is"
+
+#: src/routes/_signed-in/index.tsx:26
+msgid "Your Players"
+msgstr "Leikmennirnir þínir"
