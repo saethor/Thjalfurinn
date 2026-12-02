@@ -99,33 +99,39 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await page.getByRole('link', { name: 'Continue the run' }).click();
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
 
-  // Half of Tipp-tapp's 60 s at Erfitt completes it; stopping there leaves one Exercise completed.
+  // Tipp-tapp and Rúlla in full at Erfitt (60 s each, 15 s rests), then half of Ýta og draga's 60 s:
+  // stopping there leaves three of the six Exercises completed, so the run counts.
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.clock.fastForward('00:31');
+  await page.clock.fastForward('03:01');
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Stop' }).click();
 
-  // The scoring screen, still offline: the completed Exercise at once, and the points to come. The
-  // run waits in the outbox, so a reload keeps the scoring screen.
-  await expect(page.getByText("The run didn't count: fewer than half the Exercises were completed.")).toBeVisible();
+  // The scoring screen, still offline: the completed Exercises at once, and the points to come, with
+  // no scoreboard until the result is in. The run waits in the outbox, so a reload keeps the screen.
+  await expect(page.getByText('The run counted.')).toBeVisible();
   await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Scoreboard' })).toBeHidden();
   await page.reload();
   await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
 
   // Back online, the run is sent and the points show in place.
   await context.setOffline(false);
   const points = page.getByRole('region', { name: 'Points' });
-  await expect(points.getByRole('list').first().getByRole('listitem')).toHaveText(['Agility+24', 'Ball control+24']);
-  await expect(points.getByText('48 Skill Points')).toBeVisible();
+  await expect(points.getByRole('list').first().getByRole('listitem')).toHaveText(['Agility+24', 'Ball control+72']);
+  await expect(points.getByText('96 Skill Points')).toBeVisible();
+  // The scoreboard above the sheet counts the run's Day: 1 of the goal of 3, not reached yet.
+  const scored = page.getByRole('region', { name: 'Scoreboard' });
+  await expect(scored).toContainText('This week1/3');
+  await expect(scored).not.toContainText('Reached');
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
 
-  // The Player Card counts the run: still Bronze, 48 of the 1,000 Skill Points to Silver.
+  // The Player Card counts the run: still Bronze, 96 of the 1,000 Skill Points to Silver.
   await page.getByRole('link', { name: 'Player Card' }).click();
   await expect(page.getByRole('heading', { name: 'Sara' })).toBeVisible();
-  await expect(page.getByText('Bronze · 48 of 1,000 Skill Points to Silver')).toBeVisible();
+  await expect(page.getByText('Bronze · 96 of 1,000 Skill Points to Silver')).toBeVisible();
   await expect(page.getByRole('list', { name: 'Skill Ratings' }).getByRole('listitem')).toHaveText([
-    '1Ball control 24 Skill Points',
+    '5Ball control 72 Skill Points',
     '0Dribbling 0 Skill Points',
     '0Feints 0 Skill Points',
     '1Agility 24 Skill Points',

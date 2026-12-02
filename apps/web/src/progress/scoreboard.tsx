@@ -10,26 +10,29 @@ export type ScoreboardLayout = 'band' | 'stack';
 
 /**
  * The Player's scoreboard: black cells, Vikan, Markmiði náð and Næst opnast. In Player Mode it is a
- * band under the Player's name, on the home and the start screen; on the Parent home it is a stack
- * in each Player's column, the same cells as the Player sees them. `nudged` counts taps on locked
- * cards: each one pulses the Næst opnast cell again. Missed weeks are never shown: no gaps, no weeks
- * in a row.
+ * band under the Player's name, on the home, the start screen and the scoring screen; on the Parent
+ * home it is a stack in each Player's column, the same cells as the Player sees them. `nudged` counts
+ * taps on locked cards: each one pulses the Næst opnast cell again. `celebrateWeek`, on the scoring
+ * screen of the run that met this week, slaps in the "✓ Náð" tag. Missed weeks are never shown: no
+ * gaps, no weeks in a row.
  */
 export function Scoreboard({
   scoreboard,
   layout,
   nudged,
+  celebrateWeek,
 }: {
   scoreboard: ScoreboardAnswer;
   layout: ScoreboardLayout;
   nudged: number;
+  celebrateWeek: boolean;
 }) {
   const { t } = useLingui();
   const size = sizes[layout];
   if (layout === 'stack') {
     return (
       <section aria-label={t`Scoreboard`} className="flex flex-col rounded-[14px] bg-print-ink">
-        <WeekCell week={scoreboard.week} size={size} />
+        <WeekCell week={scoreboard.week} celebrate={celebrateWeek} size={size} />
         <div className="grid grid-cols-[0.8fr_1.2fr] divide-x-2 divide-sticker-white/15 border-t-2 border-sticker-white/15">
           <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
           <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
@@ -42,7 +45,7 @@ export function Scoreboard({
       aria-label={t`Scoreboard`}
       className="grid grid-cols-1 divide-y-2 divide-sticker-white/15 rounded-[14px] bg-print-ink sm:grid-cols-[1.25fr_0.75fr_1.2fr] sm:divide-x-2 sm:divide-y-0"
     >
-      <WeekCell week={scoreboard.week} size={size} />
+      <WeekCell week={scoreboard.week} celebrate={celebrateWeek} size={size} />
       <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
       <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
     </section>
@@ -88,7 +91,7 @@ const sizes = {
 
 type Size = (typeof sizes)[ScoreboardLayout];
 
-function WeekCell({ week, size }: { week: Week; size: Size }) {
+function WeekCell({ week, celebrate, size }: { week: Week; celebrate: boolean; size: Size }) {
   const { i18n, t } = useLingui();
   const letter = new Intl.DateTimeFormat(i18n.locale, { weekday: 'narrow', timeZone: 'UTC' });
   const name = new Intl.DateTimeFormat(i18n.locale, { weekday: 'long', timeZone: 'UTC' });
@@ -103,7 +106,9 @@ function WeekCell({ week, size }: { week: Week; size: Size }) {
           <span className="text-cobalt-ink-tint">/{week.goal}</span>
         </span>
         {week.met && (
-          <span className={`flex items-center bg-sticker-white font-black text-album-cobalt uppercase ${size.reached}`}>
+          <span
+            className={`flex items-center bg-sticker-white font-black text-album-cobalt uppercase ${size.reached} ${celebrate ? 'motion-safe:animate-slap' : ''}`}
+          >
             <CheckIcon className={size.check} /> <Trans>Reached</Trans>
           </span>
         )}

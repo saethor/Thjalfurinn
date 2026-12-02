@@ -73,6 +73,12 @@ export const progressContract = {
            * including it, but not before it (ADR 0020). Null when it opened none.
            */
           opened: difficulty.nullable(),
+          /**
+           * The Monday, `YYYY-MM-DD`, of the week this run met: its Day was a new Trained Day, and
+           * with it the week's Trained Days first reached the week's goal. Null for any other run,
+           * and for a late run it is a week that may have ended.
+           */
+          weekMet: z.iso.date().nullable(),
         }),
       ]),
     )

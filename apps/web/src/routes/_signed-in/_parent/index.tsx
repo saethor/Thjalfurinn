@@ -189,7 +189,7 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
         <span className="text-3xl tabular-nums">{player.number}</span>
         <span className="text-2xl">{player.name}</span>
       </h2>
-      {progress && <Scoreboard scoreboard={progress} layout="stack" nudged={0} />}
+      {progress && <Scoreboard scoreboard={progress} layout="stack" nudged={0} celebrateWeek={false} />}
       <nav
         aria-label={t`Settings for ${name}`}
         className="flex flex-col overflow-hidden rounded-[14px] bg-sticker-white text-print-ink"

@@ -211,6 +211,27 @@ export function openedWith(before: readonly TrainingRun[], run: TrainingRun): Di
   return is === was ? null : is;
 }
 
+/**
+ * The week a run met, by its Monday, worked out like `openedWith`: the run's Day is a new Trained Day,
+ * and with it the week's Trained Days first reach `goalOf` its Monday. `null` otherwise, so a second
+ * run that Day, or any run after the week was met, meets nothing. A late run can meet a week that has
+ * ended. Meeting the week earns no Skill Points.
+ */
+export function weekMetWith(
+  before: readonly TrainingRun[],
+  run: TrainingRun,
+  goalOf: (monday: Day) => number,
+): Day | null {
+  if (!isRunCompleted(run)) return null;
+  const day = dayOf(run);
+  const days = trainedDays(before);
+  if (days.has(day)) return null;
+  const monday = mondayOf(day);
+  const inWeek = trainedDaysByWeek(days).get(monday)?.length ?? 0;
+  const goal = goalOf(monday);
+  return !isWeekMet(inWeek, goal) && isWeekMet(inWeek + 1, goal) ? monday : null;
+}
+
 /** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */
 export function tierOf(totalPoints: number): { tier: Tier; nextThreshold: number | null } {
   const next = TIER_THRESHOLDS.findIndex(({ from }) => from > totalPoints);

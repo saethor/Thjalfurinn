@@ -64,7 +64,7 @@ function StartScreen() {
       <Link to="/player" className="self-start underline">
         <Trans>Back</Trans>
       </Link>
-      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} layout="band" nudged={0} />}
+      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} layout="band" nudged={0} celebrateWeek={false} />}
       {needsConnection(session) && (
         <p role="alert">
           <Trans>Needs a connection</Trans>
