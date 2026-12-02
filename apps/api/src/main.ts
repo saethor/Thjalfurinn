@@ -13,7 +13,7 @@ import { createBetterAuthAdapter } from './auth/better-auth.ts';
 import * as authSchema from './auth/schema.ts';
 import { createOutboxEmail } from './email/outbox.ts';
 import { createResendEmail } from './email/resend.ts';
-import { optional, required } from './env.ts';
+import { animationFiles, optional, required } from './env.ts';
 import { createLoggedErrorReports, createSentryErrorReports } from './error-reports.ts';
 import { createBuiltWebApp } from './web-app.ts';
 
@@ -39,6 +39,8 @@ const env = {
   email: emailSettings(),
   // The public animations bucket's origin, which Exercises' `.riv` URLs are built on.
   animationsBaseUrl: required('R2_PUBLIC_BASE_URL'),
+  // The animations bucket's read token (R2_*), which the content sync asks with; `off` locally.
+  animationFiles: animationFiles(),
   environment: deployedEnvironment ?? 'development',
 };
 
@@ -73,7 +75,7 @@ const email =
 const app = createApp({
   shared: createSharedAdapters({ db }),
   family: createFamilyAdapters({ db }),
-  library: createLibraryAdapters({ db, animationsBaseUrl: env.animationsBaseUrl }),
+  library: createLibraryAdapters({ db, animationsBaseUrl: env.animationsBaseUrl, animationFiles: env.animationFiles }),
   training: createTrainingAdapters({ db }),
   progress: createProgressAdapters({ db }),
   auth: createBetterAuthAdapter({

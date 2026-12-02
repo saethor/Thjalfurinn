@@ -9,6 +9,7 @@ const ioPackages = [
   '@orpc/server',
   'better-auth',
   '@aws-sdk/',
+  'aws4fetch',
   'resend',
 ].join('|');
 

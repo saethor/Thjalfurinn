@@ -48,6 +48,8 @@ export default defineConfig({
       RESEND_API_KEY: 'off',
       EMAIL_OUTBOX_DIR: outboxDir,
       R2_PUBLIC_BASE_URL: 'https://animations.thjalfurinn.saethor.is',
+      // No R2 token in the flows: the content sync doesn't check the animation keys.
+      R2_ACCESS_KEY_ID: 'off',
     },
   },
 });
