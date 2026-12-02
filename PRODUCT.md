@@ -38,7 +38,7 @@ A football coach for the living room, built around one child's goal of playing l
 - Exercises: Drills (with ball) and Fitness Exercises (no ball, after the MVP), each with one Difficulty (Beginner, Intermediate, Advanced) and one or more Skills (Boltastjórn, Rekjur, Gabb, Snerpa, Spyrnur, Vinstri; later Styrkur, Kraftur). Harder Difficulties are locked until earned.
 - Exercise animations are 2D Rive animations of one stylised figure, mirrorable for the other foot (ADR 0002).
 - Session Run screens must be legible from 3 metres; the rest is phone-first and adapts to tablet and laptop.
-- Installable PWA. Stack and hosting are decided in `README.md` and `docs/adr/`.
+- Works offline in the browser: a Session Run can finish without wifi and sync afterwards. Stack and hosting are decided in `README.md` and `docs/adr/`.
 - MVP excludes the Coach role, Videos, Badges, Weekly Challenges, Records, more Heroes and the elf mascot.
 
 ## Brand Commitments
