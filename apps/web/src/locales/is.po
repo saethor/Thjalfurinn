@@ -15,6 +15,10 @@ msgstr "Fótboltaæfingar fyrir stofuna."
 msgid "Language"
 msgstr "Tungumál"
 
+#: src/routes/personuvernd.tsx:27
+msgid "Last updated {lastUpdated}"
+msgstr "Síðast uppfært {lastUpdated}"
+
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."
 msgstr "Eitthvað fór úrskeiðis."
