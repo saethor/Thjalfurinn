@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { reportError } from '../../../error-reports.ts';
 import { type Difficulty, difficultyNames } from '../../../i18n/difficulty-names.ts';
 import { localized } from '../../../i18n/localized.ts';
-import { lift } from '../../../lib/lift.ts';
+import { bigAction, lift } from '../../../lib/lift.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { lastDeviceQuery } from '../../../offline/on-device.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
@@ -17,6 +17,7 @@ import { isNew } from '../../../progress/new-sessions.ts';
 import { Scoreboard } from '../../../progress/scoreboard.tsx';
 import { markSeen, seenDifficultyQuery } from '../../../progress/seen-difficulty.ts';
 import { useLastIntensity } from '../../../session-run/last-intensity.ts';
+import { Minis } from '../../../session-run/minis.tsx';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { useParentMustSignIn } from '../../../session-run/parent-must-sign-in.ts';
 import { savedRunQuery } from '../../../session-run/saved-run.ts';
@@ -29,6 +30,7 @@ import { signedInQuery } from '../../../sign-in/signed-in.ts';
 // the way to (story 88).
 export const Route = createFileRoute('/_signed-in/_player/player')({
   component: PlayerModeHome,
+  staticData: { page: 'album' },
 });
 
 function PlayerModeHome() {
@@ -43,10 +45,20 @@ function PlayerModeHome() {
 
   return (
     <>
-      <h1 className="flex items-baseline gap-4 font-black uppercase">
-        <span className="text-5xl tabular-nums">{player.number}</span>
-        <span className="text-4xl">{player.name}</span>
-      </h1>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="flex items-baseline gap-3">
+          <span className="num text-5xl">{player.number}</span>
+          <span className="wide text-3xl">{player.name}</span>
+        </h1>
+        {!signedOut && (
+          <Link
+            to="/card"
+            className={`wide rounded-full bg-print-ink px-6 py-3 text-tier-silfur ${lift} transition-transform hover:-translate-y-0.5`}
+          >
+            <Trans>Player Card</Trans>
+          </Link>
+        )}
+      </header>
       {signedOut ? <ParentMustSignIn /> : <Training playerId={player.id} />}
     </>
   );
@@ -95,17 +107,8 @@ function Training({ playerId }: { playerId: string }) {
           <Trans>A Parent needs to sign in</Trans>
         </p>
       )}
-      <Link
-        to="/card"
-        className="self-start rounded-full bg-print-ink px-6 py-3 font-extrabold text-tier-silfur uppercase shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
-      >
-        <Trans>Player Card</Trans>
-      </Link>
       {saved.data && (
-        <Link
-          to="/run"
-          className="rounded-[14px] bg-sticker-white px-5 py-4 text-2xl font-black text-album-cobalt uppercase"
-        >
+        <Link to="/run" className={`self-start ${bigAction}`}>
           <Trans>Continue the run</Trans>
         </Link>
       )}
@@ -117,18 +120,17 @@ function Training({ playerId }: { playerId: string }) {
           onLockedTap={() => setLockedTaps((taps) => taps + 1)}
         />
       )}
-      {/* Hidden during a run: the run belongs to this Player. */}
-      {saved.data === null && (
-        <Link
-          to="/pick-player"
-          className="mt-auto self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
-        >
-          <Trans>Switch Player</Trans>
+      <nav className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+        {/* Hidden during a run: the run belongs to this Player. */}
+        {saved.data === null && (
+          <Link to="/pick-player" className="wide rounded-full bg-sticker-white px-5 py-2.5 text-sm text-print-ink">
+            <Trans>Switch Player</Trans>
+          </Link>
+        )}
+        <Link to="/leave-player-mode" className="font-bold text-cobalt-ink-tint underline">
+          <Trans>Leave Player Mode</Trans>
         </Link>
-      )}
-      <Link to="/leave-player-mode" className="self-start underline">
-        <Trans>Leave Player Mode</Trans>
-      </Link>
+      </nav>
     </>
   );
 }
@@ -156,7 +158,7 @@ function SessionCards({
     );
   }
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {sessions.data?.map((session) => {
         const count = session.exerciseIds.length;
         const length = formatDuration(sessionLength(count, intensity));
@@ -178,13 +180,15 @@ function SessionCards({
                   setTapped({ id: session.id, tap: (tapped?.tap ?? 0) + 1 });
                   onLockedTap();
                 }}
-                className="relative flex w-full flex-col gap-1 overflow-hidden rounded-[14px] bg-sticker-white/35 px-5 py-4 text-left text-album-cobalt-deep"
+                className="relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-[14px] bg-sticker-white/35 p-4 text-left text-album-cobalt-deep"
               >
-                <span className="text-2xl font-black uppercase">{name}</span>
-                <span className="font-bold tabular-nums">
+                <span className="wide text-2xl leading-none">{name}</span>
+                <Minis exerciseSkills={session.exerciseSkills} />
+                <span className="text-sm font-bold tabular-nums">
                   <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
                 </span>
-                <span className="tape absolute inset-x-[-10%] top-1/2 flex -translate-y-1/2 -rotate-3 items-center justify-center gap-2 border-y-4 border-sticker-white py-2 text-xl font-black text-sticker-white uppercase">
+                {/* Over the minis and the meta line, so the card's name stays readable above it. */}
+                <span className="tape wide absolute inset-x-[-10%] top-[68%] flex -translate-y-1/2 -rotate-3 items-center justify-center gap-2 border-y-4 border-sticker-white py-2 text-xl text-sticker-white">
                   <LockIcon className="size-6" /> {difficulty}
                 </span>
               </button>
@@ -197,15 +201,16 @@ function SessionCards({
             <Link
               to="/sessions/$sessionId"
               params={{ sessionId: session.id }}
-              className={`relative flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt ${lift}`}
+              className={`relative flex h-full flex-col gap-3 rounded-[14px] bg-sticker-white p-4 text-album-cobalt ${lift} transition-transform hover:-translate-y-0.5`}
             >
               {fresh && (
-                <span className="absolute -top-3 -left-2 flex -rotate-3 items-center gap-1 rounded-[6px] bg-print-ink px-2.5 py-1 text-sm font-black text-sticker-white uppercase">
+                <span className="wide absolute -top-3 -left-2 flex -rotate-3 items-center gap-1 rounded-[6px] bg-print-ink px-2.5 py-1 text-sm text-sticker-white">
                   <OpenLockIcon className="size-4" /> <Trans>New</Trans>
                 </span>
               )}
-              <span className="text-2xl font-black uppercase">{name}</span>
-              <span className="font-bold tabular-nums">
+              <span className="wide text-2xl leading-none">{name}</span>
+              <Minis exerciseSkills={session.exerciseSkills} />
+              <span className="text-sm font-bold text-print-ink/70 tabular-nums">
                 {difficulty} · <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
               </span>
             </Link>

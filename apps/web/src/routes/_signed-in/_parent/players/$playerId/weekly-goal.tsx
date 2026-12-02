@@ -84,7 +84,7 @@ function GoalSetting({
           >
             −
           </BigStep>
-          <output aria-live="polite" className="w-20 text-center text-8xl leading-none font-black tabular-nums">
+          <output aria-live="polite" className="num w-20 text-center text-8xl leading-none">
             {shown}
           </output>
           <BigStep
@@ -141,7 +141,7 @@ function BigStep({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-14 place-items-center rounded-full bg-sticker-white text-3xl font-black text-album-cobalt disabled:opacity-35"
+      className="num grid size-14 place-items-center rounded-full bg-sticker-white text-3xl text-album-cobalt disabled:opacity-35"
     >
       {children}
     </button>
@@ -152,7 +152,7 @@ function Tile({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1 rounded-[12px] bg-album-cobalt-deep p-3">
       <dt className="text-sm font-bold text-cobalt-ink-tint">{label}</dt>
-      <dd className="text-2xl font-black tabular-nums">{children}</dd>
+      <dd className="num text-2xl">{children}</dd>
     </div>
   );
 }

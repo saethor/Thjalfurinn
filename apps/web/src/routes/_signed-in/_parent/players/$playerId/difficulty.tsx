@@ -104,7 +104,7 @@ function ChoiceCard({ choice, onPick }: { choice: DifficultyChoice; onPick: () =
         onChange={onPick}
       />
       <span className="flex items-center justify-between gap-3">
-        <span className="text-xl font-black uppercase">{i18n._(cardNames[choice.difficulty])}</span>
+        <span className="wide text-xl">{i18n._(cardNames[choice.difficulty])}</span>
         {open ? (
           <CheckIcon className={`size-6 ${chosen ? 'text-album-cobalt' : ''}`} />
         ) : (

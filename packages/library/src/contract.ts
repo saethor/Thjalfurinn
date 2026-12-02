@@ -27,13 +27,21 @@ const SessionNotFound = { status: 404, message: 'There is no Session with that i
 export const libraryContract = {
   /**
    * Player. The built-in Session cards, each with its Difficulty (its hardest Exercise's), sorted
-   * Byrjandi, Miðstig, Framhald and then in their display order. GET, so the device can cache it.
+   * Byrjandi, Miðstig, Framhald and then in their display order. Each card carries its Exercises'
+   * Skills, in order, for its row of Skill-hue minis. GET, so the device can cache it.
    */
-  sessions: oc
-    .route({ method: 'GET' })
-    .output(
-      z.array(z.object({ id: z.string(), name: localized(z.string()), difficulty, exerciseIds: z.array(z.string()) })),
+  sessions: oc.route({ method: 'GET' }).output(
+    z.array(
+      z.object({
+        id: z.string(),
+        name: localized(z.string()),
+        difficulty,
+        exerciseIds: z.array(z.string()),
+        /** One per Exercise in `exerciseIds`' order; an Exercise the library doesn't have has none. */
+        exerciseSkills: z.array(z.array(z.enum(skills))),
+      }),
     ),
+  ),
 
   /**
    * Player. One Session with its Difficulty and its Exercises embedded, in order: everything a Session Run needs, in
