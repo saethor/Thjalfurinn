@@ -21,7 +21,7 @@ export function RiveFigure({
 }) {
   const { rive, RiveComponent } = useRive({
     riveFile: file,
-    stateMachines: stateMachine,
+    stateMachine,
     layout: contain,
     autoplay: playing,
   });
@@ -32,7 +32,7 @@ export function RiveFigure({
     const now = shown.current;
     if (now.file === file && now.stateMachine === stateMachine && now.playing === playing) return;
     shown.current = { file, stateMachine, playing };
-    rive.load({ riveFile: file, stateMachines: stateMachine, autoplay: playing });
+    rive.load({ riveFile: file, stateMachine, autoplay: playing });
   }, [rive, file, stateMachine, playing]);
 
   return <RiveComponent className={className} aria-hidden="true" />;
