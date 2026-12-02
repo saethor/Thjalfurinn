@@ -5,6 +5,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { type Contract, contract } from '@thjalfurinn/contract';
 import { preloadAnimation } from '../session-run/animations.ts';
 import { DEVICE_CACHE, LIBRARY_CACHE } from './caches.ts';
+import { fetchOrCouldNotReach } from './could-not-reach.ts';
 
 // The contract's answers as the service worker keeps them on the device: the same requests the app
 // sends (`lib/orpc.ts`), looked up in the cache the service worker answers from with no wifi.
@@ -12,12 +13,13 @@ import { DEVICE_CACHE, LIBRARY_CACHE } from './caches.ts';
 /** A kept answer, or the network's answer put in the cache first, so it's kept once this returns. */
 async function keepInLibraryCache(request: Request): Promise<Response> {
   // Without Cache Storage (plain http off localhost) nothing can be kept: the network answers.
-  if (!('caches' in window)) return fetch(request);
+  if (!('caches' in window)) return fetchOrCouldNotReach(request);
   const cache = await caches.open(LIBRARY_CACHE);
   const kept = await cache.match(request);
   if (kept !== undefined) return kept;
-  await cache.add(request);
-  return (await cache.match(request)) ?? fetch(request);
+  const response = await fetchOrCouldNotReach(request);
+  if (response.ok) await cache.put(request, response.clone());
+  return response;
 }
 
 const onDevice: ContractRouterClient<Contract> = createORPCClient(

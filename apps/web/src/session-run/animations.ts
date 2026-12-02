@@ -2,6 +2,7 @@ import wasmUrl from '@rive-app/canvas-lite/rive.wasm?url';
 import { RiveFile, RuntimeLoader } from '@rive-app/react-canvas-lite';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { ANIMATIONS_CACHE } from '../offline/caches.ts';
+import { fetchOrCouldNotReach } from '../offline/could-not-reach.ts';
 
 // The Exercises' Rive animations (ADR 0002, ADR 0013). The runtime's WASM is served with the app,
 // so the service worker precaches it, and never from Rive's CDN, which a run with no wifi can't reach.
@@ -14,11 +15,11 @@ RuntimeLoader.setWasmFallbackUrl(null);
  */
 async function keepAnimation(url: string): Promise<Response> {
   const request = new Request(url, { mode: 'cors' });
-  if (!('caches' in window)) return fetch(request);
+  if (!('caches' in window)) return fetchOrCouldNotReach(request);
   const cache = await caches.open(ANIMATIONS_CACHE);
   const kept = await cache.match(request);
   if (kept !== undefined) return kept;
-  const response = await fetch(request);
+  const response = await fetchOrCouldNotReach(request);
   if (response.ok) await cache.put(request, response.clone());
   return response;
 }

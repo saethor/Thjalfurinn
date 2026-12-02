@@ -4,11 +4,14 @@
 import { passkeyClient } from '@better-auth/passkey/client';
 import { createAuthClient } from 'better-auth/client';
 import { magicLinkClient } from 'better-auth/client/plugins';
+import { fetchOrCouldNotReach } from '../offline/could-not-reach.ts';
 
 // Better Auth is served on the web app's own origin (the API serves the app in production, and
-// Vite proxies /api in development), so the session cookie is same-site.
+// Vite proxies /api in development), so the session cookie is same-site. A request nothing answers
+// fails as `CouldNotReach`, like the contract's.
 const betterAuth = createAuthClient({
   baseURL: window.location.origin,
+  fetchOptions: { customFetchImpl: fetchOrCouldNotReach },
   plugins: [magicLinkClient(), passkeyClient()],
 });
 
