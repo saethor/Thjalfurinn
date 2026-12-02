@@ -53,7 +53,7 @@ async function leave(run: SessionRun, at: number): Promise<void> {
  * Saves the run on the device as it goes. Returns whether the finished run is safe in the Outbox,
  * which the scoring screen waits for.
  */
-export function useRunOnDevice(run: SessionRun): boolean {
+export function useSavedOnDevice(run: SessionRun): boolean {
   const queryClient = useQueryClient();
   const latest = useRef(run);
   latest.current = run;

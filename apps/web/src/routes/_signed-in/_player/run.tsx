@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useReducer } from 'react';
 import { orpc } from '../../../lib/orpc.ts';
-import { onScreen, usePausedWhenHidden, useRunOnDevice, useTicking } from '../../../session-run/run-on-device.ts';
+import { onScreen, usePausedWhenHidden, useSavedOnDevice, useTicking } from '../../../session-run/run-on-device.ts';
 import { RunningScreen } from '../../../session-run/running-screen.tsx';
 import { readSavedRun } from '../../../session-run/saved-run.ts';
 import { ScoringScreen } from '../../../session-run/scoring-screen.tsx';
@@ -33,7 +33,7 @@ function Player({ saved }: { saved: SessionRun }) {
   const [run, dispatch] = useReducer(sessionRun, saved, onScreen);
   const session = useQuery(orpc.library.session.queryOptions({ input: { sessionId: run.plan.sessionId } }));
 
-  const finishedRunSafe = useRunOnDevice(run);
+  const finishedRunSafe = useSavedOnDevice(run);
   usePausedWhenHidden(dispatch);
   useTicking(run, dispatch);
 
