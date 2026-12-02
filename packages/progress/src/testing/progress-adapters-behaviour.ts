@@ -1,5 +1,6 @@
+import type { ParentId, PlayerId } from '@thjalfurinn/shared';
 import { describe, expect, it } from 'vitest';
-import type { OwnProgressAdapters } from '../application/progress-adapters.ts';
+import type { OwnProgressAdapters, ParentsPlayers } from '../application/progress-adapters.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 /**
@@ -86,6 +87,32 @@ export function describeProgressAdapters(
       await openedUpTo.add(newId(), 'advanced', new Date('2026-03-04T17:00:00Z'));
 
       expect([before, await openedUpTo.latest(player)]).toEqual(['none', 'intermediate']);
+    });
+  });
+}
+
+/**
+ * `family`'s Players of a Parent, as Progress reads them, held by the fake and by the reader
+ * apps/api wires in alike. `addPlayer` gives the Parent a new Player and says its id. The real
+ * database keeps rows between runs, so every Parent here is new to the run.
+ */
+export function describeParentsPlayers(
+  name: string,
+  make: () => { players: ParentsPlayers; addPlayer(parent: ParentId): Promise<PlayerId> },
+): void {
+  describe(name, () => {
+    const run = Math.random().toString(36).slice(2, 10);
+    let parents = 0;
+    const newParent = () => `parent-${run}-${++parents}`;
+
+    it("lists the ids of a Parent's Players oldest first, and none of another Parent's", async () => {
+      const { players, addPlayer } = make();
+      const anna = newParent();
+      const first = await addPlayer(anna);
+      const second = await addPlayer(anna);
+      await addPlayer(newParent());
+
+      expect([await players.ofParent(anna), await players.ofParent(newParent())]).toEqual([[first, second], []]);
     });
   });
 }

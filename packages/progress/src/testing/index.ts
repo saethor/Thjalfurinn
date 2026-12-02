@@ -15,7 +15,7 @@ import type {
 import type { OpenedUpTo, WeeklyGoalChange } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
-export { describeProgressAdapters } from './progress-adapters-behaviour.ts';
+export { describeParentsPlayers, describeProgressAdapters } from './progress-adapters-behaviour.ts';
 
 export type ProgressFakes = ProgressAdapters & {
   /** `family`'s Players of a Parent: a test says whose Players there are. */
@@ -85,7 +85,7 @@ export function createFakeWeeklyGoals(): WeeklyGoals {
   };
 }
 
-function createFakePlayers(): ProgressFakes['players'] {
+export function createFakePlayers(): ProgressFakes['players'] {
   const players = new Map<ParentId, PlayerId[]>();
   return {
     async ofParent(parent) {

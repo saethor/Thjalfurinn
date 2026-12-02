@@ -1,7 +1,7 @@
 import type { ParentId, PlayerId } from '@thjalfurinn/shared';
-import { NotYourPlayer } from '../domain/errors.ts';
 import { dayOf } from '../domain/game-rules.ts';
 import type { ProgressAdapters } from './progress-adapters.ts';
+import { checkTheirPlayer } from './their-player.ts';
 
 /**
  * A Parent sets one of their Players' Weekly Goal. Any of the Player's Parents may, and the latest
@@ -13,7 +13,7 @@ export async function setWeeklyGoal(
   parent: ParentId,
   { playerId, goal, timeZone }: { playerId: PlayerId; goal: number; timeZone: string },
 ): Promise<void> {
-  if (!(await adapters.players.ofParent(parent)).includes(playerId)) throw new NotYourPlayer(playerId);
+  await checkTheirPlayer(adapters, parent, playerId);
   const at = adapters.clock.now();
   await adapters.weeklyGoals.add(playerId, { goal, at, day: dayOf({ startedAt: at, timeZone }) });
 }

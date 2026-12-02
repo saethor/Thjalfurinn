@@ -62,6 +62,8 @@ export function sessionDifficulty(session: BuiltInSession, exercises: readonly E
 
 /** Throws when no Session works out to Byrjandi, which would leave a new Player nothing to open (ADR 0015). */
 export function checkABeginnerSession(content: BuiltInContent): void {
-  const some = content.sessions.some((session) => sessionDifficulty(session, content.exercises) === 'beginner');
-  if (!some) throw new NoBeginnerSession();
+  const hasBeginnerSession = content.sessions.some(
+    (session) => sessionDifficulty(session, content.exercises) === 'beginner',
+  );
+  if (!hasBeginnerSession) throw new NoBeginnerSession();
 }

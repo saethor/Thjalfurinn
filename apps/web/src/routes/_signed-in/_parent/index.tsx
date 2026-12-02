@@ -1,15 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import type { ContractRouterClient } from '@orpc/contract';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import type { Contract } from '@thjalfurinn/contract';
 import { useState } from 'react';
 import type { Difficulty } from '../../../i18n/difficulty-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
 import { ChevronIcon } from '../../../players/chevron-icon.tsx';
+import { familyProgressQuery, type TheirProgress } from '../../../progress/family-progress.ts';
 import { Scoreboard } from '../../../progress/scoreboard.tsx';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { signOut } from '../../../sign-in/sign-in.ts';
@@ -143,11 +142,7 @@ type Player = { id: string; name: string; number: number };
  * progress. The device's time zone says which week is this week.
  */
 function PlayerColumns({ players }: { players: readonly Player[] }) {
-  const progress = useQuery(
-    orpc.progress.familyProgress.queryOptions({
-      input: { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone },
-    }),
-  );
+  const progress = useQuery(familyProgressQuery());
   return (
     <>
       {progress.isError && (
@@ -169,9 +164,6 @@ function PlayerColumns({ players }: { players: readonly Player[] }) {
   );
 }
 
-/** One Player's scoreboard and settings, as `progress.familyProgress` gives them. */
-type PlayerProgress = Awaited<ReturnType<ContractRouterClient<Contract>['progress']['familyProgress']>>[number];
-
 /** The Erfiðleikastig row: how far up the Player's Difficulties are open. */
 const openUpTo: Record<Difficulty, MessageDescriptor> = {
   beginner: msg`Only Beginner`,
@@ -180,7 +172,7 @@ const openUpTo: Record<Difficulty, MessageDescriptor> = {
 };
 
 /** A Player's column: shirt number and name, their scoreboard stacked, then their settings. */
-function PlayerColumn({ player, progress }: { player: Player; progress: PlayerProgress | undefined }) {
+function PlayerColumn({ player, progress }: { player: Player; progress: TheirProgress | undefined }) {
   const { i18n, t } = useLingui();
   const headingId = `player-${player.id}`;
   const { name } = player;
@@ -190,7 +182,7 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
         <span className="text-3xl tabular-nums">{player.number}</span>
         <span className="text-2xl">{player.name}</span>
       </h2>
-      {progress && <Scoreboard scoreboard={progress} layout="stack" nudged={0} celebrateWeek={false} />}
+      {progress && <Scoreboard scoreboard={progress} layout="stack" lockedTaps={0} celebrateWeek={false} />}
       <nav
         aria-label={t`Settings for ${name}`}
         className="flex flex-col overflow-hidden rounded-[14px] bg-sticker-white text-print-ink"
@@ -235,7 +227,7 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
 }
 
 /** This week's goal, and under it a raise waiting for Monday: "5 dagar frá mánudegi". */
-function WeeklyGoalValue({ weeklyGoal }: { weeklyGoal: PlayerProgress['settings']['weeklyGoal'] }) {
+function WeeklyGoalValue({ weeklyGoal }: { weeklyGoal: TheirProgress['settings']['weeklyGoal'] }) {
   return (
     <span className="flex flex-col">
       <span className="font-semibold">

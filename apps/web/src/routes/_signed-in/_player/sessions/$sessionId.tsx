@@ -7,6 +7,7 @@ import { formatDuration } from '@thjalfurinn/ui/lib/format';
 import { intensityNames } from '../../../../i18n/intensity-names.ts';
 import { localized } from '../../../../i18n/localized.ts';
 import { orpc } from '../../../../lib/orpc.ts';
+import { timeZoneHere } from '../../../../lib/time-zone.ts';
 import { couldNotReach } from '../../../../offline/could-not-reach.ts';
 import { AnimationNotOnDevice, sessionOnDeviceQuery } from '../../../../offline/on-device.ts';
 import { askToKeepStorage } from '../../../../offline/service-worker.ts';
@@ -64,7 +65,9 @@ function StartScreen() {
       <Link to="/player" className="self-start underline">
         <Trans>Back</Trans>
       </Link>
-      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} layout="band" nudged={0} celebrateWeek={false} />}
+      {scoreboard.data && (
+        <Scoreboard scoreboard={scoreboard.data} layout="band" lockedTaps={0} celebrateWeek={false} />
+      )}
       {needsConnection(session) && (
         <p role="alert">
           <Trans>Needs a connection</Trans>
@@ -131,7 +134,7 @@ function Start({ session, intensity }: { session: { id: string; exercises: { id:
           sessionId: session.id,
           intensity,
           exerciseIds: session.exercises.map((exercise) => exercise.id),
-          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          timeZone: timeZoneHere(),
         },
         Date.now(),
       );

@@ -1,6 +1,7 @@
 import type { ContractRouterClient } from '@orpc/contract';
 import type { Contract } from '@thjalfurinn/contract';
 import type { Difficulty } from '../i18n/difficulty-names.ts';
+import { easiestFirst } from './locks.ts';
 
 /** A Player's settings, as `progress.familyProgress` gives them. */
 type Settings = Awaited<ReturnType<ContractRouterClient<Contract>['progress']['familyProgress']>>[number]['settings'];
@@ -25,7 +26,6 @@ export type DifficultyChoice = {
   training: { done: number; of: number; by: 'training' | 'parent' | 'locked' } | null;
 };
 
-const easiestFirst: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced'];
 const settingOf = (difficulty: Difficulty): OpenedUpTo => (difficulty === 'beginner' ? 'none' : difficulty);
 const rankOf = (setting: OpenedUpTo) => (setting === 'none' ? 0 : easiestFirst.indexOf(setting));
 

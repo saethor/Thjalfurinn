@@ -1,5 +1,6 @@
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { client } from '../lib/orpc.ts';
+import { timeZoneHere } from '../lib/time-zone.ts';
 import { inTransaction, SCOREBOARD_STORE } from '../offline/device-database.ts';
 import type { Scoreboard } from './locks.ts';
 
@@ -32,7 +33,7 @@ export function scoreboardQuery(playerId: string) {
     queryFn: async (): Promise<Scoreboard | null> => {
       let answer: Scoreboard;
       try {
-        answer = await client.progress.scoreboard({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+        answer = await client.progress.scoreboard({ timeZone: timeZoneHere() });
       } catch {
         return await readKept(playerId);
       }
