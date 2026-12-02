@@ -28,6 +28,8 @@ const env = {
   // The origin Parents sign in on, which magic links point to.
   betterAuthUrl: required('BETTER_AUTH_URL'),
   adminEmail: required('ADMIN_EMAIL'),
+  // Where passkeys work: the site's domain, and the web app's origin (localhost in development).
+  passkeySite: { rpID: required('PASSKEY_RP_ID'), origin: required('PASSKEY_ORIGIN') },
   // A key in production; `off` in local development and the end-to-end flows, where magic links
   // are written to EMAIL_OUTBOX_DIR and the log instead of sent.
   email:
@@ -64,6 +66,7 @@ const app = createApp({
     secret: env.betterAuthSecret,
     baseURL: env.betterAuthUrl,
     adminEmail: env.adminEmail,
+    passkeySite: env.passkeySite,
     email,
   }),
   webApp: createBuiltWebApp(webDist),

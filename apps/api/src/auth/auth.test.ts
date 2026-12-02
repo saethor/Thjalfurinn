@@ -77,3 +77,50 @@ describe('asking for magic links', () => {
     expect([eleventh.status, emails.length]).toEqual([429, 10]);
   });
 });
+
+// A passkey is how a Parent signs in without their email and leaves Player Mode (ADR 0011), so the
+// device must check it is the Parent holding it, not just that the device is unlocked.
+describe('adding a passkey', () => {
+  it('asks the device for a passkey it can sign in with and that checks who is holding it', async () => {
+    const testApp = createTestApp({ adminEmail });
+    const cookie = await signIn(testApp, 'anna@example.com');
+
+    const offered = await testApp.app.request('http://localhost:4000/api/auth/passkey/generate-register-options', {
+      headers: { cookie },
+    });
+
+    const { authenticatorSelection } = (await offered.json()) as { authenticatorSelection: unknown };
+    expect(authenticatorSelection).toMatchObject({
+      residentKey: 'required',
+      userVerification: 'required',
+    });
+  });
+});
+
+// The way out when a tablet is stuck (ADR 0011): sign it out from another device.
+describe('signing out another device', () => {
+  it('signs the other device out at once', async () => {
+    const testApp = createTestApp({ adminEmail });
+    const phone = await signIn(testApp, 'anna@example.com');
+    const tablet = await signIn(testApp, 'anna@example.com');
+    const tabletToken = await sessionToken(testApp, tablet);
+
+    await testApp.app.request('http://localhost:4000/api/auth/revoke-session', {
+      method: 'POST',
+      headers: { cookie: phone, 'content-type': 'application/json' },
+      body: JSON.stringify({ token: tabletToken }),
+    });
+
+    expect([await signedInAs(testApp, tablet), await signedInAs(testApp, phone)]).toEqual([
+      null,
+      expect.objectContaining({ activePlayer: null }),
+    ]);
+  });
+});
+
+/** The session token a device's cookie stands for, as the list of signed-in devices shows it. */
+async function sessionToken({ app }: TestApp, cookie: string): Promise<string> {
+  const response = await app.request('http://localhost:4000/api/auth/get-session', { headers: { cookie } });
+  const { session } = (await response.json()) as { session: { token: string } };
+  return session.token;
+}

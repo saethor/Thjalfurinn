@@ -1,7 +1,13 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { emailSignInLink, TooManySignInLinks } from '../sign-in/sign-in.ts';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import {
+  emailSignInLink,
+  PasskeyNotUsed,
+  passkeysWork,
+  signInWithPasskey,
+  TooManySignInLinks,
+} from '../sign-in/sign-in.ts';
 import { sendSignedInHome } from '../sign-in/signed-in.ts';
 
 type SignInSearch = {
@@ -78,6 +84,7 @@ function SignIn() {
           </button>
         </form>
       )}
+      {passkeysWork() && <PasskeySignIn />}
       <p className="text-sm">
         {/* The privacy notice is reachable signed out. */}
         <Link to="/personuvernd" className="underline">
@@ -100,5 +107,36 @@ function SentTo({ email, onAnotherEmail }: { email: string; onAnotherEmail: () =
         <Trans>Use another email</Trans>
       </button>
     </>
+  );
+}
+
+/** Signing in with a passkey made on this device or one nearby, without opening email. */
+function PasskeySignIn() {
+  const navigate = useNavigate();
+  const signingIn = useMutation({
+    mutationFn: signInWithPasskey,
+    onSuccess: async () => await navigate({ to: '/' }),
+  });
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        className="self-start underline"
+        disabled={signingIn.isPending}
+        onClick={() => signingIn.mutate()}
+      >
+        <Trans>Sign in with a passkey</Trans>
+      </button>
+      {signingIn.isError && (
+        <p role="alert">
+          {signingIn.error instanceof PasskeyNotUsed ? (
+            <Trans>No passkey was used. Try again, or use the email link.</Trans>
+          ) : (
+            <Trans>Signing in failed. Try again.</Trans>
+          )}
+        </p>
+      )}
+    </div>
   );
 }
