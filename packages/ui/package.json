@@ -7,6 +7,9 @@
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "devDependencies": {
     "@thjalfurinn/config": "workspace:*",
     "tailwindcss": "4.3.5"

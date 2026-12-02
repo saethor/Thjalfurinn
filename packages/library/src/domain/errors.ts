@@ -42,6 +42,15 @@ export class SessionRepeatsExerciseBackToBack extends Error {
   }
 }
 
+/** No built-in Session has this id: it never existed, or a deploy removed it. */
+export class SessionNotFound extends Error {
+  override name = 'SessionNotFound';
+
+  constructor(sessionId: string) {
+    super(`There is no Session ${sessionId}.`);
+  }
+}
+
 /** The content isn't shaped as `content/library/` must be: a field is missing, empty or out of range, or an id is used twice. */
 export class BuiltInContentMalformed extends Error {
   override name = 'BuiltInContentMalformed';

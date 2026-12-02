@@ -1,9 +1,15 @@
-import { Trans } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { formatDuration } from '@thjalfurinn/ui/lib/format';
+import { localized } from '../../../i18n/localized.ts';
+import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device.ts';
+import { firstIntensity } from '../../../session-run/first-intensity.ts';
+import { sessionLength } from '../../../session-run/session-length.ts';
 
-// The Player Mode home: who is training on this device, and Switch Player for a sibling.
+// The Player Mode home: who is training on this device, the built-in Session cards, and Switch
+// Player for a sibling.
 export const Route = createFileRoute('/_signed-in/_player/player')({
   component: PlayerModeHome,
 });
@@ -19,6 +25,7 @@ function PlayerModeHome() {
         <span className="text-5xl tabular-nums">{player.number}</span>
         <span className="text-4xl">{player.name}</span>
       </h1>
+      <SessionCards />
       <Link
         to="/pick-player"
         className="mt-auto self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
@@ -29,5 +36,40 @@ function PlayerModeHome() {
         <Trans>Leave Player Mode</Trans>
       </Link>
     </>
+  );
+}
+
+function SessionCards() {
+  const { i18n } = useLingui();
+  const sessions = useQuery(orpc.library.sessions.queryOptions());
+
+  if (sessions.isError) {
+    return (
+      <p role="alert">
+        <Trans>The Sessions couldn't be loaded. Try again.</Trans>
+      </p>
+    );
+  }
+  return (
+    <ul className="flex flex-col gap-4">
+      {sessions.data?.map((session) => {
+        const count = session.exerciseIds.length;
+        const length = formatDuration(sessionLength(count, firstIntensity));
+        return (
+          <li key={session.id}>
+            <Link
+              to="/sessions/$sessionId"
+              params={{ sessionId: session.id }}
+              className="flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
+            >
+              <span className="text-2xl font-black uppercase">{localized(session.name, i18n.locale)}</span>
+              <span className="font-bold tabular-nums">
+                <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

@@ -24,6 +24,7 @@ import { Route as SignedInPickPlayerIndexRouteImport } from './routes/_signed-in
 import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed-in/pick-player/$playerId'
 import { Route as SignedInParentPlayersPlayerIdRouteImport } from './routes/_signed-in/_parent/players/$playerId'
 import { Route as SignedInParentPlayersNewRouteImport } from './routes/_signed-in/_parent/players/new'
+import { Route as SignedInPlayerSessionsSessionIdRouteImport } from './routes/_signed-in/_player/sessions/$sessionId'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -101,6 +102,12 @@ const SignedInParentPlayersNewRoute =
     path: '/players/new',
     getParentRoute: () => SignedInParentRoute,
   } as any)
+const SignedInPlayerSessionsSessionIdRoute =
+  SignedInPlayerSessionsSessionIdRouteImport.update({
+    id: '/sessions/$sessionId',
+    path: '/sessions/$sessionId',
+    getParentRoute: () => SignedInPlayerRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInParentIndexRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/pick-player/': typeof SignedInPickPlayerIndexRoute
   '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
+  '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SignedInParentIndexRoute
@@ -129,6 +137,7 @@ export interface FileRoutesByTo {
   '/pick-player': typeof SignedInPickPlayerIndexRoute
   '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
+  '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -147,6 +156,7 @@ export interface FileRoutesById {
   '/_signed-in/pick-player/': typeof SignedInPickPlayerIndexRoute
   '/_signed-in/_parent/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/_signed-in/_parent/players/new': typeof SignedInParentPlayersNewRoute
+  '/_signed-in/_player/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/pick-player/'
     | '/players/$playerId'
     | '/players/new'
+    | '/sessions/$sessionId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/pick-player'
     | '/players/$playerId'
     | '/players/new'
+    | '/sessions/$sessionId'
   id:
     | '__root__'
     | '/_signed-in'
@@ -194,6 +206,7 @@ export interface FileRouteTypes {
     | '/_signed-in/pick-player/'
     | '/_signed-in/_parent/players/$playerId'
     | '/_signed-in/_parent/players/new'
+    | '/_signed-in/_player/sessions/$sessionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInParentPlayersNewRouteImport
       parentRoute: typeof SignedInParentRoute
     }
+    '/_signed-in/_player/sessions/$sessionId': {
+      id: '/_signed-in/_player/sessions/$sessionId'
+      path: '/sessions/$sessionId'
+      fullPath: '/sessions/$sessionId'
+      preLoaderRoute: typeof SignedInPlayerSessionsSessionIdRouteImport
+      parentRoute: typeof SignedInPlayerRoute
+    }
   }
 }
 
@@ -336,11 +356,13 @@ const SignedInParentRouteWithChildren = SignedInParentRoute._addFileChildren(
 interface SignedInPlayerRouteChildren {
   SignedInPlayerLeavePlayerModeRoute: typeof SignedInPlayerLeavePlayerModeRoute
   SignedInPlayerPlayerRoute: typeof SignedInPlayerPlayerRoute
+  SignedInPlayerSessionsSessionIdRoute: typeof SignedInPlayerSessionsSessionIdRoute
 }
 
 const SignedInPlayerRouteChildren: SignedInPlayerRouteChildren = {
   SignedInPlayerLeavePlayerModeRoute: SignedInPlayerLeavePlayerModeRoute,
   SignedInPlayerPlayerRoute: SignedInPlayerPlayerRoute,
+  SignedInPlayerSessionsSessionIdRoute: SignedInPlayerSessionsSessionIdRoute,
 }
 
 const SignedInPlayerRouteWithChildren = SignedInPlayerRoute._addFileChildren(

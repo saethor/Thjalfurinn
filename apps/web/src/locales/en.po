@@ -16,6 +16,10 @@ msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
+#: src/routes/_signed-in/_player/player.tsx:67
+msgid "{count, plural, one {# Exercise} other {# Exercises}}"
+msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
+
 #: src/routes/_signed-in/pick-player/$playerId.tsx:113
 msgid "{count} of 4 digits typed"
 msgstr "{count} of 4 digits typed"
@@ -23,6 +27,10 @@ msgstr "{count} of 4 digits typed"
 #: src/routes/_signed-in/pick-player/$playerId.tsx:146
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:107
+msgid "{work} work · {rest} rest"
+msgstr "{work} work · {rest} rest"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:28
 msgid "A Parent confirms it's them to leave Player Mode on this device."
@@ -58,6 +66,7 @@ msgstr "Another of your Players already has that name."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:38
 #: src/routes/_signed-in/pick-player/$playerId.tsx:104
 #: src/routes/_signed-in/pick-player/index.tsx:43
 msgid "Back"
@@ -105,6 +114,10 @@ msgstr "Erase"
 msgid "Feints"
 msgstr "Feints"
 
+#: src/i18n/intensity-names.ts:9
+msgid "Hard"
+msgstr "Hard"
+
 #: src/routes/sign-in.tsx:91
 msgid "How we look after your data"
 msgstr "How we look after your data"
@@ -112,6 +125,10 @@ msgstr "How we look after your data"
 #: src/routes/_signed-in/_parent/players/new.tsx:54
 msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:89
+msgid "Intensity"
+msgstr "Intensity"
 
 #: src/i18n/skill-names.ts:11
 msgid "Kicking"
@@ -130,7 +147,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:29
+#: src/routes/_signed-in/_player/player.tsx:36
 msgid "Leave Player Mode"
 msgstr "Leave Player Mode"
 
@@ -141,6 +158,14 @@ msgstr "Leaving Player Mode failed. Try again."
 #: src/i18n/skill-names.ts:12
 msgid "Left foot"
 msgstr "Left foot"
+
+#: src/i18n/intensity-names.ts:7
+msgid "Light"
+msgstr "Light"
+
+#: src/i18n/intensity-names.ts:8
+msgid "Medium"
+msgstr "Medium"
 
 #: src/players/player-fields.tsx:14
 msgid "Name"
@@ -183,11 +208,11 @@ msgstr "Save"
 msgid "Saving failed. Try again."
 msgstr "Saving failed. Try again."
 
-#: src/routes/_signed-in/_player/leave-player-mode.tsx:84
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:89
 msgid "Send me a link"
 msgstr "Send me a link"
 
-#: src/routes/_signed-in/_player/leave-player-mode.tsx:91
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:96
 #: src/routes/sign-in.tsx:78
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
@@ -245,11 +270,15 @@ msgstr "Something went wrong."
 msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
 
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:70
+msgid "Start"
+msgstr "Start"
+
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:33
 msgid "Stay in Player Mode"
 msgstr "Stay in Player Mode"
 
-#: src/routes/_signed-in/_player/player.tsx:26
+#: src/routes/_signed-in/_player/player.tsx:33
 msgid "Switch Player"
 msgstr "Switch Player"
 
@@ -273,14 +302,30 @@ msgstr "The new PIN is set."
 msgid "The Players couldn't be loaded. Try again."
 msgstr "The Players couldn't be loaded. Try again."
 
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:45
+msgid "The Session couldn't be loaded. Try again."
+msgstr "The Session couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_player/player.tsx:49
+msgid "The Sessions couldn't be loaded. Try again."
+msgstr "The Sessions couldn't be loaded. Try again."
+
 #: src/routes/_signed-in/_parent/devices.tsx:66
 msgid "This device"
 msgstr "This device"
 
-#: src/routes/_signed-in/_player/leave-player-mode.tsx:89
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:43
+msgid "This Session doesn't exist any more."
+msgstr "This Session doesn't exist any more."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:94
 #: src/routes/sign-in.tsx:76
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Too many sign-in links were asked for. Try again in a few minutes."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:80
+msgid "Total {length}"
+msgstr "Total {length}"
 
 #: src/routes/__root.tsx:39
 msgid "Try again"

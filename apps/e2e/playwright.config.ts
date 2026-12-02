@@ -47,6 +47,7 @@ export default defineConfig({
       ADMIN_EMAIL: 'admin@example.com',
       RESEND_API_KEY: 'off',
       EMAIL_OUTBOX_DIR: outboxDir,
+      R2_PUBLIC_BASE_URL: 'https://animations.thjalfurinn.saethor.is',
     },
   },
 });

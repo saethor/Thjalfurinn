@@ -47,7 +47,7 @@ export function createRealApp(): RealApp {
   const adapters: AppAdapters = {
     shared: createSharedAdapters({ db }),
     family: createFamilyAdapters({ db }),
-    library: createLibraryAdapters({ db }),
+    library: createLibraryAdapters({ db, animationsBaseUrl: 'https://animations.example' }),
     training: createTrainingAdapters({ db }),
     progress: createProgressAdapters({ db }),
     auth: createBetterAuthAdapter({
