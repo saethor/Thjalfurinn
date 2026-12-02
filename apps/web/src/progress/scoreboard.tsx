@@ -5,44 +5,106 @@ import { nextToOpen, type Scoreboard as ScoreboardAnswer } from './locks.ts';
 import { todayHere, type Week, weekdays } from './week.ts';
 import { CheckIcon, PennantIcon } from './week-icons.tsx';
 
+/** The band runs across a landscape screen; the stack sits in a portrait column. */
+export type ScoreboardLayout = 'band' | 'stack';
+
 /**
- * The scoreboard band under the Player's name, on the Player Mode home and the start screen: a black
- * band of cells, Vikan, Markmiði náð and Næst opnast. `nudged` counts taps on locked cards: each one
- * pulses the Næst opnast cell again. Missed weeks are never shown: no gaps, no weeks in a row.
+ * The Player's scoreboard: black cells, Vikan, Markmiði náð and Næst opnast. In Player Mode it is a
+ * band under the Player's name, on the home and the start screen; on the Parent home it is a stack
+ * in each Player's column, the same cells as the Player sees them. `nudged` counts taps on locked
+ * cards: each one pulses the Næst opnast cell again. Missed weeks are never shown: no gaps, no weeks
+ * in a row.
  */
-export function Scoreboard({ scoreboard, nudged }: { scoreboard: ScoreboardAnswer; nudged: number }) {
+export function Scoreboard({
+  scoreboard,
+  layout,
+  nudged,
+}: {
+  scoreboard: ScoreboardAnswer;
+  layout: ScoreboardLayout;
+  nudged: number;
+}) {
   const { t } = useLingui();
+  const size = sizes[layout];
+  if (layout === 'stack') {
+    return (
+      <section aria-label={t`Scoreboard`} className="flex flex-col rounded-[14px] bg-print-ink">
+        <WeekCell week={scoreboard.week} size={size} />
+        <div className="grid grid-cols-[0.8fr_1.2fr] divide-x-2 divide-sticker-white/15 border-t-2 border-sticker-white/15">
+          <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
+          <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
+        </div>
+      </section>
+    );
+  }
   return (
     <section
       aria-label={t`Scoreboard`}
       className="grid grid-cols-1 divide-y-2 divide-sticker-white/15 rounded-[14px] bg-print-ink sm:grid-cols-[1.25fr_0.75fr_1.2fr] sm:divide-x-2 sm:divide-y-0"
     >
-      <WeekCell week={scoreboard.week} />
-      <WeeksMetCell weeksMet={scoreboard.weeksMet} />
-      <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} />
+      <WeekCell week={scoreboard.week} size={size} />
+      <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
+      <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
     </section>
   );
 }
 
-const bigNumeral = 'text-[clamp(48px,9vh,84px)] leading-none font-black tabular-nums';
+/** Each layout's type and spacing: the band is read from across a room, the stack from a hand. */
+const sizes = {
+  band: {
+    Heading: 'h2',
+    cell: 'flex flex-col gap-3 px-6 py-5',
+    heading: 'text-lg font-black text-cobalt-ink-tint uppercase',
+    numeral: 'text-[clamp(48px,9vh,84px)] leading-none font-black tabular-nums',
+    sideNumeral: 'text-[clamp(48px,9vh,84px)] leading-none font-black tabular-nums',
+    reached: 'gap-1.5 rounded-[8px] px-3 py-1.5 text-xl',
+    check: 'size-6',
+    weekday: 'size-9 text-base',
+    pennant: 'size-10',
+    caption: 'text-lg',
+    difficulty: 'text-4xl',
+    bar: 'h-4',
+    lock: 'size-5',
+    openLock: 'size-14',
+  },
+  stack: {
+    /** Under the Player's name in their column. */
+    Heading: 'h3',
+    cell: 'flex flex-col gap-2 p-4',
+    heading: 'text-sm font-black text-cobalt-ink-tint uppercase',
+    numeral: 'text-5xl leading-none font-black tabular-nums',
+    sideNumeral: 'text-3xl leading-none font-black tabular-nums',
+    reached: 'gap-1 rounded-[6px] px-2 py-0.5 text-base',
+    check: 'size-5',
+    weekday: 'size-8 text-sm',
+    pennant: 'size-7',
+    caption: 'text-sm',
+    difficulty: 'text-xl',
+    bar: 'h-3',
+    lock: 'size-4',
+    openLock: 'size-9',
+  },
+} as const satisfies Record<ScoreboardLayout, Record<string, string> & { Heading: 'h2' | 'h3' }>;
 
-function WeekCell({ week }: { week: Week }) {
+type Size = (typeof sizes)[ScoreboardLayout];
+
+function WeekCell({ week, size }: { week: Week; size: Size }) {
   const { i18n, t } = useLingui();
   const letter = new Intl.DateTimeFormat(i18n.locale, { weekday: 'narrow', timeZone: 'UTC' });
   const name = new Intl.DateTimeFormat(i18n.locale, { weekday: 'long', timeZone: 'UTC' });
   return (
-    <div className="flex flex-col gap-3 px-6 py-5">
-      <h2 className="text-lg font-black text-cobalt-ink-tint uppercase">
+    <div className={size.cell}>
+      <size.Heading className={size.heading}>
         <Trans>This week</Trans>
-      </h2>
+      </size.Heading>
       <div className="flex flex-wrap items-center gap-4">
-        <span className={bigNumeral}>
+        <span className={size.numeral}>
           {week.trainedDays.length}
           <span className="text-cobalt-ink-tint">/{week.goal}</span>
         </span>
         {week.met && (
-          <span className="flex items-center gap-1.5 rounded-[8px] bg-sticker-white px-3 py-1.5 text-xl font-black text-album-cobalt uppercase">
-            <CheckIcon className="size-6" /> <Trans>Reached</Trans>
+          <span className={`flex items-center bg-sticker-white font-black text-album-cobalt uppercase ${size.reached}`}>
+            <CheckIcon className={size.check} /> <Trans>Reached</Trans>
           </span>
         )}
       </div>
@@ -54,7 +116,7 @@ function WeekCell({ week }: { week: Week }) {
               key={day}
               aria-label={trained ? t`${weekday}, trained` : weekday}
               aria-current={today ? 'date' : undefined}
-              className={`grid size-9 place-items-center rounded-full text-base font-black ${
+              className={`grid place-items-center rounded-full font-black ${size.weekday} ${
                 trained
                   ? 'bg-sticker-white text-print-ink'
                   : today
@@ -71,56 +133,58 @@ function WeekCell({ week }: { week: Week }) {
   );
 }
 
-function WeeksMetCell({ weeksMet }: { weeksMet: number }) {
+function WeeksMetCell({ weeksMet, size }: { weeksMet: number; size: Size }) {
   return (
-    <div className="flex flex-col gap-3 px-6 py-5">
-      <h2 className="text-lg font-black text-cobalt-ink-tint uppercase">
+    <div className={size.cell}>
+      <size.Heading className={size.heading}>
         <Trans>Goal reached</Trans>
-      </h2>
+      </size.Heading>
       <span className="flex items-center gap-3">
-        <PennantIcon className="size-10" />
-        <span className={bigNumeral}>{weeksMet}</span>
+        <PennantIcon className={size.pennant} />
+        <span className={size.sideNumeral}>{weeksMet}</span>
       </span>
-      <span className="text-lg font-bold text-cobalt-ink-tint">
+      <span className={`font-bold text-cobalt-ink-tint ${size.caption}`}>
         <Plural value={weeksMet} one="week" other="weeks" />
       </span>
     </div>
   );
 }
 
-function NextToOpenCell({ scoreboard, pulse }: { scoreboard: ScoreboardAnswer; pulse: boolean }) {
+function NextToOpenCell({ scoreboard, pulse, size }: { scoreboard: ScoreboardAnswer; pulse: boolean; size: Size }) {
   const { i18n } = useLingui();
   const next = nextToOpen(scoreboard.difficulties);
-  const className = `flex flex-col gap-3 px-6 py-5 ${pulse ? 'motion-safe:animate-nudge' : ''}`;
+  const className = `${size.cell} ${pulse ? 'motion-safe:animate-nudge' : ''}`;
 
   if (next === 'all-open') {
     return (
       <div className={className}>
-        <h2 className="text-lg font-black text-cobalt-ink-tint uppercase">
+        <size.Heading className={size.heading}>
           <Trans>All open</Trans>
-        </h2>
-        <OpenLockIcon className="size-14" />
+        </size.Heading>
+        <OpenLockIcon className={size.openLock} />
       </div>
     );
   }
   const { difficulty, done, of, daysLeft } = next;
   return (
     <div className={className}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-cobalt-ink-tint uppercase">
-        <LockIcon className="size-5" /> <Trans>Next to open</Trans>
-      </h2>
-      <span className="text-4xl leading-none font-black uppercase">{i18n._(difficultyNames[difficulty])}</span>
+      <size.Heading className={`flex items-center gap-2 ${size.heading}`}>
+        <LockIcon className={size.lock} /> <Trans>Next to open</Trans>
+      </size.Heading>
+      <span className={`leading-none font-black uppercase ${size.difficulty}`}>
+        {i18n._(difficultyNames[difficulty])}
+      </span>
       <span
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={of}
         aria-valuenow={done}
         aria-label={i18n._(difficultyNames[difficulty])}
-        className="h-4 overflow-hidden rounded-full bg-album-cobalt-deep"
+        className={`overflow-hidden rounded-full bg-album-cobalt-deep ${size.bar}`}
       >
         <span className="block h-full rounded-full bg-sticker-white" style={{ width: `${(done / of) * 100}%` }} />
       </span>
-      <span className="text-lg font-bold tabular-nums">
+      <span className={`font-bold tabular-nums ${size.caption}`}>
         <Plural value={daysLeft} one="# more day" other="# more days" />
       </span>
     </div>

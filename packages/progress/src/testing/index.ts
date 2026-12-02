@@ -1,8 +1,9 @@
 // Test-only: in-memory fakes and behaviour suites for the Progress context's ports.
-import type { PlayerId } from '@thjalfurinn/shared';
+import type { ParentId, PlayerId } from '@thjalfurinn/shared';
 import { type Clock, createFakeClock } from '@thjalfurinn/shared/testing';
 import type {
   Awards,
+  ParentsPlayers,
   ProgressAdapters,
   RecordedRun,
   RecordedRuns,
@@ -14,6 +15,8 @@ import type { RunAward } from '../domain/standing.ts';
 export { describeProgressAdapters } from './progress-adapters-behaviour.ts';
 
 export type ProgressFakes = ProgressAdapters & {
+  /** `family`'s Players of a Parent: a test says whose Players there are. */
+  players: ParentsPlayers & { add(parent: ParentId, ...players: PlayerId[]): void };
   /** `training`'s Session Runs: a test records them, and each gets the next recorded sequence. */
   sessionRuns: RecordedRuns & { record(player: PlayerId, run: Omit<RecordedRun, 'sequence'>): RecordedRun };
   /** `library`'s Exercises: a test says which the library has. */
@@ -25,6 +28,7 @@ export type ProgressFakes = ProgressAdapters & {
 export function createProgressFakes(): ProgressFakes {
   return {
     awards: createFakeAwards(),
+    players: createFakePlayers(),
     sessionRuns: createFakeSessionRuns(),
     exercises: createFakeExercises(),
     clock: createFakeClock(),
@@ -48,6 +52,18 @@ export function createFakeAwards(): Awards {
       awards.set(player, [...(awards.get(player) ?? []), ...structuredClone(added)]);
       lastAwarded.set(player, last.sequence);
       return true;
+    },
+  };
+}
+
+function createFakePlayers(): ProgressFakes['players'] {
+  const players = new Map<ParentId, PlayerId[]>();
+  return {
+    async ofParent(parent) {
+      return [...(players.get(parent) ?? [])];
+    },
+    add(parent, ...added) {
+      players.set(parent, [...(players.get(parent) ?? []), ...added]);
     },
   };
 }

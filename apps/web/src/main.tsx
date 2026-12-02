@@ -44,6 +44,10 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
   }
+  interface StaticDataRouteOption {
+    /** The screen lays out side by side on a wide screen, so the page isn't held to a phone's width. */
+    wide?: true;
+  }
 }
 
 const root = document.getElementById('root');

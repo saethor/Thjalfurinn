@@ -23,9 +23,16 @@ function progress() {
     });
   /** `training` records the run: the next in the recorded sequence. */
   const recorded = (player: string, run: Partial<RecordedRun> = {}) => fakes.sessionRuns.record(player, aRun(run));
+  /** The contract as `parent`, signed in and not in Player Mode, calls it. */
+  const asParent = (parent: string) =>
+    createRouterClient(router, {
+      context: { signedIn: { parent, device: 'device-laptop', activePlayer: null, isAdmin: false } },
+    });
+  /** `family` has these Players for `parent`. */
+  const family = (parent: string, ...players: string[]) => fakes.players.add(parent, ...players);
   /** The server's clock now reads `at`. */
   const now = (at: Date) => fakes.clock.set(at);
-  return { as, recorded, now };
+  return { as, asParent, family, recorded, now };
 }
 
 let runs = 0;
@@ -467,6 +474,59 @@ describe('the Difficulty a run opened, on its scoring screen', () => {
     const late = recorded(sara, { startedAt: march(2) });
 
     expect(await openedBy({ as }, [third.id, late.id])).toEqual(['intermediate', null]);
+  });
+});
+
+describe("the Parent's view of each of their Players", () => {
+  it("gives every one of the Parent's Players their scoreboard and settings, and never another family's", async () => {
+    const { asParent, family, recorded, now } = progress();
+    family('parent-anna', sara, jon);
+    family('parent-bjorn', 'player-other');
+    now(march(6));
+    for (const day of [2, 3, 4]) recorded(sara, { startedAt: march(day) });
+    recorded('player-other', { startedAt: march(5) });
+
+    expect(await asParent('parent-anna').familyProgress(reykjavik)).toEqual([
+      {
+        playerId: sara,
+        week: { monday: '2026-03-02', trainedDays: ['2026-03-02', '2026-03-03', '2026-03-04'], goal: 3, met: true },
+        weeksMet: 1,
+        difficulties: {
+          open: 'intermediate',
+          trainedDays: 3,
+          next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 },
+        },
+        settings: {
+          weeklyGoal: { thisWeek: 3 },
+          earned: {
+            open: 'intermediate',
+            trainedDays: 3,
+            next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 },
+          },
+        },
+      },
+      {
+        playerId: jon,
+        week: { monday: '2026-03-02', trainedDays: [], goal: 3, met: false },
+        weeksMet: 0,
+        difficulties: {
+          open: 'beginner',
+          trainedDays: 0,
+          next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 },
+        },
+        settings: {
+          weeklyGoal: { thisWeek: 3 },
+          earned: { open: 'beginner', trainedDays: 0, next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 } },
+        },
+      },
+    ]);
+  });
+
+  it('is refused in Player Mode', async () => {
+    const { as, family } = progress();
+    family('parent-anna', sara);
+
+    await expect(as(sara).familyProgress(reykjavik)).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 });
 

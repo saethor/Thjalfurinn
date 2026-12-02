@@ -1,14 +1,15 @@
-import type { Clock, PlayerId, Skill } from '@thjalfurinn/shared';
+import type { Clock, ParentId, PlayerId, Skill } from '@thjalfurinn/shared';
 import type { Difficulty, Intensity } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 /**
  * Every port the Progress context needs. main.ts passes the real adapters, tests the fakes from
- * `./testing`. `sessionRuns` and `exercises` read other contexts: apps/api fills them with
- * `training`'s and `library`'s published readers.
+ * `./testing`. `players`, `sessionRuns` and `exercises` read other contexts: apps/api fills them
+ * with `family`'s, `training`'s and `library`'s published readers.
  */
 export type ProgressAdapters = {
   awards: Awards;
+  players: ParentsPlayers;
   sessionRuns: RecordedRuns;
   exercises: ScoredExercises;
   /** The server's clock, for what "today" is. */
@@ -30,6 +31,12 @@ export type Awards = {
    * whether it did.
    */
   add(player: PlayerId, from: number, awards: readonly RunAward[]): Promise<boolean>;
+};
+
+/** `family`'s Players of a Parent. */
+export type ParentsPlayers = {
+  /** The ids of the Parent's Players, oldest first. */
+  ofParent(parent: ParentId): Promise<PlayerId[]>;
 };
 
 /** A Session Run as `training` recorded it: the facts the rules need, and its recorded sequence. */

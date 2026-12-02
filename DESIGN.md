@@ -318,6 +318,10 @@ A Print Ink band with 14px corners, printed flat on the page (no lift), under th
 - **Markmiði náð:** a pennant and the all-time total of weeks met in the big numeral, "vika"/"vikur" under it. It never goes down, and nothing like "weeks in a row" is ever shown.
 - **Næst opnast:** a lock and the label, the next locked Difficulty's name in expanded black, a 16px Deep Cobalt trough with a white fill over that Difficulty's own span (Framhald's 7 Days after Miðstig, so the bar starts empty again once Miðstig opens), and "N dagar í viðbót". With everything open it reads "Allt opið" over a large open lock.
 - **Nudge:** tapping a locked Session card pulses the cell twice (scale 1.04, 500ms on the expo-out curve). None under reduced motion.
+- **Stack:** in each Player's column on the Parent home, the same cells in portrait: Vikan across the top (a 48px numeral, 32px discs), then Markmiði náð and Næst opnast side by side under a 2px rule (0.8 : 1.2), in smaller type (14px labels, 16px padding). It shows exactly what the Player sees.
+
+### Player column
+On the Parent home, one per Player under "Leikmennirnir þínir" (with its one-line explainer, and Fara í leikmannsham and Búa til leikmann beside it): the shirt number and name in black uppercase, the scoreboard stacked, then a white settings list with 14px corners and 2px Print Ink rules at 10%: Vikumarkmið ("3 dagar"), Erfiðleikastig ("Bara Byrjandi", "Upp í Miðstig" or "Allt opið") and Nafn, númer og PIN, each value in Album Cobalt. The columns stack on a phone and sit in an auto-fit grid (296px minimum) from 1000px wide.
 
 ### Session card
 A white card with 14px corners and Sticker lift: the Session's name in expanded black, then "Difficulty · N æfingar · length". The list runs Byrjandi, Miðstig, Framhald.

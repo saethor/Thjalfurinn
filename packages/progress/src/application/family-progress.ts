@@ -1,0 +1,32 @@
+import type { ParentId, PlayerId } from '@thjalfurinn/shared';
+import type { ProgressAdapters } from './progress-adapters.ts';
+import { type Earned, progressOf, type Scoreboard } from './scoreboard.ts';
+
+/** One of the Parent's Players, on the Parent home: their scoreboard as they see it, and their settings. */
+export type PlayerProgress = Scoreboard & {
+  playerId: PlayerId;
+  settings: {
+    weeklyGoal: { thisWeek: number };
+    /** What training alone has opened, whatever the Parent's setting. */
+    earned: Earned;
+  };
+};
+
+/**
+ * Every one of the Parent's Players' scoreboards and settings, in `family`'s order (oldest first).
+ * "This week" is the week of today in the Parent device's `timeZone`. Only the Parent's own Players
+ * are read: the ids come from `family`, never from the caller.
+ */
+export async function familyProgress(
+  adapters: ProgressAdapters,
+  parent: ParentId,
+  timeZone: string,
+): Promise<PlayerProgress[]> {
+  const players = await adapters.players.ofParent(parent);
+  return await Promise.all(
+    players.map(async (playerId) => {
+      const { scoreboard, earned } = await progressOf(adapters, playerId, timeZone);
+      return { playerId, ...scoreboard, settings: { weeklyGoal: { thisWeek: scoreboard.week.goal }, earned } };
+    }),
+  );
+}

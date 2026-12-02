@@ -18,6 +18,36 @@ const standing = z.object({
   tier,
 });
 
+/** Open Difficulties: the highest open one, the Trained Days so far, and the next one to open. */
+const openDifficulties = z.object({
+  /** The highest open Difficulty: every one up to it is open. */
+  open: difficulty,
+  trainedDays: z.int(),
+  /**
+   * The next locked Difficulty, the Trained Days that open it, and those its span starts at (the
+   * previous threshold). Null when all are open.
+   */
+  next: z.object({ difficulty, threshold: z.int(), spanFrom: z.int() }).nullable(),
+});
+
+/** What the scoreboard and the device's locks need. */
+const scoreboard = z.object({
+  /** This week: the Monday–Sunday week of today in `timeZone`. */
+  week: z.object({
+    /** The week's Monday, `YYYY-MM-DD`. */
+    monday: z.iso.date(),
+    /** This week's Trained Days, earliest first. */
+    trainedDays: z.array(z.iso.date()),
+    /** The week's Weekly Goal. */
+    goal: z.int(),
+    /** This week's Trained Days have reached its goal. */
+    met: z.boolean(),
+  }),
+  /** The weeks met, all-time. It never goes down. */
+  weeksMet: z.int(),
+  difficulties: openDifficulties,
+});
+
 const RunNotFound = { status: 404, message: 'You have no Session Run with that id.' };
 
 export const progressContract = {
@@ -53,32 +83,25 @@ export const progressContract = {
    * The device keeps the last answer per Player and locks from it (ADR 0020). `timeZone` is the
    * device's IANA time zone, for the Player's week.
    */
-  scoreboard: oc.input(z.object({ timeZone: z.string() })).output(
-    z.object({
-      /** This week: the Monday–Sunday week of today in `timeZone`. */
-      week: z.object({
-        /** The week's Monday, `YYYY-MM-DD`. */
-        monday: z.iso.date(),
-        /** This week's Trained Days, earliest first. */
-        trainedDays: z.array(z.iso.date()),
-        /** The week's Weekly Goal. */
-        goal: z.int(),
-        /** This week's Trained Days have reached its goal. */
-        met: z.boolean(),
+  scoreboard: oc.input(z.object({ timeZone: z.string() })).output(scoreboard),
+
+  /**
+   * Parent. Every one of the Parent's Players, oldest first: their scoreboard exactly as they see it,
+   * and their settings. Never another family's. `timeZone` is the Parent device's IANA time zone, for
+   * each Player's week. The Parent home joins it with `family.players` by `playerId`.
+   */
+  familyProgress: oc.input(z.object({ timeZone: z.string() })).output(
+    z.array(
+      scoreboard.extend({
+        playerId: z.string(),
+        settings: z.object({
+          /** This week's Weekly Goal. */
+          weeklyGoal: z.object({ thisWeek: z.int() }),
+          /** What training alone has opened, with its Trained Days and the next threshold. */
+          earned: openDifficulties,
+        }),
       }),
-      /** The weeks met, all-time. It never goes down. */
-      weeksMet: z.int(),
-      difficulties: z.object({
-        /** The highest open Difficulty: every one up to it is open. */
-        open: difficulty,
-        trainedDays: z.int(),
-        /**
-         * The next locked Difficulty, the Trained Days that open it, and those its span starts at
-         * (the previous threshold). Null when all are open.
-         */
-        next: z.object({ difficulty, threshold: z.int(), spanFrom: z.int() }).nullable(),
-      }),
-    }),
+    ),
   ),
 
   /** Player. The Player's own Player Card: where they stand now, with every run recorded so far awarded. */

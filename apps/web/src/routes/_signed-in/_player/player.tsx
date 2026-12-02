@@ -85,7 +85,7 @@ function Training({ playerId }: { playerId: string }) {
 
   return (
     <>
-      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} nudged={nudged} />}
+      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} layout="band" nudged={nudged} />}
       {/* The Parent's session ended while runs wait: they only send once the Parent signs in (ADR 0012). */}
       {parentMustSignIn && outbox.some((run) => run.status === 'waiting') && (
         <p role="alert" className="text-xl font-bold">

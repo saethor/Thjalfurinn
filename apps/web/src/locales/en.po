@@ -7,13 +7,18 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#. placeholder {0}: progress.settings.weeklyGoal.thisWeek
+#: src/routes/_signed-in/_parent/index.tsx:199
+msgid "{0, plural, one {# day} other {# days}}"
+msgstr "{0, plural, one {# day} other {# days}}"
+
 #. placeholder {0}: counts.failed
-#: src/routes/_signed-in/_parent/index.tsx:47
+#: src/routes/_signed-in/_parent/index.tsx:56
 msgid "{0, plural, one {# finished run couldn't be counted. It has been reported.} other {# finished runs couldn't be counted. They have been reported.}}"
 msgstr "{0, plural, one {# finished run couldn't be counted. It has been reported.} other {# finished runs couldn't be counted. They have been reported.}}"
 
 #. placeholder {0}: counts.waiting
-#: src/routes/_signed-in/_parent/index.tsx:111
+#: src/routes/_signed-in/_parent/index.tsx:108
 msgid "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}}"
 msgstr "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}}"
 
@@ -35,7 +40,7 @@ msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 msgid "{count} of 4 digits typed"
 msgstr "{count} of 4 digits typed"
 
-#: src/progress/scoreboard.tsx:124
+#: src/progress/scoreboard.tsx:183
 msgid "{daysLeft, plural, one {# more day} other {# more days}}"
 msgstr "{daysLeft, plural, one {# more day} other {# more days}}"
 
@@ -63,11 +68,11 @@ msgstr "{tierName} · {total} Skill Points"
 msgid "{waiting, plural, one {A Parent needs to sign in: # finished run is waiting to be sent.} other {A Parent needs to sign in: # finished runs are waiting to be sent.}}"
 msgstr "{waiting, plural, one {A Parent needs to sign in: # finished run is waiting to be sent.} other {A Parent needs to sign in: # finished runs are waiting to be sent.}}"
 
-#: src/progress/scoreboard.tsx:55
+#: src/progress/scoreboard.tsx:114
 msgid "{weekday}, trained"
 msgstr "{weekday}, trained"
 
-#: src/progress/scoreboard.tsx:85
+#: src/progress/scoreboard.tsx:144
 msgid "{weeksMet, plural, one {week} other {weeks}}"
 msgstr "{weeksMet, plural, one {week} other {weeks}}"
 
@@ -121,7 +126,8 @@ msgstr "Advanced"
 msgid "Agility"
 msgstr "Agility"
 
-#: src/progress/scoreboard.tsx:100
+#: src/progress/scoreboard.tsx:159
+#: src/routes/_signed-in/_parent/index.tsx:178
 msgid "All open"
 msgstr "All open"
 
@@ -166,7 +172,7 @@ msgstr "Continue the run"
 msgid "Counting the points…"
 msgstr "Counting the points…"
 
-#: src/routes/_signed-in/_parent/index.tsx:95
+#: src/routes/_signed-in/_parent/index.tsx:79
 #: src/routes/_signed-in/_parent/players/new.tsx:35
 #: src/routes/_signed-in/_parent/players/new.tsx:74
 msgid "Create Player"
@@ -180,6 +186,10 @@ msgstr "Creating the Player failed. Try again."
 msgid "Diamond"
 msgstr "Diamond"
 
+#: src/routes/_signed-in/_parent/index.tsx:202
+msgid "Difficulty"
+msgstr "Difficulty"
+
 #: src/session-run/scoring-screen.tsx:93
 msgid "Done"
 msgstr "Done"
@@ -187,6 +197,10 @@ msgstr "Done"
 #: src/i18n/skill-names.ts:8
 msgid "Dribbling"
 msgstr "Dribbling"
+
+#: src/routes/_signed-in/_parent/index.tsx:69
+msgid "Each column shows how things stand, as the Player sees it."
+msgstr "Each column shows how things stand, as the Player sees it."
 
 #: src/routes/sign-in.tsx:75
 msgid "Email"
@@ -196,7 +210,7 @@ msgstr "Email"
 msgid "Email me a sign-in link"
 msgstr "Email me a sign-in link"
 
-#: src/routes/_signed-in/_parent/index.tsx:88
+#: src/routes/_signed-in/_parent/index.tsx:75
 msgid "Enter Player Mode"
 msgstr "Enter Player Mode"
 
@@ -228,7 +242,7 @@ msgstr "Feints"
 msgid "Get ready · first {name}"
 msgstr "Get ready · first {name}"
 
-#: src/progress/scoreboard.tsx:78
+#: src/progress/scoreboard.tsx:137
 msgid "Goal reached"
 msgstr "Goal reached"
 
@@ -309,6 +323,10 @@ msgstr "Medium"
 msgid "Name"
 msgstr "Name"
 
+#: src/routes/_signed-in/_parent/index.tsx:210
+msgid "Name, number and PIN"
+msgstr "Name, number and PIN"
+
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:70
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:172
 msgid "Needs a connection"
@@ -330,7 +348,7 @@ msgstr "New Tier: {tier}"
 msgid "Next"
 msgstr "Next"
 
-#: src/progress/scoreboard.tsx:110
+#: src/progress/scoreboard.tsx:169
 msgid "Next to open"
 msgstr "Next to open"
 
@@ -346,7 +364,7 @@ msgstr "No passkey was used. Try again, or send yourself a link."
 msgid "No passkey was used. Try again, or use the email link."
 msgstr "No passkey was used. Try again, or use the email link."
 
-#: src/routes/_signed-in/_parent/index.tsx:64
+#: src/routes/_signed-in/_parent/index.tsx:90
 msgid "No Players yet. Create one so they can start training."
 msgstr "No Players yet. Create one so they can start training."
 
@@ -354,6 +372,10 @@ msgstr "No Players yet. Create one so they can start training."
 #: src/sign-in/passkey.tsx:67
 msgid "Not now"
 msgstr "Not now"
+
+#: src/routes/_signed-in/_parent/index.tsx:176
+msgid "Only Beginner"
+msgstr "Only Beginner"
 
 #: src/session-run/scoring-screen.tsx:169
 msgid "Onwards"
@@ -399,7 +421,7 @@ msgstr "Points"
 msgid "Points to the next Tier"
 msgstr "Points to the next Tier"
 
-#: src/progress/scoreboard.tsx:45
+#: src/progress/scoreboard.tsx:104
 msgid "Reached"
 msgstr "Reached"
 
@@ -419,7 +441,8 @@ msgstr "Save"
 msgid "Saving failed. Try again."
 msgstr "Saving failed. Try again."
 
-#: src/progress/scoreboard.tsx:17
+#: src/progress/scoreboard.tsx:31
+#: src/progress/scoreboard.tsx:42
 msgid "Scoreboard"
 msgstr "Scoreboard"
 
@@ -444,6 +467,10 @@ msgstr "Set new PIN"
 msgid "Setting the PIN failed. Try again."
 msgstr "Setting the PIN failed. Try again."
 
+#: src/routes/_signed-in/_parent/index.tsx:194
+msgid "Settings for {name}"
+msgstr "Settings for {name}"
+
 #: src/players/player-fields.tsx:28
 msgid "Shirt number"
 msgstr "Shirt number"
@@ -457,11 +484,11 @@ msgstr "Sign in"
 msgid "Sign in with a passkey"
 msgstr "Sign in with a passkey"
 
-#: src/routes/_signed-in/_parent/index.tsx:106
+#: src/routes/_signed-in/_parent/index.tsx:103
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/routes/_signed-in/_parent/index.tsx:127
+#: src/routes/_signed-in/_parent/index.tsx:124
 msgid "Sign out anyway"
 msgstr "Sign out anyway"
 
@@ -470,7 +497,7 @@ msgid "Sign out this device"
 msgstr "Sign out this device"
 
 #: src/routes/_signed-in/_parent/devices.tsx:22
-#: src/routes/_signed-in/_parent/index.tsx:98
+#: src/routes/_signed-in/_parent/index.tsx:95
 msgid "Signed-in devices"
 msgstr "Signed-in devices"
 
@@ -478,7 +505,7 @@ msgstr "Signed-in devices"
 msgid "Signing in failed. Try again."
 msgstr "Signing in failed. Try again."
 
-#: src/routes/_signed-in/_parent/index.tsx:134
+#: src/routes/_signed-in/_parent/index.tsx:131
 msgid "Signing out failed. Try again."
 msgstr "Signing out failed. Try again."
 
@@ -502,7 +529,7 @@ msgstr "Skill Ratings that went up"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/routes/__root.tsx:43
+#: src/routes/__root.tsx:47
 msgid "Something went wrong."
 msgstr "Something went wrong."
 
@@ -592,7 +619,7 @@ msgstr "This run couldn't be counted."
 msgid "This Session doesn't exist any more."
 msgstr "This Session doesn't exist any more."
 
-#: src/progress/scoreboard.tsx:36
+#: src/progress/scoreboard.tsx:95
 msgid "This week"
 msgstr "This week"
 
@@ -605,7 +632,7 @@ msgstr "Too many sign-in links were asked for. Try again in a few minutes."
 msgid "Total {length}"
 msgstr "Total {length}"
 
-#: src/routes/__root.tsx:46
+#: src/routes/__root.tsx:50
 msgid "Try again"
 msgstr "Try again"
 
@@ -617,6 +644,10 @@ msgstr "Type your PIN"
 msgid "Unknown device"
 msgstr "Unknown device"
 
+#: src/routes/_signed-in/_parent/index.tsx:177
+msgid "Up to Intermediate"
+msgstr "Up to Intermediate"
+
 #: src/routes/sign-in.tsx:120
 msgid "Use another email"
 msgstr "Use another email"
@@ -625,7 +656,7 @@ msgstr "Use another email"
 msgid "Use my passkey"
 msgstr "Use my passkey"
 
-#: src/routes/_signed-in/_parent/index.tsx:119
+#: src/routes/_signed-in/_parent/index.tsx:116
 msgid "Wait"
 msgstr "Wait"
 
@@ -636,6 +667,10 @@ msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:77
 msgid "We sent you a link. Open it on this device to leave Player Mode."
 msgstr "We sent you a link. Open it on this device to leave Player Mode."
+
+#: src/routes/_signed-in/_parent/index.tsx:197
+msgid "Weekly Goal"
+msgstr "Weekly Goal"
 
 #: src/routes/_signed-in/pick-player/index.tsx:18
 msgid "Who's training?"
@@ -661,10 +696,14 @@ msgstr "Your child types this PIN to start training. You can set a new one later
 msgid "Your devices couldn't be loaded. Try again."
 msgstr "Your devices couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_parent/index.tsx:55
+#: src/routes/_signed-in/_parent/index.tsx:66
 msgid "Your Players"
 msgstr "Your Players"
 
-#: src/routes/_signed-in/_parent/index.tsx:59
+#: src/routes/_signed-in/_parent/index.tsx:85
 msgid "Your Players couldn't be loaded. Try again."
 msgstr "Your Players couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_parent/index.tsx:154
+msgid "Your Players' progress couldn't be loaded. Try again."
+msgstr "Your Players' progress couldn't be loaded. Try again."
