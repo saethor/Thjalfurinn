@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steini: cartoon studies and the wordmark</title>
+<style>
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --page: #1b2fa8; --page-deep: #14238a; --page-ink: #c9d2ff;
+  --ink: #0d0f1a; --paper: #ffffff; --peel: #c7ccd6; --stone-dot: #9aa1b2;
+  --bol: #ff7a1a; --rek: #19b36b; --gab: #ff4f8b; --sne: #ffd21f; --spy: #00b2d6; --vin: #8f5bff;
+  --lift: 0 6px 14px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.3);
+  --card-lift: 0 14px 30px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Archivo', system-ui, sans-serif; color: var(--paper);
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 1.8px); background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+::selection { background: var(--paper); color: var(--page); }
+main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+section { margin-top: 88px; }
+h1 { font-weight: 900; font-stretch: 122%; text-transform: uppercase; line-height: .95; font-size: clamp(40px, 6vw, 76px); text-wrap: balance; }
+h2 { font-weight: 900; font-stretch: 120%; text-transform: uppercase; line-height: 1; font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 12px; }
+h3 { font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 22px; line-height: 1; display: flex; align-items: center; gap: 10px; }
+.lede { margin-top: 18px; max-width: 62ch; font-size: 19px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.note { max-width: 66ch; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.lede b, .note b { color: var(--paper); }
+.letter { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--paper); color: var(--page); font-weight: 900; font-stretch: 120%; font-size: 15px; flex: none; }
+.cap { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--page-ink); }
+.sheet { background: var(--page-deep); border-radius: 20px; padding: 28px;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1.6px, transparent 1.8px); background-size: 20px 20px; }
+
+/* ---------- Sticker atom ---------- */
+.sticker { position: relative; background: var(--paper); border-radius: 14px; padding: 10px; box-shadow: var(--lift); color: var(--ink); }
+.sticker::after { content: ''; position: absolute; right: 0; bottom: 0; width: 13%; aspect-ratio: 1; background: linear-gradient(135deg, transparent 50%, var(--peel) 50%); border-bottom-right-radius: 14px; }
+.sticker .face { position: relative; border-radius: 8px; overflow: hidden; height: 100%; }
+.sticker svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Cartoon drawing ---------- */
+.ct { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.ct .w { fill: var(--paper); }
+.ct .hat { fill: var(--page); }
+.ct .band { fill: var(--page-deep); }
+.ct .tint { fill: var(--page-ink); }
+.ct .stone { fill: var(--peel); }
+.ct .ink { fill: var(--ink); }
+.ct .none { fill: none; }
+.ct .thin { stroke-width: 4; }
+.ct .nostroke { stroke: none; }
+.ct .cord { fill: none; stroke: var(--paper); stroke-width: 4; }
+.cut * { stroke: var(--paper) !important; fill: var(--paper) !important; stroke-width: 26 !important; }
+.cut { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+
+/* ---------- Studies ---------- */
+.studies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 36px; }
+.study .big { aspect-ratio: 5 / 5.6; }
+.study:nth-child(1) .big { transform: rotate(-1.5deg); }
+.study:nth-child(2) .big { transform: rotate(1deg); }
+.study:nth-child(3) .big { transform: rotate(-1deg); }
+.study .big .face { background: var(--sne); }
+.study:nth-child(2) .big .face { background: var(--spy); }
+.study:nth-child(3) .big .face { background: var(--gab); }
+.study h3 { margin-top: 26px; }
+.study .why { margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--page-ink); max-width: 40ch; }
+.study .why b { color: var(--paper); }
+.moods { display: flex; gap: 12px; margin-top: 20px; }
+.mood { flex: 1; text-align: center; }
+.mood .sticker { padding: 6px; border-radius: 10px; aspect-ratio: 1; }
+.mood .sticker::after { display: none; }
+.mood .face { background: var(--paper); }
+.mood span { display: block; margin-top: 8px; font-size: 13px; font-weight: 800; font-stretch: 105%; letter-spacing: .04em; text-transform: uppercase; color: var(--page-ink); }
+.mood q { display: block; font-size: 13px; font-weight: 600; color: var(--paper); quotes: '„' '“'; margin-top: 2px; }
+
+/* ---------- Icons ---------- */
+.icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 36px; }
+.icons .sheet { padding: 20px; }
+.icons .row { display: flex; align-items: flex-end; gap: 10px; }
+.icons figure { text-align: center; }
+.icons figcaption { margin-top: 8px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--page-ink); }
+.app-icon { display: block; border-radius: 22.5%; overflow: hidden; background-color: var(--page); box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  background-image: radial-gradient(rgba(255,255,255,.08) 1.6px, transparent 1.8px); background-size: 12px 12px; }
+.app-icon svg { width: 100%; height: 100%; display: block; }
+.tab { margin-top: 20px; display: flex; align-items: center; gap: 8px; background: #2a2d3a; border-radius: 10px 10px 0 0; padding: 9px 12px; width: 220px; font: 600 12px/1 system-ui, sans-serif; color: #e8eaf2; }
+
+/* ---------- Wordmark ---------- */
+.wm { display: inline-flex; align-items: center; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; white-space: nowrap;
+  background: var(--paper); color: var(--ink); border-radius: .2em; padding: .32em .42em .3em; box-shadow: var(--lift); }
+.wm .thj { color: var(--page); }
+.wm .acc { position: relative; display: inline-block; }
+.wm .acc svg { position: absolute; overflow: visible; pointer-events: none; }
+.wm.xl { font-size: clamp(34px, 4.6vw, 64px); }
+.wm.hd { font-size: 22px; }
+.wm.tall { padding-top: .62em; }
+
+.w3 { display: grid; gap: 28px; margin-top: 36px; }
+.w3-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 300px; gap: 28px; align-items: center; }
+.w3-row .letter { width: 44px; height: 44px; font-size: 20px; }
+.w3-row .small-col { display: grid; gap: 16px; justify-items: start; }
+.w3-row p { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.w3-row p b { color: var(--paper); }
+
+/* ---------- Lockups ---------- */
+.lockups { display: grid; gap: 28px; margin-top: 36px; }
+.lockup-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+.lock-h { display: flex; align-items: center; gap: 18px; }
+.lock-h .app-icon { width: 84px; height: 84px; flex: none; }
+.lock-h .wm { font-size: clamp(28px, 3.2vw, 44px); }
+.lock-v { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lock-v .bust { width: 190px; height: 200px; }
+.lock-v .wm { font-size: 26px; position: relative; z-index: 1; margin-top: -26px; }
+.lockup-row .pair { display: flex; align-items: flex-end; justify-content: space-around; gap: 20px; }
+
+.verdict { margin-top: 88px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 36px 40px; box-shadow: var(--card-lift); max-width: 880px; }
+.verdict h2 { color: var(--page); }
+.verdict p { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 64ch; }
+.verdict p + p { margin-top: 12px; }
+
+@media (max-width: 980px) {
+  .studies, .icons { grid-template-columns: 1fr; max-width: 460px; }
+  .w3-row, .lockup-row { grid-template-columns: 1fr; }
+  .lock-h { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+  @keyframes bob { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Steini, round two</h1>
+  <p class="lede">Settled: <b>the floppy-hat elf (A)</b>, <b>wordmark 2</b> and the name <b>Steini</b>. Below are three cartoon versions of him for the logo, wordmark 3 reworked so the hat is part of the letter rather than sitting on it, and wordmark 2 paired with each Steini.</p>
+  <p class="lede">The palette stays the album's own: <b>ink, white, cobalt</b>, plus <b>peel grey</b> for the stone. Two reasons: Skill colours stay free for the Skills, and his white face is no skin tone, the same reason the app uses photos instead of avatars.</p>
+
+  <section aria-labelledby="h-studies">
+    <h2 id="h-studies">Three cartoon Steinis</h2>
+    <p class="note">Each on a sticker, with the three moods he speaks in. Same hat as A: tall, floppy, cobalt, with a <b>football on the tip</b>.</p>
+    <div class="studies" id="studies"></div>
+  </section>
+
+  <section aria-labelledby="h-icons">
+    <h2 id="h-icons">As the app icon</h2>
+    <p class="note">The head cut out like a sticker on the album page, at 180, 64, 32 and 16px. The logo has to survive the <b>16px browser tab</b>, so detail that disappears there is decoration, not identity.</p>
+    <div class="icons" id="icons"></div>
+  </section>
+
+  <section aria-labelledby="h-w3">
+    <h2 id="h-w3">Wordmark 3, reworked</h2>
+    <p class="note">In wordmark 2's colours. Last round the hat sat on top of an A. Here the hat <b>comes out of the letter</b> itself, and it bends right, the same direction the accent on an Á leans.</p>
+    <div class="w3" id="w3"></div>
+  </section>
+
+  <section aria-labelledby="h-lock">
+    <h2 id="h-lock">Wordmark 2 with Steini</h2>
+    <p class="note">Two lockups each: <b>side by side</b> for the app header and emails, and <b>stacked</b> for the sign-in screen.</p>
+    <div class="lockups" id="lockups"></div>
+  </section>
+
+  <div class="verdict">
+    <h2>Where I'd go</h2>
+    <p><b>Húfa (1)</b> as the logo Steini. He has the most character in his face, which matters because he talks, and his hat-and-ears outline still reads at 16px.</p>
+    <p><b>Steinn (2)</b> is the most memorable idea: an elf who is a small round stone, matching his name. But a grey body pulls him away from the album palette, and his face shrinks in small sizes. <b>Form (3)</b> holds up best at small sizes, but has the least personality.</p>
+    <p>For the wordmark, <b>3a</b> earns its place: the Á itself becomes the hat, so it isn't a decoration added on top. It costs a little readability next to wordmark 2, so a good split is wordmark 2 for everyday use (header, emails) and 3a where the logo is the star (sign-in, app splash).</p>
+  </div>
+</main>
+
+<script>
+/* ---------- Pieces ---------- */
+const pent = (cx, cy, r) => {
+  const p = [];
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; p.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`); }
+  return `<polygon class="ink nostroke" points="${p.join(' ')}"/>`;
+};
+const ball = (cx, cy, r) => `<circle class="w" cx="${cx}" cy="${cy}" r="${r}"/>${pent(cx, cy, r * 0.42)}`;
+
+/* Face in local coordinates: origin between the eyes. */
+function face(mood, { brows = true, nose = true, shine = true } = {}) {
+  const eyesOpen = `<ellipse class="ink nostroke" cx="-18" cy="0" rx="9" ry="12"/><ellipse class="ink nostroke" cx="18" cy="0" rx="9" ry="12"/>` +
+    (shine ? `<circle class="w nostroke" cx="-15" cy="-5" r="3.5"/><circle class="w nostroke" cx="21" cy="-5" r="3.5"/>` : '');
+  const eyesHappy = `<path class="none" d="M-28 3 Q-18 -9 -8 3 M8 3 Q18 -9 28 3"/>`;
+  const browsCalm = `<path class="none" d="M-32 -20 Q-19 -27 -7 -20 M7 -20 Q19 -27 32 -20"/>`;
+  const browsPush = `<path class="none" d="M-32 -25 L-7 -15 M32 -25 L7 -15"/>`;
+  const browsUp = `<path class="none" d="M-32 -24 Q-19 -32 -7 -25 M7 -25 Q19 -32 32 -24"/>`;
+  const mouths = {
+    smile: `<path class="none" d="M-18 24 Q0 38 18 24"/>`,
+    explain: `<ellipse class="ink" cx="0" cy="30" rx="8" ry="9"/>`,
+    push: `<path class="ink" d="M-17 23 L17 23 Q15 41 0 41 Q-15 41 -17 23 Z"/>`,
+    praise: `<path class="ink" d="M-22 21 Q0 50 22 21 Z"/>`,
+  };
+  const set = {
+    idle: [eyesOpen, browsCalm, mouths.smile],
+    explain: [eyesOpen, browsUp, mouths.explain],
+    push: [eyesOpen, browsPush, mouths.push],
+    praise: [eyesHappy, browsUp, mouths.praise],
+  }[mood];
+  return set[0] + (brows ? set[1] : '') + (nose ? `<ellipse class="tint thin" cx="0" cy="13" rx="6" ry="5"/>` : '') + set[2];
+}
+
+/* The floppy hat, shared by all three: a cobalt cone, a deep-cobalt band, a football tip. */
+function hat({ dx = 0, dy = 0, band = true, anim = false }) {
+  /* drawn for Húfa's head; other heads shift it. The right side slopes up to a fold, and the tip flops over it. */
+  const cone = `<path class="hat" d="M60 118 Q58 64 96 36 Q122 16 152 18 Q190 22 204 54 Q184 44 158 50 Q166 86 180 118 Z"/>`;
+  const b = band ? `<path class="band" d="M54 108 Q120 92 186 108 L188 126 Q120 112 52 126 Z"/>` : '';
+  return `<g transform="translate(${dx} ${dy})"><g class="${anim ? 'bob' : ''}">${cone}${ball(206, 62, 13)}</g>${b}</g>`;
+}
+
+const STEINI = {
+  /* 1 · Húfa: a classic cartoon bust */
+  1: {
+    name: 'Húfa', head: '6 -4 228 206', bust: '4 -4 232 258',
+    draw: (mood, { body = true, anim = false } = {}) => `
+      ${body ? `
+      <path class="hat" d="M34 254 Q38 208 90 196 L150 196 Q202 208 206 254 Z"/>
+      <path class="w" d="M102 196 L120 220 L138 196 Z"/>
+      <path class="w" d="M104 176 L104 198 Q120 206 136 198 L136 176 Z"/>
+      <path class="cord" d="M104 204 Q120 230 136 204"/>
+      <rect class="w thin" x="108" y="222" width="25" height="14" rx="7"/>` : ''}
+      <path class="w" d="M72 124 Q44 110 20 94 Q32 128 72 156 Z"/>
+      <path class="w" d="M168 124 Q196 110 220 94 Q208 128 168 156 Z"/>
+      <path class="none thin" d="M60 128 Q46 118 36 109 M180 128 Q194 118 204 109"/>
+      <path class="w" d="M66 132 Q64 194 120 196 Q176 194 174 132 Q172 92 120 90 Q68 92 66 132 Z"/>
+      ${hat({ anim })}
+      <g transform="translate(120 148)">${face(mood)}</g>`,
+  },
+  /* 2 · Steinn: an elf who is a small round stone */
+  2: {
+    name: 'Steinn', head: '10 -4 220 220', bust: '6 -4 228 262',
+    draw: (mood, { body = true, anim = false } = {}) => `
+      ${body ? `
+      <ellipse class="ink nostroke" cx="94" cy="240" rx="20" ry="10"/><ellipse class="ink nostroke" cx="150" cy="240" rx="20" ry="10"/>
+      <path class="none" d="M64 176 Q44 182 38 200"/><path class="none" d="M190 164 Q212 150 216 128"/>` : ''}
+      <path class="stone" d="M66 128 Q40 116 22 100 Q36 134 66 152 Z"/>
+      <path class="stone" d="M182 128 Q208 116 226 100 Q212 134 182 152 Z"/>
+      <path class="stone" d="M60 ${body ? 234 : 210} Q30 ${body ? 170 : 160} 58 120 Q84 80 126 80 Q182 82 194 140 Q206 ${body ? 206 : 180} 178 ${body ? 232 : 210} Q122 ${body ? 252 : 222} 60 ${body ? 234 : 210} Z"/>
+      <g class="nostroke"><circle cx="80" cy="190" r="4" fill="var(--stone-dot)"/><circle cx="170" cy="196" r="5" fill="var(--stone-dot)"/><circle cx="152" cy="218" r="3.5" fill="var(--stone-dot)"/><circle cx="98" cy="214" r="3" fill="var(--stone-dot)"/></g>
+      ${hat({ dx: 6, dy: -8, anim })}
+      <g transform="translate(128 146) scale(.92)">${face(mood)}</g>`,
+  },
+  /* 3 · Form: built from a few flat shapes */
+  3: {
+    name: 'Form', head: '8 -6 224 222', bust: '8 -6 224 222',
+    draw: (mood, { anim = false } = {}) => `
+      <path class="w" d="M72 140 L22 108 L74 172 Z"/><path class="w" d="M168 140 L218 108 L166 172 Z"/>
+      <circle class="w" cx="120" cy="152" r="58"/>
+      <g class="${anim ? 'bob' : ''}"><path class="hat" d="M62 132 L116 30 Q150 8 184 36 L174 50 Q154 34 136 44 L178 132 Z"/>${ball(186, 42, 13)}</g>
+      <rect class="band" x="54" y="120" width="132" height="18" rx="9"/>
+      <g transform="translate(120 162)">${face(mood, { brows: false, nose: false, shine: false })}</g>`,
+  },
+};
+
+const svg = (vb, inner, label) => `<svg viewBox="${vb}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><g class="ct">${inner}</g></svg>`;
+function iconSvg(k) {
+  const s = STEINI[k];
+  const inner = s.draw('idle', { body: false });
+  const [x, y, w, h] = s.head.split(' ').map(Number);
+  const pad = 22;
+  return `<svg viewBox="${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}" aria-hidden="true"><g class="ct cut">${inner}</g><g class="ct">${inner}</g></svg>`;
+}
+const $ = (id) => document.getElementById(id);
+
+const WHY = {
+  1: '<b>A classic cartoon bust:</b> a big head, pointed ears, a cobalt shirt and a whistle on a white cord. The most expressive face of the three, which counts for someone who talks.',
+  2: '<b>A small round stone with a face, a hat and stubby arms.</b> Elves live in rocks, and his name means stone. Instantly memorable, but the grey takes him out of the album palette.',
+  3: '<b>Built from flat shapes:</b> a circle, a triangle and a band. No brows, no nose, no shine. The strongest at small sizes and the closest to the stick figure, but the least warm.',
+};
+
+$('studies').innerHTML = [1, 2, 3].map((k) => {
+  const s = STEINI[k];
+  return `
+  <article class="study">
+    <div class="sticker big"><div class="face">${svg(s.bust, s.draw('idle', { anim: true }), `Steini, ${s.name}`)}</div></div>
+    <div class="moods">
+      ${[['explain', 'Explaining', 'Fótinn ofan á boltann'], ['push', 'Pushing', 'Áfram, fimm í viðbót!'], ['praise', 'Praising', 'Vel gert!']].map(([m, label, line]) => `
+        <div class="mood"><div class="sticker"><div class="face">${svg(s.head, s.draw(m, { body: false }), `${s.name}, ${label}`)}</div></div><span>${label}</span><q>${line}</q></div>`).join('')}
+    </div>
+    <h3><span class="letter">${k}</span>${s.name}</h3>
+    <p class="why">${WHY[k]}</p>
+  </article>`;
+}).join('');
+
+$('icons').innerHTML = [1, 2, 3].map((k) => `
+  <div class="sheet">
+    <div class="row">${[180, 64, 32, 16].map((px) => `<figure><span class="app-icon" style="width:${px}px;height:${px}px">${iconSvg(k)}</span><figcaption>${px}</figcaption></figure>`).join('')}</div>
+    <div class="tab"><span class="app-icon" style="width:16px;height:16px">${iconSvg(k)}</span>Þjálfurinn</div>
+    <h3 style="margin-top:16px;font-size:18px"><span class="letter">${k}</span>${STEINI[k].name}</h3>
+  </div>`).join('');
+
+/* ---------- Wordmark 3: the hat grows out of the A ---------- */
+/* Tip shapes in units of 1/100 em, origin at the centre of the A's apex, y up is negative. */
+const TIPS = {
+  a: (apexW) => {
+    const h = apexW / 2;
+    return `<path fill="var(--ink)" d="M${-h} 12 L${-h} 0 C${-h} -22 -4 -40 14 -50 C26 -56 40 -54 48 -44 L43 -39 C36 -46 26 -44 20 -38 C12 -30 ${h} -14 ${h} 0 L${h} 12 Z"/>` +
+      `<circle cx="49" cy="-38" r="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.6"/>` + pentInk(49, -38, 3.8);
+  },
+  b: () => `<path fill="var(--ink)" d="M-6 -8 Q-4 -26 8 -34 Q16 -39 26 -36 Q18 -31 15 -25 Q12 -16 10 -8 Z"/>` +
+    `<circle cx="29" cy="-34" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>` + pentInk(29, -34, 2.5),
+};
+function pentInk(cx, cy, r) {
+  const p = [];
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; p.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`); }
+  return `<polygon fill="var(--ink)" points="${p.join(' ')}"/>`;
+}
+
+/* Measure where the A's apex sits inside its span, in em, from the real font. */
+function apexMetrics() {
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = '900 100px Archivo';
+  c.fontStretch = 'extra-expanded';
+  const m = c.measureText('A');
+  const fm = c.measureText('Hg');
+  const ascent = fm.fontBoundingBoxAscent, descent = fm.fontBoundingBoxDescent;
+  const halfLeading = (100 - (ascent + descent)) / 2;
+  return { top: halfLeading + ascent - m.actualBoundingBoxAscent, width: m.width };
+}
+
+function word3(kind, size) {
+  return `<span class="wm tall ${size}" data-tip="${kind}"><span class="thj">ÞJ</span><span class="acc">A</span>LFURINN</span>`;
+}
+function placeTips() {
+  const { top } = apexMetrics();
+  const APEX_W = 24; /* Archivo Black's flat apex at 125% width, in 1/100 em */
+  document.querySelectorAll('[data-tip]').forEach((el) => {
+    const acc = el.querySelector('.acc');
+    acc.querySelector('svg')?.remove();
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '-50 -60 100 100');
+    s.setAttribute('aria-hidden', 'true');
+    s.style.width = '1em'; s.style.height = '1em';
+    s.style.left = '50%'; s.style.marginLeft = '-.5em';
+    s.style.top = `${top / 100 - 0.6}em`;
+    s.innerHTML = `<g transform="translate(${el.dataset.tip === 'a' ? 7 : 4} 0)">${TIPS[el.dataset.tip](APEX_W)}</g>`;
+    acc.appendChild(s);
+  });
+}
+
+$('w3').innerHTML = [
+  ['3a', 'a', '<b>The Á is the hat.</b> The A\'s peak keeps going up and flops right, ending in the football. The accent is gone because the tip takes its place, leaning the same way.'],
+  ['3b', 'b', '<b>The accent is the hat\'s tip.</b> The A stays a plain letter, and only the accent is redrawn as a floppy point with a football on the end. Quieter, and closer to a normal Á.'],
+].map(([n, k, note]) => `
+  <div class="w3-row sheet">
+    <span class="letter">${n}</span>
+    <div>${word3(k, 'xl')}</div>
+    <div class="small-col">${word3(k, 'hd')}<p>${note}</p></div>
+  </div>`).join('');
+
+$('lockups').innerHTML = [1, 2, 3].map((k) => `
+  <div class="lockup-row sheet">
+    <div class="lock-h"><span class="app-icon">${iconSvg(k)}</span><span class="wm"><span class="thj">ÞJ</span>ÁLFURINN</span></div>
+    <div class="pair">
+      <div class="lock-v"><div class="bust">${svg(STEINI[k].bust, STEINI[k].draw('praise'), `Steini, ${STEINI[k].name}, praising`)}</div><span class="wm"><span class="thj">ÞJ</span>ÁLFURINN</span></div>
+      <h3><span class="letter">${k}</span>${STEINI[k].name}</h3>
+    </div>
+  </div>`).join('');
+
+document.fonts.ready.then(placeTips);
+</script>
+</body>
+</html>
