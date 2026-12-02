@@ -1,3 +1,4 @@
+import { passkey } from '@better-auth/passkey';
 import type { BetterAuthOptions } from 'better-auth';
 import { admin, magicLink } from 'better-auth/plugins';
 
@@ -10,6 +11,14 @@ export const magicLinkLimits = {
   perEmail: { window: 10 * minutes, max: 3 },
 };
 
+/** Where passkeys work: the site's domain and the origin pages run on (localhost in development). */
+export type PasskeySite = {
+  /** PASSKEY_RP_ID: the domain a passkey is bound to, `thjalfurinn.saethor.is` in production. */
+  rpID: string;
+  /** PASSKEY_ORIGIN: the web app's origin, without a trailing `/`. */
+  origin: string;
+};
+
 /**
  * The Better Auth options that decide how Parents sign in and what Better Auth's tables look like.
  * The app (better-auth.ts) and Better Auth's CLI (cli-config.ts) both build from these, so the
@@ -17,9 +26,11 @@ export const magicLinkLimits = {
  */
 export function loginOptions({
   database,
+  passkeySite,
   sendMagicLink,
 }: {
   database: BetterAuthOptions['database'];
+  passkeySite: PasskeySite;
   sendMagicLink: (link: { email: string; url: string }) => Promise<void>;
 }) {
   return {
@@ -48,6 +59,15 @@ export function loginOptions({
         expiresIn: 15 * minutes,
         rateLimit: magicLinkLimits.perIp,
         sendMagicLink: async ({ email, url }) => await sendMagicLink({ email, url }),
+      }),
+      // Our own UI offers one after sign-in (ADR 0011). Discoverable, so signing in needs no email.
+      // User verification is required: a passkey also leaves Player Mode, so the device must check
+      // the Parent is holding it, not only that it's unlocked.
+      passkey({
+        rpID: passkeySite.rpID,
+        rpName: 'Þjálfurinn',
+        origin: passkeySite.origin,
+        authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
       }),
       admin(),
     ],

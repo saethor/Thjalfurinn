@@ -2,6 +2,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { orpc } from '../../lib/orpc.ts';
+import { PasskeyReminder } from '../../sign-in/passkey.tsx';
 import { signOut } from '../../sign-in/sign-in.ts';
 
 // The Parent home: their Players by name and shirt number, and the way to create one.
@@ -24,6 +25,7 @@ function ParentHome() {
 
   return (
     <>
+      <PasskeyReminder />
       <h1 className="text-4xl font-black">
         <Trans>Your Players</Trans>
       </h1>
@@ -59,9 +61,12 @@ function ParentHome() {
       >
         <Trans>Create Player</Trans>
       </Link>
+      <Link to="/devices" className="mt-auto self-start underline">
+        <Trans>Signed-in devices</Trans>
+      </Link>
       <button
         type="button"
-        className="mt-auto self-start underline"
+        className="self-start underline"
         disabled={signingOut.isPending}
         onClick={() => signingOut.mutate()}
       >

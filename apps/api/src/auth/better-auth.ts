@@ -4,7 +4,7 @@ import type { SignedIn } from '@thjalfurinn/shared';
 import { type BetterAuthOptions, betterAuth } from 'better-auth';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import type { Auth, Email } from '../adapters.ts';
-import { loginOptions, magicLinkLimits } from './options.ts';
+import { loginOptions, magicLinkLimits, type PasskeySite } from './options.ts';
 
 export type BetterAuthInfra = {
   /** Where Better Auth keeps its tables: Postgres's `auth` schema, or memory in tests. */
@@ -15,13 +15,23 @@ export type BetterAuthInfra = {
   baseURL: string;
   /** ADMIN_EMAIL: the account created with this email gets the `admin` role (ADR 0010). */
   adminEmail: string;
+  /** PASSKEY_RP_ID and PASSKEY_ORIGIN. */
+  passkeySite: PasskeySite;
   email: Email;
 };
 
 /** The real `auth` adapter: Parents sign in by magic link through Better Auth. */
-export function createBetterAuthAdapter({ database, secret, baseURL, adminEmail, email }: BetterAuthInfra): Auth {
+export function createBetterAuthAdapter({
+  database,
+  secret,
+  baseURL,
+  adminEmail,
+  passkeySite,
+  email,
+}: BetterAuthInfra): Auth {
   const login = loginOptions({
     database,
+    passkeySite,
     sendMagicLink: async ({ email: to, url }) => await email.sendMagicLink({ to, link: url }),
   });
   const mayAskForLink = perEmailLimit(magicLinkLimits.perEmail);

@@ -42,6 +42,8 @@ export default defineConfig({
       SENTRY_DSN: 'off',
       BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? 'e2e-only-secret-of-at-least-32-characters',
       BETTER_AUTH_URL: baseURL,
+      PASSKEY_RP_ID: 'localhost',
+      PASSKEY_ORIGIN: baseURL,
       ADMIN_EMAIL: 'admin@example.com',
       RESEND_API_KEY: 'off',
       EMAIL_OUTBOX_DIR: outboxDir,
