@@ -22,6 +22,10 @@ _Avoid_: Kid mode, child view
 The four-digit code a **Player** types after picking their **Player Card** to enter **Player Mode**. Set by their **Parent**, who can reset it but never see it.
 _Avoid_: Password, passcode
 
+**Consent**:
+A **Parent's** confirmation, when creating a **Player**, that they are the child's parent or legal guardian and agree to the **Player's** data being kept. Withdrawing it means the **Player's** data is erased.
+_Avoid_: Agreement, permission, terms
+
 **Coach**:
 An adult who builds **Sessions** for the **Players** they coach. The same adult can also be a **Parent**.
 _Avoid_: Trainer
