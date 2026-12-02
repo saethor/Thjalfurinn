@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steini: hat studies</title>
+<style>
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --page: #1b2fa8; --page-deep: #14238a; --page-ink: #c9d2ff;
+  --ink: #0d0f1a; --paper: #ffffff; --peel: #c7ccd6; --stone-dot: #9aa1b2; --moss: #6d8a3c; --moss-deep: #55702c;
+  --bol: #ff7a1a; --rek: #19b36b; --gab: #ff4f8b; --sne: #ffd21f; --spy: #00b2d6; --vin: #8f5bff;
+  --lift: 0 6px 14px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.3);
+  --card-lift: 0 14px 30px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Archivo', system-ui, sans-serif; color: var(--paper);
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 1.8px); background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--paper); color: var(--page); }
+main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+h1 { font-weight: 900; font-stretch: 122%; text-transform: uppercase; line-height: .95; font-size: clamp(40px, 6vw, 76px); text-wrap: balance; }
+h3 { font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 22px; line-height: 1; display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.lede { margin-top: 18px; max-width: 64ch; font-size: 19px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.lede b { color: var(--paper); }
+.letter { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--paper); color: var(--page); font-weight: 900; font-stretch: 120%; font-size: 15px; flex: none; }
+
+.hats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 36px; margin-top: 48px; }
+.sticker { position: relative; background: var(--paper); border-radius: 14px; padding: 10px; box-shadow: var(--lift); }
+.sticker::after { content: ''; position: absolute; right: 0; bottom: 0; width: 13%; aspect-ratio: 1; background: linear-gradient(135deg, transparent 50%, var(--peel) 50%); border-bottom-right-radius: 14px; }
+.sticker .face { border-radius: 8px; overflow: hidden; height: 100%; }
+.sticker svg { display: block; width: 100%; height: 100%; }
+.hat-card .big { aspect-ratio: 5 / 5.4; }
+.hat-card:nth-child(odd) .big { transform: rotate(-1.2deg); }
+.hat-card:nth-child(even) .big { transform: rotate(1deg); }
+.hat-card .why { margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--page-ink); max-width: 40ch; }
+.hat-card .why b { color: var(--paper); }
+.sizes { margin-top: 18px; display: flex; align-items: flex-end; gap: 12px; }
+.sizes figure { text-align: center; }
+.sizes figcaption { margin-top: 6px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--page-ink); }
+.app-icon { display: block; border-radius: 22.5%; overflow: hidden; background-color: var(--page-deep); box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  background-image: radial-gradient(rgba(255,255,255,.08) 1.6px, transparent 1.8px); background-size: 12px 12px; }
+.app-icon svg { width: 100%; height: 100%; display: block; }
+.mini { width: 64px; aspect-ratio: 5 / 6; padding: 4px; border-radius: 8px; margin-left: auto; }
+.mini::after { border-bottom-right-radius: 8px; }
+.mini .face { border-radius: 5px; }
+
+.ct { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.ct .w { fill: var(--paper); }
+.ct .hat { fill: var(--page); }
+.ct .band { fill: var(--page-deep); }
+.ct .tint { fill: var(--page-ink); }
+.ct .stone { fill: var(--peel); }
+.ct .ink { fill: var(--ink); }
+.ct .moss { fill: var(--moss); }
+.ct .none { fill: none; }
+.ct .thin { stroke-width: 4; }
+.ct .nostroke { stroke: none; }
+.cut * { stroke: var(--paper) !important; fill: var(--paper) !important; stroke-width: 26 !important; }
+.cut { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+
+.verdict { margin-top: 88px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 36px 40px; box-shadow: var(--card-lift); max-width: 880px; }
+.verdict h2 { color: var(--page); font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 32px; }
+.verdict p { margin-top: 12px; font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 64ch; }
+
+@media (max-width: 980px) { .hats { grid-template-columns: 1fr; max-width: 460px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steini's hat</h1>
+  <p class="lede">The wordmark is <b>plain wordmark 2</b> again, with no character in it. The floppy cobalt hat is gone too: a blue floppy cap reads as someone else's little blue people. Below are six other ideas on the same Steinn, each shown big, as the app icon at 64, 32 and 16px, and on a tiny sticker.</p>
+
+  <div class="hats" id="hats"></div>
+
+  <div class="verdict">
+    <h2>Where I'd go</h2>
+    <p><b>Lopahúfa (1).</b> It's Icelandic at a glance without any folklore costume, warm in the way a stone needs, and the white dome with its cobalt band stays in the album palette. The pom-pom gives him the same bounce the floppy tip had.</p>
+    <p><b>Mosi (5)</b> is the boldest idea and the most "elf from the rocks", but the moss green sits close to Rekjur's green, so it would need care around the Skill colours.</p>
+  </div>
+</main>
+
+<script src="steini-draw.js"></script>
+<script>
+/* Steinn without a hat: stone body, stone ears, face. */
+function stone(mood, { body = true } = {}) {
+  const bottom = body ? 234 : 212;
+  return `
+    ${body ? `<ellipse class="ink nostroke" cx="94" cy="240" rx="20" ry="10"/><ellipse class="ink nostroke" cx="150" cy="240" rx="20" ry="10"/>
+    <path class="none" d="M64 176 Q44 182 38 200"/><path class="none" d="M190 164 Q212 150 216 128"/>` : ''}
+    <path class="stone" d="M66 128 Q40 116 22 100 Q36 134 66 152 Z"/>
+    <path class="stone" d="M182 128 Q208 116 226 100 Q212 134 182 152 Z"/>
+    <path class="stone" d="M60 ${bottom} Q30 ${body ? 170 : 162} 58 120 Q84 80 126 80 Q182 82 194 140 Q206 ${body ? 206 : 186} 178 ${bottom - 2} Q122 ${bottom + 16} 60 ${bottom} Z"/>
+    <g class="nostroke"><circle cx="80" cy="190" r="4" fill="var(--stone-dot)"/><circle cx="170" cy="196" r="5" fill="var(--stone-dot)"/><circle cx="152" cy="${body ? 218 : 204}" r="3.5" fill="var(--stone-dot)"/></g>
+    <g transform="translate(128 148) scale(.92)">${face(mood)}</g>`;
+}
+
+const HATS = [
+  {
+    name: 'Lopahúfa', top: 22,
+    why: '<b>A knitted wool beanie with a lopapeysa yoke and a pom-pom.</b> Icelandic at a glance, warm, and nothing like a costume. The pom-pom bounces when he moves.',
+    draw: () => {
+      let zig = 'M74 86'; for (let x = 74; x < 184; x += 12) zig += ` L${x + 6} 76 L${x + 12} 86`;
+      let ribs = ''; for (let x = 66; x <= 190; x += 10) ribs += `M${x} ${104 + Math.abs(128 - x) * 0.04} L${x} ${120 + Math.abs(128 - x) * 0.04} `;
+      return `
+        <path class="w" d="M64 112 Q58 48 128 44 Q198 48 192 112 Z"/>
+        <path fill="none" stroke="var(--page)" stroke-width="5" d="${zig}"/>
+        <g class="nostroke" fill="var(--page)">${[84, 104, 128, 152, 172].map((x) => `<circle cx="${x}" cy="62" r="3.6"/>`).join('')}</g>
+        <path class="hat" d="M58 102 Q128 90 198 102 L198 124 Q128 112 58 124 Z"/>
+        <path fill="none" stroke="var(--page-deep)" stroke-width="2.5" d="${ribs}"/>
+        <circle class="w" cx="128" cy="36" r="17"/>
+        <path class="none thin" d="M120 28 L124 34 M132 26 L134 32 M138 38 L134 42 M118 42 L122 44"/>`;
+    },
+  },
+  {
+    name: 'Skotthúfa', top: 60,
+    why: '<b>The folk-costume cap: small and black, with a long tassel and a silver tube.</b> The most "huldufólk" of the six. It belongs to the women\'s national costume, and some will notice.',
+    draw: () => `
+      <path class="ink" d="M84 98 Q126 62 176 84 L174 100 Q128 80 88 112 Z"/>
+      <path class="none" d="M172 88 Q196 98 200 132"/>
+      <rect class="w thin" x="193" y="130" width="14" height="16" rx="3"/>
+      <path class="none thin" d="M195 150 L190 178 M200 150 L200 182 M205 150 L210 178"/>`,
+  },
+  {
+    name: 'Derhúfa', top: 46,
+    why: '<b>A coach\'s cap, white front and cobalt back.</b> Says "coach" more than "elf", so the ears do all the elf work. The peak covers his brows, which takes some of the expression out of his face.',
+    draw: () => `
+      <path class="hat" d="M64 114 Q62 54 128 52 Q194 54 192 114 Z"/>
+      <path class="w" d="M92 112 Q92 64 128 60 Q164 64 164 112 Z"/>
+      <path class="none thin" d="M128 52 L128 60"/>
+      <circle class="ink nostroke" cx="128" cy="50" r="6"/>
+      <path class="band" d="M60 110 Q128 96 196 110 Q204 128 128 132 Q52 128 60 110 Z"/>`,
+  },
+  {
+    name: 'Svitaband', top: 80,
+    why: '<b>No hat: a sporty headband with two cobalt stripes, tied at the side.</b> Pure coach energy, and the bare stone top keeps the round silhouette that makes him Steinn. The least elf-like of the six.',
+    draw: () => `
+      <path class="w" d="M194 104 L224 90 L220 110 Z"/><path class="w" d="M194 112 L226 120 L212 130 Z"/>
+      <path class="w" d="M52 100 Q128 84 200 100 L200 122 Q128 106 52 122 Z"/>
+      <path fill="none" stroke="var(--page)" stroke-width="4" d="M56 106 Q128 92 196 106 M56 116 Q128 101 196 116"/>`,
+  },
+  {
+    name: 'Mosi', top: 40,
+    why: '<b>Moss growing on top, with a single holtasóley in it.</b> Like an old rock in the lava fields. The most original and the most "elf from the rocks", but the green sits close to Rekjur\'s.',
+    draw: () => `
+      <path class="moss" d="M64 106 Q52 82 74 76 Q76 56 98 60 Q108 42 128 52 Q148 40 160 58 Q182 54 184 76 Q204 84 192 106 Q128 92 64 106 Z"/>
+      <path fill="none" stroke="var(--moss-deep)" stroke-width="4" stroke-linecap="round" d="M86 86 Q92 80 98 86 M120 72 Q126 66 132 72 M154 84 Q160 78 166 84 M104 98 Q110 92 116 98"/>
+      <path class="none thin" d="M146 58 L148 40"/>
+      <g transform="translate(149 34)">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<ellipse class="w thin" cx="0" cy="-9" rx="4" ry="7" transform="rotate(${a})"/>`).join('')}<circle class="tint thin" r="5"/></g>`,
+  },
+  {
+    name: 'Bara eyru', top: 72,
+    why: '<b>No hat at all.</b> A bare stone with ears and a three-hair sprout on top. The simplest drawing and the one that animates most easily, but it leans on the ears alone to say "elf".',
+    draw: () => `<path class="none" d="M120 82 Q116 70 110 64 M128 80 L128 62 M136 82 Q140 70 146 64"/>`,
+  },
+];
+
+const hatSvg = (h, mood, { body = true, icon = false } = {}) => {
+  const inner = stone(mood, { body }) + h.draw();
+  if (!icon) return `<svg viewBox="0 ${h.top - 14} 248 ${262 - h.top + 14}" role="img" aria-label="Steini in ${h.name}"><g class="ct">${inner}</g></svg>`;
+  const y0 = h.top - 24, S = Math.max(256, 240 - y0), x0 = 124 - S / 2;
+  return `<svg viewBox="${x0} ${y0} ${S} ${S}" aria-hidden="true"><g class="ct cut">${inner}</g><g class="ct">${inner}</g></svg>`;
+};
+
+const hues = ['var(--sne)', 'var(--spy)', 'var(--bol)', 'var(--rek)', 'var(--gab)', 'var(--vin)'];
+document.getElementById('hats').innerHTML = HATS.map((h, i) => `
+  <article class="hat-card">
+    <div class="sticker big"><div class="face" style="background:${hues[i]}">${hatSvg(h, i % 2 ? 'praise' : 'idle')}</div></div>
+    <div class="sizes">
+      ${[64, 32, 16].map((px) => `<figure><span class="app-icon" style="width:${px}px;height:${px}px">${hatSvg(h, 'idle', { body: false, icon: true })}</span><figcaption>${px}</figcaption></figure>`).join('')}
+      <figure class="sticker mini"><div class="face" style="background:${hues[(i + 3) % 6]}">${hatSvg(h, 'idle')}</div></figure>
+    </div>
+    <h3><span class="letter">${i + 1}</span>${h.name}</h3>
+    <p class="why">${h.why}</p>
+  </article>`).join('');
+</script>
+</body>
+</html>
