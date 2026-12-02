@@ -16,7 +16,7 @@ msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:64
+#: src/routes/_signed-in/_player/player.tsx:67
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 
@@ -31,6 +31,10 @@ msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} othe
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:107
 msgid "{work} work · {rest} rest"
 msgstr "{work} work · {rest} rest"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:28
+msgid "A Parent confirms it's them to leave Player Mode on this device."
+msgstr "A Parent confirms it's them to leave Player Mode on this device."
 
 #: src/routes/_signed-in/_parent/passkey.tsx:36
 #: src/sign-in/passkey.tsx:57
@@ -142,6 +146,15 @@ msgstr "Last updated {lastUpdated}"
 msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:25
+#: src/routes/_signed-in/_player/player.tsx:36
+msgid "Leave Player Mode"
+msgstr "Leave Player Mode"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:63
+msgid "Leaving Player Mode failed. Try again."
+msgstr "Leaving Player Mode failed. Try again."
+
 #: src/i18n/skill-names.ts:12
 msgid "Left foot"
 msgstr "Left foot"
@@ -161,6 +174,10 @@ msgstr "Name"
 #: src/players/player-fields.tsx:42
 msgid "New PIN (4 digits)"
 msgstr "New PIN (4 digits)"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:61
+msgid "No passkey was used. Try again, or send yourself a link."
+msgstr "No passkey was used. Try again, or send yourself a link."
 
 #: src/routes/sign-in.tsx:134
 msgid "No passkey was used. Try again, or use the email link."
@@ -191,6 +208,11 @@ msgstr "Save"
 msgid "Saving failed. Try again."
 msgstr "Saving failed. Try again."
 
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:89
+msgid "Send me a link"
+msgstr "Send me a link"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:96
 #: src/routes/sign-in.tsx:78
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
@@ -252,9 +274,17 @@ msgstr "Something went wrong. Try again."
 msgid "Start"
 msgstr "Start"
 
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:33
+msgid "Stay in Player Mode"
+msgstr "Stay in Player Mode"
+
 #: src/routes/_signed-in/_player/player.tsx:33
 msgid "Switch Player"
 msgstr "Switch Player"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:59
+msgid "That passkey isn't the Parent's who started Player Mode."
+msgstr "That passkey isn't the Parent's who started Player Mode."
 
 #: src/routes/_signed-in/pick-player/$playerId.tsx:77
 msgid "That Player isn't one of yours."
@@ -276,7 +306,7 @@ msgstr "The Players couldn't be loaded. Try again."
 msgid "The Session couldn't be loaded. Try again."
 msgstr "The Session couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_player/player.tsx:46
+#: src/routes/_signed-in/_player/player.tsx:49
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "The Sessions couldn't be loaded. Try again."
 
@@ -288,6 +318,7 @@ msgstr "This device"
 msgid "This Session doesn't exist any more."
 msgstr "This Session doesn't exist any more."
 
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:94
 #: src/routes/sign-in.tsx:76
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Too many sign-in links were asked for. Try again in a few minutes."
@@ -312,9 +343,17 @@ msgstr "Unknown device"
 msgid "Use another email"
 msgstr "Use another email"
 
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:54
+msgid "Use my passkey"
+msgstr "Use my passkey"
+
 #: src/routes/sign-in.tsx:102
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:77
+msgid "We sent you a link. Open it on this device to leave Player Mode."
+msgstr "We sent you a link. Open it on this device to leave Player Mode."
 
 #: src/routes/_signed-in/pick-player/index.tsx:18
 msgid "Who's training?"

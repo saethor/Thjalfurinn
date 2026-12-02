@@ -42,20 +42,29 @@ export function createBetterAuthAdapter({
     trustedOrigins: [baseURL],
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (!openInPlayerMode.has(ctx.path)) {
-          // Player Mode (ADR 0011): every other endpoint, including any a new plugin adds, is
-          // closed while this device's session has an active Player.
-          const found = await getSessionFromCtx(ctx);
-          if (found?.session.activePlayerId) {
-            throw new APIError('FORBIDDEN', { message: 'Closed in Player Mode.' });
-          }
+        // Player Mode (ADR 0011): every endpoint but the exits, including any a new plugin adds, is
+        // closed while this device's session has an active Player.
+        if (!openInPlayerMode.has(ctx.path) && (await playerModeSession(ctx))) {
+          throw new APIError('FORBIDDEN', { message: 'Closed in Player Mode.' });
         }
         if (ctx.path !== '/sign-in/magic-link') return;
         const to: unknown = ctx.body?.email;
-        if (typeof to === 'string' && !mayAskForLink(to, Date.now())) {
+        if (typeof to !== 'string') return;
+        await refuseLinkToAnotherParent(ctx, to);
+        if (!mayAskForLink(to, Date.now())) {
           throw new APIError('TOO_MANY_REQUESTS', {
             message: 'Too many sign-in links for this email. Try again later.',
           });
+        }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        // Leaving Player Mode (ADR 0011): an exit that signed the device in afresh deletes the
+        // Player Mode session it replaces, so the old cookie can't bring Player Mode back.
+        const fresh = ctx.context.newSession;
+        if (!leavingPaths.has(ctx.path) || !fresh) return;
+        const left = await playerModeSession(ctx);
+        if (left && left.session.id !== fresh.session.id) {
+          await ctx.context.internalAdapter.deleteSession(left.session.token);
         }
       }),
     },
@@ -105,6 +114,25 @@ const openInPlayerMode = new Set([
   '/sign-in/magic-link',
   '/magic-link/verify',
 ]);
+
+/** The two exits: passkey sign-in and opening a magic link. */
+const leavingPaths = new Set(['/passkey/verify-authentication', '/magic-link/verify']);
+
+type AuthContext = Parameters<typeof getSessionFromCtx>[0];
+
+/** The request's session when it holds an active Player, else null. */
+async function playerModeSession(ctx: AuthContext) {
+  const found = await getSessionFromCtx(ctx);
+  return found?.session.activePlayerId ? found : null;
+}
+
+/** On a device in Player Mode, a link goes only to the Parent whose session holds the Player. */
+async function refuseLinkToAnotherParent(ctx: AuthContext, to: string) {
+  const inPlayerMode = await playerModeSession(ctx);
+  if (inPlayerMode && !sameEmail(inPlayerMode.user.email, to)) {
+    throw new APIError('FORBIDDEN', { message: 'In Player Mode a link goes only to its Parent.' });
+  }
+}
 
 function sameEmail(a: string, b: string): boolean {
   return a.trim().toLowerCase() === b.trim().toLowerCase();

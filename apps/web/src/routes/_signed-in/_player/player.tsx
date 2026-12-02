@@ -32,6 +32,9 @@ function PlayerModeHome() {
       >
         <Trans>Switch Player</Trans>
       </Link>
+      <Link to="/leave-player-mode" className="self-start underline">
+        <Trans>Leave Player Mode</Trans>
+      </Link>
     </>
   );
 }
