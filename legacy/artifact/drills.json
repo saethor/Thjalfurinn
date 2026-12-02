@@ -1,0 +1,520 @@
+{
+  "skills": [
+    {
+      "key": "BOL",
+      "name": "Boltastjórn"
+    },
+    {
+      "key": "REK",
+      "name": "Rekjur"
+    },
+    {
+      "key": "GAB",
+      "name": "Gabb"
+    },
+    {
+      "key": "SNE",
+      "name": "Snerpa"
+    },
+    {
+      "key": "SPY",
+      "name": "Spyrnur"
+    },
+    {
+      "key": "VIN",
+      "name": "Vinstri"
+    }
+  ],
+  "drills": [
+    {
+      "id": "tipp",
+      "name": "Tipp-tapp",
+      "difficulty": 1,
+      "group": "Grunnatriði",
+      "skills": [
+        "SNE",
+        "BOL"
+      ],
+      "steps": [
+        "Boltinn er kyrr",
+        "Vinstri tá á boltann",
+        "Hægri tá á boltann",
+        "Hratt til skiptis"
+      ],
+      "why": "Hraðir fætur. Yamal snertir boltann oft og hratt – þannig heldur hann honum alltaf nálægt sér."
+    },
+    {
+      "id": "rulla",
+      "name": "Rúlla",
+      "difficulty": 1,
+      "group": "Grunnatriði",
+      "skills": [
+        "BOL"
+      ],
+      "steps": [
+        "Ilin ofan á boltann",
+        "Rúlla til hliðar ↔",
+        "Skipta um fót"
+      ],
+      "why": "Ilin stjórnar boltanum. Yamal færir boltann til hliðar til að komast fram hjá varnarmanni."
+    },
+    {
+      "id": "draga",
+      "name": "Draga",
+      "difficulty": 2,
+      "group": "Grunnatriði",
+      "skills": [
+        "BOL",
+        "REK"
+      ],
+      "steps": [
+        "Ilin ofan á boltann",
+        "Draga til baka",
+        "Snúa og fara af stað",
+        "Svo hinn fóturinn"
+      ],
+      "why": "Til að snúa frá varnarmanni. Yamal dregur boltann til baka og finnur nýtt pláss."
+    },
+    {
+      "id": "io",
+      "name": "Innan – utan",
+      "difficulty": 2,
+      "group": "Grunnatriði",
+      "skills": [
+        "REK",
+        "SNE"
+      ],
+      "steps": [
+        "Innanfótar ←",
+        "Utanfótar →",
+        "Sami fótur",
+        "Svo hinn fóturinn"
+      ],
+      "why": "Boltinn límdur við fótinn. Þannig rekur Yamal boltann í gegnum þröng svæði."
+    },
+    {
+      "id": "skaeri",
+      "name": "Skæri",
+      "difficulty": 3,
+      "group": "Grunnatriði",
+      "skills": [
+        "GAB",
+        "REK"
+      ],
+      "steps": [
+        "Hægri fótur í hring yfir boltann",
+        "Stíga niður með hægri",
+        "Vinstri ýtir boltanum hina leiðina ←",
+        "Svo öfugt"
+      ],
+      "why": "Gabb! Varnarmaðurinn fer í ranga átt og þú kemst fram hjá – eins og Yamal á kantinum."
+    },
+    {
+      "id": "svig",
+      "name": "Svig",
+      "difficulty": 2,
+      "group": "Grunnatriði",
+      "skills": [
+        "REK",
+        "SNE"
+      ],
+      "steps": [
+        "4 keilur í röð",
+        "Litlar snertingar",
+        "Á milli keilanna",
+        "Fram og til baka"
+      ],
+      "why": "Rekja fram hjá mörgum. Yamal fer fram hjá mörgum varnarmönnum með litlum snertingum."
+    },
+    {
+      "id": "veggur",
+      "name": "Veggurinn",
+      "difficulty": 1,
+      "group": "Grunnatriði",
+      "skills": [
+        "SPY",
+        "BOL"
+      ],
+      "steps": [
+        "Sparka í vegginn",
+        "Stoppa með ilinni",
+        "Skipta um fót"
+      ],
+      "why": "Góð fyrsta snerting. Yamal tekur boltann vel niður og er strax tilbúinn í næstu hreyfingu."
+    },
+    {
+      "id": "lofti",
+      "name": "Halda á lofti",
+      "difficulty": 3,
+      "group": "Grunnatriði",
+      "skills": [
+        "BOL"
+      ],
+      "steps": [
+        "Láttu boltann detta",
+        "Sparka létt upp",
+        "Ýttu á +1",
+        "Nýtt met?"
+      ],
+      "why": "Tilfinning fyrir boltanum. Því betur sem þú finnur boltann, því auðveldara verður allt hitt.",
+      "fixedSeconds": 60,
+      "counted": true
+    },
+    {
+      "id": "klippa",
+      "name": "Klippa inn",
+      "difficulty": 3,
+      "group": "Yamal-tækni",
+      "skills": [
+        "GAB",
+        "VIN",
+        "SPY"
+      ],
+      "steps": [
+        "Byrjaðu hægra megin",
+        "Gabba til hægri",
+        "Vinstri klippir boltann inn ←",
+        "Skjóta með vinstri"
+      ],
+      "why": "Uppáhaldshreyfing Yamal: frá hægri kanti inn á vinstri fótinn – og skot!"
+    },
+    {
+      "id": "snuningur",
+      "name": "Snúningsskot",
+      "difficulty": 2,
+      "group": "Yamal-tækni",
+      "skills": [
+        "SPY",
+        "VIN"
+      ],
+      "steps": [
+        "Skotmark: stóll eða kassi",
+        "Vinstri – innanfótar",
+        "Sveigðu boltann í hornið",
+        "Mjúkt skot inni!"
+      ],
+      "why": "Svona skorar Yamal oft: hann sveigir boltann með vinstri í fjærhornið."
+    },
+    {
+      "id": "trivela",
+      "name": "Trivela",
+      "difficulty": 3,
+      "group": "Yamal-tækni",
+      "skills": [
+        "SPY",
+        "VIN"
+      ],
+      "steps": [
+        "Vinstri – utanfótar",
+        "Sparkaðu í hlið boltans",
+        "Boltinn sveigir",
+        "Miðaðu á merki á veggnum"
+      ],
+      "why": "Yamal sendir með utanverðum vinstri fæti. Boltinn sveigir og varnarmenn ná honum ekki."
+    },
+    {
+      "id": "stopp",
+      "name": "Stopp & sprettur",
+      "difficulty": 2,
+      "group": "Yamal-tækni",
+      "skills": [
+        "REK",
+        "GAB"
+      ],
+      "steps": [
+        "Rektu boltann rólega",
+        "Stoppa með ilinni",
+        "Bíða… gabba",
+        "Sprettur af stað!"
+      ],
+      "why": "Breyttu um hraða. Yamal stoppar, bíður – og þýtur svo af stað áður en varnarmaðurinn bregst við."
+    },
+    {
+      "id": "axlagabb",
+      "name": "Axlagabb",
+      "difficulty": 2,
+      "group": "Yamal-tækni",
+      "skills": [
+        "GAB"
+      ],
+      "steps": [
+        "Hallaðu þér til hægri",
+        "Ekki snerta boltann!",
+        "Hægri innanfótar ýtir til vinstri ←",
+        "Svo öfugt"
+      ],
+      "why": "Gabba með líkamanum. Yamal lætur varnarmanninn halda að hann fari í eina átt – og fer svo í hina."
+    },
+    {
+      "id": "kroketta",
+      "name": "Króketta",
+      "difficulty": 2,
+      "group": "Yamal-tækni",
+      "skills": [
+        "SNE",
+        "REK"
+      ],
+      "steps": [
+        "Hægri innanfótar ←",
+        "Vinstri innanfótar →",
+        "Hratt!",
+        "Frá fæti til fótar"
+      ],
+      "why": "Hraðar snertingar á litlu svæði. Yamal kemst í gegnum þröng svæði með því að færa boltann hratt frá fæti til fótar."
+    },
+    {
+      "id": "vmove",
+      "name": "V-hreyfing",
+      "difficulty": 2,
+      "group": "Yamal-tækni",
+      "skills": [
+        "REK",
+        "BOL"
+      ],
+      "steps": [
+        "Hægri il á boltann",
+        "Draga til baka",
+        "Hægri innanfótar ýtir boltanum aftur fyrir vinstri fót ←",
+        "Saman verður þetta V"
+      ],
+      "why": "Fljót stefnubreyting. Yamal breytir um átt á augabragði og skilur varnarmanninn eftir."
+    },
+    {
+      "id": "cruyff",
+      "name": "Cruyff-snúningur",
+      "difficulty": 3,
+      "group": "Yamal-tækni",
+      "skills": [
+        "GAB",
+        "BOL"
+      ],
+      "steps": [
+        "Gabba skot",
+        "Ekki sparka!",
+        "Dragðu boltann bak við hinn fótinn",
+        "Snúðu þér og farðu"
+      ],
+      "why": "Snúa undan pressu. Þegar varnarmaður kemur nálægt snýrðu þér frá honum – eins og Yamal þegar hann er umkringdur."
+    },
+    {
+      "id": "lyfta",
+      "name": "Lyfta upp",
+      "difficulty": 3,
+      "group": "Yamal-tækni",
+      "skills": [
+        "BOL"
+      ],
+      "steps": [
+        "Ilin á boltann",
+        "Rúllaðu boltanum upp á tærnar",
+        "Lyftu boltanum upp",
+        "Taktu hann niður mjúkt"
+      ],
+      "why": "Mjúk boltameðferð. Yamal stjórnar boltanum sama hvernig hann kemur – á jörðinni eða í loftinu."
+    },
+    {
+      "id": "yta",
+      "name": "Ýta og draga",
+      "difficulty": 2,
+      "group": "Miðstig",
+      "skills": [
+        "BOL"
+      ],
+      "steps": [
+        "Ilin ofan á boltann",
+        "Ýttu fram",
+        "Dragðu til baka",
+        "Skipta um fót"
+      ],
+      "why": "Ilin er stýrið. Yamal stjórnar boltanum með ilinni þegar hann bíður eftir réttu augnabliki."
+    },
+    {
+      "id": "vinstri",
+      "name": "Bara vinstri",
+      "difficulty": 2,
+      "group": "Miðstig",
+      "skills": [
+        "VIN",
+        "REK"
+      ],
+      "steps": [
+        "Bara vinstri fótur!",
+        "Utanfótar ← ←",
+        "Innanfótar → →",
+        "Litlar snertingar"
+      ],
+      "why": "Vinstri fóturinn er galdrafóturinn hans Yamal. Hér snertirðu boltann bara með vinstri – utanfótar og innanfótar."
+    },
+    {
+      "id": "rullayta",
+      "name": "Rúlla og ýta",
+      "difficulty": 2,
+      "group": "Miðstig",
+      "skills": [
+        "BOL",
+        "REK"
+      ],
+      "steps": [
+        "Hægri il rúllar boltanum ←",
+        "Vinstri innanfótar ýtir →",
+        "Aftur og aftur",
+        "Svo öfugt"
+      ],
+      "why": "Færa boltann frá varnarmanni. Ilin dregur boltann til hliðar og hinn fóturinn ýtir honum í nýja átt – eins og Yamal þegar hann leitar að plássi."
+    },
+    {
+      "id": "krokur",
+      "name": "Krókur",
+      "difficulty": 2,
+      "group": "Miðstig",
+      "skills": [
+        "REK",
+        "GAB"
+      ],
+      "steps": [
+        "Rektu boltann af stað",
+        "Fóturinn fram fyrir boltann",
+        "Kræktu honum til baka",
+        "Snúðu þér og eltu!"
+      ],
+      "why": "Skyndileg stefnubreyting. Yamal fer á fullri ferð og breytir svo snöggt um átt – varnarmaðurinn rennur fram hjá."
+    },
+    {
+      "id": "lofti2",
+      "name": "Báðir fætur á lofti",
+      "difficulty": 2,
+      "group": "Miðstig",
+      "skills": [
+        "BOL",
+        "SNE"
+      ],
+      "steps": [
+        "Vinstri upp",
+        "Hægri upp",
+        "Til skiptis",
+        "Teldu í röð!"
+      ],
+      "why": "Báðir fætur sterkir. Yamal notar mest vinstri, en því betri sem hægri er, því erfiðara er að lesa þig."
+    },
+    {
+      "id": "teygja",
+      "name": "Teygja",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "GAB",
+        "SNE"
+      ],
+      "steps": [
+        "Hægri utanfótar →",
+        "Strax innanfótar ←",
+        "Fóturinn sleppir ekki boltanum",
+        "Hratt!"
+      ],
+      "why": "Hraðar fætur og gabb. Boltinn fer í aðra áttina og strax í hina – þetta þjálfar sömu snöggu fætur og Yamal notar á kantinum."
+    },
+    {
+      "id": "tvoskaeri",
+      "name": "Tvöföld skæri",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "GAB",
+        "SNE"
+      ],
+      "steps": [
+        "Hægri yfir boltann",
+        "Vinstri yfir boltann",
+        "Vinstri ýtir boltanum →",
+        "Hratt og mjúkt"
+      ],
+      "why": "Tvöfalt gabb ruglar varnarmanninn enn meira – svona gabb hjálpa Yamal að komast fram hjá einn á móti einum."
+    },
+    {
+      "id": "haelspyrna",
+      "name": "Hælspyrna",
+      "difficulty": 2,
+      "group": "Framhald",
+      "skills": [
+        "SPY"
+      ],
+      "steps": [
+        "Stígðu yfir boltann",
+        "Hællinn í boltann",
+        "Boltinn fer aftur fyrir þig",
+        "Sendu á félaga!"
+      ],
+      "why": "Óvænt sending. Yamal sendir oft þangað sem varnarmenn búast ekki við – hælspyrna er ein leiðin."
+    },
+    {
+      "id": "laeri",
+      "name": "Læri og fótur",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "BOL"
+      ],
+      "steps": [
+        "Fótur upp",
+        "Læri upp",
+        "Fótur – læri – fótur",
+        "Teldu í röð!"
+      ],
+      "why": "Stjórn með öllum líkamanum. Yamal tekur á móti boltanum með fæti, læri eða brjósti – og missir hann ekki."
+    },
+    {
+      "id": "utinn",
+      "name": "Út, inn og aftan fót",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "REK",
+        "GAB",
+        "BOL"
+      ],
+      "steps": [
+        "Hægri utanfótar – út →",
+        "Hægri innanfótar – inn ←",
+        "Hægri fer aftur fyrir vinstri fót",
+        "Ýttu boltanum fram ↑"
+      ],
+      "why": "Út, inn – og óvænt fram! Yamal blandar hreyfingum saman svo varnarmaðurinn veit aldrei hvert boltinn fer."
+    },
+    {
+      "id": "skaeriut",
+      "name": "Skæri út, skæri inn og kross",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "GAB",
+        "REK",
+        "BOL"
+      ],
+      "steps": [
+        "Hægri skæri – út til hægri →",
+        "Hægri skæri – aftur til vinstri ←",
+        "Fæturnir krossast",
+        "Vinstri ýtir boltanum fram ↑",
+        "Hægri er enn í krossi"
+      ],
+      "why": "Tvö gabb og óvæntur endir. Skærin rugla varnarmanninn – og meðan fæturnir eru í krossi ýtir vinstri boltanum fram þar sem hann býst ekki við. Svona gabb hjálpar Yamal einn á móti einum."
+    },
+    {
+      "id": "kringum",
+      "name": "Kringum heiminn",
+      "difficulty": 3,
+      "group": "Framhald",
+      "skills": [
+        "BOL",
+        "SNE"
+      ],
+      "steps": [
+        "Lyftu boltanum upp",
+        "Fóturinn fer hring um boltann",
+        "Gríptu hann á fótinn",
+        "Erfiðasta brellan!"
+      ],
+      "why": "Erfiðasta brellan! Hún þjálfar jafnvægi og mjúka snertingu – það sem gerir Yamal svona öruggan með boltann."
+    }
+  ]
+}

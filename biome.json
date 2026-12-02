@@ -15,7 +15,8 @@
       "!.claude",
       "!.agents",
 
-      "!.github/skills"
+      "!.github/skills",
+      "!legacy"
     ]
   },
   "formatter": {
