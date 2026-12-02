@@ -2,10 +2,10 @@ import type { SessionRunFacts } from './session-run.ts';
 
 // The outbox (ADR 0012): finished Session Runs wait on the device, tagged with the Parent whose
 // Player ran them, until the server has recorded them. These pure functions decide what is sent
-// and when; `kept-runs.ts` keeps the runs and `sending.ts` sends them.
+// and when; `outbox-store.ts` keeps the runs and `sending.ts` sends them.
 
 /** A finished run on the device that the server hasn't recorded. */
-export type KeptRun = {
+export type OutboxRun = {
   facts: SessionRunFacts;
   /** The Parent whose Player ran it: it is only ever sent while they are signed in. */
   parentId: string;
@@ -47,7 +47,7 @@ export function failedWith(status: number): Exclude<Outcome, 'recorded'> {
 }
 
 /** A run that has just finished, waiting to be sent at once. */
-export function waiting(facts: SessionRunFacts, parentId: string): KeptRun {
+export function waiting(facts: SessionRunFacts, parentId: string): OutboxRun {
   return { facts, parentId, status: 'waiting', failures: 0, retryAt: 0 };
 }
 
@@ -55,14 +55,14 @@ export function waiting(facts: SessionRunFacts, parentId: string): KeptRun {
  * The runs to send now, for the Parent signed in on the device. The timer respects each run's
  * wait; coming online, into view, starting the app or finishing a run tries every waiting run.
  */
-export function toSend(runs: readonly KeptRun[], signedInParent: string, now: number, reason: Reason): KeptRun[] {
+export function toSend(runs: readonly OutboxRun[], signedInParent: string, now: number, reason: Reason): OutboxRun[] {
   return runs.filter(
     (run) => run.parentId === signedInParent && run.status === 'waiting' && (reason === 'nudged' || run.retryAt <= now),
   );
 }
 
 /** The run after a try to send it at `now`, or null once the server has it. */
-export function afterSending(run: KeptRun, outcome: Outcome, now: number): KeptRun | null {
+export function afterSending(run: OutboxRun, outcome: Outcome, now: number): OutboxRun | null {
   switch (outcome) {
     case 'recorded':
       return null;
@@ -83,7 +83,7 @@ function retryDelay(failures: number): number {
 }
 
 /** When the timer should next try the signed-in Parent's runs, or null when none is waiting. */
-export function nextRetryAt(runs: readonly KeptRun[], signedInParent: string): number | null {
+export function nextRetryAt(runs: readonly OutboxRun[], signedInParent: string): number | null {
   const times = runs
     .filter((run) => run.parentId === signedInParent && run.status === 'waiting')
     .map((run) => run.retryAt);

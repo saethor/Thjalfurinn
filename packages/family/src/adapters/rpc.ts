@@ -4,7 +4,14 @@ import type { FamilyAdapters } from '../application/family-adapters.ts';
 import { deviceMode, enterPlayerMode } from '../application/player-mode.ts';
 import { createPlayer, setPin, updatePlayer } from '../application/players.ts';
 import { familyContract } from '../contract.ts';
-import { NameTaken, NotYourPlayer, PinLocked, WrongPin } from '../domain/errors.ts';
+import {
+  ConsentMissing,
+  InvalidPlayerDetails,
+  NameTaken,
+  NotYourPlayer,
+  PinLocked,
+  WrongPin,
+} from '../domain/errors.ts';
 import type { Player } from '../domain/player.ts';
 
 const os = implement(familyContract).$context<SharedContext>();
@@ -30,6 +37,7 @@ export function createFamilyRouter(adapters: FamilyAdapters) {
         if (error instanceof PinLocked) {
           throw errors.PinLocked({ data: { retryAfterSeconds: error.retryAfterSeconds } });
         }
+        if (error instanceof InvalidPlayerDetails) throw errors.InvalidPlayerDetails({ message: error.message });
         throw error;
       }
     }),
@@ -44,6 +52,8 @@ export function createFamilyRouter(adapters: FamilyAdapters) {
         return summary(await createPlayer(adapters, context.parent, input));
       } catch (error) {
         if (error instanceof NameTaken) throw errors.NameTaken();
+        if (error instanceof InvalidPlayerDetails) throw errors.InvalidPlayerDetails({ message: error.message });
+        if (error instanceof ConsentMissing) throw errors.ConsentMissing();
         throw error;
       }
     }),
@@ -55,6 +65,7 @@ export function createFamilyRouter(adapters: FamilyAdapters) {
       } catch (error) {
         if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
         if (error instanceof NameTaken) throw errors.NameTaken();
+        if (error instanceof InvalidPlayerDetails) throw errors.InvalidPlayerDetails({ message: error.message });
         throw error;
       }
     }),
@@ -64,6 +75,7 @@ export function createFamilyRouter(adapters: FamilyAdapters) {
         await setPin(adapters, context.parent, input.playerId, input.pin);
       } catch (error) {
         if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
+        if (error instanceof InvalidPlayerDetails) throw errors.InvalidPlayerDetails({ message: error.message });
         throw error;
       }
     }),

@@ -15,3 +15,6 @@ export const contract = {
 };
 
 export type Contract = typeof contract;
+
+// The limits on a Player's details, so the web app's form fields match the check.
+export { NAME_LENGTH, NUMBER_RANGE } from '@thjalfurinn/family/contract';

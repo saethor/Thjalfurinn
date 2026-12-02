@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/react';
 import { scrubErrorReport } from '@thjalfurinn/shared/contract';
+import type { SessionRunFacts } from './session-run/session-run.ts';
 
 /**
  * Sends the web app's errors to Sentry, in its EU region (the DSN says where), when the build has
@@ -39,7 +40,7 @@ export function reportError(error: unknown): void {
  * The server refused a finished Session Run (a 4xx): it stays on the device, marked failed, and the
  * owner looks into it (ADR 0012). Its facts are internal ids, times and seconds, never a name.
  */
-export function reportRejectedRun(facts: object, status: number, code: string): void {
+export function reportRejectedRun(facts: SessionRunFacts, status: number, code: string): void {
   Sentry.captureMessage('A finished Session Run was rejected', {
     level: 'error',
     tags: { status: String(status), code },

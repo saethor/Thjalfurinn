@@ -4,26 +4,31 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatDuration } from '@thjalfurinn/ui/lib/format';
 import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
-import { deviceQuery } from '../../../player-mode/device.ts';
-import { useLastIntensity } from '../../../session-run/first-intensity.ts';
-import { keptRunsQuery } from '../../../session-run/kept-runs.ts';
+import { lastDeviceQuery } from '../../../offline/on-device.ts';
+import { deviceQuery } from '../../../player-mode/device-query.ts';
+import { useLastIntensity } from '../../../session-run/last-intensity.ts';
+import { outboxQuery } from '../../../session-run/outbox-store.ts';
+import { useParentMustSignIn } from '../../../session-run/parent-must-sign-in.ts';
 import { savedRunQuery } from '../../../session-run/saved-run.ts';
-import { parentMustSignInQuery } from '../../../session-run/sending.ts';
 import { sessionLength } from '../../../session-run/session-length.ts';
+import { signedInQuery } from '../../../sign-in/signed-in.ts';
 
 // The Player Mode home: who is training on this device, the way to their Player Card, the built-in
-// Session cards, and Switch Player for a sibling.
+// Session cards, and Switch Player for a sibling. Once the Parent's session has ended with runs
+// waiting, it stays, saying a Parent needs to sign in, with the way to (story 88).
 export const Route = createFileRoute('/_signed-in/_player/player')({
   component: PlayerModeHome,
 });
 
 function PlayerModeHome() {
-  const { data: device } = useQuery(deviceQuery);
-  const saved = useQuery(savedRunQuery);
-  const { data: kept = [] } = useQuery(keptRunsQuery);
-  const { data: parentMustSignIn } = useQuery(parentMustSignInQuery);
-  if (device?.mode !== 'player') return null;
-  const { player } = device;
+  const { data: signedIn } = useQuery(signedInQuery);
+  const signedOut = signedIn === false;
+  const { data: device } = useQuery({ ...deviceQuery, enabled: !signedOut });
+  // Signed out, the server won't say who was training here: the device kept its last answer.
+  const { data: lastDevice } = useQuery({ ...lastDeviceQuery, enabled: signedOut });
+  const shown = signedOut ? lastDevice : device;
+  if (shown?.mode !== 'player') return null;
+  const { player } = shown;
 
   return (
     <>
@@ -31,8 +36,34 @@ function PlayerModeHome() {
         <span className="text-5xl tabular-nums">{player.number}</span>
         <span className="text-4xl">{player.name}</span>
       </h1>
+      {signedOut ? <ParentMustSignIn /> : <Training />}
+    </>
+  );
+}
+
+/** Nobody is signed in: the runs waiting send once the Parent signs in again (ADR 0012). */
+function ParentMustSignIn() {
+  return (
+    <>
+      <p role="alert" className="text-xl font-bold">
+        <Trans>A Parent needs to sign in</Trans>
+      </p>
+      <Link to="/sign-in" className="self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink">
+        <Trans>Sign in</Trans>
+      </Link>
+    </>
+  );
+}
+
+function Training() {
+  const saved = useQuery(savedRunQuery);
+  const { data: outbox = [] } = useQuery(outboxQuery);
+  const parentMustSignIn = useParentMustSignIn();
+
+  return (
+    <>
       {/* The Parent's session ended while runs wait: they only send once the Parent signs in (ADR 0012). */}
-      {parentMustSignIn && kept.some((run) => run.status === 'waiting') && (
+      {parentMustSignIn && outbox.some((run) => run.status === 'waiting') && (
         <p role="alert" className="text-xl font-bold">
           <Trans>A Parent needs to sign in</Trans>
         </p>

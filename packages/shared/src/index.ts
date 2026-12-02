@@ -12,7 +12,7 @@ export {
 } from './adapters/rpc.ts';
 export type { Clock, Ids } from './application/clock-and-ids.ts';
 export type { SharedAdapters } from './application/shared-adapters.ts';
-export { INTENSITY_SECONDS, type Intensity, intensities } from './domain/intensity.ts';
+export { FIRST_INTENSITY, INTENSITY_SECONDS, type Intensity, intensities } from './domain/intensity.ts';
 export { scrubErrorReport } from './domain/personal-data.ts';
 export type { DeviceId, ParentId, PlayerId, SignedIn } from './domain/signed-in.ts';
 export { type Skill, skills } from './domain/skill.ts';

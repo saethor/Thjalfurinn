@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { keptRunsQuery } from '../session-run/kept-runs.ts';
+import { outboxQuery } from '../session-run/outbox-store.ts';
 import {
   emailSignInLink,
   PasskeyNotUsed,
@@ -32,8 +32,8 @@ function SignIn() {
   const { link } = Route.useSearch();
   const sending = useMutation({ mutationFn: emailSignInLink });
   // Finished runs kept through sign-out or an ended session send once their Parent is back (ADR 0012).
-  const { data: kept = [] } = useQuery(keptRunsQuery);
-  const waiting = kept.filter((run) => run.status === 'waiting').length;
+  const { data: outbox = [] } = useQuery(outboxQuery);
+  const waiting = outbox.filter((run) => run.status === 'waiting').length;
 
   return (
     <>

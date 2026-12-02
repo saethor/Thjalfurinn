@@ -1,13 +1,17 @@
 import { oc } from '@orpc/contract';
 import { z } from 'zod';
+import { NAME_LENGTH, NUMBER_RANGE, PIN_PATTERN } from './domain/player-limits.ts';
 
 // Public to apps/web: the Family context's part of the oRPC contract. Each procedure's comment names
 // its audience (ADR 0016); its handler runs that audience's middleware from shared.
 
-// The same limits the domain holds (domain/player.ts).
-const name = z.string().trim().min(1).max(50);
-const number = z.number().int().min(0).max(99);
-const pin = z.string().regex(/^\d{4}$/);
+// What a Player's name and shirt number may be, for the web app's form fields.
+export { NAME_LENGTH, NUMBER_RANGE } from './domain/player-limits.ts';
+
+// The limits the domain checks too (domain/player-limits.ts).
+const name = z.string().trim().min(NAME_LENGTH.min).max(NAME_LENGTH.max);
+const number = z.number().int().min(NUMBER_RANGE.min).max(NUMBER_RANGE.max);
+const pin = z.string().regex(PIN_PATTERN);
 const playerId = z.uuid();
 
 /** What the Parent's own screens and the Switch Player picker see of a Player, and nothing more. */
@@ -15,6 +19,9 @@ const playerSummary = z.object({ id: z.string(), name: z.string(), number: z.num
 
 const NameTaken = { status: 409, message: 'Another of your Players already has that name.' };
 const NotYourPlayer = { status: 404, message: 'You have no Player with that id.' };
+// The domain's own checks (domain/player.ts), behind the input's: reached only by input it lets through.
+const InvalidPlayerDetails = { status: 400, message: 'A name, shirt number or PIN is out of range.' };
+const ConsentMissing = { status: 400, message: 'A Player is created only with the Parent’s Consent.' };
 const WrongPin = {
   status: 403,
   message: 'That PIN is wrong.',
@@ -45,7 +52,9 @@ export const familyContract = {
    * Family. Puts this device into Player Mode for one of the Parent's Players, from the Parent home
    * or as Switch Player (ADR 0011). Five wrong PINs in a row lock that Player for a minute.
    */
-  enterPlayerMode: oc.input(z.object({ playerId, pin })).errors({ NotYourPlayer, WrongPin, PinLocked }),
+  enterPlayerMode: oc
+    .input(z.object({ playerId, pin }))
+    .errors({ NotYourPlayer, WrongPin, PinLocked, InvalidPlayerDetails }),
 
   /** Family. The Parent's Players, oldest first. */
   players: oc.output(z.array(playerSummary)),
@@ -54,14 +63,14 @@ export const familyContract = {
   createPlayer: oc
     .input(z.object({ name, number, pin, consent: z.literal(true) }))
     .output(playerSummary)
-    .errors({ NameTaken }),
+    .errors({ NameTaken, InvalidPlayerDetails, ConsentMissing }),
 
   /** Parent. */
   updatePlayer: oc
     .input(z.object({ playerId, name, number }))
     .output(playerSummary)
-    .errors({ NotYourPlayer, NameTaken }),
+    .errors({ NotYourPlayer, NameTaken, InvalidPlayerDetails }),
 
   /** Parent. A new PIN, which also clears any wrong-PIN lockout. */
-  setPin: oc.input(z.object({ playerId, pin })).errors({ NotYourPlayer }),
+  setPin: oc.input(z.object({ playerId, pin })).errors({ NotYourPlayer, InvalidPlayerDetails }),
 };

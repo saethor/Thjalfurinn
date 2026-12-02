@@ -4,7 +4,6 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatInstant } from '@thjalfurinn/ui/lib/format';
 import { languageFor } from '../../../i18n/language.ts';
 import { deviceName } from '../../../sign-in/device-name.ts';
-import { PasskeyReminder } from '../../../sign-in/passkey.tsx';
 import { type SignedInDevice, signOutDevice } from '../../../sign-in/sign-in.ts';
 import { signedInDevicesQuery } from '../../../sign-in/signed-in.ts';
 
@@ -19,7 +18,6 @@ function SignedInDevices() {
 
   return (
     <>
-      <PasskeyReminder />
       <h1 className="text-4xl font-black">
         <Trans>Signed-in devices</Trans>
       </h1>

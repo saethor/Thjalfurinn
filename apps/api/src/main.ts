@@ -13,12 +13,16 @@ import { createBetterAuthAdapter } from './auth/better-auth.ts';
 import * as authSchema from './auth/schema.ts';
 import { createOutboxEmail } from './email/outbox.ts';
 import { createResendEmail } from './email/resend.ts';
-import { required } from './env.ts';
+import { animationFiles, optional, required } from './env.ts';
 import { createLoggedErrorReports, createSentryErrorReports } from './error-reports.ts';
 import { createBuiltWebApp } from './web-app.ts';
 
 // The only code that reads the environment and opens connections (CODING_STANDARDS.md). Every
 // variable is read here, before anything starts, so a missing one stops the process by name.
+
+// Railway sets this to the environment's name (`production`); unset, the API runs locally.
+const deployedEnvironment = optional('RAILWAY_ENVIRONMENT_NAME');
+
 const env = {
   port: Number(required('PORT')),
   databaseUrl: required('DATABASE_URL'),
@@ -31,16 +35,27 @@ const env = {
   // Where passkeys work: the site's domain, and the web app's origin (localhost in development).
   passkeySite: { rpID: required('PASSKEY_RP_ID'), origin: required('PASSKEY_ORIGIN') },
   // A key in production; `off` in local development and the end-to-end flows, where magic links
-  // are written to EMAIL_OUTBOX_DIR and the log instead of sent.
-  email:
-    required('RESEND_API_KEY') === 'off'
-      ? { outboxDir: required('EMAIL_OUTBOX_DIR') }
-      : { resendApiKey: required('RESEND_API_KEY'), from: required('EMAIL_FROM') },
+  // are written to EMAIL_OUTBOX_DIR and the log instead of sent. Refused when deployed.
+  email: emailSettings(),
   // The public animations bucket's origin, which Exercises' `.riv` URLs are built on.
   animationsBaseUrl: required('R2_PUBLIC_BASE_URL'),
-  // Railway sets this to the environment's name (`production`).
-  environment: process.env.RAILWAY_ENVIRONMENT_NAME ?? 'development',
+  // The animations bucket's read token (R2_*), which the content sync asks with; `off` locally.
+  animationFiles: animationFiles(),
+  environment: deployedEnvironment ?? 'development',
 };
+
+function emailSettings() {
+  if (required('RESEND_API_KEY') !== 'off') {
+    return { resendApiKey: required('RESEND_API_KEY'), from: required('EMAIL_FROM') };
+  }
+  // Parents would never get their links: stop before starting.
+  if (deployedEnvironment !== undefined) {
+    throw new Error(
+      `RESEND_API_KEY is "off" in the deployed environment "${deployedEnvironment}", which writes magic links to a file instead of sending them. Set a Resend key (see .env.example).`,
+    );
+  }
+  return { outboxDir: required('EMAIL_OUTBOX_DIR') };
+}
 
 // apps/web's build output (`pnpm build`), next to this app in the repo.
 const webDist = fileURLToPath(new URL('../../web/dist', import.meta.url));
@@ -60,7 +75,7 @@ const email =
 const app = createApp({
   shared: createSharedAdapters({ db }),
   family: createFamilyAdapters({ db }),
-  library: createLibraryAdapters({ db, animationsBaseUrl: env.animationsBaseUrl }),
+  library: createLibraryAdapters({ db, animationsBaseUrl: env.animationsBaseUrl, animationFiles: env.animationFiles }),
   training: createTrainingAdapters({ db }),
   progress: createProgressAdapters({ db }),
   auth: createBetterAuthAdapter({

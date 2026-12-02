@@ -5,7 +5,7 @@ import { formatPoints } from '@thjalfurinn/ui/lib/format';
 import { skillNames } from '../../../i18n/skill-names.ts';
 import { tierNames } from '../../../i18n/tier-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
-import { deviceQuery } from '../../../player-mode/device.ts';
+import { deviceQuery } from '../../../player-mode/device-query.ts';
 import type { Tier } from '../../../session-run/run-result.ts';
 import { skillFills } from '../../../session-run/skill-hues.ts';
 

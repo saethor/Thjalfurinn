@@ -125,11 +125,20 @@ describe('recording a Session Run', () => {
     ['more done than planned', { exercises: [{ exerciseId: 'toe-taps', plannedSeconds: 45, doneSeconds: 46 }] }],
     ['no Exercises', { exercises: [] }],
     ['a made-up time zone', { timeZone: 'Atlantis/Lost_City' }],
-    ['an end before the start', { endedAt: '2026-03-02T16:59:00.000Z' }],
   ])('refuses a run with %s', async (_, change) => {
     const { as } = training();
 
     await expect(as(anna).recordRun(run(change))).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+  });
+
+  // The input can't compare two fields; the domain's check is a typed error the device can tell apart.
+  it('refuses a run that ends before it starts', async () => {
+    const { as } = training();
+
+    await expect(as(anna).recordRun(run({ endedAt: '2026-03-02T16:59:00.000Z' }))).rejects.toMatchObject({
+      code: 'InvalidSessionRun',
+      status: 400,
+    });
   });
 });
 

@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet, useRouter } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { LanguagePicker } from '../i18n/language-picker.tsx';
-import { useSendingKeptRuns } from '../session-run/sending.ts';
+import { useSendingOutbox } from '../session-run/sending.ts';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: App,
@@ -13,7 +13,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function App() {
   // Finished runs waiting on the device are sent from every screen (ADR 0012).
-  useSendingKeptRuns();
+  useSendingOutbox();
   return (
     <Page>
       <Outlet />

@@ -1,4 +1,4 @@
-import { implement, ORPCError } from '@orpc/server';
+import { implement } from '@orpc/server';
 import { familyAudience, playerAudience, type SharedContext } from '@thjalfurinn/shared';
 import { lastIntensity, recordRun } from '../application/record-run.ts';
 import type { TrainingAdapters } from '../application/training-adapters.ts';
@@ -25,7 +25,7 @@ export function createTrainingRouter(adapters: TrainingAdapters) {
         if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
         if (error instanceof UnknownExercise) throw errors.UnknownExercise({ data: { exerciseId: error.exerciseId } });
         if (error instanceof RunIdTaken) throw errors.RunIdTaken();
-        if (error instanceof InvalidSessionRun) throw new ORPCError('BAD_REQUEST', { message: error.message });
+        if (error instanceof InvalidSessionRun) throw errors.InvalidSessionRun({ message: error.message });
         throw error;
       }
     }),
