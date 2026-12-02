@@ -153,192 +153,35 @@ components:
 
 # Design System: Þjálfurinn
 
-## Overview
-
-**Creative North Star: "The Player's Own Sticker Album"**
-
-Every surface is a page of a tournament sticker album. The background is the album page itself: a saturated cobalt printed with a faint dot screen. Exercises are die-cut stickers with a white border and a small peeled corner; a Session is a page of numbered slots that fill as the Player trains; the Player Card is the foil shiny at the back of the album. Nothing is a generic panel or card: if it holds an Exercise it is a sticker, if it waits for one it is a dashed empty slot. The interface speaks the album's language too: a Session is a "síða" (page) and an Exercise an "æfing" on screen, and every sticker keeps its fixed library number wherever it appears.
-
-The system is loud, flat-coloured and chunky because it is read from three metres by an early reader. Colour carries meaning before words do: each Skill owns one full-strength hue, and that hue follows the Skill onto sticker faces, chips, tallies, rating bars and the Session timeline. Type is one variable family, Archivo, pushed to its widest black cut for names and numbers and kept at normal width for the few words of instruction.
-
-The world rejects the dark neon game UI with gold glow and the rounded progress-ring fitness timer. Progress is a page filling up, never a ring closing.
-
-**Key Characteristics:**
-- Cobalt album page with a printed dot screen; never a flat or dark-mode background.
-- White die-cut stickers with a peel corner, slightly tilted, lifted by a soft shadow.
-- One hue per Skill, everywhere the Skill appears.
-- Archivo expanded black (900) for names and numbers; normal width for steps.
-- Empty means a dashed white outline; done means solid white; now means a heavier white border, lifted.
-- Foil only on the Tier frame of the Player Card.
-
-## Colors
-
-A cobalt album page, white sticker stock and near-black print ink, with six full-strength Skill hues as the only real colour. There is no separate "now" colour: state is drawn in sticker white.
-
-### Primary
-- **Album Cobalt** (album-cobalt): the page every screen sits on, overprinted with a dot screen of white at 7% opacity on a 20px grid. Also the text colour on white controls (filled slots, selected segments, big actions), so the page "shows through" a white sticker.
-- **Deep Cobalt** (album-cobalt-deep): recessed tracks on the page: progress bar troughs, the segmented control track, rest gaps in the Session timeline, locked sticker backs.
-
-### Secondary
-- **Skill hues**: Boltastjórn orange, Rekjur green, Gabb pink, Snerpa yellow, Spyrnur cyan, Vinstri violet. Always used at full strength as a solid fill with print ink on top: sticker faces, chips, tallies, rating bars, timeline blocks, tray minis. An Exercise's sticker face takes the hue of its first Skill.
-
-### Tertiary
-- **Tier Silfur** and **Tier Gull**: Tier colours, used only for Tier text on the Tier pill and the gradient of the progress-to-next-Tier bar. Other Tiers (Brons, Platína, Demantur, Goðsögn) have no recorded value yet.
-- **Foil**: a metallic 115° gradient that frames the Player Card: dark silver stops (#7f889b, #707a8f, #848da0) against pale silvers, a faint lilac and ice-blue cast, one narrow white specular, and a single gold band (#e6d79a). The dark stops are what make it read as metal rather than pastel. Carried in the sidecar; it is not a flat token.
-
-### Neutral
-- **Print Ink** (print-ink): text on every coloured or white fill, sticker name plates, the Tier pill, the builder's bottom tray, and the line work of the Exercise figure.
-- **Sticker White** (sticker-white): sticker borders, filled slots, the countdown and headlines on cobalt, primary action fills, and every "now" or "selected" mark (current slot, selected sticker, Intensity tag, step bullets).
-- **Cobalt Ink Tint** (cobalt-ink-tint): secondary text on cobalt (totals, meta lines, "Næst" label, helper lines).
-- **Peel Grey** (peel-grey): the underside of a sticker's peeled corner, and Steini's stone body and ears. Nothing else.
-- **Stone Speckle** (stone-speckle): the few darker dots on Steini's stone. Nothing else.
-
-### Named Rules
-**The One Hue Per Skill Rule.** A Skill's hue is its identity. Anywhere a Skill is named, shown or counted, it wears its hue as a solid fill; no other element may borrow a Skill hue for decoration.
-
-**The Ink On Colour Rule.** Text on a Skill hue is always Print Ink; text on white is Album Cobalt (or Print Ink on a sticker). White text never sits on a Skill hue.
-
-**The Now Is White Rule.** The current or selected thing is marked in Sticker White, never in a hue: the current slot takes a solid 5px white border and lifts 6px, a selected builder sticker takes a 4px white outline, and status tags and start actions are white with cobalt text. A hue means a Skill, so "now" and "selected" cannot borrow one. The build keeps two older exceptions, both Snerpa yellow: the rest phase (The Rest Is Yellow Rule) and the focus ring. They are recorded as built, not as precedent for new states.
-
-**The Rest Is Yellow Rule.** During rest, the countdown and the progress bar switch from white to the Snerpa yellow; work is white. The Player reads the phase from colour alone.
-
-## Typography
-
-**Display Font:** Archivo (variable, width 62–125%, weight 100–900), with system-ui fallback
-**Body Font:** Archivo at normal width
-
-**Character:** One family doing two jobs by width. Expanded black Archivo is the printed-sticker voice for names and numbers; normal-width semibold is the plain voice for the two short steps. All numerals are tabular.
-
-### Hierarchy
-- **Display** (900, width 125%, clamp(110px, 25vh, 210px), line-height 0.86, tracking -0.03em): the Session Run countdown only. Nothing is stacked above it; on rest the phase line sits below it.
-- **Phase** (900, width 115%, clamp(22px, 3.6vh, 34px), uppercase): the rest line under the countdown, "Hvíld · næst [Exercise]". Hidden during work.
-- **Headline** (900, width 120–122%, clamp(44px, 9vh, 92px) on scoring, clamp(40px, 7vh, 72px) on the Player Card, clamp(30px, 6vw, 52px) in the builder, line-height 0.95, uppercase): one screen title.
-- **Title** (900, width 115–118%, uppercase, line-height 1): Exercise names on sticker name plates and the "next" Exercise name. Scales with the sticker: clamp(30px, 5.6vh, 54px) on the Run sticker, 15–17px on small stickers.
-- **Numeral** (900, width 120–125%): Skill Ratings (40px), Overall Rating (64px), shirt number (40px), slot numbers, sticker numbers, tally values.
-- **Body** (600, normal width, clamp(20px, 3.4vh, 32px), line-height 1.3, max 26ch): the Exercise steps on Session Run. Phone-side helper text runs 16–20px at 600–700.
-- **Label** (800, width ~105%, 13–19px, uppercase, tracking 0.04em): Skill chips, filter chips, Difficulty meta under builder stickers.
-
-### Named Rules
-**The Wide For Names Rule.** Names and numbers are set expanded and black; instructions are set at normal width. Never set steps in the expanded cut.
-
-**The Two Steps Rule.** Session Run shows at most two short steps per Exercise, each under 26ch; the animation teaches, the steps confirm.
-
-## Layout
-
-**Session Run (landscape tablet, read from 3 m).** A full-viewport grid of two columns (47fr / 53fr) and three rows. The top row spans both columns: page title, Intensity tag, and the round pause and skip buttons pushed right. Left column: the current Exercise as one big sticker, tilted -2°, up to 55vh wide. Right column: countdown, the phase line below it on rest only, two steps, Skill chips, progress bar. Bottom row spans both columns: the numbered slot strip with the next Exercise's name right-aligned. Spacing uses viewport units (padding 3.2vh 3.4vw, gaps 2.4vh 3.4vw) so the composition holds at any tablet size.
-
-**Scoring.** Title, then the album sheet: a recessed Deep Cobalt panel with its own dot screen (white at 6%) and 20px corners. Inside, a seven-column grid of stickers (four columns under 760px), each with its printed slot number beneath in Cobalt Ink Tint, alternate stickers tilted -1.8° and +1.4°; a 2px dashed rule at 25% white; then the Skill tallies and one total line. The big action sits below the sheet, aligned right.
-
-**Player Card.** Centred, max 1180px, two columns: the card (300–420px) and a side column with name, Tier progress, and a two-column Skill Rating grid. Stacks to one column under 760px.
-
-**Session builder (phone-first).** Single column, max 1180px, 16px side padding. Title, Intensity segmented control (max 520px), Session timeline, Skill filter row (horizontal scroll), then a sticker library grid of auto-filling 150px-minimum tiles with 16px gaps. A fixed ink tray at the bottom holds the picked Session and the start button; under 600px it wraps so the start button spans full width.
-
-Fixed spacing steps are 4, 8, 12, 16 and 28px; everything on the Run screen is fluid in vh/vw.
-
-## Elevation & Depth
-
-Depth is physical: stickers sit on a page. Everything printed on the page (slots, bars, text, chips, the scoring sheet) is flat; everything stuck onto it (stickers, the big action, the Tier pill, the Player Card) is lifted by a soft, short shadow. There are no glows and no coloured shadows.
-
-### Shadow Vocabulary
-- **Sticker lift** (`box-shadow: 0 6px 14px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)`): every sticker, locked sticker back, the big action, the Tier pill.
-- **Card lift** (`box-shadow: 0 14px 30px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3)`): the Player Card only; it is the object held highest.
-- **Tray cast** (`box-shadow: 0 -8px 20px rgba(0,0,0,0.35)`): the fixed bottom tray in the builder.
-
-### Named Rules
-**The Stuck Or Printed Rule.** An element either sits on the page (flat) or is stuck onto it (Sticker lift). There is no third elevation for UI chrome.
-
-## Shapes
-
-Stickers are white rounded rectangles (14px corners, 10–12px on smaller stickers) with an inset coloured face (8px corners) and a triangular peel corner at bottom right, 13% of the sticker's width, showing Peel Grey. Stickers tilt a degree or two, never more than 2° at rest. Slots share the sticker's proportions (about 5:6) with 10px corners; empty slots are a 3px dashed white outline at 45–55% opacity. Controls that are pressed by a child are circles (pause, skip) or pills (chips, filters, Tier pill). The scoring sheet has 20px corners; the Player Card has the softest corner (22px) and a 5:7 trading-card ratio.
-
-## Components
-
-### Sticker (signature)
-The atom of the whole system: anything that represents an Exercise.
-- **Structure:** white border (sticker padding), Skill-hue face, sticker number top right in expanded black ink (the Exercise's fixed library number, the same on every screen, never its order in the Session), Exercise animation in the middle, ink name plate across the bottom in expanded black uppercase.
-- **Animation face:** the Exercise animation is an ink line figure (round caps and joins, no fill) with a white ball outlined in ink, drawn directly on the Skill-hue face. The current figure is a placeholder for the Rive animations (ADR 0002); the treatment (ink line on a solid Skill face) is the rule, not the drawing.
-- **Hover (builder):** tilts -1.5° and rises 2px.
-- **Selected (builder):** 4px Sticker White outline with 3px offset, plus a round ink badge at top left with the order number.
-- **Locked:** a sticker back instead of a face: Deep Cobalt with faint 45° stripes, a 6px white border, a lock icon and the sticker number.
-
-### Slots
-- **Empty:** dashed white outline, white number.
-- **Now:** 5px solid white border, white number, lifted 6px above the strip.
-- **Filled:** solid white, cobalt number.
-- **Skipped:** solid outline at 25% white, number at 35%.
-- **Slap:** when an Exercise ends, the slot fills white with a 240ms slap (from scale 1.25, rotated -6°, to rest) on the expo-out curve. The Run sticker slaps in the same way as the next Exercise lands (from -9° and scale 1.12 to -2°).
-
-### Buttons
-- **Round (Session Run):** a white 4px ring, 64–96px, with a filled white icon; hover inverts to a white disc with a cobalt icon. Only pause and skip use it.
-- **Big action:** white fill, cobalt expanded black uppercase text at 24px, 14px corners, Sticker lift; hover rises 2px. One per screen.
-- **Go ("Byrja"):** white fill, cobalt expanded black uppercase text, 12px corners, play icon; disabled at 40% opacity. Starts a Session from the builder tray.
-- **Focus:** every focusable element gets a 4px Sticker White outline with 3px offset (white, never a Skill hue).
-
-### Chips and tallies
-- **Skill chip:** pill, solid Skill hue, ink uppercase label. Read-only; it names a Skill.
-- **Filter chip:** pill with a 2px white outline at 40%; on, it is solid white with cobalt text.
-- **Skill tally (scoring):** 12px-corner block in the Skill hue, ink text with the points value in expanded black ("Rekjur +27").
-
-### Intensity tag (Session Run)
-A white tag with cobalt 900 text, 8px corners, in the Run header next to the page title. Step bullets beside it on the same screen are white dots.
-
-### Album sheet (scoring)
-The full page as a recessed Deep Cobalt sheet holding the seven stickers, their printed slot numbers, a dashed rule, the Skill tallies and one total line. On arrival each slot is dealt in: its wrapper slaps in (360ms on the expo-out curve, staggered 90ms from 120ms) while the sticker inside keeps its tilt. No deal under reduced motion.
-
-### Segmented control (Intensity)
-A Deep Cobalt track with 4px padding; options are bold labels with the work and rest times beneath in Cobalt Ink Tint. The selected option is a white block with cobalt text. Changing Intensity re-times every block in the Session timeline at once (400ms on the expo-out curve).
-
-### Session timeline
-A 30px-high strip of blocks: work blocks in each Exercise's Skill hue with its order number, rest blocks in Deep Cobalt, block width proportional to seconds.
-
-### Progress bars
-Rounded troughs in Deep Cobalt with a fill: white on Run work (Snerpa yellow on rest), the Skill hue on Skill Ratings, Silfur-to-Gull gradient for Tier progress.
-
-### Player Card (signature)
-A 5:7 card framed in foil (the only place foil appears), with a cobalt inner panel, the Parent-supplied photo, the Overall Rating top right in 64px expanded black, an ink name plate with name and shirt number, and an ink Tier pill overlapping the bottom edge. On entry the foil sweeps once across the frame (1600ms, 200ms delay); under reduced motion it does not sweep and rests at its final position. A Skill Rating that has just changed stays lit (a white underline under the numeral and a small white "+N" tag) until the Player has seen it.
-
-### Session tray
-A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×46px, numbered) for the picked Exercises, a dashed empty tile for the next free slot, and the Go button.
-
-## Steini and the Wordmark
-
-**Steini** (GLOSSARY.md) is the elf who coaches the Player. He is drawn in the album's own colours, never a Skill hue, so he can stand on any Skill face without reading as a Skill. His face is white with no skin tone, for the same reason the Player Card uses a photo instead of a drawn avatar. Source drawings: `prototypes/brand/steini.html` (Steinn) and `prototypes/brand/wordmark.html` (version 1).
-
-### Steini
-- **Body:** a small round stone in Peel Grey with a few Stone Speckle dots, pointed stone ears either side, short ink arms and two ink feet. A cartoon in Print Ink outlines (6 units on a 240-unit drawing, round caps and joins), not the stick figure.
-- **Face:** ink oval eyes with a small white shine, ink brows, a Cobalt Ink Tint nose outlined in ink, an ink mouth.
-- **Hat:** a tall cone in Album Cobalt with a Deep Cobalt band. Its right side slopes up to a fold, and the tip flops over to the right, ending in a white football with an ink pentagon. On the Run sticker and the sign-in screen the tip sways gently; it stays still under reduced motion.
-- **Moods:** he speaks, so the face carries the line. *Explaining*: raised brows, a small round open mouth. *Pushing*: brows angled down, a wide open mouth. *Praising*: eyes closed in happy arcs, a big open smile. *Idle*: open eyes, a closed smile.
-- The Exercise animations still use the plain ink stick figure (ADR 0013). Bringing Steini into them is an open decision.
-
-### Wordmark
-- **ÞJÁLFURINN** in Archivo 900 at 125% width, uppercase, tracking -0.01em. **ÞJ** in Album Cobalt and **ÁLFURINN** in Print Ink, so the *álfur* reads on a second look. It sits on a white sticker plate with 0.2em corners and the Sticker lift.
-- **The A wears Steini's hat** instead of an accent. It is the same hat, not a redrawing: its band hugs the A's peak, so the peak disappears inside it, with the band's bottom about 27% of the cap height below the peak and the band 60% of the A's width. It is tilted 12° to the right, so the tip flops where the acute would lean. Outlines are about 3% of the type size.
-- **One colour:** where only ink is possible, the hat and band turn Print Ink, with a white line separating the band.
-- **Sizes:** the wordmark keeps the hat down to 22px (the app header). In email, where web fonts and SVG don't load, it is a PNG.
-- **Lockup:** the app icon to the left of the wordmark.
-
-### App icon
-Steini's head and hat, die-cut with a thick white border and the Sticker lift, on the Album Cobalt page with its dot screen, with 22.5% corners. It must still read at 16px in a browser tab, where only the outline of the hat and ears survives.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** put every Exercise on a sticker: white border, Skill-hue face, ink line animation, ink name plate, peel corner.
-- **Do** colour every Skill by its own hue as a solid fill with ink text, wherever the Skill appears.
-- **Do** show "empty" as a dashed white outline and "done" as solid white; the page filling up is the progress.
-- **Do** mark the current or selected item in Sticker White (heavier border, lift, or outline).
-- **Do** use the 240ms slap on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) when a sticker lands; drop it under reduced motion.
-- **Do** set names and numbers in Archivo 900 at 115–125% width and steps at normal width.
-- **Do** keep the Session Run countdown, controls and next Exercise legible from 3 m (countdown never below 110px, controls never below 64px).
-
-### Don't:
-- **Don't** put any of Steini besides his hat into the wordmark, and don't redraw the hat for it.
-- **Don't** colour Steini with a Skill hue, give him a skin tone, or swap his hat.
-- **Don't** use a dark or neon game palette, gold glows, or coloured shadows.
-- **Don't** show time or progress as a ring; time is a number and a straight bar, Session progress is the slot strip.
-- **Don't** apply foil anywhere except the Player Card's Tier frame.
-- **Don't** put white text on a Skill hue, or tint a Skill hue down to a pastel.
-- **Don't** give "now", "selected" or "start" its own hue; any hue reads as a Skill.
-- **Don't** add a third elevation; things are printed on the page or stuck onto it.
-- **Don't** tilt stickers more than 2° at rest.
+<!-- impeccable:design-map -->
+Name: Þjálfurinn
+Colors: primary: album-cobalt #1b2fa8; secondary: skill-boltastjorn #ff7a1a; tertiary: tier-silfur #d9dee8; neutral: cobalt-ink-tint #c9d2ff; primary: album-cobalt-deep #14238a (+10 more in the sidecar)
+Fonts: Archivo (display, headline, title, numeral, body, label)
+Spacing: xs 4px, sm 8px, md 12px, lg 16px, xl 28px
+Radius: tag 6px, face 8px, slot 10px, tile 12px, sticker 14px, sheet 20px, card 22px, pill 999px
+North Star: "The Player's Own Sticker Album"
+Rules:
+- The One Hue Per Skill Rule. A Skill's hue is its identity.
+- The Ink On Colour Rule. Text on a Skill hue is always Print Ink; text on white is Album Cobalt (or Print Ink on a sticker).
+- The Now Is White Rule. The current or selected thing is marked in Sticker White, never in a hue: the current slot takes a solid 5px white border and lifts 6px, a selected builder sticker takes a 4px white outline, and status tags and start actions are white with cobalt text.
+- The Rest Is Yellow Rule. During rest, the countdown and the progress bar switch from white to the Snerpa yellow; work is white.
+- The Wide For Names Rule. Names and numbers are set expanded and black; instructions are set at normal width.
+- The Two Steps Rule. Session Run shows at most two short steps per Exercise, each under 26ch; the animation teaches, the steps confirm.
+- (+1 more)
+Elevation:
+- Sticker lift: 0 6px 14px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)
+- Card lift: 0 14px 30px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3)
+- Tray cast: 0 -8px 20px rgba(0,0,0,0.35)
+Don't:
+- Don't put any of Steini besides his hat into the wordmark, and don't redraw the hat for it.
+- Don't colour Steini with a Skill hue, give him a skin tone, or swap his hat.
+- Don't use a dark or neon game palette, gold glows, or coloured shadows.
+- Don't show time or progress as a ring; time is a number and a straight bar, Session progress is the slot strip.
+- Don't apply foil anywhere except the Player Card's Tier frame.
+- Don't put white text on a Skill hue, or tint a Skill hue down to a pastel.
+- Don't give "now", "selected" or "start" its own hue; any hue reads as a Skill.
+- Don't add a third elevation; things are printed on the page or stuck onto it.
+- Don't tilt stickers more than 2° at rest.
+Map: prototypes/brand/steini.html
+Map: prototypes/brand/wordmark.html
+Full: .impeccable/design-full.md (read a section when you need its detail)
