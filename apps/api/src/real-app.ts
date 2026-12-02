@@ -55,6 +55,7 @@ export function createRealApp(): RealApp {
       secret: 'adapter-test-secret-of-at-least-32-characters',
       baseURL: 'http://localhost:4000',
       adminEmail: realAppAdminEmail,
+      passkeySite: { rpID: 'localhost', origin: 'http://localhost:4000' },
       email: {
         sendMagicLink: async (email) => {
           emails.push(email);

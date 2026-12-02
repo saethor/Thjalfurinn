@@ -2,7 +2,15 @@
   "name": "@thjalfurinn/e2e",
   "private": true,
   "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "test:e2e": "playwright test"
+  },
   "devDependencies": {
-    "@thjalfurinn/config": "workspace:*"
+    "@playwright/test": "1.65.2",
+    "@thjalfurinn/config": "workspace:*",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1"
   }
 }

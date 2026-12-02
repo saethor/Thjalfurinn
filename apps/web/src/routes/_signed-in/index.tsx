@@ -1,9 +1,11 @@
 import { Trans } from '@lingui/react/macro';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { orpc } from '../../lib/orpc.ts';
+import { PasskeyReminder } from '../../sign-in/passkey.tsx';
 import { signOut } from '../../sign-in/sign-in.ts';
 
-// The Parent home. Empty until there are Players: creating one arrives with #44.
+// The Parent home: their Players by name and shirt number, and the way to create one.
 export const Route = createFileRoute('/_signed-in/')({
   component: ParentHome,
 });
@@ -11,6 +13,7 @@ export const Route = createFileRoute('/_signed-in/')({
 function ParentHome() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const players = useQuery(orpc.family.players.queryOptions());
   const signingOut = useMutation({
     mutationFn: signOut,
     onSuccess: async () => {
@@ -22,22 +25,48 @@ function ParentHome() {
 
   return (
     <>
+      <PasskeyReminder />
       <h1 className="text-4xl font-black">
         <Trans>Your Players</Trans>
       </h1>
-      <p>
-        <Trans>No Players yet. Create one so they can start training.</Trans>
-      </p>
-      {/* The Create Player screen arrives with #44, which turns this into a typed Link. */}
-      <a
-        href="/players/new"
+      {players.isError && (
+        <p role="alert">
+          <Trans>Your Players couldn't be loaded. Try again.</Trans>
+        </p>
+      )}
+      {players.data?.length === 0 && (
+        <p>
+          <Trans>No Players yet. Create one so they can start training.</Trans>
+        </p>
+      )}
+      {players.data !== undefined && players.data.length > 0 && (
+        <ul className="flex flex-col gap-3">
+          {players.data.map((player) => (
+            <li key={player.id}>
+              <Link
+                to="/players/$playerId"
+                params={{ playerId: player.id }}
+                className="flex items-center gap-4 rounded-lg bg-sticker-white px-4 py-3 text-print-ink"
+              >
+                <span className="text-2xl font-black tabular-nums">{player.number}</span>
+                <span className="font-extrabold">{player.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link
+        to="/players/new"
         className="self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
       >
         <Trans>Create Player</Trans>
-      </a>
+      </Link>
+      <Link to="/devices" className="mt-auto self-start underline">
+        <Trans>Signed-in devices</Trans>
+      </Link>
       <button
         type="button"
-        className="mt-auto self-start underline"
+        className="self-start underline"
         disabled={signingOut.isPending}
         onClick={() => signingOut.mutate()}
       >

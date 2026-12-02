@@ -82,6 +82,7 @@ function createInMemoryAuth({ adminEmail, email }: { adminEmail: string; email: 
     secret: 'test-secret-of-at-least-32-characters',
     baseURL: 'http://localhost:4000',
     adminEmail,
+    passkeySite: { rpID: 'localhost', origin: 'http://localhost:4000' },
     email,
   });
 }

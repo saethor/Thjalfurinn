@@ -67,8 +67,45 @@ jobs:
       - run: sh ops/backup/is-fresh.test.sh
       - run: sh ops/backup/round-trip.test.sh
 
-  # An `e2e` job (Playwright on Chromium, traces uploaded on failure) is added with the first
-  # end-to-end flow in apps/e2e.
+  # The end-to-end flows (apps/e2e): Playwright on Chromium against the API serving the built web
+  # app, on a database made afresh next to TEST_DATABASE_URL. Traces are uploaded when a flow fails.
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: thjalfurinn
+          POSTGRES_PASSWORD: thjalfurinn
+          POSTGRES_DB: thjalfurinn
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U thjalfurinn"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://thjalfurinn:thjalfurinn@localhost:5432/thjalfurinn
+      BETTER_AUTH_SECRET: ci-only-secret-of-at-least-32-characters
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @thjalfurinn/e2e exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: |
+            apps/e2e/test-results/
+            apps/e2e/playwright-report/
+          retention-days: 7
 
   # Every push to `main` that passes the other jobs is deployed. Railway builds it, runs the
   # migrations and the content sync in pre-deploy (a failure leaves the running version in
@@ -76,7 +113,7 @@ jobs:
   # .railway/railway.ts.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, adapters, backup]
+    needs: [check, adapters, backup, e2e]
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-production
