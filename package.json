@@ -20,6 +20,7 @@
     "check": "pnpm lint && pnpm lint:vocabulary && pnpm depcruise && pnpm i18n:compile && pnpm typecheck && pnpm test",
     "db:up": "docker compose up -d",
     "db:migrate": "pnpm --filter @thjalfurinn/api db:migrate",
+    "db:content": "pnpm --filter @thjalfurinn/api db:content",
     "db:down": "docker compose down",
     "i18n:extract": "pnpm --filter @thjalfurinn/web i18n:extract",
     "i18n:compile": "pnpm --filter @thjalfurinn/web i18n:compile"

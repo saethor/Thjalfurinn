@@ -1,0 +1,4 @@
+{
+  "extends": "@thjalfurinn/config/tsconfig.base.json",
+  "include": ["**/*.ts"]
+}

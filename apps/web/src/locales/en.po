@@ -7,9 +7,29 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/i18n/skill-names.ts:10
+msgid "Agility"
+msgstr "Agility"
+
+#: src/i18n/skill-names.ts:7
+msgid "Ball control"
+msgstr "Ball control"
+
+#: src/i18n/skill-names.ts:8
+msgid "Dribbling"
+msgstr "Dribbling"
+
+#: src/i18n/skill-names.ts:9
+msgid "Feints"
+msgstr "Feints"
+
 #: src/routes/index.tsx:12
 msgid "Football training for the living room."
 msgstr "Football training for the living room."
+
+#: src/i18n/skill-names.ts:11
+msgid "Kicking"
+msgstr "Kicking"
 
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
@@ -18,6 +38,10 @@ msgstr "Language"
 #: src/routes/personuvernd.tsx:27
 msgid "Last updated {lastUpdated}"
 msgstr "Last updated {lastUpdated}"
+
+#: src/i18n/skill-names.ts:12
+msgid "Left foot"
+msgstr "Left foot"
 
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."
