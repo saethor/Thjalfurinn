@@ -1,2 +1,3 @@
-// Public to apps/web: this context's slice of the oRPC contract.
-export {};
+// Public to apps/web: the Training context's part of the oRPC contract.
+// Each procedure is built on one of shared's audience bases (ADR 0016).
+export const trainingContract = {};

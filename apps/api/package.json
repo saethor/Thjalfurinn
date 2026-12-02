@@ -2,7 +2,33 @@
   "name": "@thjalfurinn/api",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts",
+    "start": "node src/main.ts",
+    "db:migrate": "node --env-file-if-exists=../../.env src/migrate.ts",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:adapters": "vitest run --config vitest.adapters.config.ts --passWithNoTests"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.8",
+    "@orpc/server": "1.16.2",
+    "@sentry/node": "11.23.0",
+    "@thjalfurinn/contract": "workspace:*",
+    "@thjalfurinn/family": "workspace:*",
+    "@thjalfurinn/library": "workspace:*",
+    "@thjalfurinn/progress": "workspace:*",
+    "@thjalfurinn/shared": "workspace:*",
+    "@thjalfurinn/training": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.18",
+    "pg": "8.23.1"
+  },
   "devDependencies": {
-    "@thjalfurinn/config": "workspace:*"
+    "@orpc/client": "1.16.2",
+    "@orpc/contract": "1.16.2",
+    "@thjalfurinn/config": "workspace:*",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1"
   }
 }

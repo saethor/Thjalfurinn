@@ -8,6 +8,7 @@
     "./components/*": "./src/components/*.tsx"
   },
   "devDependencies": {
-    "@thjalfurinn/config": "workspace:*"
+    "@thjalfurinn/config": "workspace:*",
+    "tailwindcss": "4.3.5"
   }
 }

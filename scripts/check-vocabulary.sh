@@ -14,9 +14,9 @@
 
 # Third-party names, not ours: TanStack Router's useRouter/useRouteContext and React's
 # useReducer/useRef (only "use" + "R..."), the browser's navigator.userAgent, the WebAuthn options
-# of Chromium's virtual authenticator, and Postgres's POSTGRES_USER. Only the names themselves are
-# let through, not the rest of their line.
-allowed='POSTGRES_USER|useRoute|useReducer|useRef|userAgent|hasUserVerification|isUserVerified|userVerification'
+# of Chromium's virtual authenticator, Postgres's POSTGRES_USER and Sentry's `dataCollection.userInfo`.
+# Only the names themselves are let through, not the rest of their line.
+allowed='POSTGRES_USER|useRoute|useReducer|useRef|userAgent|hasUserVerification|isUserVerified|userVerification|userInfo'
 banned='user|kid|workout|playlist|avatar'
 
 found=$(git grep --untracked -I -n -i -E "$banned" -- \
