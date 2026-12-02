@@ -3,6 +3,7 @@ import { RPCLink } from '@orpc/client/fetch';
 import { type ContractRouterClient, inferRPCMethodFromContractRouter } from '@orpc/contract';
 import { queryOptions } from '@tanstack/react-query';
 import { type Contract, contract } from '@thjalfurinn/contract';
+import { preloadAnimation } from '../session-run/animations.ts';
 import { DEVICE_CACHE, LIBRARY_CACHE } from './caches.ts';
 
 // The contract's answers as the service worker keeps them on the device: the same requests the app
@@ -28,13 +29,19 @@ const onDevice: ContractRouterClient<Contract> = createORPCClient(
 );
 
 /**
- * The Session and its Exercises, once they are kept on the device for a run with no wifi. Start
- * waits for it ("Hleð…").
+ * The Session and its Exercises, once they are kept on the device for a run with no wifi, with
+ * every animation kept and loaded too. Start waits for it ("Hleð…"). An animation that can't be
+ * loaded doesn't hold Start up: its Exercise shows the placeholder figure instead.
  */
 export function sessionOnDeviceQuery(sessionId: string) {
   return queryOptions({
     queryKey: ['on-device', 'library.session', sessionId],
-    queryFn: () => onDevice.library.session({ sessionId }),
+    queryFn: async () => {
+      const session = await onDevice.library.session({ sessionId });
+      const urls = new Set(session.exercises.flatMap(({ animation }) => (animation === null ? [] : [animation.url])));
+      await Promise.allSettled([...urls].map(preloadAnimation));
+      return session;
+    },
   });
 }
 

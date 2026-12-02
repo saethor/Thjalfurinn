@@ -4,9 +4,16 @@ import type { LibraryAdapters } from '../application/library-adapters.ts';
 import type { BuiltInSession } from '../domain/built-in-content.ts';
 import type { Exercise } from '../domain/exercise.ts';
 
+export { describeAnimationFiles } from './animation-files-behaviour.ts';
 export { describeLibraryAdapters } from './library-adapters-behaviour.ts';
 
-export function createLibraryFakes(): LibraryAdapters {
+/** `animationKeys`: the files the fake animations bucket holds. */
+export function createLibraryFakes({
+  animationKeys = [],
+}: {
+  animationKeys?: readonly string[];
+} = {}): LibraryAdapters {
+  const stored = new Set(animationKeys);
   const exercises = new Map<string, Exercise>();
   let sessions: BuiltInSession[] = [];
 
@@ -38,5 +45,10 @@ export function createLibraryFakes(): LibraryAdapters {
       },
     },
     animations: createAnimations({ publicBaseUrl: 'https://animations.example' }),
+    animationFiles: {
+      async exists(key) {
+        return stored.has(key);
+      },
+    },
   };
 }

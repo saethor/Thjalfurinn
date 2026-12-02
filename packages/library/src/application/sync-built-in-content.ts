@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { type BuiltInContent, checkSessions } from '../domain/built-in-content.ts';
 import { builtInContentSchema } from '../domain/content-schema.ts';
-import { BuiltInContentMalformed, ExerciseRemovedFromContent } from '../domain/errors.ts';
+import { AnimationMissing, BuiltInContentMalformed, ExerciseRemovedFromContent } from '../domain/errors.ts';
 import type { LibraryAdapters } from './library-adapters.ts';
 
 /**
@@ -16,6 +16,12 @@ export async function syncBuiltInContent(adapters: LibraryAdapters, content: Bui
   const inFiles = new Set(content.exercises.map((exercise) => exercise.id));
   const removed = (await adapters.builtInContent.storedExerciseIds()).find((id) => !inFiles.has(id));
   if (removed !== undefined) throw new ExerciseRemovedFromContent(removed);
+
+  for (const exercise of content.exercises) {
+    if (exercise.animation !== null && !(await adapters.animationFiles.exists(exercise.animation.key))) {
+      throw new AnimationMissing(exercise.id, exercise.animation.key);
+    }
+  }
 
   await adapters.builtInContent.replace(content);
 }

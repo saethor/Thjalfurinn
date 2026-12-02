@@ -7,6 +7,7 @@ export type LibraryAdapters = {
   exercises: Exercises;
   sessions: Sessions;
   animations: Animations;
+  animationFiles: AnimationFiles;
 };
 
 /** Where the content sync writes (ADR 0015). */
@@ -36,4 +37,10 @@ export type Sessions = {
 export type Animations = {
   /** The absolute public URL of the `.riv` file at this R2 key. */
   urlOf(key: string): string;
+};
+
+/** The animations bucket's files, as the content sync asks about them (ADR 0015). */
+export type AnimationFiles = {
+  /** Whether a file is stored at this R2 key. */
+  exists(key: string): Promise<boolean>;
 };

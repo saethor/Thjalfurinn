@@ -11,8 +11,8 @@ import { savedRunQuery } from '../../../session-run/saved-run.ts';
 import { parentMustSignInQuery } from '../../../session-run/sending.ts';
 import { sessionLength } from '../../../session-run/session-length.ts';
 
-// The Player Mode home: who is training on this device, the built-in Session cards, and Switch
-// Player for a sibling.
+// The Player Mode home: who is training on this device, the way to their Player Card, the built-in
+// Session cards, and Switch Player for a sibling.
 export const Route = createFileRoute('/_signed-in/_player/player')({
   component: PlayerModeHome,
 });
@@ -37,6 +37,12 @@ function PlayerModeHome() {
           <Trans>A Parent needs to sign in</Trans>
         </p>
       )}
+      <Link
+        to="/card"
+        className="self-start rounded-full bg-print-ink px-6 py-3 font-extrabold text-tier-silfur uppercase shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
+      >
+        <Trans>Player Card</Trans>
+      </Link>
       {saved.data && (
         <Link
           to="/run"
