@@ -24,6 +24,7 @@ export function createProgressRouter(adapters: ProgressAdapters) {
           dailyCapReached: result.award.dailyCapReached,
           before: shown(result.before),
           after: shown(result.after),
+          opened: result.opened,
         };
       } catch (error) {
         if (error instanceof RunNotFound) throw errors.RunNotFound();

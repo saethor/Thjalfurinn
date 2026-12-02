@@ -59,6 +59,19 @@
     }
   }
 
+  /* Something just opened lands like a sticker slapped onto the page: a Nýtt card, the unlock's lock. */
+  --animate-slap: slap 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes slap {
+    from {
+      transform: scale(1.25) rotate(-6deg);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
   --font-sans: Archivo, system-ui, sans-serif;
 }
 

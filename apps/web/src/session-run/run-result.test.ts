@@ -18,6 +18,7 @@ function awarded(change: Partial<AwardedRun>): AwardedRun {
     dailyCapReached: false,
     before: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
     after: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
+    opened: null,
     ...change,
   };
 }
