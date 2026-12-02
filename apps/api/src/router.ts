@@ -1,10 +1,10 @@
-import { implement, ORPCError } from '@orpc/server';
+import { call, implement, ORPCError } from '@orpc/server';
 import { contract } from '@thjalfurinn/contract';
-import { createFamilyRouter } from '@thjalfurinn/family';
-import { createLibraryRouter } from '@thjalfurinn/library';
-import { createProgressRouter } from '@thjalfurinn/progress';
+import { createFamilyRouter, playersOfParent } from '@thjalfurinn/family';
+import { createLibraryRouter, exercisesByIds } from '@thjalfurinn/library';
+import { awardPendingRuns, createProgressRouter, type ProgressAdapters } from '@thjalfurinn/progress';
 import { createSharedRouter, type SharedContext } from '@thjalfurinn/shared';
-import { createTrainingRouter } from '@thjalfurinn/training';
+import { createTrainingRouter, sessionRunsRecordedAfter, type TrainingAdapters } from '@thjalfurinn/training';
 import type { AppAdapters } from './adapters.ts';
 
 const os = implement(contract).$context<SharedContext>();
@@ -21,11 +21,40 @@ const signedInOnly = os.middleware(async ({ context, next }) => {
 // Combines each context's part of the contract and wires in its adapters, and the readers one
 // context publishes into the ports another reads them through (ADR 0003).
 export function createRouter(adapters: AppAdapters) {
+  const training: TrainingAdapters = {
+    ...adapters.training,
+    players: { ofParent: async (parent) => await playersOfParent(adapters.family, parent) },
+    exercises: {
+      existing: async (ids) => (await exercisesByIds(adapters.library, ids)).map((exercise) => exercise.id),
+    },
+  };
+  const progress: ProgressAdapters = {
+    ...adapters.progress,
+    sessionRuns: {
+      recordedAfter: async (player, sequence) => await sessionRunsRecordedAfter(adapters.training, player, sequence),
+    },
+    exercises: { byIds: async (ids) => await exercisesByIds(adapters.library, ids) },
+  };
+  const trainingRouter = createTrainingRouter(training);
+
   return os.use(signedInOnly).router({
     shared: createSharedRouter(adapters.shared),
     family: createFamilyRouter({ ...adapters.family, devices: adapters.auth.devices }),
     library: createLibraryRouter(adapters.library),
-    training: createTrainingRouter(adapters.training),
-    progress: createProgressRouter(adapters.progress),
+    training: {
+      ...trainingRouter,
+      // Once a run is recorded, Progress awards it (ADR 0016). A failure here doesn't fail the
+      // recording, which has committed: the next Progress read catches up.
+      recordRun: os.training.recordRun.handler(async ({ context, input }) => {
+        const recorded = await call(trainingRouter.recordRun, input, { context });
+        try {
+          await awardPendingRuns(progress, input.playerId);
+        } catch (error) {
+          adapters.errorReports.report(error);
+        }
+        return recorded;
+      }),
+    },
+    progress: createProgressRouter(progress),
   });
 }

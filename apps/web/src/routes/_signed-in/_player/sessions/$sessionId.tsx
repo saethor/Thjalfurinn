@@ -12,13 +12,13 @@ import { sessionOnDeviceQuery } from '../../../../offline/on-device.ts';
 import { askToKeepStorage } from '../../../../offline/service-worker.ts';
 import { deviceQuery } from '../../../../player-mode/device.ts';
 import { ExerciseStill } from '../../../../session-run/exercise-still.tsx';
-import { firstIntensity } from '../../../../session-run/first-intensity.ts';
+import { useLastIntensity } from '../../../../session-run/first-intensity.ts';
 import { putOnScreen, savedRunQuery, saveRun } from '../../../../session-run/saved-run.ts';
 import { sessionLength } from '../../../../session-run/session-length.ts';
 import { startRun } from '../../../../session-run/session-run.ts';
 
 type StartSearch = {
-  /** The Intensity picked on this screen; the screen starts on `firstIntensity` without one. */
+  /** The Intensity picked on this screen; the screen starts on the Player's last one without one. */
   intensity?: Intensity;
 };
 
@@ -41,7 +41,8 @@ function needsConnection(session: { data: unknown; fetchStatus: string; isError:
 function StartScreen() {
   const { i18n } = useLingui();
   const { sessionId } = Route.useParams();
-  const { intensity = firstIntensity } = Route.useSearch();
+  const lastIntensity = useLastIntensity();
+  const { intensity = lastIntensity } = Route.useSearch();
   const session = useQuery(orpc.library.session.queryOptions({ input: { sessionId } }));
 
   return (

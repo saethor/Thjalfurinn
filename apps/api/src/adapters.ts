@@ -1,8 +1,8 @@
 import type { Devices, FamilyAdapters } from '@thjalfurinn/family';
 import type { LibraryAdapters } from '@thjalfurinn/library';
-import type { ProgressAdapters } from '@thjalfurinn/progress';
+import type { OwnProgressAdapters } from '@thjalfurinn/progress';
 import type { SharedAdapters, SignedIn } from '@thjalfurinn/shared';
-import type { TrainingAdapters } from '@thjalfurinn/training';
+import type { OwnTrainingAdapters } from '@thjalfurinn/training';
 
 /** A file of the built web app, ready to send. */
 export type WebFile = { body: Uint8Array<ArrayBuffer>; contentType: string; cacheControl: string };
@@ -46,8 +46,10 @@ export type AppAdapters = {
   /** Family's `devices` are the auth adapter's, wired in by createRouter. */
   family: Omit<FamilyAdapters, 'devices'>;
   library: LibraryAdapters;
-  training: TrainingAdapters;
-  progress: ProgressAdapters;
+  /** Training's `players` and `exercises` are Family's and Library's readers, wired in by createRouter. */
+  training: OwnTrainingAdapters;
+  /** Progress's `sessionRuns` and `exercises` are Training's and Library's readers, wired in by createRouter. */
+  progress: OwnProgressAdapters;
   auth: Auth;
   webApp: WebApp;
   errorReports: ErrorReports;

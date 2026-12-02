@@ -1,17 +1,20 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { isDefinedError } from '@orpc/client';
 import type { ContractRouterClient } from '@orpc/contract';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import type { Contract } from '@thjalfurinn/contract';
-import { formatDuration } from '@thjalfurinn/ui/lib/format';
-import { type ActionDispatch, type ReactNode, useEffect, useReducer, useRef } from 'react';
+import { formatDuration, formatPoints } from '@thjalfurinn/ui/lib/format';
+import { type ActionDispatch, type ReactNode, useEffect, useMemo, useReducer, useRef } from 'react';
 import { reportError } from '../../../error-reports.ts';
 import { intensityNames } from '../../../i18n/intensity-names.ts';
 import { localized } from '../../../i18n/localized.ts';
 import { skillNames } from '../../../i18n/skill-names.ts';
+import { tierNames } from '../../../i18n/tier-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { ExerciseFigure } from '../../../session-run/exercise-figure.tsx';
 import { ExerciseStill } from '../../../session-run/exercise-still.tsx';
+import { type AwardedRun, scoringChanges } from '../../../session-run/run-result.ts';
 import {
   forgetSavedRun,
   hasBeenOnScreen,
@@ -28,6 +31,7 @@ import {
   runFacts,
   type SessionRun,
   type SessionRunEvent,
+  type SessionRunFacts,
   secondsLeft,
   sessionRun,
 } from '../../../session-run/session-run.ts';
@@ -368,14 +372,15 @@ function PauseScreen({ dispatch }: { dispatch: Dispatch }) {
 
 /**
  * The scoring screen: which Exercises were completed and whether the run counted, straight away and
- * offline. Display only: the server's derivation is the one that counts (ADR 0006). The points come
- * with recording the run (#49).
+ * offline. Display only: the server's derivation is the one that counts (ADR 0006). The points
+ * follow in place once the run is recorded (ADR 0012).
  */
 function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: PlayableExercise[] }) {
   const { i18n, t } = useLingui();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const facts = runFacts(run);
+  // The run no longer changes once finished, so neither do its facts.
+  const facts = useMemo(() => runFacts(run), [run]);
 
   const done = async () => {
     queryClient.setQueryData(savedRunQuery.queryKey, null);
@@ -419,6 +424,7 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
               );
             })}
           </ol>
+          <Points facts={facts} />
         </>
       )}
       <button
@@ -429,5 +435,112 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
         <Trans>Done</Trans>
       </button>
     </>
+  );
+}
+
+/**
+ * Sends the finished run, then shows its points once Progress has awarded them, polling while
+ * they're pending (ADR 0016). Until then, and with no network, it says the points are coming.
+ */
+function Points({ facts }: { facts: SessionRunFacts }) {
+  const queryClient = useQueryClient();
+  const record = useMutation(
+    orpc.training.recordRun.mutationOptions({
+      onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.training.lastIntensity.key() }),
+    }),
+  );
+  const { mutate } = record;
+  // Synchronises the finished run with the server, once, when the scoring screen appears. Sending
+  // it again is harmless: the server records a run id once.
+  useEffect(() => mutate(facts), [mutate, facts]);
+  const result = useQuery({
+    ...orpc.progress.runResult.queryOptions({ input: { runId: facts.id } }),
+    enabled: record.isSuccess,
+    refetchInterval: (query) => (query.state.data?.status === 'pending' ? 1000 : false),
+  });
+
+  if (record.isError) {
+    return (
+      <p role="status" className="text-xl font-bold">
+        {isDefinedError(record.error) ? (
+          <Trans>This run couldn't be counted.</Trans>
+        ) : (
+          <Trans>The points will show once the device is online.</Trans>
+        )}
+      </p>
+    );
+  }
+  if (result.data?.status !== 'awarded') {
+    return (
+      <p role="status" className="text-xl font-bold">
+        <Trans>Counting the points…</Trans>
+      </p>
+    );
+  }
+  return <Awarded result={result.data} />;
+}
+
+/** The Skill tallies, the total line, the Skill Ratings that rose, the Overall Rating and any new Tier (DESIGN.md). */
+function Awarded({ result }: { result: AwardedRun }) {
+  const { i18n, t } = useLingui();
+  const { total, risen, overall, newTier } = scoringChanges(result);
+  const points = formatPoints(total, i18n.locale);
+  const rating = formatPoints(overall.rating, i18n.locale);
+  const tier = newTier === null ? null : i18n._(tierNames[newTier]);
+
+  return (
+    <section
+      aria-label={t`Points`}
+      className="flex flex-col gap-4 border-t-2 border-dashed border-sticker-white/25 pt-4"
+    >
+      <ul className="flex flex-wrap gap-3">
+        {result.points.map(({ skill, points: earned }) => (
+          <li
+            key={skill}
+            className={`inline-flex items-baseline gap-[0.4em] rounded-xl px-[0.9em] py-[0.4em] text-[clamp(18px,2.6vh,24px)] font-extrabold text-print-ink ${skillFills[skill]}`}
+          >
+            {i18n._(skillNames[skill])}
+            <b className="font-black [font-stretch:120%]">+{formatPoints(earned, i18n.locale)}</b>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[clamp(20px,3vh,28px)] font-bold">
+        {result.dailyCapReached ? (
+          <Trans>
+            <b className="text-[1.5em] font-black [font-stretch:120%]">{points}</b> Skill Points · Daily Cap reached,
+            more tomorrow
+          </Trans>
+        ) : (
+          <Trans>
+            <b className="text-[1.5em] font-black [font-stretch:120%]">{points}</b> Skill Points
+          </Trans>
+        )}
+      </p>
+      {risen.length > 0 && (
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xl font-bold" aria-label={t`Skill Ratings that went up`}>
+          {risen.map(({ skill, rating: skillRating, by }) => (
+            <li key={skill}>
+              {i18n._(skillNames[skill])} {formatPoints(skillRating, i18n.locale)}{' '}
+              <span className="rounded bg-sticker-white px-1.5 text-album-cobalt">
+                +{formatPoints(by, i18n.locale)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="text-xl font-bold">
+        <Trans>Overall Rating {rating}</Trans>
+        {overall.by > 0 && (
+          <span className="ml-2 rounded bg-sticker-white px-1.5 text-album-cobalt">
+            +{formatPoints(overall.by, i18n.locale)}
+          </span>
+        )}
+      </p>
+      {tier !== null && (
+        <p className="self-start rounded-full bg-print-ink px-5 py-2 text-2xl font-black text-tier-silfur uppercase shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]">
+          <Trans>New Tier: {tier}</Trans>
+        </p>
+      )}
+    </section>
   );
 }
