@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { reportError } from '../../../error-reports.ts';
 import { type Difficulty, difficultyNames } from '../../../i18n/difficulty-names.ts';
 import { localized } from '../../../i18n/localized.ts';
+import { lift } from '../../../lib/lift.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { lastDeviceQuery } from '../../../offline/on-device.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
@@ -74,19 +75,19 @@ function Training({ playerId }: { playerId: string }) {
   // What was open when the Player last looked, read as the home opens: newer cards carry "Nýtt".
   const seen = useQuery(seenDifficultyQuery(playerId));
   // Taps on a locked card: each pulses the Næst opnast cell again.
-  const [nudged, setNudged] = useState(0);
-  const known = !scoreboard.isPending && seen.isSuccess;
+  const [lockedTaps, setLockedTaps] = useState(0);
+  const openIsKnown = !scoreboard.isPending && seen.isSuccess;
   const open = scoreboard.data?.difficulties.open ?? 'beginner';
 
   // The Player now sees what's open, so the device remembers it (it only ever moves up).
   useEffect(() => {
-    if (known) markSeen(playerId, open).catch(reportError);
-  }, [known, playerId, open]);
+    if (openIsKnown) markSeen(playerId, open).catch(reportError);
+  }, [openIsKnown, playerId, open]);
 
   return (
     <>
       {scoreboard.data && (
-        <Scoreboard scoreboard={scoreboard.data} layout="band" nudged={nudged} celebrateWeek={false} />
+        <Scoreboard scoreboard={scoreboard.data} layout="band" lockedTaps={lockedTaps} celebrateWeek={false} />
       )}
       {/* The Parent's session ended while runs wait: they only send once the Parent signs in (ADR 0012). */}
       {parentMustSignIn && outbox.some((run) => run.status === 'waiting') && (
@@ -109,11 +110,11 @@ function Training({ playerId }: { playerId: string }) {
         </Link>
       )}
       {/* Until the device knows what's open, fresh or kept, no card shows as open or locked. */}
-      {known && (
+      {openIsKnown && (
         <SessionCards
           open={scoreboard.data?.difficulties ?? null}
           seen={seen.data ?? null}
-          onLockedTap={() => setNudged((n) => n + 1)}
+          onLockedTap={() => setLockedTaps((taps) => taps + 1)}
         />
       )}
       {/* Hidden during a run: the run belongs to this Player. */}
@@ -131,8 +132,6 @@ function Training({ playerId }: { playerId: string }) {
     </>
   );
 }
-
-const lift = 'shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]';
 
 function SessionCards({
   open,

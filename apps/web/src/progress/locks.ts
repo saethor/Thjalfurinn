@@ -7,7 +7,8 @@ export type Scoreboard = Awaited<ReturnType<ContractRouterClient<Contract>['prog
 /** The Player's open Difficulties, as the server last gave them. */
 export type OpenDifficulties = Scoreboard['difficulties'];
 
-const easiestFirst: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced'];
+/** The Difficulties, easiest first: the order they open in. */
+export const easiestFirst: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced'];
 
 /**
  * Whether a Session of this Difficulty is locked for the Player, from the last answer this device
@@ -24,11 +25,12 @@ export type NextToOpen = { difficulty: Difficulty; done: number; of: number; day
 
 /**
  * The next locked Difficulty, with the Trained Days done within its span and the Days left. A span
- * starts at the previous threshold, so the bar starts again from empty after Miðstig opens.
+ * starts at the previous threshold, so the bar starts again from empty after Miðstig opens. The Days
+ * left count to the threshold itself, so a Parent opening Miðstig early adds the Days it skipped.
  */
 export function nextToOpen({ trainedDays, next }: OpenDifficulties): NextToOpen {
   if (next === null) return 'all-open';
   const of = next.threshold - next.spanFrom;
   const done = Math.min(of, Math.max(0, trainedDays - next.spanFrom));
-  return { difficulty: next.difficulty, done, of, daysLeft: of - done };
+  return { difficulty: next.difficulty, done, of, daysLeft: Math.max(0, next.threshold - trainedDays) };
 }

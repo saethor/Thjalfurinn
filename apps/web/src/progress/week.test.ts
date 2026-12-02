@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { celebratesWeekMet, weekdays } from './week.ts';
+import { celebratesWeekMet, weekdays, weekShown } from './week.ts';
 
 const week = { monday: '2026-03-02', trainedDays: ['2026-03-02', '2026-03-05'], goal: 3, met: false };
 
@@ -18,6 +18,23 @@ describe("the Vikan cell's weekdays", () => {
 
   it('outlines no day when the kept week is not this week', () => {
     expect(weekdays(week, '2026-03-10').some(({ today }) => today)).toBe(false);
+  });
+});
+
+describe('the week the Vikan cell shows', () => {
+  it('shows a quiet 0 / goal on Monday when the device kept an earlier week', () => {
+    const shown = weekShown({ ...week, met: true }, '2026-03-09');
+
+    expect([shown.trainedDays.length, shown.goal, shown.met, weekdays(shown, '2026-03-09')[0]?.today]).toEqual([
+      0,
+      3,
+      false,
+      true,
+    ]);
+  });
+
+  it('shows the kept week as it is while it is still this week', () => {
+    expect(weekShown(week, '2026-03-08')).toEqual(week);
   });
 });
 

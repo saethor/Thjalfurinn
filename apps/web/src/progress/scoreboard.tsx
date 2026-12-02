@@ -2,7 +2,7 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { difficultyNames } from '../i18n/difficulty-names.ts';
 import { LockIcon, OpenLockIcon } from './lock-icons.tsx';
 import { nextToOpen, type Scoreboard as ScoreboardAnswer } from './locks.ts';
-import { todayHere, type Week, weekdays } from './week.ts';
+import { todayHere, type Week, weekdays, weekShown } from './week.ts';
 import { CheckIcon, PennantIcon } from './week-icons.tsx';
 
 /** The band runs across a landscape screen; the stack sits in a portrait column. */
@@ -11,20 +11,20 @@ export type ScoreboardLayout = 'band' | 'stack';
 /**
  * The Player's scoreboard: black cells, Vikan, Markmiði náð and Næst opnast. In Player Mode it is a
  * band under the Player's name, on the home, the start screen and the scoring screen; on the Parent
- * home it is a stack in each Player's column, the same cells as the Player sees them. `nudged` counts
- * taps on locked cards: each one pulses the Næst opnast cell again. `celebrateWeek`, on the scoring
+ * home it is a stack in each Player's column, the same cells as the Player sees them. `lockedTaps`
+ * counts taps on locked cards: each one pulses the Næst opnast cell again. `celebrateWeek`, on the scoring
  * screen of the run that met this week, slaps in the "✓ Náð" tag. Missed weeks are never shown: no
  * gaps, no weeks in a row.
  */
 export function Scoreboard({
   scoreboard,
   layout,
-  nudged,
+  lockedTaps,
   celebrateWeek,
 }: {
   scoreboard: ScoreboardAnswer;
   layout: ScoreboardLayout;
-  nudged: number;
+  lockedTaps: number;
   celebrateWeek: boolean;
 }) {
   const { t } = useLingui();
@@ -35,7 +35,7 @@ export function Scoreboard({
         <WeekCell week={scoreboard.week} celebrate={celebrateWeek} size={size} />
         <div className="grid grid-cols-[0.8fr_1.2fr] divide-x-2 divide-sticker-white/15 border-t-2 border-sticker-white/15">
           <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
-          <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
+          <NextToOpenCell key={lockedTaps} scoreboard={scoreboard} pulse={lockedTaps > 0} size={size} />
         </div>
       </section>
     );
@@ -47,7 +47,7 @@ export function Scoreboard({
     >
       <WeekCell week={scoreboard.week} celebrate={celebrateWeek} size={size} />
       <WeeksMetCell weeksMet={scoreboard.weeksMet} size={size} />
-      <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} size={size} />
+      <NextToOpenCell key={lockedTaps} scoreboard={scoreboard} pulse={lockedTaps > 0} size={size} />
     </section>
   );
 }
@@ -91,8 +91,10 @@ const sizes = {
 
 type Size = (typeof sizes)[ScoreboardLayout];
 
-function WeekCell({ week, celebrate, size }: { week: Week; celebrate: boolean; size: Size }) {
+function WeekCell({ week: kept, celebrate, size }: { week: Week; celebrate: boolean; size: Size }) {
   const { i18n, t } = useLingui();
+  const today = todayHere();
+  const week = weekShown(kept, today);
   const letter = new Intl.DateTimeFormat(i18n.locale, { weekday: 'narrow', timeZone: 'UTC' });
   const name = new Intl.DateTimeFormat(i18n.locale, { weekday: 'long', timeZone: 'UTC' });
   return (
@@ -114,7 +116,7 @@ function WeekCell({ week, celebrate, size }: { week: Week; celebrate: boolean; s
         )}
       </div>
       <ol className="flex gap-1.5">
-        {weekdays(week, todayHere()).map(({ day, trained, today }) => {
+        {weekdays(week, today).map(({ day, trained, today }) => {
           const weekday = name.format(new Date(`${day}T00:00:00Z`));
           return (
             <li

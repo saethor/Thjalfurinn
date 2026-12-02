@@ -21,6 +21,16 @@ export function weekdays(week: Pick<Week, 'monday' | 'trainedDays'>, today: stri
 }
 
 /**
+ * The week the Vikan cell shows: the kept week while it is still this week, and once a new week has
+ * begun on this device, a quiet "0 / goal" with nothing filled. Nothing is said about the week before.
+ */
+export function weekShown(week: Week, today: string): Week {
+  const monday = mondayOf(today);
+  if (week.monday >= monday) return week;
+  return { monday, trainedDays: [], goal: week.goal, met: false };
+}
+
+/**
  * Whether the scoring screen celebrates the week a run met (`runResult.weekMet`, its Monday): only
  * when it is this device's current week. A late run that met a week that has ended celebrates nothing.
  */

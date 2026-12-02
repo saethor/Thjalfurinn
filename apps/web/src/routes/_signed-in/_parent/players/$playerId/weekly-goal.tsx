@@ -1,10 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { WEEKLY_GOAL_RANGE } from '@thjalfurinn/contract';
 import type { ReactNode } from 'react';
 import { orpc } from '../../../../../lib/orpc.ts';
+import { timeZoneHere } from '../../../../../lib/time-zone.ts';
 import { ChevronIcon } from '../../../../../players/chevron-icon.tsx';
+import { usePlayerProgress } from '../../../../../progress/family-progress.ts';
 
 // The Weekly Goal screen: a Parent sets one of their Players' goal, 1 to 7 Days a week. Each step is
 // saved as it is tapped. Lowering counts this week, raising from next Monday, so the finish line
@@ -13,20 +15,12 @@ export const Route = createFileRoute('/_signed-in/_parent/players/$playerId/week
   component: WeeklyGoalScreen,
 });
 
-/** The device's time zone: its today puts a change in a week, and says which week is this week. */
-const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
-
 function WeeklyGoalScreen() {
   const { playerId } = Route.useParams();
-  const players = useQuery(orpc.family.players.queryOptions());
-  const progress = useQuery(orpc.progress.familyProgress.queryOptions({ input: { timeZone: timeZone() } }));
+  const found = usePlayerProgress(playerId);
 
-  if (players.isPending || progress.isPending) return null;
-  if (players.isError) throw players.error;
-  if (progress.isError) throw progress.error;
-  const player = players.data.find((each) => each.id === playerId);
-  const theirs = progress.data.find((each) => each.playerId === playerId);
-  if (player === undefined || theirs === undefined) {
+  if (found === 'loading') return null;
+  if (found === 'not-theirs') {
     return (
       <>
         <p role="alert">
@@ -41,9 +35,9 @@ function WeeklyGoalScreen() {
 
   return (
     <GoalSetting
-      player={player}
-      weeklyGoal={theirs.settings.weeklyGoal}
-      trainedThisWeek={theirs.week.trainedDays.length}
+      player={found.player}
+      weeklyGoal={found.progress.settings.weeklyGoal}
+      trainedThisWeek={found.progress.week.trainedDays.length}
     />
   );
 }
@@ -66,7 +60,7 @@ function GoalSetting({
   );
   // The step being saved shows at once; the tiles follow once the server has counted it.
   const shown = saving.isPending ? saving.variables.goal : weeklyGoal.current;
-  const step = (goal: number) => saving.mutate({ playerId: player.id, goal, timeZone: timeZone() });
+  const step = (goal: number) => saving.mutate({ playerId: player.id, goal, timeZone: timeZoneHere() });
   const { name } = player;
 
   return (

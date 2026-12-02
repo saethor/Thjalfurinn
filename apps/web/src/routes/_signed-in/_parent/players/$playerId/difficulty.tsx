@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import type { Difficulty } from '../../../../../i18n/difficulty-names.ts';
 import { orpc } from '../../../../../lib/orpc.ts';
 import { ChevronIcon } from '../../../../../players/chevron-icon.tsx';
 import { type DifficultyChoice, difficultyChoices } from '../../../../../progress/difficulty-choices.ts';
+import { usePlayerProgress } from '../../../../../progress/family-progress.ts';
 import { LockIcon } from '../../../../../progress/lock-icons.tsx';
 import { CheckIcon } from '../../../../../progress/week-icons.tsx';
 
@@ -28,13 +29,7 @@ const cardNames: Record<Difficulty, MessageDescriptor> = {
 function DifficultyScreen() {
   const { playerId } = Route.useParams();
   const queryClient = useQueryClient();
-  const players = useQuery(orpc.family.players.queryOptions());
-  // The same input as the Parent home's, so both read one cached answer.
-  const progress = useQuery(
-    orpc.progress.familyProgress.queryOptions({
-      input: { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone },
-    }),
-  );
+  const found = usePlayerProgress(playerId);
   const setting = useMutation(
     orpc.progress.setOpenedUpTo.mutationOptions({
       // Stays pending until the new answer is read, so the picked card shows until then.
@@ -42,12 +37,8 @@ function DifficultyScreen() {
     }),
   );
 
-  if (players.isPending || progress.isPending) return null;
-  if (players.isError) throw players.error;
-  if (progress.isError) throw progress.error;
-  const player = players.data.find((each) => each.id === playerId);
-  const theirs = progress.data.find((each) => each.playerId === playerId);
-  if (player === undefined || theirs === undefined) {
+  if (found === 'loading') return null;
+  if (found === 'not-theirs') {
     return (
       <>
         <p role="alert">
@@ -58,9 +49,10 @@ function DifficultyScreen() {
     );
   }
 
-  const { name } = player;
-  const openedUpTo = setting.isPending ? setting.variables.openedUpTo : theirs.settings.openedUpTo;
-  const choices = difficultyChoices({ ...theirs.settings, openedUpTo });
+  const { name } = found.player;
+  const { settings } = found.progress;
+  const openedUpTo = setting.isPending ? setting.variables.openedUpTo : settings.openedUpTo;
+  const choices = difficultyChoices({ ...settings, openedUpTo });
   return (
     <div className="mx-auto flex w-full max-w-[430px] flex-col gap-6">
       <BackLink label={name} />

@@ -8,6 +8,7 @@ import { type Difficulty, difficultyNames } from '../i18n/difficulty-names.ts';
 import { localized } from '../i18n/localized.ts';
 import { skillNames } from '../i18n/skill-names.ts';
 import { tierNames } from '../i18n/tier-names.ts';
+import { lift } from '../lib/lift.ts';
 import { orpc } from '../lib/orpc.ts';
 import { scoreboardQuery } from '../progress/kept-scoreboard.ts';
 import { OpenLockIcon } from '../progress/lock-icons.tsx';
@@ -18,7 +19,7 @@ import { ExerciseStill } from './exercise-still.tsx';
 import type { OutboxRun } from './outbox.ts';
 import { outboxQuery } from './outbox-store.ts';
 import type { PlayableExercise } from './playable-exercise.ts';
-import { type AwardedRun, type RunResult, scoringChanges } from './run-result.ts';
+import { type AwardedRun, awaitsResult, type RunResult, scoringChanges } from './run-result.ts';
 import { forgetSavedRun, savedRunQuery } from './saved-run.ts';
 import { isCompleted, runCounted, runFacts, type SessionRun, type SessionRunFacts } from './session-run.ts';
 import { skillFills } from './skill-hues.ts';
@@ -27,7 +28,8 @@ import { skillFills } from './skill-hues.ts';
  * The scoring screen: which Exercises were completed and whether the run counted, straight away and
  * offline. Display only: the server's derivation is the one that counts (ADR 0006). The points
  * follow in place once the run is recorded (ADR 0012). A run that opened a Difficulty shows that
- * first, full screen, until "Áfram" (ADR 0020); a run scored offline has no result, so no takeover.
+ * first, full screen, until "Áfram" (ADR 0020), so online the album sheet waits for the result; a run
+ * scored offline has no result, so no takeover and no wait.
  */
 export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: PlayableExercise[] }) {
   const { i18n, t } = useLingui();
@@ -56,6 +58,10 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
       {facts === null ? (
         <p>
           <Trans>No Exercise was completed, so this run wasn't kept.</Trans>
+        </p>
+      ) : awaitsResult({ ...scored, online: navigator.onLine }) ? (
+        <p role="status" className="text-xl font-bold">
+          <Trans>Counting the points…</Trans>
         </p>
       ) : (
         <>
@@ -100,7 +106,7 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
   );
 }
 
-type Scored = { waiting: OutboxRun | undefined; result: RunResult | undefined };
+type Scored = { waiting: OutboxRun | undefined; result: RunResult | undefined; resultFailed: boolean };
 
 /**
  * The run's result, once the outbox has sent it and Progress has awarded it, polling while it's
@@ -117,7 +123,7 @@ function useScored(facts: SessionRunFacts | null): Scored {
     enabled: sent,
     refetchInterval: (query) => (query.state.data?.status === 'pending' ? 1000 : false),
   });
-  return { waiting, result: result.data };
+  return { waiting, result: result.data, resultFailed: result.isError };
 }
 
 /**
@@ -159,7 +165,7 @@ function Unlocked({
           .map((session) => (
             <li
               key={session.id}
-              className="rounded-[14px] bg-sticker-white px-5 py-4 text-xl font-black text-album-cobalt uppercase shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
+              className={`rounded-[14px] bg-sticker-white px-5 py-4 text-xl font-black text-album-cobalt uppercase ${lift}`}
             >
               {localized(session.name, i18n.locale)}
             </li>
@@ -189,7 +195,7 @@ function ScoredScoreboard({ playerId, result }: { playerId: string; result: RunR
     <Scoreboard
       scoreboard={scoreboard.data}
       layout="band"
-      nudged={0}
+      lockedTaps={0}
       celebrateWeek={celebratesWeekMet(awarded.weekMet, todayHere())}
     />
   );

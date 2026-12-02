@@ -40,6 +40,16 @@ describe('the Næst opnast cell', () => {
     expect(nextToOpen(upToMidstig)).toEqual({ difficulty: 'advanced', done: 1, of: 7, daysLeft: 6 });
   });
 
+  it('counts the Days left to Framhald from the Player’s own Days when the Parent opened Miðstig early', () => {
+    const openedByParent = {
+      open: 'intermediate',
+      trainedDays: 1,
+      next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 },
+    } as const;
+
+    expect(nextToOpen(openedByParent)).toEqual({ difficulty: 'advanced', done: 0, of: 7, daysLeft: 9 });
+  });
+
   it('reads Allt opið once nothing is left to open', () => {
     expect(nextToOpen({ open: 'advanced', trainedDays: 12, next: null })).toBe('all-open');
   });
