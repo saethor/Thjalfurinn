@@ -18,6 +18,10 @@ _Avoid_: Guardian, owner
 The state of a device after a **Player** has picked their **Player Card** and entered their PIN. The app acts as that **Player** until a **Parent** confirms leaving it.
 _Avoid_: Kid mode, child view
 
+**PIN**:
+The four-digit code a **Player** types after picking their **Player Card** to enter **Player Mode**. Set by their **Parent**, who can reset it but never see it.
+_Avoid_: Password, passcode
+
 **Coach**:
 An adult who builds **Sessions** for the **Players** they coach. The same adult can also be a **Parent**.
 _Avoid_: Trainer
@@ -41,12 +45,16 @@ An **Exercise** done without a ball, such as strength, power or speed work.
 _Avoid_: Workout, physical exercise
 
 **Skill**:
-A football ability that an **Exercise** trains, such as Speed, Dribbling or Tricks. An **Exercise** has one or more.
+A football ability that an **Exercise** trains, one of a fixed six: Boltastjórn, Rekjur, Gabb, Snerpa, Spyrnur and Vinstri. An **Exercise** has one to three.
 _Avoid_: Category, tag
 
 **Difficulty**:
-How hard an **Exercise** is: Beginner, Intermediate or Advanced. Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**. A **Session** with a locked **Exercise** in it is locked as a whole.
+How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**. A **Session** with a locked **Exercise** in it is locked as a whole.
 _Avoid_: Level, tier, stage
+
+**Retired**:
+An **Exercise** taken out of the library for good: it can't be added to a **Session** any more, but past **Session Runs** still refer to it. **Exercises** are retired, never deleted.
+_Avoid_: Deleted, archived, hidden
 
 **Collection**:
 An unordered, themed group of **Exercises**, such as the moves of a **Hero**.
