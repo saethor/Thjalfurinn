@@ -9,6 +9,7 @@ const ioPackages = [
   '@orpc/server',
   'better-auth',
   '@aws-sdk/',
+  'aws4fetch',
   'resend',
 ].join('|');
 
@@ -108,7 +109,8 @@ module.exports = {
       name: 'not-to-unresolvable',
       severity: 'error',
       from: {},
-      to: { couldNotResolve: true },
+      // A Vite plugin's virtual module (`virtual:pwa-register`) exists only inside the build.
+      to: { couldNotResolve: true, pathNot: '^virtual:' },
     },
   ],
   options: {

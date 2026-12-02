@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796236392542,
+      "tag": "0000_create_progress_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796241179306,
+      "tag": "0001_award_session_runs",
+      "breakpoints": true
+    }
+  ]
+}

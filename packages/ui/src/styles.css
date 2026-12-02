@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Apps import this file, so Tailwind must also scan the components here. */
+@source "./components";
+
+/* The base of DESIGN.md's palette; the rest of its tokens arrive with the screens that use them. */
+@theme {
+  --color-album-cobalt: #1b2fa8;
+  --color-print-ink: #0d0f1a;
+  --color-sticker-white: #ffffff;
+  --color-album-cobalt-deep: #14238a;
+  --color-cobalt-ink-tint: #c9d2ff;
+
+  /* One hue per Skill, always a solid fill with Print Ink on top. */
+  --color-skill-boltastjorn: #ff7a1a;
+  --color-skill-rekjur: #19b36b;
+  --color-skill-gabb: #ff4f8b;
+  --color-skill-snerpa: #ffd21f;
+  --color-skill-spyrnur: #00b2d6;
+  --color-skill-vinstri: #8f5bff;
+
+  /* Tier text on the Tier pill, and the progress-to-next-Tier gradient. */
+  --color-tier-silfur: #d9dee8;
+  --color-tier-gull: #ffcf3f;
+
+  /* The Player Card's foil sweeps once across its frame on entry. */
+  --animate-foil-sweep: foil-sweep 1600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+  @keyframes foil-sweep {
+    from {
+      background-position: 0% 0;
+    }
+    to {
+      background-position: 100% 0;
+    }
+  }
+
+  --font-sans: Archivo, system-ui, sans-serif;
+}
+
+/* DESIGN.md's foil: only ever the Player Card's Tier frame. Rests at the sweep's end. */
+@utility foil {
+  background: linear-gradient(
+    115deg,
+    #7f889b 0%,
+    #dfe4ec 12%,
+    #a99fd0 24%,
+    #ffffff 30%,
+    #9fd3e3 36%,
+    #707a8f 50%,
+    #e6d79a 63%,
+    #9aa3b6 76%,
+    #e4e8f0 88%,
+    #848da0 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-album-cobalt);
+    color: var(--color-sticker-white);
+  }
+}

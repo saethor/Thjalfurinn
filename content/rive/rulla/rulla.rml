@@ -1,0 +1,107 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Rúlla: the right sole rests on top of the ball and rolls it out to
+        the side and back. Seen from the front, so the Player's right foot
+        is on screen left. Feet stand on the ground line at y 238.
+
+        Both legs are two-bone IK chains: the right ankle is pinned to the
+        top of the ball, the left ankle to the ground. Only the ball and the
+        pelvis are keyed; the knees follow.
+    -->
+    <Artboard defaultStateMachineId="2:90" width="260" height="260" x="0" y="200" name="Rulla" id="2:1">
+
+        <!-- The ball, with the right foot riding on top of it (in front of it). -->
+        <Node x="92" y="217" name="Ball Rig" id="2:10">
+            <Node x="0" y="-30" name="Ankle R" id="2:11">
+                <NestedArtboard artboardId="1:30" name="Foot R"/>
+            </Node>
+            <NestedArtboard artboardId="1:40" name="Ball"/>
+        </Node>
+
+        <Node x="130" y="134" name="Pelvis" id="2:20">
+            <Node rotation="0" name="Upper" id="2:21">
+                <Node x="0" y="-52" rotation="2.44" name="Arm R">
+                    <NestedArtboard artboardId="1:20" scaleX="0.83" name="Limb"/>
+                </Node>
+                <Node x="0" y="-52" rotation="0.59" name="Arm L">
+                    <NestedArtboard artboardId="1:20" scaleX="0.9" name="Limb"/>
+                </Node>
+                <NestedArtboard artboardId="1:10" name="Torso"/>
+            </Node>
+
+            <!-- Right leg: the thigh is lifted toward the viewer, so it is drawn shorter. -->
+            <RootBone x="-3" y="0" length="26" rotation="1.5707964" name="Thigh R">
+                <NestedArtboard artboardId="1:20" scaleX="0.5417" name="Limb"/>
+                <Bone length="42" name="Shin R">
+                    <NestedArtboard artboardId="1:20" scaleX="0.875" name="Limb"/>
+                    <IKConstraint targetId="2:11" parentBoneCount="1" name="Reach ball"/>
+                </Bone>
+            </RootBone>
+
+            <!-- Left leg: the standing leg, knee soft. -->
+            <RootBone x="3" y="0" length="48" rotation="1.5707964" name="Thigh L">
+                <NestedArtboard artboardId="1:20" name="Limb"/>
+                <Bone length="48" name="Shin L">
+                    <NestedArtboard artboardId="1:20" name="Limb"/>
+                    <IKConstraint targetId="2:30" parentBoneCount="1" invertDirection="true" name="Stand"/>
+                </Bone>
+            </RootBone>
+        </Node>
+
+        <Node x="146" y="227" name="Ankle L" id="2:30">
+            <NestedArtboard artboardId="1:30" name="Foot L"/>
+        </Node>
+
+        <StateMachine name="Exercise" id="2:90">
+            <StateMachineLayer name="Loop">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState x="0" y="0">
+                    <StateTransition stateToId="2:92"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="2:80" id="2:92"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!--
+            One roll out and back, 1.2 s. Frame 0 is the key pose: sole on the
+            ball, ball rolled out to the side.
+        -->
+        <LinearAnimation loopValue="loop" fps="60" duration="72" name="Rulla" id="2:80">
+            <KeyedObject objectId="2:10">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="92" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="114" frame="36" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="92" frame="72"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The body leans a touch away from the ball to stay balanced. -->
+            <KeyedObject objectId="2:20">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="132" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="129" frame="36" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="132" frame="72"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="2:21">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.05" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.01" frame="36" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.05" frame="72"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

@@ -1,0 +1,17 @@
+import type { Exercise } from '@thjalfurinn/library/content';
+
+export const io: Exercise = {
+  id: 'io',
+  kind: 'drill',
+  difficulty: 'intermediate',
+  skills: ['REK', 'SNE'],
+  text: {
+    is: {
+      name: 'Innan – utan',
+      steps: ['Innanfótar ←', 'Utanfótar →', 'Sami fótur', 'Svo hinn fóturinn'],
+      why: 'Boltinn límdur við fótinn. Þannig rekur Yamal boltann í gegnum þröng svæði.',
+    },
+  },
+  animation: null,
+  retired: false,
+};

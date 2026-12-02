@@ -1,0 +1,115 @@
+import { expect, test } from '@playwright/test';
+import { allowAnimations, inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
+
+// The second flow (spec #35): a Player enters Player Mode, runs a Session and sees the points.
+test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', async ({ page, context }) => {
+  // The run's time is the page's clock, so the flow can jump through an Exercise's work.
+  await page.clock.install();
+  await inEnglish(page);
+  await allowAnimations(context);
+  await signInByMagicLink(page, newParentEmail());
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('link', { name: 'Create Player' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Sara');
+  await page.getByRole('spinbutton', { name: 'Shirt number' }).fill('7');
+  await page.getByRole('textbox', { name: 'PIN (4 digits)' }).fill('1234');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Create Player' }).click();
+
+  await page.getByRole('link', { name: 'Enter Player Mode' }).click();
+  await page.getByRole('link', { name: /Sara/ }).click();
+  for (const digit of ['1', '2', '3', '9']) await page.getByRole('button', { name: digit, exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Wrong PIN. 4 tries left.');
+  for (const digit of ['1', '2', '3', '4']) await page.getByRole('button', { name: digit, exact: true }).click();
+
+  // The Player Mode home, with the Session cards at Miðlungs.
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '7 Sara' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Fyrsta æfing/ })).toContainText('7 Exercises · 6:45');
+
+  // Player Mode survives a reload, and Parent screens are closed.
+  await page.goto('/players/new');
+  await expect(page).toHaveURL(/\/player$/);
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
+
+  // With no wifi, a Session never opened on this device can't start.
+  await context.setOffline(true);
+  await page.getByRole('link', { name: /Yamal-tækni/ }).click();
+  await expect(page.getByText('Needs a connection')).toBeVisible();
+  await context.setOffline(false);
+  await page.getByRole('link', { name: 'Back' }).click();
+
+  await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
+
+  // The start screen: the Exercises in order, and the length at the picked Intensity.
+  await expect(page.getByRole('heading', { name: 'Fyrsta æfing' })).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveCount(7);
+  await expect(page.getByText('Total 6:45')).toBeVisible();
+  await page.getByRole('link', { name: /Hard/ }).click();
+  await expect(page.getByText('Total 8:30')).toBeVisible();
+
+  // The wifi drops: a Session opened before starts and runs from the device, even after a reload.
+  await context.setOffline(true);
+  await page.reload();
+
+  // Start: the lead-in previews the first Exercise; skipping it goes to work.
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByText('Get ready · first Tipp-tapp')).toBeVisible();
+  await page.getByRole('button', { name: 'Skip' }).click();
+  await expect(page.getByRole('heading', { name: 'Tipp-tapp' })).toBeVisible();
+  await expect(page.getByText('Get ready')).toBeHidden();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // The page reloads with no wifi: the run comes back from the device, paused.
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+
+  // A closed tab's run comes back paused, and blocks Switch Player and another Session, still offline.
+  await page.goto('/player');
+  await expect(page.getByRole('link', { name: 'Continue the run' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeHidden();
+  await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeHidden();
+  await page.getByRole('link', { name: 'Continue the run' }).click();
+  await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+
+  // Half of Tipp-tapp's 60 s at Erfitt completes it; stopping there leaves one Exercise completed.
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.clock.fastForward('00:31');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Stop' }).click();
+
+  // The scoring screen, still offline: the completed Exercise at once, and the points to come. The
+  // run waits in the outbox, so a reload keeps the scoring screen.
+  await expect(page.getByText("The run didn't count: fewer than half the Exercises were completed.")).toBeVisible();
+  await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
+
+  // Back online, the run is sent and the points show in place.
+  await context.setOffline(false);
+  const points = page.getByRole('region', { name: 'Points' });
+  await expect(points.getByRole('list').first().getByRole('listitem')).toHaveText(['Agility+24', 'Ball control+24']);
+  await expect(points.getByText('48 Skill Points')).toBeVisible();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
+
+  // The Player Card counts the run: still Bronze, 48 of the 1,000 Skill Points to Silver.
+  await page.getByRole('link', { name: 'Player Card' }).click();
+  await expect(page.getByRole('heading', { name: 'Sara' })).toBeVisible();
+  await expect(page.getByText('Bronze · 48 of 1,000 Skill Points to Silver')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Skill Ratings' }).getByRole('listitem')).toHaveText([
+    '1Ball control 24 Skill Points',
+    '0Dribbling 0 Skill Points',
+    '0Feints 0 Skill Points',
+    '1Agility 24 Skill Points',
+    '0Kicking 0 Skill Points',
+    '0Left foot 0 Skill Points',
+  ]);
+  await page.getByRole('link', { name: 'Back' }).click();
+
+  // The next run starts on the Intensity of the last.
+  await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
+  await expect(page.getByText('Total 8:30')).toBeVisible();
+});

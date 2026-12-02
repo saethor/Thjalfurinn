@@ -1,0 +1,223 @@
+// The Progress context's part of the contract, through the contract client, on the fakes.
+import { createRouterClient } from '@orpc/server';
+import { describe, expect, it } from 'vitest';
+import type { RecordedRun } from '../application/progress-adapters.ts';
+import { createProgressFakes } from '../testing/index.ts';
+import { createProgressRouter } from './rpc.ts';
+
+const sara = 'player-sara';
+const jon = 'player-jon';
+
+function progress() {
+  const fakes = createProgressFakes();
+  fakes.exercises.add(
+    { id: 'toe-taps', difficulty: 'beginner', skills: ['BOL'] },
+    { id: 'inside-outside', difficulty: 'intermediate', skills: ['REK', 'GAB'] },
+    { id: 'cone-weave', difficulty: 'advanced', skills: ['REK', 'GAB', 'SNE'] },
+  );
+  const router = createProgressRouter(fakes);
+  /** The contract as a tablet in Player Mode for `player` calls it. */
+  const as = (player: string) =>
+    createRouterClient(router, {
+      context: { signedIn: { parent: 'parent-anna', device: 'device-tablet', activePlayer: player, isAdmin: false } },
+    });
+  /** `training` records the run: the next in the recorded sequence. */
+  const recorded = (player: string, run: Partial<RecordedRun> = {}) => fakes.sessionRuns.record(player, aRun(run));
+  return { as, recorded };
+}
+
+let runs = 0;
+/** A Monday-evening run in Reykjavík at Miðlungs: both Exercises done. */
+function aRun(change: Partial<RecordedRun>): Omit<RecordedRun, 'sequence'> {
+  runs++;
+  return {
+    id: `run-${runs}`,
+    intensity: 'medium',
+    exercises: [
+      { exerciseId: 'toe-taps', plannedSeconds: 45, doneSeconds: 45 },
+      { exerciseId: 'inside-outside', plannedSeconds: 45, doneSeconds: 30 },
+    ],
+    startedAt: new Date('2026-03-02T17:00:00Z'),
+    timeZone: 'Atlantic/Reykjavik',
+    ...change,
+  };
+}
+
+/** Two Advanced three-Skill Exercises at Erfitt: 432 Skill Points before the cap, so a whole Day's worth. */
+const fillsTheDay = {
+  intensity: 'hard',
+  exercises: [
+    { exerciseId: 'cone-weave', plannedSeconds: 60, doneSeconds: 60 },
+    { exerciseId: 'cone-weave', plannedSeconds: 60, doneSeconds: 60 },
+  ],
+} as const;
+
+const untrained = (['BOL', 'REK', 'GAB', 'SNE', 'SPY', 'VIN'] as const).map((skill) => ({ skill, rating: 0 }));
+
+describe("a run's result on the scoring screen", () => {
+  it('shows the Skill Points per Skill, and the Skill Ratings, Overall Rating and Tier before and after', async () => {
+    const { as, recorded } = progress();
+    const run = recorded(sara);
+
+    expect(await as(sara).runResult({ runId: run.id })).toEqual({
+      status: 'awarded',
+      points: [
+        { skill: 'BOL', points: 18 },
+        { skill: 'REK', points: 36 },
+        { skill: 'GAB', points: 36 },
+      ],
+      dailyCapReached: false,
+      before: { skillRatings: untrained, overallRating: 0, tier: 'bronze' },
+      after: {
+        skillRatings: [
+          { skill: 'BOL', rating: 1 },
+          { skill: 'REK', rating: 2 },
+          { skill: 'GAB', rating: 2 },
+          { skill: 'SNE', rating: 0 },
+          { skill: 'SPY', rating: 0 },
+          { skill: 'VIN', rating: 0 },
+        ],
+        overallRating: 1,
+        tier: 'bronze',
+      },
+    });
+  });
+
+  it('awards each run once, however often it is asked for', async () => {
+    const { as, recorded } = progress();
+    const run = recorded(sara);
+    await as(sara).runResult({ runId: run.id });
+    recorded(sara);
+
+    const again = await as(sara).runResult({ runId: run.id });
+
+    expect([
+      again.status === 'awarded' && again.before.overallRating,
+      again.status === 'awarded' && again.points,
+    ]).toEqual([
+      0,
+      [
+        { skill: 'BOL', points: 18 },
+        { skill: 'REK', points: 36 },
+        { skill: 'GAB', points: 36 },
+      ],
+    ]);
+  });
+
+  it('gives a run that syncs after its Day reached the cap what was left, and says the cap was reached', async () => {
+    const { as, recorded } = progress();
+    // 288 of Monday's 300, at Létt: 108 + 108 + 48 + 12 + 12.
+    const light = (exerciseId: string) => ({ exerciseId, plannedSeconds: 30, doneSeconds: 30 });
+    recorded(sara, {
+      intensity: 'light',
+      exercises: ['cone-weave', 'cone-weave', 'inside-outside', 'toe-taps', 'toe-taps'].map(light),
+      startedAt: new Date('2026-03-02T18:00:00Z'),
+    });
+    // Monday morning's run, synced in the evening: 12 of its 18 for Boltastjórn, nothing for the rest.
+    const late = recorded(sara, { startedAt: new Date('2026-03-02T08:00:00Z') });
+
+    const result = await as(sara).runResult({ runId: late.id });
+
+    expect(result).toMatchObject({ points: [{ skill: 'BOL', points: 12 }], dailyCapReached: true });
+  });
+
+  it('counts a late run on the Day it started, in its own time zone, not the Day it synced', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { ...fillsTheDay, startedAt: new Date('2026-03-03T17:00:00Z') });
+    // Monday 22:00 in New York, which was already Tuesday in Reykjavík, where Tuesday's cap is reached.
+    const late = recorded(sara, { startedAt: new Date('2026-03-03T03:00:00Z'), timeZone: 'America/New_York' });
+
+    const result = await as(sara).runResult({ runId: late.id });
+
+    expect(result).toMatchObject({
+      points: [
+        { skill: 'BOL', points: 18 },
+        { skill: 'REK', points: 36 },
+        { skill: 'GAB', points: 36 },
+      ],
+      dailyCapReached: false,
+    });
+  });
+
+  it('shows the Tier changing only on the run that crossed a threshold', async () => {
+    const { as, recorded } = progress();
+    for (const day of ['02', '03', '04']) {
+      recorded(sara, { ...fillsTheDay, startedAt: new Date(`2026-03-${day}T17:00:00Z`) });
+    }
+    const crossing = recorded(sara, { ...fillsTheDay, startedAt: new Date('2026-03-05T17:00:00Z') });
+    const after = recorded(sara, { startedAt: new Date('2026-03-06T17:00:00Z') });
+
+    const tiers = await Promise.all(
+      [crossing, after].map(async (run) => {
+        const result = await as(sara).runResult({ runId: run.id });
+        return result.status === 'awarded' ? [result.before.tier, result.after.tier] : result.status;
+      }),
+    );
+
+    expect(tiers).toEqual([
+      ['bronze', 'silver'],
+      ['silver', 'silver'],
+    ]);
+  });
+
+  it("is RunNotFound for a sibling's run, and for a run never recorded", async () => {
+    const { as, recorded } = progress();
+    const jonsRun = recorded(jon);
+
+    await expect(as(sara).runResult({ runId: jonsRun.id })).rejects.toMatchObject({ code: 'RunNotFound' });
+    await expect(as(sara).runResult({ runId: 'run-never' })).rejects.toMatchObject({ code: 'RunNotFound' });
+  });
+
+  it('is refused outside Player Mode', async () => {
+    const { recorded } = progress();
+    const run = recorded(sara);
+    const parent = createRouterClient(createProgressRouter(createProgressFakes()), {
+      context: { signedIn: { parent: 'parent-anna', device: 'device-tablet', activePlayer: null, isAdmin: false } },
+    });
+
+    await expect(parent.runResult({ runId: run.id })).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});
+
+describe("the Player's own Player Card", () => {
+  it('shows a new Player at Brons with every Rating at 0, and 1000 Skill Points to Silfur', async () => {
+    const { as } = progress();
+
+    expect(await as(sara).playerCard()).toEqual({
+      skills: untrained.map(({ skill }) => ({ skill, points: 0, rating: 0 })),
+      overallRating: 0,
+      tier: 'bronze',
+      totalPoints: 0,
+      nextThreshold: 1000,
+    });
+  });
+
+  it("awards the Player's recorded runs first, and counts only the Player's own", async () => {
+    const { as, recorded } = progress();
+    recorded(sara);
+    recorded(jon, fillsTheDay);
+
+    expect(await as(sara).playerCard()).toEqual({
+      skills: [
+        { skill: 'BOL', points: 18, rating: 1 },
+        { skill: 'REK', points: 36, rating: 2 },
+        { skill: 'GAB', points: 36, rating: 2 },
+        { skill: 'SNE', points: 0, rating: 0 },
+        { skill: 'SPY', points: 0, rating: 0 },
+        { skill: 'VIN', points: 0, rating: 0 },
+      ],
+      overallRating: 1,
+      tier: 'bronze',
+      totalPoints: 90,
+      nextThreshold: 1000,
+    });
+  });
+
+  it('is refused outside Player Mode', async () => {
+    const parent = createRouterClient(createProgressRouter(createProgressFakes()), {
+      context: { signedIn: { parent: 'parent-anna', device: 'device-tablet', activePlayer: null, isAdmin: false } },
+    });
+
+    await expect(parent.playerCard()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});

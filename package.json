@@ -17,13 +17,20 @@
     "format": "biome check --write .",
     "lint:vocabulary": "sh scripts/check-vocabulary.sh",
     "depcruise": "depcruise apps packages",
-    "check": "pnpm lint && pnpm lint:vocabulary && pnpm depcruise && pnpm typecheck && pnpm test",
+    "check": "pnpm lint && pnpm lint:vocabulary && pnpm depcruise && pnpm i18n:compile && pnpm typecheck && pnpm test",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:migrate": "pnpm --filter @thjalfurinn/api db:migrate",
+    "db:content": "pnpm --filter @thjalfurinn/api db:content",
+    "db:seed": "pnpm --filter @thjalfurinn/api db:seed",
+    "db:clean-up": "pnpm --filter @thjalfurinn/api db:clean-up",
+    "db:down": "docker compose down",
+    "i18n:extract": "pnpm --filter @thjalfurinn/web i18n:extract",
+    "i18n:compile": "pnpm --filter @thjalfurinn/web i18n:compile"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
     "dependency-cruiser": "18.7.2",
+    "railway": "3.20.3",
     "turbo": "2.11.11",
     "typescript": "6.0.3",
     "vitest": "5.1.0"

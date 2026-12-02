@@ -18,6 +18,14 @@ _Avoid_: Guardian, owner
 The state of a device after a **Player** has picked their **Player Card** and entered their PIN. The app acts as that **Player** until a **Parent** confirms leaving it.
 _Avoid_: Kid mode, child view
 
+**Switch Player**:
+Going from one **Player's** **Player Mode** straight to another's on the same **Device**, for the same **Parent's** **Players**: the next **Player** picks their **Player Card** and types their **PIN**, and the **Parent** isn't asked.
+_Avoid_: Change user, swap, log in as
+
+**Device**:
+A phone, tablet or computer a **Parent** is signed in on. It is either in the **Parent's** hands or in **Player Mode**, and keeps the **Outbox**.
+_Avoid_: Session, browser, client
+
 **PIN**:
 The four-digit code a **Player** types after picking their **Player Card** to enter **Player Mode**. Set by their **Parent**, who can reset it but never see it.
 _Avoid_: Password, passcode
@@ -79,6 +87,10 @@ _Avoid_: Level, difficulty, mode
 **Session Run**:
 One time a **Player** goes through a **Session** at one **Intensity**, ended by finishing its last **Exercise** or by the **Player** stopping early. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
 _Avoid_: Attempt, play, workout
+
+**Outbox**:
+The finished **Session Runs** a **Device** keeps until the server has recorded them, each tagged with the **Parent** whose **Player** ran it and sent only while that **Parent** is signed in.
+_Avoid_: Queue, kept runs, pending runs, sync queue
 
 **Video**:
 A recording a **Player** makes of themselves doing an **Exercise**, to compare with its animation. Only the **Player** and their **Parent** can see it by default.

@@ -103,6 +103,8 @@ Each context package is laid out as `src/{domain,application,adapters/<role>,tes
 ```sh
 pnpm install
 pnpm db:up      # local Postgres (plus thjalfurinn_test) in Docker
+pnpm db:migrate # every context's migrations
+pnpm db:content # the built-in Exercises and Sessions from content/library/
 pnpm check      # lint, boundaries, typecheck, tests
 ```
 

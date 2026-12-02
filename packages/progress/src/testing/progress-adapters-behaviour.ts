@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import type { OwnProgressAdapters } from '../application/progress-adapters.ts';
+import type { RunAward } from '../domain/standing.ts';
+
+/**
+ * The Progress ports' behaviour, held by the fakes and by the real adapters alike. The real
+ * database keeps rows between runs, so every id here is new to the run.
+ */
+export function describeProgressAdapters(name: string, make: () => OwnProgressAdapters): void {
+  describe(name, () => {
+    const prefix = Math.floor(Math.random() * 0xffff_ffff)
+      .toString(16)
+      .padStart(8, '0');
+    let made = 0;
+    const newId = () => `${prefix}-0000-7000-8000-${(++made).toString().padStart(12, '0')}`;
+
+    const award = (sequence: number, change: Partial<RunAward> = {}): RunAward => ({
+      runId: newId(),
+      sequence,
+      day: '2026-03-02',
+      points: new Map([
+        ['GAB', 36],
+        ['BOL', 18],
+      ]),
+      dailyCapReached: false,
+      ...change,
+    });
+
+    it("reads back a Player's awards in recorded order, with their Skills' order, and the last awarded sequence", async () => {
+      const { awards } = make();
+      const player = newId();
+      const first = award(3, { points: new Map() });
+      const second = award(7, { day: '2026-03-03', dailyCapReached: true });
+      await awards.add(player, 0, [first]);
+      await awards.add(player, 3, [second]);
+      await awards.add(newId(), 0, [award(8)]);
+
+      expect([await awards.ofPlayer(player), await awards.lastAwardedSequence(player)]).toEqual([[first, second], 7]);
+    });
+
+    it('starts a Player at sequence 0 with no awards', async () => {
+      const { awards } = make();
+      const player = newId();
+
+      expect([await awards.ofPlayer(player), await awards.lastAwardedSequence(player)]).toEqual([[], 0]);
+    });
+
+    it('stores nothing when the last awarded sequence has moved on since `from`', async () => {
+      const { awards } = make();
+      const player = newId();
+      const first = award(1);
+      await awards.add(player, 0, [first]);
+
+      const stored = await awards.add(player, 0, [award(2)]);
+
+      expect([stored, await awards.ofPlayer(player), await awards.lastAwardedSequence(player)]).toEqual([
+        false,
+        [first],
+        1,
+      ]);
+    });
+  });
+}

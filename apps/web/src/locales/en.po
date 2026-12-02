@@ -1,0 +1,601 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-02 18:34+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: counts.failed
+#: src/routes/_signed-in/_parent/index.tsx:47
+msgid "{0, plural, one {# finished run couldn't be counted. It has been reported.} other {# finished runs couldn't be counted. They have been reported.}}"
+msgstr "{0, plural, one {# finished run couldn't be counted. It has been reported.} other {# finished runs couldn't be counted. They have been reported.}}"
+
+#. placeholder {0}: counts.waiting
+#: src/routes/_signed-in/_parent/index.tsx:111
+msgid "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}}"
+msgstr "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}}"
+
+#. placeholder {0}: pad.attemptsLeft
+#: src/routes/_signed-in/pick-player/$playerId.tsx:157
+msgid "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
+msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
+
+#: src/routes/_signed-in/_parent/devices.tsx:89
+msgid "{browser} on {system}"
+msgstr "{browser} on {system}"
+
+#: src/routes/_signed-in/_player/player.tsx:128
+msgid "{count, plural, one {# Exercise} other {# Exercises}}"
+msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:113
+msgid "{count} of 4 digits typed"
+msgstr "{count} of 4 digits typed"
+
+#: src/routes/_signed-in/_player/card.tsx:139
+msgid "{points} Skill Points"
+msgstr "{points} Skill Points"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:146
+msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+
+#: src/routes/_signed-in/_player/card.tsx:128
+msgid "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
+msgstr "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
+
+#: src/routes/_signed-in/_player/card.tsx:81
+msgid "{tierName} · {total} Skill Points"
+msgstr "{tierName} · {total} Skill Points"
+
+#: src/routes/sign-in.tsx:45
+msgid "{waiting, plural, one {A Parent needs to sign in: # finished run is waiting to be sent.} other {A Parent needs to sign in: # finished runs are waiting to be sent.}}"
+msgstr "{waiting, plural, one {A Parent needs to sign in: # finished run is waiting to be sent.} other {A Parent needs to sign in: # finished runs are waiting to be sent.}}"
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:201
+msgid "{work} work · {rest} rest"
+msgstr "{work} work · {rest} rest"
+
+#: src/session-run/scoring-screen.tsx:157
+msgid "<0>{points}</0> Skill Points"
+msgstr "<0>{points}</0> Skill Points"
+
+#: src/session-run/scoring-screen.tsx:152
+msgid "<0>{points}</0> Skill Points · Daily Cap reached, more tomorrow"
+msgstr "<0>{points}</0> Skill Points · Daily Cap reached, more tomorrow"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:28
+msgid "A Parent confirms it's them to leave Player Mode on this device."
+msgstr "A Parent confirms it's them to leave Player Mode on this device."
+
+#: src/routes/_signed-in/_player/player.tsx:49
+#: src/routes/_signed-in/_player/player.tsx:68
+msgid "A Parent needs to sign in"
+msgstr "A Parent needs to sign in"
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:136
+msgid "A run is waiting. Continue it or stop it before starting another."
+msgstr "A run is waiting. Continue it or stop it before starting another."
+
+#: src/routes/_signed-in/_parent/passkey.tsx:36
+#: src/sign-in/passkey.tsx:57
+msgid "Add a passkey"
+msgstr "Add a passkey"
+
+#: src/sign-in/passkey.tsx:45
+msgid "Add a passkey to sign in and leave Player Mode with this device's lock, without opening your email."
+msgstr "Add a passkey to sign in and leave Player Mode with this device's lock, without opening your email."
+
+#: src/routes/_signed-in/_parent/passkey.tsx:26
+msgid "Add a passkey?"
+msgstr "Add a passkey?"
+
+#: src/sign-in/passkey.tsx:24
+msgid "Adding a passkey failed. Try again."
+msgstr "Adding a passkey failed. Try again."
+
+#: src/i18n/skill-names.ts:10
+msgid "Agility"
+msgstr "Agility"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:75
+#: src/routes/_signed-in/_parent/players/new.tsx:67
+msgid "Another of your Players already has that name."
+msgstr "Another of your Players already has that name."
+
+#: src/routes/_signed-in/_parent/devices.tsx:35
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:33
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:45
+#: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/_player/card.tsx:28
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:51
+#: src/routes/_signed-in/pick-player/$playerId.tsx:104
+#: src/routes/_signed-in/pick-player/index.tsx:43
+msgid "Back"
+msgstr "Back"
+
+#: src/i18n/skill-names.ts:7
+msgid "Ball control"
+msgstr "Ball control"
+
+#: src/i18n/tier-names.ts:7
+msgid "Bronze"
+msgstr "Bronze"
+
+#: src/session-run/running-screen.tsx:208
+msgid "Continue"
+msgstr "Continue"
+
+#: src/routes/_signed-in/_player/player.tsx:82
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:139
+msgid "Continue the run"
+msgstr "Continue the run"
+
+#: src/session-run/scoring-screen.tsx:119
+msgid "Counting the points…"
+msgstr "Counting the points…"
+
+#: src/routes/_signed-in/_parent/index.tsx:95
+#: src/routes/_signed-in/_parent/players/new.tsx:35
+#: src/routes/_signed-in/_parent/players/new.tsx:74
+msgid "Create Player"
+msgstr "Create Player"
+
+#: src/routes/_signed-in/_parent/players/new.tsx:69
+msgid "Creating the Player failed. Try again."
+msgstr "Creating the Player failed. Try again."
+
+#: src/i18n/tier-names.ts:11
+msgid "Diamond"
+msgstr "Diamond"
+
+#: src/session-run/scoring-screen.tsx:81
+msgid "Done"
+msgstr "Done"
+
+#: src/i18n/skill-names.ts:8
+msgid "Dribbling"
+msgstr "Dribbling"
+
+#: src/routes/sign-in.tsx:75
+msgid "Email"
+msgstr "Email"
+
+#: src/routes/sign-in.tsx:96
+msgid "Email me a sign-in link"
+msgstr "Email me a sign-in link"
+
+#: src/routes/_signed-in/_parent/index.tsx:88
+msgid "Enter Player Mode"
+msgstr "Enter Player Mode"
+
+#: src/routes/sign-in.tsx:69
+msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+msgstr "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:127
+msgid "Erase"
+msgstr "Erase"
+
+#: src/session-run/running-screen.tsx:159
+msgid "Exercise {current} of {planned}"
+msgstr "Exercise {current} of {planned}"
+
+#: src/session-run/scoring-screen.tsx:54
+msgid "Exercises completed"
+msgstr "Exercises completed"
+
+#: src/i18n/skill-names.ts:9
+msgid "Feints"
+msgstr "Feints"
+
+#: src/session-run/running-screen.tsx:114
+msgid "Get ready · first {name}"
+msgstr "Get ready · first {name}"
+
+#: src/i18n/tier-names.ts:9
+msgid "Gold"
+msgstr "Gold"
+
+#: src/i18n/intensity-names.ts:9
+msgid "Hard"
+msgstr "Hard"
+
+#: src/routes/sign-in.tsx:104
+msgid "How we look after your data"
+msgstr "How we look after your data"
+
+#: src/routes/_signed-in/_parent/players/new.tsx:54
+msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
+msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:183
+msgid "Intensity"
+msgstr "Intensity"
+
+#: src/i18n/skill-names.ts:11
+msgid "Kicking"
+msgstr "Kicking"
+
+#: src/i18n/language-picker.tsx:14
+msgid "Language"
+msgstr "Language"
+
+#: src/routes/personuvernd.tsx:27
+msgid "Last updated {lastUpdated}"
+msgstr "Last updated {lastUpdated}"
+
+#: src/routes/_signed-in/_parent/devices.tsx:58
+msgid "Last used {lastUsed}, signed in {signedIn}"
+msgstr "Last used {lastUsed}, signed in {signedIn}"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:25
+#: src/routes/_signed-in/_player/player.tsx:96
+msgid "Leave Player Mode"
+msgstr "Leave Player Mode"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:63
+msgid "Leaving Player Mode failed. Try again."
+msgstr "Leaving Player Mode failed. Try again."
+
+#: src/i18n/skill-names.ts:12
+msgid "Left foot"
+msgstr "Left foot"
+
+#: src/i18n/tier-names.ts:12
+msgid "Legend"
+msgstr "Legend"
+
+#: src/i18n/intensity-names.ts:7
+msgid "Light"
+msgstr "Light"
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:152
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/i18n/intensity-names.ts:8
+msgid "Medium"
+msgstr "Medium"
+
+#: src/players/player-fields.tsx:15
+msgid "Name"
+msgstr "Name"
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:55
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:157
+msgid "Needs a connection"
+msgstr "Needs a connection"
+
+#: src/players/player-fields.tsx:50
+msgid "New PIN (4 digits)"
+msgstr "New PIN (4 digits)"
+
+#: src/session-run/scoring-screen.tsx:184
+msgid "New Tier: {tier}"
+msgstr "New Tier: {tier}"
+
+#: src/session-run/running-screen.tsx:152
+msgid "Next"
+msgstr "Next"
+
+#: src/session-run/scoring-screen.tsx:43
+msgid "No Exercise was completed, so this run wasn't kept."
+msgstr "No Exercise was completed, so this run wasn't kept."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:61
+msgid "No passkey was used. Try again, or send yourself a link."
+msgstr "No passkey was used. Try again, or send yourself a link."
+
+#: src/routes/sign-in.tsx:147
+msgid "No passkey was used. Try again, or use the email link."
+msgstr "No passkey was used. Try again, or use the email link."
+
+#: src/routes/_signed-in/_parent/index.tsx:64
+msgid "No Players yet. Create one so they can start training."
+msgstr "No Players yet. Create one so they can start training."
+
+#: src/routes/_signed-in/_parent/passkey.tsx:39
+#: src/sign-in/passkey.tsx:67
+msgid "Not now"
+msgstr "Not now"
+
+#: src/routes/_signed-in/_player/card.tsx:62
+msgid "Overall"
+msgstr "Overall"
+
+#: src/session-run/scoring-screen.tsx:175
+msgid "Overall Rating {rating}"
+msgstr "Overall Rating {rating}"
+
+#: src/session-run/running-screen.tsx:44
+msgid "Pause"
+msgstr "Pause"
+
+#: src/session-run/running-screen.tsx:200
+msgid "Paused"
+msgstr "Paused"
+
+#: src/players/player-fields.tsx:50
+msgid "PIN (4 digits)"
+msgstr "PIN (4 digits)"
+
+#: src/i18n/tier-names.ts:10
+msgid "Platinum"
+msgstr "Platinum"
+
+#: src/session-run/exercise-figure.tsx:53
+msgid "Play the animation"
+msgstr "Play the animation"
+
+#: src/routes/_signed-in/_player/player.tsx:75
+msgid "Player Card"
+msgstr "Player Card"
+
+#: src/session-run/scoring-screen.tsx:136
+msgid "Points"
+msgstr "Points"
+
+#: src/routes/_signed-in/_player/card.tsx:90
+msgid "Points to the next Tier"
+msgstr "Points to the next Tier"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:101
+msgid "Reset PIN"
+msgstr "Reset PIN"
+
+#: src/session-run/running-screen.tsx:120
+msgid "Rest · next {name}"
+msgstr "Rest · next {name}"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:82
+msgid "Save"
+msgstr "Save"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:77
+msgid "Saving failed. Try again."
+msgstr "Saving failed. Try again."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:89
+msgid "Send me a link"
+msgstr "Send me a link"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:96
+#: src/routes/sign-in.tsx:91
+msgid "Sending the link failed. Try again."
+msgstr "Sending the link failed. Try again."
+
+#: src/session-run/scoring-screen.tsx:39
+msgid "Session over"
+msgstr "Session over"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:115
+msgid "Set new PIN"
+msgstr "Set new PIN"
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:111
+msgid "Setting the PIN failed. Try again."
+msgstr "Setting the PIN failed. Try again."
+
+#: src/players/player-fields.tsx:28
+msgid "Shirt number"
+msgstr "Shirt number"
+
+#: src/routes/_signed-in/_player/player.tsx:52
+#: src/routes/sign-in.tsx:41
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/routes/sign-in.tsx:142
+msgid "Sign in with a passkey"
+msgstr "Sign in with a passkey"
+
+#: src/routes/_signed-in/_parent/index.tsx:106
+msgid "Sign out"
+msgstr "Sign out"
+
+#: src/routes/_signed-in/_parent/index.tsx:127
+msgid "Sign out anyway"
+msgstr "Sign out anyway"
+
+#: src/routes/_signed-in/_parent/devices.tsx:73
+msgid "Sign out this device"
+msgstr "Sign out this device"
+
+#: src/routes/_signed-in/_parent/devices.tsx:22
+#: src/routes/_signed-in/_parent/index.tsx:98
+msgid "Signed-in devices"
+msgstr "Signed-in devices"
+
+#: src/routes/sign-in.tsx:149
+msgid "Signing in failed. Try again."
+msgstr "Signing in failed. Try again."
+
+#: src/routes/_signed-in/_parent/index.tsx:134
+msgid "Signing out failed. Try again."
+msgstr "Signing out failed. Try again."
+
+#: src/routes/_signed-in/_parent/devices.tsx:78
+msgid "Signing that device out failed. Try again."
+msgstr "Signing that device out failed. Try again."
+
+#: src/i18n/tier-names.ts:8
+msgid "Silver"
+msgstr "Silver"
+
+#: src/routes/_signed-in/_player/card.tsx:101
+msgid "Skill Ratings"
+msgstr "Skill Ratings"
+
+#: src/session-run/scoring-screen.tsx:163
+msgid "Skill Ratings that went up"
+msgstr "Skill Ratings that went up"
+
+#: src/session-run/running-screen.tsx:47
+msgid "Skip"
+msgstr "Skip"
+
+#: src/routes/__root.tsx:43
+msgid "Something went wrong."
+msgstr "Something went wrong."
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:72
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:152
+msgid "Start"
+msgstr "Start"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:33
+msgid "Stay in Player Mode"
+msgstr "Stay in Player Mode"
+
+#: src/session-run/running-screen.tsx:215
+msgid "Stop"
+msgstr "Stop"
+
+#: src/routes/_signed-in/_player/player.tsx:92
+msgid "Switch Player"
+msgstr "Switch Player"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:59
+msgid "That passkey isn't the Parent's who started Player Mode."
+msgstr "That passkey isn't the Parent's who started Player Mode."
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:77
+msgid "That Player isn't one of yours."
+msgstr "That Player isn't one of yours."
+
+#: src/routes/sign-in.tsx:65
+msgid "That sign-in link has expired or was already used. Ask for a new one."
+msgstr "That sign-in link has expired or was already used. Ask for a new one."
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:106
+msgid "The new PIN is set."
+msgstr "The new PIN is set."
+
+#: src/routes/_signed-in/_player/card.tsx:36
+msgid "The Player Card couldn't be loaded. Try again."
+msgstr "The Player Card couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/pick-player/index.tsx:22
+msgid "The Players couldn't be loaded. Try again."
+msgstr "The Players couldn't be loaded. Try again."
+
+#: src/session-run/scoring-screen.tsx:112
+msgid "The points will show once the device is online."
+msgstr "The points will show once the device is online."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:165
+msgid "The run couldn't be started. Try again."
+msgstr "The run couldn't be started. Try again."
+
+#: src/session-run/scoring-screen.tsx:49
+msgid "The run counted."
+msgstr "The run counted."
+
+#: src/session-run/scoring-screen.tsx:51
+msgid "The run didn't count: fewer than half the Exercises were completed."
+msgstr "The run didn't count: fewer than half the Exercises were completed."
+
+#: src/session-run/running-screen.tsx:40
+msgid "The screen may go to sleep"
+msgstr "The screen may go to sleep"
+
+#: src/routes/_signed-in/_player/run.tsx:47
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:63
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:159
+msgid "The Session couldn't be loaded. Try again."
+msgstr "The Session couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_player/player.tsx:110
+msgid "The Sessions couldn't be loaded. Try again."
+msgstr "The Sessions couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_parent/devices.tsx:64
+msgid "This device"
+msgstr "This device"
+
+#: src/session-run/scoring-screen.tsx:105
+msgid "This run couldn't be counted."
+msgstr "This run couldn't be counted."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:61
+msgid "This Session doesn't exist any more."
+msgstr "This Session doesn't exist any more."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:94
+#: src/routes/sign-in.tsx:89
+msgid "Too many sign-in links were asked for. Try again in a few minutes."
+msgstr "Too many sign-in links were asked for. Try again in a few minutes."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:174
+msgid "Total {length}"
+msgstr "Total {length}"
+
+#: src/routes/__root.tsx:46
+msgid "Try again"
+msgstr "Try again"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:66
+msgid "Type your PIN"
+msgstr "Type your PIN"
+
+#: src/routes/_signed-in/_parent/devices.tsx:95
+msgid "Unknown device"
+msgstr "Unknown device"
+
+#: src/routes/sign-in.tsx:120
+msgid "Use another email"
+msgstr "Use another email"
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:54
+msgid "Use my passkey"
+msgstr "Use my passkey"
+
+#: src/routes/_signed-in/_parent/index.tsx:119
+msgid "Wait"
+msgstr "Wait"
+
+#: src/routes/sign-in.tsx:115
+msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
+
+#: src/routes/_signed-in/_player/leave-player-mode.tsx:77
+msgid "We sent you a link. Open it on this device to leave Player Mode."
+msgstr "We sent you a link. Open it on this device to leave Player Mode."
+
+#: src/routes/_signed-in/pick-player/index.tsx:18
+msgid "Who's training?"
+msgstr "Who's training?"
+
+#: src/routes/_signed-in/_parent/passkey.tsx:29
+msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
+msgstr "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
+
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:30
+msgid "You have no such Player."
+msgstr "You have no such Player."
+
+#: src/routes/sign-in.tsx:82
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#: src/routes/_signed-in/_parent/players/new.tsx:49
+msgid "Your child types this PIN to start training. You can set a new one later, but never see it."
+msgstr "Your child types this PIN to start training. You can set a new one later, but never see it."
+
+#: src/routes/_signed-in/_parent/devices.tsx:26
+msgid "Your devices couldn't be loaded. Try again."
+msgstr "Your devices couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_parent/index.tsx:55
+msgid "Your Players"
+msgstr "Your Players"
+
+#: src/routes/_signed-in/_parent/index.tsx:59
+msgid "Your Players couldn't be loaded. Try again."
+msgstr "Your Players couldn't be loaded. Try again."

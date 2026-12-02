@@ -12,15 +12,16 @@
 # prototype (prototypes/) are not our domain code. dependency-cruiser sees imports, not identifiers,
 # hence a grep.
 
-# Third-party names, not ours: TanStack Router's useRouter/useRouteContext and React's
-# useReducer/useRef (only "use" + "R..."), the browser's navigator.userAgent, the WebAuthn options
-# of Chromium's virtual authenticator, and Postgres's POSTGRES_USER. Only the names themselves are
-# let through, not the rest of their line.
-allowed='POSTGRES_USER|useRoute|useReducer|useRef|userAgent|hasUserVerification|isUserVerified|userVerification'
+# Third-party names, not ours: TanStack Router's useRouter/useRouteContext, React's
+# useReducer/useRef and Rive's useRive (only "use" + "R..."), the browser's navigator.userAgent,
+# the WebAuthn options of Chromium's virtual authenticator, Postgres's POSTGRES_USER and Sentry's
+# `dataCollection.userInfo`.
+# Only the names themselves are let through, not the rest of their line.
+allowed='POSTGRES_USER|useRoute|useReducer|useRef|useRive|userAgent|hasUserVerification|isUserVerified|userVerification|userInfo'
 banned='user|kid|workout|playlist|avatar'
 
 found=$(git grep --untracked -I -n -i -E "$banned" -- \
-  apps packages scripts .github docker-compose.yml '*.json' '*.ts' '*.tsx' '*.cjs' \
+  apps packages scripts ops .github docker-compose.yml '*.json' '*.ts' '*.tsx' '*.cjs' \
   ':!apps/api/src/auth/**' ':!apps/web/src/sign-in/sign-in.ts' ':!*.md' ':!pnpm-lock.yaml' \
   ':!scripts/check-vocabulary*.sh' ':!skills-lock.json' \
   ':!.agents/**' ':!.claude/**' ':!.codex/**' ':!.github/skills/**' ':!.github/agents/**' ':!.github/hooks/**' \

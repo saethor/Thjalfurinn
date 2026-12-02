@@ -1,0 +1,25 @@
+name: Backup check
+
+# Fails, and so emails the repository owner, when the newest database backup in R2 is 8 days old
+# or more: the weekly backup cron on Railway has stopped (ADR 0014). It only lists the bucket, with
+# a read-only token; the backups never pass through GitHub.
+on:
+  schedule:
+    # Daily at 07:00 UTC, so a missed Monday backup is noticed by the next Tuesday.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newest-backup-is-fresh:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+      BACKUP_R2_BUCKET: ${{ vars.BACKUP_R2_BUCKET }}
+      BACKUP_CHECK_R2_ACCESS_KEY_ID: ${{ secrets.BACKUP_CHECK_R2_ACCESS_KEY_ID }}
+      BACKUP_CHECK_R2_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_CHECK_R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ops/backup/check-fresh.sh

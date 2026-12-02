@@ -1,0 +1,56 @@
+import type { PlayerId, Skill } from '@thjalfurinn/shared';
+import type { Difficulty, Intensity } from '../domain/game-rules.ts';
+import type { RunAward } from '../domain/standing.ts';
+
+/**
+ * Every port the Progress context needs. main.ts passes the real adapters, tests the fakes from
+ * `./testing`. `sessionRuns` and `exercises` read other contexts: apps/api fills them with
+ * `training`'s and `library`'s published readers.
+ */
+export type ProgressAdapters = {
+  awards: Awards;
+  sessionRuns: RecordedRuns;
+  exercises: ScoredExercises;
+};
+
+/** The ports Progress keeps itself: the rest read other contexts. */
+export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards'>;
+
+/** The Skill Points each Session Run earned, stored once when it was awarded (ADR 0007). */
+export type Awards = {
+  /** The Player's awards, in recorded order. */
+  ofPlayer(player: PlayerId): Promise<RunAward[]>;
+  /** The recorded sequence of the Player's last awarded run, or 0 before their first. */
+  lastAwardedSequence(player: PlayerId): Promise<number>;
+  /**
+   * Stores the awards and moves the Player's last awarded sequence on to the last of them, in one
+   * transaction, only if it is still `from`: two catch-ups at once can't award a run twice. Says
+   * whether it did.
+   */
+  add(player: PlayerId, from: number, awards: readonly RunAward[]): Promise<boolean>;
+};
+
+/** A Session Run as `training` recorded it: the facts the rules need, and its recorded sequence. */
+export type RecordedRun = {
+  id: string;
+  sequence: number;
+  intensity: Intensity;
+  exercises: readonly { exerciseId: string; plannedSeconds: number; doneSeconds: number }[];
+  startedAt: Date;
+  timeZone: string;
+};
+
+/** `training`'s Session Runs of a Player recorded after a sequence number. */
+export type RecordedRuns = {
+  /** The Player's runs recorded after `sequence`, in recorded order. */
+  recordedAfter(player: PlayerId, sequence: number): Promise<RecordedRun[]>;
+};
+
+/** What the rules need of an Exercise. */
+export type ScoredExercise = { id: string; difficulty: Difficulty; skills: Skill[] };
+
+/** `library`'s Exercises by ids. */
+export type ScoredExercises = {
+  /** The Exercises with these ids, Retired ones included. */
+  byIds(ids: readonly string[]): Promise<ScoredExercise[]>;
+};

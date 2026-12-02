@@ -1,4 +1,7 @@
 {
   "extends": "@thjalfurinn/config/tsconfig.base.json",
-  "include": ["src"]
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "drizzle.config.ts"]
 }
