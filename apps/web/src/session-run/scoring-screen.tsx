@@ -2,15 +2,20 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { formatPoints } from '@thjalfurinn/ui/lib/format';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { reportError } from '../error-reports.ts';
+import { type Difficulty, difficultyNames } from '../i18n/difficulty-names.ts';
 import { localized } from '../i18n/localized.ts';
 import { skillNames } from '../i18n/skill-names.ts';
 import { tierNames } from '../i18n/tier-names.ts';
 import { orpc } from '../lib/orpc.ts';
+import { OpenLockIcon } from '../progress/lock-icons.tsx';
+import { markSeen } from '../progress/seen-difficulty.ts';
 import { ExerciseStill } from './exercise-still.tsx';
+import type { OutboxRun } from './outbox.ts';
 import { outboxQuery } from './outbox-store.ts';
 import type { PlayableExercise } from './playable-exercise.ts';
-import { type AwardedRun, scoringChanges } from './run-result.ts';
+import { type AwardedRun, type RunResult, scoringChanges } from './run-result.ts';
 import { forgetSavedRun, savedRunQuery } from './saved-run.ts';
 import { isCompleted, runCounted, runFacts, type SessionRun, type SessionRunFacts } from './session-run.ts';
 import { skillFills } from './skill-hues.ts';
@@ -18,7 +23,8 @@ import { skillFills } from './skill-hues.ts';
 /**
  * The scoring screen: which Exercises were completed and whether the run counted, straight away and
  * offline. Display only: the server's derivation is the one that counts (ADR 0006). The points
- * follow in place once the run is recorded (ADR 0012).
+ * follow in place once the run is recorded (ADR 0012). A run that opened a Difficulty shows that
+ * first, full screen, until "Áfram" (ADR 0020); a run scored offline has no result, so no takeover.
  */
 export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: PlayableExercise[] }) {
   const { i18n, t } = useLingui();
@@ -26,6 +32,9 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
   const navigate = useNavigate();
   // The run no longer changes once finished, so neither do its facts.
   const facts = useMemo(() => runFacts(run), [run]);
+  const scored = useScored(facts);
+  const [onwards, setOnwards] = useState(false);
+  const opened = scored.result?.status === 'awarded' ? scored.result.opened : null;
 
   const done = async () => {
     await forgetSavedRun();
@@ -33,6 +42,9 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
     await navigate({ to: '/player' });
   };
 
+  if (opened !== null && !onwards) {
+    return <Unlocked difficulty={opened} playerId={run.plan.playerId} onwards={() => setOnwards(true)} />;
+  }
   return (
     <>
       <h1 className="text-4xl font-black uppercase">
@@ -70,7 +82,7 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
               );
             })}
           </ol>
-          <Points facts={facts} />
+          <Points scored={scored} />
         </>
       )}
       <button
@@ -84,21 +96,84 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
   );
 }
 
+type Scored = { waiting: OutboxRun | undefined; result: RunResult | undefined };
+
 /**
- * The run's points, once the outbox has sent it and Progress has awarded them, polling while they're
- * pending (ADR 0016). Until it's sent, it says why the points aren't there yet.
+ * The run's result, once the outbox has sent it and Progress has awarded it, polling while it's
+ * pending (ADR 0016), and the run while it still waits in the outbox. A run with no completed
+ * Exercise is never sent.
  */
-function Points({ facts }: { facts: SessionRunFacts }) {
+function useScored(facts: SessionRunFacts | null): Scored {
   const outbox = useQuery(outboxQuery);
-  const waiting = outbox.data?.find((run) => run.facts.id === facts.id);
+  const waiting = facts === null ? undefined : outbox.data?.find((run) => run.facts.id === facts.id);
   // Out of the outbox means the server has it: an unsent run would be RunNotFound, not pending.
-  const sent = outbox.isSuccess && waiting === undefined;
+  const sent = facts !== null && outbox.isSuccess && waiting === undefined;
   const result = useQuery({
-    ...orpc.progress.runResult.queryOptions({ input: { runId: facts.id } }),
+    ...orpc.progress.runResult.queryOptions({ input: { runId: facts?.id ?? '' } }),
     enabled: sent,
     refetchInterval: (query) => (query.state.data?.status === 'pending' ? 1000 : false),
   });
+  return { waiting, result: result.data };
+}
 
+/**
+ * The full-screen moment a run opened a Difficulty: an open lock, its name, "er opið!", its Sessions
+ * as cards, and "Áfram" on to the scoring screen. Seeing it counts as seeing the Difficulty, so the
+ * home won't tag its cards "Nýtt" again.
+ */
+function Unlocked({
+  difficulty,
+  playerId,
+  onwards,
+}: {
+  difficulty: Difficulty;
+  playerId: string;
+  onwards: () => void;
+}) {
+  const { i18n } = useLingui();
+  const sessions = useQuery(orpc.library.sessions.queryOptions());
+  const name = i18n._(difficultyNames[difficulty]);
+
+  useEffect(() => {
+    markSeen(playerId, difficulty).catch(reportError);
+  }, [playerId, difficulty]);
+
+  return (
+    <section className="flex flex-1 flex-col items-center justify-center gap-[4vh] text-center">
+      <span className="grid size-36 place-items-center rounded-full bg-sticker-white text-album-cobalt motion-safe:animate-slap">
+        <OpenLockIcon className="size-20" />
+      </span>
+      <h1 className="flex flex-col items-center font-black uppercase">
+        <span className="text-[clamp(64px,16vh,160px)] leading-[0.9] tracking-[-0.03em]">{name}</span>
+        <span className="text-[clamp(36px,7vh,64px)]">
+          <Trans>is open!</Trans>
+        </span>
+      </h1>
+      <ul className="flex flex-wrap justify-center gap-4">
+        {sessions.data
+          ?.filter((session) => session.difficulty === difficulty)
+          .map((session) => (
+            <li
+              key={session.id}
+              className="rounded-[14px] bg-sticker-white px-5 py-4 text-xl font-black text-album-cobalt uppercase shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
+            >
+              {localized(session.name, i18n.locale)}
+            </li>
+          ))}
+      </ul>
+      <button
+        type="button"
+        onClick={onwards}
+        className="rounded-[14px] bg-sticker-white px-10 py-5 text-3xl font-black text-album-cobalt uppercase"
+      >
+        <Trans>Onwards</Trans>
+      </button>
+    </section>
+  );
+}
+
+/** The run's points, once awarded. Until then, it says why the points aren't there yet. */
+function Points({ scored: { waiting, result } }: { scored: Scored }) {
   if (waiting?.status === 'failed') {
     return (
       <p role="status" className="text-xl font-bold">
@@ -113,14 +188,14 @@ function Points({ facts }: { facts: SessionRunFacts }) {
       </p>
     );
   }
-  if (result.data?.status !== 'awarded') {
+  if (result?.status !== 'awarded') {
     return (
       <p role="status" className="text-xl font-bold">
         <Trans>Counting the points…</Trans>
       </p>
     );
   }
-  return <Awarded result={result.data} />;
+  return <Awarded result={result} />;
 }
 
 /** The Skill tallies, the total line, the Skill Ratings that rose, the Overall Rating and any new Tier (DESIGN.md). */

@@ -2,16 +2,19 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatDuration } from '@thjalfurinn/ui/lib/format';
-import { useState } from 'react';
-import { difficultyNames } from '../../../i18n/difficulty-names.ts';
+import { useEffect, useState } from 'react';
+import { reportError } from '../../../error-reports.ts';
+import { type Difficulty, difficultyNames } from '../../../i18n/difficulty-names.ts';
 import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { lastDeviceQuery } from '../../../offline/on-device.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
 import { scoreboardQuery } from '../../../progress/kept-scoreboard.ts';
-import { LockIcon } from '../../../progress/lock-icons.tsx';
+import { LockIcon, OpenLockIcon } from '../../../progress/lock-icons.tsx';
 import { isLocked, type OpenDifficulties } from '../../../progress/locks.ts';
+import { isNew } from '../../../progress/new-sessions.ts';
 import { Scoreboard } from '../../../progress/scoreboard.tsx';
+import { markSeen, seenDifficultyQuery } from '../../../progress/seen-difficulty.ts';
 import { useLastIntensity } from '../../../session-run/last-intensity.ts';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { useParentMustSignIn } from '../../../session-run/parent-must-sign-in.ts';
@@ -68,8 +71,17 @@ function Training({ playerId }: { playerId: string }) {
   const parentMustSignIn = useParentMustSignIn();
   // Asked again each time the home opens; with no wifi, the last answer kept here (ADR 0020).
   const scoreboard = useQuery(scoreboardQuery(playerId));
+  // What was open when the Player last looked, read as the home opens: newer cards carry "Nýtt".
+  const seen = useQuery(seenDifficultyQuery(playerId));
   // Taps on a locked card: each pulses the Næst opnast cell again.
   const [nudged, setNudged] = useState(0);
+  const known = !scoreboard.isPending && seen.isSuccess;
+  const open = scoreboard.data?.difficulties.open ?? 'beginner';
+
+  // The Player now sees what's open, so the device remembers it (it only ever moves up).
+  useEffect(() => {
+    if (known) markSeen(playerId, open).catch(reportError);
+  }, [known, playerId, open]);
 
   return (
     <>
@@ -95,8 +107,12 @@ function Training({ playerId }: { playerId: string }) {
         </Link>
       )}
       {/* Until the device knows what's open, fresh or kept, no card shows as open or locked. */}
-      {!scoreboard.isPending && (
-        <SessionCards open={scoreboard.data?.difficulties ?? null} onLockedTap={() => setNudged((n) => n + 1)} />
+      {known && (
+        <SessionCards
+          open={scoreboard.data?.difficulties ?? null}
+          seen={seen.data ?? null}
+          onLockedTap={() => setNudged((n) => n + 1)}
+        />
       )}
       {/* Hidden during a run: the run belongs to this Player. */}
       {saved.data === null && (
@@ -116,7 +132,15 @@ function Training({ playerId }: { playerId: string }) {
 
 const lift = 'shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]';
 
-function SessionCards({ open, onLockedTap }: { open: OpenDifficulties | null; onLockedTap: () => void }) {
+function SessionCards({
+  open,
+  seen,
+  onLockedTap,
+}: {
+  open: OpenDifficulties | null;
+  seen: Difficulty | null;
+  onLockedTap: () => void;
+}) {
   const { i18n, t } = useLingui();
   const sessions = useQuery(orpc.library.sessions.queryOptions());
   const intensity = useLastIntensity();
@@ -166,13 +190,19 @@ function SessionCards({ open, onLockedTap }: { open: OpenDifficulties | null; on
             </li>
           );
         }
+        const fresh = isNew(session.difficulty, { seen, open: open?.open ?? 'beginner' });
         return (
-          <li key={session.id}>
+          <li key={session.id} className={fresh ? 'motion-safe:animate-slap' : undefined}>
             <Link
               to="/sessions/$sessionId"
               params={{ sessionId: session.id }}
-              className={`flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt ${lift}`}
+              className={`relative flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt ${lift}`}
             >
+              {fresh && (
+                <span className="absolute -top-3 -left-2 flex -rotate-3 items-center gap-1 rounded-[6px] bg-print-ink px-2.5 py-1 text-sm font-black text-sticker-white uppercase">
+                  <OpenLockIcon className="size-4" /> <Trans>New</Trans>
+                </span>
+              )}
               <span className="text-2xl font-black uppercase">{name}</span>
               <span className="font-bold tabular-nums">
                 {difficulty} · <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}

@@ -38,6 +38,11 @@ export const progressContract = {
           dailyCapReached: z.boolean(),
           before: standing,
           after: standing,
+          /**
+           * The Difficulty training opened with this run: open with the runs recorded up to and
+           * including it, but not before it (ADR 0020). Null when it opened none.
+           */
+          opened: difficulty.nullable(),
         }),
       ]),
     )

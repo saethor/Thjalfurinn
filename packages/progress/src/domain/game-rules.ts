@@ -140,13 +140,14 @@ export function overallRating(pointsBySkill: ReadonlyMap<Skill, number>): number
   return Math.floor(sum / SKILL_COUNT + 1 / 2);
 }
 
+/** What the Trained Days need of a run: when and where it started, and its Exercises. */
+export type TrainingRun = Pick<Run, 'startedAt' | 'timeZone'> & { exercises: readonly RunExercise[] };
+
 /**
  * The Player's Trained Days: the Days with at least one completed run, each run on its own Day, in any
  * order. The Daily Cap plays no part.
  */
-export function trainedDays(
-  runs: readonly (Pick<Run, 'startedAt' | 'timeZone'> & { exercises: readonly RunExercise[] })[],
-): Set<Day> {
+export function trainedDays(runs: readonly TrainingRun[]): Set<Day> {
   return new Set(runs.filter(isRunCompleted).map(dayOf));
 }
 
@@ -197,6 +198,17 @@ export function isWeekMet(trainedDaysInWeek: number, goal: number): boolean {
 /** The number of met weeks, all-time: derived from the Trained Days and each week's goal, never stored. */
 export function weeksMet(days: ReadonlySet<Day>, goalOf: (monday: Day) => number): number {
   return [...trainedDaysByWeek(days)].filter(([monday, inWeek]) => isWeekMet(inWeek.length, goalOf(monday))).length;
+}
+
+/**
+ * The Difficulty training opened with a run, worked out like a Tier change (ADR 0020): open with the
+ * runs recorded before it and with it, compared. `null` when it opened nothing. Training only: the
+ * Parent's setting plays no part here.
+ */
+export function openedWith(before: readonly TrainingRun[], run: TrainingRun): Difficulty | null {
+  const was = openedByTraining(trainedDays(before).size).open;
+  const is = openedByTraining(trainedDays([...before, run]).size).open;
+  return is === was ? null : is;
 }
 
 /** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */
