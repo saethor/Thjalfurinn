@@ -80,6 +80,7 @@ describe("a run's result on the scoring screen", () => {
         overallRating: 1,
         tier: 'bronze',
       },
+      opened: null,
     });
   });
 
@@ -302,6 +303,57 @@ describe("the Player's open Difficulties on the scoreboard", () => {
     });
 
     await expect(parent.scoreboard(reykjavik)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});
+
+describe('the Difficulty a run opened, on its scoring screen', () => {
+  /** Each run's `opened`, in the order given. */
+  const openedBy = async ({ as }: Pick<ReturnType<typeof progress>, 'as'>, runIds: string[]) =>
+    await Promise.all(
+      runIds.map(async (runId) => {
+        const result = await as(sara).runResult({ runId });
+        return result.status === 'awarded' ? result.opened : result.status;
+      }),
+    );
+
+  it('reports Miðstig on the run of the 3rd Trained Day and Framhald on the 10th, and nothing on the others', async () => {
+    const { as, recorded } = progress();
+    const runIds = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((day) => recorded(sara, { startedAt: march(day) }).id);
+
+    expect(await openedBy({ as }, runIds)).toEqual([
+      null,
+      null,
+      'intermediate',
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      'advanced',
+      null,
+    ]);
+  });
+
+  it('reports nothing for a second run on a Day already trained', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: march(2) });
+    recorded(sara, { startedAt: march(3) });
+    const third = recorded(sara, { startedAt: new Date('2026-03-04T09:00:00Z') });
+    const again = recorded(sara, { startedAt: new Date('2026-03-04T17:00:00Z') });
+
+    expect(await openedBy({ as }, [third.id, again.id])).toEqual(['intermediate', null]);
+  });
+
+  it('judges a run that synced late in recorded order, not by its Day', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: march(3) });
+    recorded(sara, { startedAt: march(4) });
+    const third = recorded(sara, { startedAt: march(5) });
+    // Monday's run, recorded after Thursday's: a 4th Trained Day by the time it arrived.
+    const late = recorded(sara, { startedAt: march(2) });
+
+    expect(await openedBy({ as }, [third.id, late.id])).toEqual(['intermediate', null]);
   });
 });
 

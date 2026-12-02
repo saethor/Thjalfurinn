@@ -320,6 +320,10 @@ A Print Ink band with 14px corners, printed flat on the page (no lift), under th
 ### Session card
 A white card with 14px corners and Sticker lift: the Session's name in expanded black, then "Difficulty · N æfingar · length". The list runs Byrjandi, Miðstig, Framhald.
 - **Taped (locked):** the same card dimmed to white at 35% with Deep Cobalt text and no lift, taped over by a band of striped Deep Cobalt (the locked sticker back's stripes) with 4px white edges, tilted -3° and running past both sides. The tape names the Difficulty it waits for beside a lock. It isn't a link: a tap wiggles the card twice (±2°, 300ms) and nudges the Næst opnast cell. No wiggle under reduced motion.
+- **Nýtt:** a card whose Difficulty opened since the Player last looked on this device carries a small Print Ink tag with an open lock and "Nýtt", tilted -3° over its top-left corner, and slaps in once (from 125% and -6°, 240ms on the expo-out curve). No slap under reduced motion.
+
+### Unlock takeover
+When a run opens a Difficulty, it takes the whole screen before the scoring screen: a white disc with an open lock that slaps in, the Difficulty's name at display size in expanded black, "er opið!" under it, its Sessions as white cards, and a large white "Áfram" on to the scoring screen.
 
 ## Do's and Don'ts
 
