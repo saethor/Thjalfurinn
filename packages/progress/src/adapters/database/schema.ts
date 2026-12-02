@@ -1,7 +1,9 @@
 import type { Skill } from '@thjalfurinn/shared';
+import { sql } from 'drizzle-orm';
 import {
   bigint,
   boolean,
+  check,
   date,
   index,
   integer,
@@ -12,6 +14,7 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import type { OpenedUpTo } from '../../domain/game-rules.ts';
 
 // The Progress context's own Postgres schema (ADR 0003). Change it, then run
 // `pnpm --filter @thjalfurinn/progress db:generate` and commit the new migration.
@@ -72,4 +75,23 @@ export const skillAwards = progress.table(
     position: smallint('position').notNull(),
   },
   (table) => [primaryKey({ columns: [table.runId, table.skill] })],
+);
+
+// A Parent's "opened up to" changes (ADR 0019): one row per change, never updated. The latest is the
+// Player's setting, and with no row it is `none`. Player data: a Player's erasure (ADR 0017) deletes
+// their rows here by `player_id`, like their awards.
+export const openedUpToChanges = progress.table(
+  'opened_up_to_changes',
+  {
+    // The order the changes were stored in: the last is the setting.
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    // An identity in `family`: no foreign key.
+    playerId: uuid('player_id').notNull(),
+    openedUpTo: text('opened_up_to').$type<OpenedUpTo>().notNull(),
+    at: timestamp('at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    index('opened_up_to_changes_player').on(table.playerId, table.id),
+    check('opened_up_to_changes_opened_up_to', sql`${table.openedUpTo} in ('none', 'intermediate', 'advanced')`),
+  ],
 );

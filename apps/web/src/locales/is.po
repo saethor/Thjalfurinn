@@ -8,12 +8,12 @@ msgstr ""
 "Language: is\n"
 
 #. placeholder {0}: weeklyGoal.pending
-#: src/routes/_signed-in/_parent/index.tsx:236
+#: src/routes/_signed-in/_parent/index.tsx:246
 msgid "{0, plural, one {# day from Monday} other {# days from Monday}}"
 msgstr "{0, plural, one {# dagur frá mánudegi} other {# dagar frá mánudegi}}"
 
 #. placeholder {0}: weeklyGoal.thisWeek
-#: src/routes/_signed-in/_parent/index.tsx:232
+#: src/routes/_signed-in/_parent/index.tsx:242
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# dagur} other {# dagar}}"
 
@@ -49,9 +49,25 @@ msgstr "{count} af 4 tölustöfum komnir"
 msgid "{daysLeft, plural, one {# more day} other {# more days}}"
 msgstr "{daysLeft, plural, one {# dagur í viðbót} other {# dagar í viðbót}}"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:153
+msgid "{done} of {of} training days"
+msgstr "{done} af {of} æfingadögum"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:147
+msgid "{done} of {of} training days · you opened"
+msgstr "{done} af {of} æfingadögum · þú opnaðir"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:71
+msgid "{name} opens Difficulties by training. You can open them sooner. What training has opened stays open."
+msgstr "{name} opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr. Það sem æfingin hefur opnað helst opið."
+
 #: src/routes/_signed-in/_player/player.tsx:177
 msgid "{name}, locked until {difficulty} opens"
 msgstr "{name}, læst þar til {difficulty} opnast"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:144
+msgid "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
+msgstr "{of, plural, one {Opnaðist með æfingu eftir # dag} other {Opnaðist með æfingu eftir # daga}}"
 
 #: src/routes/_signed-in/_player/card.tsx:139
 msgid "{points} Skill Points"
@@ -146,6 +162,7 @@ msgid "Another of your Players already has that name."
 msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 
 #: src/routes/_signed-in/_parent/devices.tsx:35
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:56
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:45
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:36
@@ -200,7 +217,8 @@ msgstr "dagar á viku"
 msgid "Diamond"
 msgstr "Demantur"
 
-#: src/routes/_signed-in/_parent/index.tsx:211
+#: src/routes/_signed-in/_parent/index.tsx:217
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:68
 msgid "Difficulty"
 msgstr "Erfiðleikastig"
 
@@ -353,7 +371,7 @@ msgstr "Miðlungs"
 msgid "Name"
 msgstr "Nafn"
 
-#: src/routes/_signed-in/_parent/index.tsx:219
+#: src/routes/_signed-in/_parent/index.tsx:229
 msgid "Name, number and PIN"
 msgstr "Nafn, númer og PIN"
 
@@ -404,12 +422,17 @@ msgid "Not now"
 msgstr "Ekki núna"
 
 #: src/routes/_signed-in/_parent/index.tsx:177
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:23
 msgid "Only Beginner"
 msgstr "Bara Byrjandi"
 
 #: src/session-run/scoring-screen.tsx:173
 msgid "Onwards"
 msgstr "Áfram"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:77
+msgid "Open up to"
+msgstr "Opið upp í"
 
 #: src/routes/_signed-in/_player/card.tsx:62
 msgid "Overall"
@@ -471,6 +494,7 @@ msgstr "Hvíld · næst {name}"
 msgid "Save"
 msgstr "Vista"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:89
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:77
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:110
 msgid "Saving failed. Try again."
@@ -684,7 +708,12 @@ msgstr "Sláðu inn PIN-númerið þitt"
 msgid "Unknown device"
 msgstr "Óþekkt tæki"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:25
+msgid "Up to Advanced"
+msgstr "Upp í Framhald"
+
 #: src/routes/_signed-in/_parent/index.tsx:178
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:24
 msgid "Up to Intermediate"
 msgstr "Upp í Miðstig"
 
@@ -721,6 +750,7 @@ msgstr "Hver ætlar að æfa?"
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "Með aðgangslykli skráirðu þig inn með lás tækisins í stað þess að opna tölvupóstinn. Hann er líka fljótlegasta leiðin úr leikmannsham."
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:54
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:30
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:33
 msgid "You have no such Player."

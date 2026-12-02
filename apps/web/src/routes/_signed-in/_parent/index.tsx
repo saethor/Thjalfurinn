@@ -5,7 +5,7 @@ import type { ContractRouterClient } from '@orpc/contract';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import type { Contract } from '@thjalfurinn/contract';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import type { Difficulty } from '../../../i18n/difficulty-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
@@ -208,9 +208,19 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
             <ChevronIcon direction="forward" className="size-4 shrink-0" />
           </span>
         </Link>
-        <SettingRow label={<Trans>Difficulty</Trans>}>
-          {progress && i18n._(openUpTo[progress.difficulties.open])}
-        </SettingRow>
+        <Link
+          to="/players/$playerId/difficulty"
+          params={{ playerId: player.id }}
+          className="flex items-center justify-between gap-3 border-t-2 border-print-ink/10 px-4 py-3.5"
+        >
+          <span className="font-extrabold">
+            <Trans>Difficulty</Trans>
+          </span>
+          <span className="flex items-center gap-1.5 text-right font-semibold text-album-cobalt">
+            {progress && i18n._(openUpTo[progress.difficulties.open])}
+            <ChevronIcon direction="forward" className="size-4 shrink-0" />
+          </span>
+        </Link>
         <Link
           to="/players/$playerId"
           params={{ playerId: player.id }}
@@ -237,15 +247,5 @@ function WeeklyGoalValue({ weeklyGoal }: { weeklyGoal: PlayerProgress['settings'
         </span>
       )}
     </span>
-  );
-}
-
-/** A setting's name and its value. */
-function SettingRow({ label, children }: { label: ReactNode; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-print-ink/10 px-4 py-3.5 not-first:border-t-2">
-      <span className="font-extrabold">{label}</span>
-      <span className="text-right font-semibold text-album-cobalt">{children}</span>
-    </div>
   );
 }

@@ -3,6 +3,7 @@ import type { ParentId, PlayerId } from '@thjalfurinn/shared';
 import { type Clock, createFakeClock } from '@thjalfurinn/shared/testing';
 import type {
   Awards,
+  OpenedUpToChanges,
   ParentsPlayers,
   ProgressAdapters,
   RecordedRun,
@@ -11,7 +12,7 @@ import type {
   ScoredExercises,
   WeeklyGoals,
 } from '../application/progress-adapters.ts';
-import type { WeeklyGoalChange } from '../domain/game-rules.ts';
+import type { OpenedUpTo, WeeklyGoalChange } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 export { describeProgressAdapters } from './progress-adapters-behaviour.ts';
@@ -31,10 +32,23 @@ export function createProgressFakes(): ProgressFakes {
   return {
     awards: createFakeAwards(),
     weeklyGoals: createFakeWeeklyGoals(),
+    openedUpTo: createFakeOpenedUpTo(),
     players: createFakePlayers(),
     sessionRuns: createFakeSessionRuns(),
     exercises: createFakeExercises(),
     clock: createFakeClock(),
+  };
+}
+
+export function createFakeOpenedUpTo(): OpenedUpToChanges {
+  const changes = new Map<PlayerId, { openedUpTo: OpenedUpTo; at: Date }[]>();
+  return {
+    async latest(player) {
+      return changes.get(player)?.at(-1)?.openedUpTo ?? 'none';
+    },
+    async add(player, openedUpTo, at) {
+      changes.set(player, [...(changes.get(player) ?? []), { openedUpTo, at }]);
+    },
   };
 }
 

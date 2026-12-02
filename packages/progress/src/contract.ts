@@ -49,6 +49,12 @@ const scoreboard = z.object({
   difficulties: openDifficulties,
 });
 
+/**
+ * A Parent's "opened up to" setting (ADR 0019): nothing above Byrjandi, Miðstig, or Framhald (which
+ * opens Miðstig with it).
+ */
+const openedUpTo = z.enum(['none', 'intermediate', 'advanced']);
+
 const RunNotFound = { status: 404, message: 'You have no Session Run with that id.' };
 const NotYourPlayer = { status: 404, message: 'You have no Player with that id.' };
 
@@ -72,7 +78,8 @@ export const progressContract = {
           after: standing,
           /**
            * The Difficulty training opened with this run: open with the runs recorded up to and
-           * including it, but not before it (ADR 0020). Null when it opened none.
+           * including it, but not before it (ADR 0020). Null when it opened none, or when the
+           * Parent's current setting already opens it.
            */
           opened: difficulty.nullable(),
           /**
@@ -111,8 +118,12 @@ export const progressContract = {
             /** A raise waiting for next Monday, or null. */
             pending: z.int().nullable(),
           }),
+          /** The Parent's "opened up to" setting, `none` until they change it. */
+          openedUpTo,
           /** What training alone has opened, with its Trained Days and the next threshold. */
           earned: openDifficulties,
+          /** The Trained Days that open each Difficulty above Byrjandi. */
+          thresholds: z.object({ intermediate: z.int(), advanced: z.int() }),
         }),
       }),
     ),
@@ -132,6 +143,13 @@ export const progressContract = {
       }),
     )
     .errors({ NotYourPlayer }),
+
+  /**
+   * Parent. Opens one of the Parent's Players' Difficulties up to `openedUpTo`, from now on. A
+   * setting below what training earned is stored, and closes nothing. Another family's Player is
+   * `NotYourPlayer`.
+   */
+  setOpenedUpTo: oc.input(z.object({ playerId: z.string(), openedUpTo })).errors({ NotYourPlayer }),
 
   /** Player. The Player's own Player Card: where they stand now, with every run recorded so far awarded. */
   playerCard: oc.output(

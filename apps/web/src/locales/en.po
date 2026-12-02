@@ -8,12 +8,12 @@ msgstr ""
 "Language: en\n"
 
 #. placeholder {0}: weeklyGoal.pending
-#: src/routes/_signed-in/_parent/index.tsx:236
+#: src/routes/_signed-in/_parent/index.tsx:246
 msgid "{0, plural, one {# day from Monday} other {# days from Monday}}"
 msgstr "{0, plural, one {# day from Monday} other {# days from Monday}}"
 
 #. placeholder {0}: weeklyGoal.thisWeek
-#: src/routes/_signed-in/_parent/index.tsx:232
+#: src/routes/_signed-in/_parent/index.tsx:242
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# day} other {# days}}"
 
@@ -49,9 +49,25 @@ msgstr "{count} of 4 digits typed"
 msgid "{daysLeft, plural, one {# more day} other {# more days}}"
 msgstr "{daysLeft, plural, one {# more day} other {# more days}}"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:153
+msgid "{done} of {of} training days"
+msgstr "{done} of {of} training days"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:147
+msgid "{done} of {of} training days · you opened"
+msgstr "{done} of {of} training days · you opened"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:71
+msgid "{name} opens Difficulties by training. You can open them sooner. What training has opened stays open."
+msgstr "{name} opens Difficulties by training. You can open them sooner. What training has opened stays open."
+
 #: src/routes/_signed-in/_player/player.tsx:177
 msgid "{name}, locked until {difficulty} opens"
 msgstr "{name}, locked until {difficulty} opens"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:144
+msgid "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
+msgstr "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
 
 #: src/routes/_signed-in/_player/card.tsx:139
 msgid "{points} Skill Points"
@@ -146,6 +162,7 @@ msgid "Another of your Players already has that name."
 msgstr "Another of your Players already has that name."
 
 #: src/routes/_signed-in/_parent/devices.tsx:35
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:56
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:45
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:36
@@ -200,7 +217,8 @@ msgstr "days a week"
 msgid "Diamond"
 msgstr "Diamond"
 
-#: src/routes/_signed-in/_parent/index.tsx:211
+#: src/routes/_signed-in/_parent/index.tsx:217
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:68
 msgid "Difficulty"
 msgstr "Difficulty"
 
@@ -353,7 +371,7 @@ msgstr "Medium"
 msgid "Name"
 msgstr "Name"
 
-#: src/routes/_signed-in/_parent/index.tsx:219
+#: src/routes/_signed-in/_parent/index.tsx:229
 msgid "Name, number and PIN"
 msgstr "Name, number and PIN"
 
@@ -404,12 +422,17 @@ msgid "Not now"
 msgstr "Not now"
 
 #: src/routes/_signed-in/_parent/index.tsx:177
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:23
 msgid "Only Beginner"
 msgstr "Only Beginner"
 
 #: src/session-run/scoring-screen.tsx:173
 msgid "Onwards"
 msgstr "Onwards"
+
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:77
+msgid "Open up to"
+msgstr "Open up to"
 
 #: src/routes/_signed-in/_player/card.tsx:62
 msgid "Overall"
@@ -471,6 +494,7 @@ msgstr "Rest · next {name}"
 msgid "Save"
 msgstr "Save"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:89
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:77
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:110
 msgid "Saving failed. Try again."
@@ -684,7 +708,12 @@ msgstr "Type your PIN"
 msgid "Unknown device"
 msgstr "Unknown device"
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:25
+msgid "Up to Advanced"
+msgstr "Up to Advanced"
+
 #: src/routes/_signed-in/_parent/index.tsx:178
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:24
 msgid "Up to Intermediate"
 msgstr "Up to Intermediate"
 
@@ -721,6 +750,7 @@ msgstr "Who's training?"
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:54
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:30
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:33
 msgid "You have no such Player."

@@ -47,7 +47,8 @@ export async function runResult(adapters: ProgressAdapters, player: PlayerId, ru
     award,
     before: standingAfter(awards.slice(0, index)),
     after: standingAfter(awards.slice(0, index + 1)),
-    opened: openedWith(before, run),
+    // Judged against the Parent's setting now, not when the run was recorded.
+    opened: openedWith(before, run, await adapters.openedUpTo.latest(player)),
     weekMet: weekMetWith(before, run, (monday) => weeklyGoalOf(goals, monday)),
   };
 }

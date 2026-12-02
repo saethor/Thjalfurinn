@@ -1,4 +1,5 @@
 import type { ParentId, PlayerId } from '@thjalfurinn/shared';
+import { type OpenedUpTo, unlockThresholds } from '../domain/game-rules.ts';
 import type { ProgressAdapters } from './progress-adapters.ts';
 import { type Earned, progressOf, type Scoreboard, type WeeklyGoalSetting } from './scoreboard.ts';
 
@@ -8,8 +9,12 @@ export type PlayerProgress = Scoreboard & {
   settings: {
     /** This week's goal, the goal now, and a raise waiting for next Monday or null. */
     weeklyGoal: WeeklyGoalSetting & { thisWeek: number };
+    /** The Parent's "opened up to" setting (ADR 0019). */
+    openedUpTo: OpenedUpTo;
     /** What training alone has opened, whatever the Parent's setting. */
     earned: Earned;
+    /** The Trained Days that open each Difficulty above Byrjandi. */
+    thresholds: { intermediate: number; advanced: number };
   };
 };
 
@@ -26,11 +31,16 @@ export async function familyProgress(
   const players = await adapters.players.ofParent(parent);
   return await Promise.all(
     players.map(async (playerId) => {
-      const { scoreboard, earned, weeklyGoal } = await progressOf(adapters, playerId, timeZone);
+      const { scoreboard, earned, weeklyGoal, openedUpTo } = await progressOf(adapters, playerId, timeZone);
       return {
         playerId,
         ...scoreboard,
-        settings: { weeklyGoal: { thisWeek: scoreboard.week.goal, ...weeklyGoal }, earned },
+        settings: {
+          weeklyGoal: { thisWeek: scoreboard.week.goal, ...weeklyGoal },
+          openedUpTo,
+          earned,
+          thresholds: unlockThresholds(),
+        },
       };
     }),
   );

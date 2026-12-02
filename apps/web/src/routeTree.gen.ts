@@ -27,6 +27,7 @@ import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed
 import { Route as SignedInParentPlayersNewRouteImport } from './routes/_signed-in/_parent/players/new'
 import { Route as SignedInPlayerSessionsSessionIdRouteImport } from './routes/_signed-in/_player/sessions/$sessionId'
 import { Route as SignedInParentPlayersPlayerIdIndexRouteImport } from './routes/_signed-in/_parent/players/$playerId/index'
+import { Route as SignedInParentPlayersPlayerIdDifficultyRouteImport } from './routes/_signed-in/_parent/players/$playerId/difficulty'
 import { Route as SignedInParentPlayersPlayerIdWeeklyGoalRouteImport } from './routes/_signed-in/_parent/players/$playerId/weekly-goal'
 
 const SignedInRoute = SignedInRouteImport.update({
@@ -121,6 +122,12 @@ const SignedInParentPlayersPlayerIdIndexRoute =
     path: '/players/$playerId/',
     getParentRoute: () => SignedInParentRoute,
   } as any)
+const SignedInParentPlayersPlayerIdDifficultyRoute =
+  SignedInParentPlayersPlayerIdDifficultyRouteImport.update({
+    id: '/players/$playerId/difficulty',
+    path: '/players/$playerId/difficulty',
+    getParentRoute: () => SignedInParentRoute,
+  } as any)
 const SignedInParentPlayersPlayerIdWeeklyGoalRoute =
   SignedInParentPlayersPlayerIdWeeklyGoalRouteImport.update({
     id: '/players/$playerId/weekly-goal',
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/pick-player/': typeof SignedInPickPlayerIndexRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
   '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
   '/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
   '/players/$playerId/': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
@@ -161,6 +169,7 @@ export interface FileRoutesByTo {
   '/pick-player': typeof SignedInPickPlayerIndexRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
   '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
   '/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
   '/players/$playerId': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
@@ -183,6 +192,7 @@ export interface FileRoutesById {
   '/_signed-in/pick-player/': typeof SignedInPickPlayerIndexRoute
   '/_signed-in/_parent/players/new': typeof SignedInParentPlayersNewRoute
   '/_signed-in/_player/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/_signed-in/_parent/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
   '/_signed-in/_parent/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
   '/_signed-in/_parent/players/$playerId/': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/pick-player/'
     | '/players/new'
     | '/sessions/$sessionId'
+    | '/players/$playerId/difficulty'
     | '/players/$playerId/weekly-goal'
     | '/players/$playerId/'
   fileRoutesByTo: FileRoutesByTo
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/pick-player'
     | '/players/new'
     | '/sessions/$sessionId'
+    | '/players/$playerId/difficulty'
     | '/players/$playerId/weekly-goal'
     | '/players/$playerId'
   id:
@@ -242,6 +254,7 @@ export interface FileRouteTypes {
     | '/_signed-in/pick-player/'
     | '/_signed-in/_parent/players/new'
     | '/_signed-in/_player/sessions/$sessionId'
+    | '/_signed-in/_parent/players/$playerId/difficulty'
     | '/_signed-in/_parent/players/$playerId/weekly-goal'
     | '/_signed-in/_parent/players/$playerId/'
   fileRoutesById: FileRoutesById
@@ -381,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInParentPlayersPlayerIdIndexRouteImport
       parentRoute: typeof SignedInParentRoute
     }
+    '/_signed-in/_parent/players/$playerId/difficulty': {
+      id: '/_signed-in/_parent/players/$playerId/difficulty'
+      path: '/players/$playerId/difficulty'
+      fullPath: '/players/$playerId/difficulty'
+      preLoaderRoute: typeof SignedInParentPlayersPlayerIdDifficultyRouteImport
+      parentRoute: typeof SignedInParentRoute
+    }
     '/_signed-in/_parent/players/$playerId/weekly-goal': {
       id: '/_signed-in/_parent/players/$playerId/weekly-goal'
       path: '/players/$playerId/weekly-goal'
@@ -396,6 +416,7 @@ interface SignedInParentRouteChildren {
   SignedInParentPasskeyRoute: typeof SignedInParentPasskeyRoute
   SignedInParentIndexRoute: typeof SignedInParentIndexRoute
   SignedInParentPlayersNewRoute: typeof SignedInParentPlayersNewRoute
+  SignedInParentPlayersPlayerIdDifficultyRoute: typeof SignedInParentPlayersPlayerIdDifficultyRoute
   SignedInParentPlayersPlayerIdWeeklyGoalRoute: typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
   SignedInParentPlayersPlayerIdIndexRoute: typeof SignedInParentPlayersPlayerIdIndexRoute
 }
@@ -405,6 +426,8 @@ const SignedInParentRouteChildren: SignedInParentRouteChildren = {
   SignedInParentPasskeyRoute: SignedInParentPasskeyRoute,
   SignedInParentIndexRoute: SignedInParentIndexRoute,
   SignedInParentPlayersNewRoute: SignedInParentPlayersNewRoute,
+  SignedInParentPlayersPlayerIdDifficultyRoute:
+    SignedInParentPlayersPlayerIdDifficultyRoute,
   SignedInParentPlayersPlayerIdWeeklyGoalRoute:
     SignedInParentPlayersPlayerIdWeeklyGoalRoute,
   SignedInParentPlayersPlayerIdIndexRoute:
