@@ -1,5 +1,6 @@
 import { passkey } from '@better-auth/passkey';
 import type { BetterAuthOptions } from 'better-auth';
+import { APIError, getSessionFromCtx } from 'better-auth/api';
 import { admin, magicLink } from 'better-auth/plugins';
 
 const minutes = 60;
@@ -73,6 +74,21 @@ export function loginOptions({
         rpName: 'Þjálfurinn',
         origin: passkeySite.origin,
         authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+        // Leaving Player Mode (ADR 0011): on a device in Player Mode only the passkey of the Parent
+        // whose session holds the Player may sign in. better-auth.ts then deletes that session.
+        authentication: {
+          async afterVerification({ ctx, clientData }) {
+            const found = await getSessionFromCtx(ctx);
+            if (!found?.session.activePlayerId) return;
+            const passkey = await ctx.context.adapter.findOne<{ userId: string }>({
+              model: 'passkey',
+              where: [{ field: 'credentialID', value: clientData.id }],
+            });
+            if (passkey?.userId !== found.user.id) {
+              throw new APIError('FORBIDDEN', { message: 'Only the Parent who started Player Mode can leave it.' });
+            }
+          },
+        },
       }),
       admin(),
     ],
