@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BuiltInContent, BuiltInSession } from '../domain/built-in-content.ts';
 import {
+  AnimationMissing,
   BuiltInContentMalformed,
   ExerciseRemovedFromContent,
   SessionRepeatsExerciseBackToBack,
@@ -96,6 +97,24 @@ describe('syncBuiltInContent', () => {
     };
 
     await expect(syncBuiltInContent(createLibraryFakes(), content)).rejects.toThrow(SessionRepeatsExerciseBackToBack);
+  });
+
+  it('refuses an Exercise whose animation isn’t in storage', async () => {
+    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
+    const animated = exercise('rulla', { animation: { key: 'exercises/rulla.2.riv', stateMachine: 'Exercise' } });
+
+    await expect(syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [] })).rejects.toThrow(
+      AnimationMissing,
+    );
+  });
+
+  it('accepts an Exercise whose animation is in storage', async () => {
+    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
+    const animated = exercise('rulla', { animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' } });
+
+    await syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [] });
+
+    expect(await adapters.exercises.byIds(['rulla'])).toEqual([animated]);
   });
 
   it('accepts a Session that comes back to an Exercise later', async () => {

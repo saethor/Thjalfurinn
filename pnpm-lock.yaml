@@ -132,6 +132,12 @@ importers:
       '@orpc/tanstack-query':
         specifier: 1.16.2
         version: 1.16.2(@opentelemetry/api@1.10.0)(@orpc/client@1.16.2(@opentelemetry/api@1.10.0))(@tanstack/query-core@5.107.1)
+      '@rive-app/canvas-lite':
+        specifier: 2.54.0
+        version: 2.54.0
+      '@rive-app/react-canvas-lite':
+        specifier: 4.41.0
+        version: 4.41.0(react@19.3.1)
       '@sentry/react':
         specifier: 11.23.0
         version: 11.23.0(react@19.3.1)
@@ -1958,6 +1964,14 @@ packages:
     resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@rive-app/canvas-lite@2.54.0':
+    resolution: {integrity: sha512-gf7YouGkiwRdyW5Dm3VWk9B35KvTKxgiVF5EetzRyyMpsPamnFRmpbwKRBsXzNM6bHfmm6xFu3YW3u7Gw4Ocqw==}
+
+  '@rive-app/react-canvas-lite@4.41.0':
+    resolution: {integrity: sha512-v9cPsAV2Q2KhWYWg++opPg7wStYT/t+OhaVtxmnfFPBVfGlaGK/PpiAI/paH/v8lZUU+GNgmUTrwfg26ZwKSPA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -6128,6 +6142,13 @@ snapshots:
   '@playwright/test@1.65.2':
     dependencies:
       playwright: 1.65.2
+
+  '@rive-app/canvas-lite@2.54.0': {}
+
+  '@rive-app/react-canvas-lite@4.41.0(react@19.3.1)':
+    dependencies:
+      '@rive-app/canvas-lite': 2.54.0
+      react: 19.3.1
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true

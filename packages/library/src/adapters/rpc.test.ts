@@ -36,7 +36,7 @@ const content: BuiltInContent = {
 
 /** The library holding `content`, and its contract as a device in Player Mode, or in the Parent's mode, calls it. */
 async function library() {
-  const fakes = createLibraryFakes();
+  const fakes = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
   await syncBuiltInContent(fakes, content);
   const router = createLibraryRouter(fakes);
   const signedIn = { parent: 'parent-anna', device: 'device-tablet', isAdmin: false };

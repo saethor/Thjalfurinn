@@ -3,12 +3,14 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import type { LibraryAdapters } from '../../application/library-adapters.ts';
 import type { BuiltInSession } from '../../domain/built-in-content.ts';
 import type { Exercise } from '../../domain/exercise.ts';
+import { createAnimationFiles } from '../storage/animation-files.ts';
 import { createAnimations } from '../storage/animations.ts';
 import { builtInSessions, exercises } from './schema.ts';
 
 /**
  * Library's real adapters, on the connection main.ts opens. `animationsBaseUrl` is the public
- * animations bucket's origin (R2_PUBLIC_BASE_URL), which the `.riv` URLs are built on.
+ * animations bucket's origin (R2_PUBLIC_BASE_URL), which the `.riv` URLs are built on and
+ * the content sync asks for files.
  */
 export function createLibraryAdapters({
   db,
@@ -63,6 +65,7 @@ export function createLibraryAdapters({
       },
     },
     animations: createAnimations({ publicBaseUrl: animationsBaseUrl }),
+    animationFiles: createAnimationFiles({ publicBaseUrl: animationsBaseUrl }),
   };
 }
 
