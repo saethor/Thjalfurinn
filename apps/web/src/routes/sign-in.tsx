@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { emailSignInLink, TooManySignInLinks } from '../sign-in/sign-in.ts';
 import { sendSignedInHome } from '../sign-in/signed-in.ts';
 
@@ -79,10 +79,10 @@ function SignIn() {
         </form>
       )}
       <p className="text-sm">
-        {/* The privacy notice is reachable signed out (#39). */}
-        <a href="/personuvernd" className="underline">
+        {/* The privacy notice is reachable signed out. */}
+        <Link to="/personuvernd" className="underline">
           <Trans>How we look after your data</Trans>
-        </a>
+        </Link>
       </p>
     </>
   );

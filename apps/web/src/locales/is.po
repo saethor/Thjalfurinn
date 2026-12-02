@@ -7,15 +7,27 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: is\n"
 
+#: src/i18n/skill-names.ts:10
+msgid "Agility"
+msgstr "Snerpa"
+
+#: src/i18n/skill-names.ts:7
+msgid "Ball control"
+msgstr "Boltastjórn"
+
 #: src/routes/_signed-in/index.tsx:36
 msgid "Create Player"
 msgstr "Búa til leikmann"
 
-#: src/routes/sign-in.tsx:54
+#: src/i18n/skill-names.ts:8
+msgid "Dribbling"
+msgstr "Rekjur"
+
+#: src/routes/sign-in.tsx:56
 msgid "Email"
 msgstr "Netfang"
 
-#: src/routes/sign-in.tsx:75
+#: src/routes/sign-in.tsx:77
 msgid "Email me a sign-in link"
 msgstr "Senda mér innskráningarhlekk"
 
@@ -23,19 +35,35 @@ msgstr "Senda mér innskráningarhlekk"
 msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 msgstr "Sláðu inn netfangið þitt og við sendum þér hlekk til að skrá þig inn. Í fyrsta sinn hér? Sami hlekkur stofnar aðganginn þinn."
 
-#: src/routes/sign-in.tsx:82
+#: src/i18n/skill-names.ts:9
+msgid "Feints"
+msgstr "Gabb"
+
+#: src/routes/sign-in.tsx:84
 msgid "How we look after your data"
 msgstr "Hvernig við förum með gögnin þín"
+
+#: src/i18n/skill-names.ts:11
+msgid "Kicking"
+msgstr "Spyrnur"
 
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
 msgstr "Tungumál"
 
+#: src/routes/personuvernd.tsx:27
+msgid "Last updated {lastUpdated}"
+msgstr "Síðast uppfært {lastUpdated}"
+
+#: src/i18n/skill-names.ts:12
+msgid "Left foot"
+msgstr "Vinstri"
+
 #: src/routes/_signed-in/index.tsx:29
 msgid "No Players yet. Create one so they can start training."
 msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa."
 
-#: src/routes/sign-in.tsx:70
+#: src/routes/sign-in.tsx:72
 msgid "Sending the link failed. Try again."
 msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
 
@@ -59,7 +87,7 @@ msgstr "Eitthvað fór úrskeiðis."
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið notaður. Biddu um nýjan."
 
-#: src/routes/sign-in.tsx:68
+#: src/routes/sign-in.tsx:70
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar mínútur."
 
@@ -67,15 +95,15 @@ msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar m�
 msgid "Try again"
 msgstr "Reyna aftur"
 
-#: src/routes/sign-in.tsx:98
+#: src/routes/sign-in.tsx:100
 msgid "Use another email"
 msgstr "Nota annað netfang"
 
-#: src/routes/sign-in.tsx:93
+#: src/routes/sign-in.tsx:95
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "Við sendum innskráningarhlekk á <0>{email}</0>. Opnaðu hann í tækinu sem þú vilt skrá þig inn á."
 
-#: src/routes/sign-in.tsx:61
+#: src/routes/sign-in.tsx:63
 msgid "you@example.com"
 msgstr "thu@daemi.is"
 

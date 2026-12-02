@@ -61,8 +61,9 @@ jobs:
   # end-to-end flow in apps/e2e.
 
   # Every push to `main` that passes the other jobs is deployed. Railway builds it, runs the
-  # migrations in pre-deploy (a failure leaves the running version in place), and moves traffic
-  # only once /health answers. The service's settings live in .railway/railway.ts.
+  # migrations and the content sync in pre-deploy (a failure leaves the running version in
+  # place), and moves traffic only once /health answers. The service's settings live in
+  # .railway/railway.ts.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [check, adapters]

@@ -7,15 +7,27 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/i18n/skill-names.ts:10
+msgid "Agility"
+msgstr "Agility"
+
+#: src/i18n/skill-names.ts:7
+msgid "Ball control"
+msgstr "Ball control"
+
 #: src/routes/_signed-in/index.tsx:36
 msgid "Create Player"
 msgstr "Create Player"
 
-#: src/routes/sign-in.tsx:54
+#: src/i18n/skill-names.ts:8
+msgid "Dribbling"
+msgstr "Dribbling"
+
+#: src/routes/sign-in.tsx:56
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/sign-in.tsx:75
+#: src/routes/sign-in.tsx:77
 msgid "Email me a sign-in link"
 msgstr "Email me a sign-in link"
 
@@ -23,19 +35,35 @@ msgstr "Email me a sign-in link"
 msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 msgstr "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 
-#: src/routes/sign-in.tsx:82
+#: src/i18n/skill-names.ts:9
+msgid "Feints"
+msgstr "Feints"
+
+#: src/routes/sign-in.tsx:84
 msgid "How we look after your data"
 msgstr "How we look after your data"
+
+#: src/i18n/skill-names.ts:11
+msgid "Kicking"
+msgstr "Kicking"
 
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
 msgstr "Language"
 
+#: src/routes/personuvernd.tsx:27
+msgid "Last updated {lastUpdated}"
+msgstr "Last updated {lastUpdated}"
+
+#: src/i18n/skill-names.ts:12
+msgid "Left foot"
+msgstr "Left foot"
+
 #: src/routes/_signed-in/index.tsx:29
 msgid "No Players yet. Create one so they can start training."
 msgstr "No Players yet. Create one so they can start training."
 
-#: src/routes/sign-in.tsx:70
+#: src/routes/sign-in.tsx:72
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
 
@@ -59,7 +87,7 @@ msgstr "Something went wrong."
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "That sign-in link has expired or was already used. Ask for a new one."
 
-#: src/routes/sign-in.tsx:68
+#: src/routes/sign-in.tsx:70
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Too many sign-in links were asked for. Try again in a few minutes."
 
@@ -67,15 +95,15 @@ msgstr "Too many sign-in links were asked for. Try again in a few minutes."
 msgid "Try again"
 msgstr "Try again"
 
-#: src/routes/sign-in.tsx:98
+#: src/routes/sign-in.tsx:100
 msgid "Use another email"
 msgstr "Use another email"
 
-#: src/routes/sign-in.tsx:93
+#: src/routes/sign-in.tsx:95
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 
-#: src/routes/sign-in.tsx:61
+#: src/routes/sign-in.tsx:63
 msgid "you@example.com"
 msgstr "you@example.com"
 
