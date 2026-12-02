@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
-import { PasskeyReminder } from '../../../sign-in/passkey.tsx';
 import { signOut } from '../../../sign-in/sign-in.ts';
 
 // The Parent home: their Players by name and shirt number, and the way to create one.
@@ -43,7 +42,6 @@ function ParentHome() {
 
   return (
     <>
-      <PasskeyReminder />
       {counts.failed > 0 && (
         <p role="alert">
           <Plural
