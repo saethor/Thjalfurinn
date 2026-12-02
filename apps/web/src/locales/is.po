@@ -16,7 +16,7 @@ msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilrau
 msgid "{browser} on {system}"
 msgstr "{browser} á {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:81
+#: src/routes/_signed-in/_player/player.tsx:87
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 
@@ -24,9 +24,21 @@ msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 msgid "{count} of 4 digits typed"
 msgstr "{count} af 4 tölustöfum komnir"
 
+#: src/routes/_signed-in/_player/card.tsx:139
+msgid "{points} Skill Points"
+msgstr "{points} stig"
+
 #: src/routes/_signed-in/pick-player/$playerId.tsx:146
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Of oft rangt PIN. Reyndu aftur eftir # sekúndu.} other {Of oft rangt PIN. Reyndu aftur eftir # sekúndur.}}"
+
+#: src/routes/_signed-in/_player/card.tsx:128
+msgid "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
+msgstr "{tierName} · {total} af {threshold} stigum í {nextTierName}"
+
+#: src/routes/_signed-in/_player/card.tsx:81
+msgid "{tierName} · {total} Skill Points"
+msgstr "{tierName} · {total} stig"
 
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:200
 msgid "{work} work · {rest} rest"
@@ -78,6 +90,7 @@ msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/_player/card.tsx:28
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:51
 #: src/routes/_signed-in/pick-player/$playerId.tsx:104
 #: src/routes/_signed-in/pick-player/index.tsx:43
@@ -96,7 +109,7 @@ msgstr "Brons"
 msgid "Continue"
 msgstr "Halda áfram"
 
-#: src/routes/_signed-in/_player/player.tsx:35
+#: src/routes/_signed-in/_player/player.tsx:41
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:138
 msgid "Continue the run"
 msgstr "Halda æfingunni áfram"
@@ -200,7 +213,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Síðast notað {lastUsed}, skráð inn {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:49
+#: src/routes/_signed-in/_player/player.tsx:55
 msgid "Leave Player Mode"
 msgstr "Fara úr leikmannsham"
 
@@ -270,6 +283,10 @@ msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa
 msgid "Not now"
 msgstr "Ekki núna"
 
+#: src/routes/_signed-in/_player/card.tsx:62
+msgid "Overall"
+msgstr "Heild"
+
 #: src/routes/_signed-in/_player/run.tsx:532
 msgid "Overall Rating {rating}"
 msgstr "Heildareinkunn {rating}"
@@ -294,9 +311,17 @@ msgstr "Platína"
 msgid "Play the animation"
 msgstr "Spila hreyfimyndina"
 
+#: src/routes/_signed-in/_player/player.tsx:34
+msgid "Player Card"
+msgstr "Leikmannaspjald"
+
 #: src/routes/_signed-in/_player/run.tsx:493
 msgid "Points"
 msgstr "Stig"
+
+#: src/routes/_signed-in/_player/card.tsx:90
+msgid "Points to the next Tier"
+msgstr "Stig upp í næsta þrep"
 
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:101
 msgid "Reset PIN"
@@ -376,6 +401,10 @@ msgstr "Ekki tókst að skrá tækið út. Reyndu aftur."
 msgid "Silver"
 msgstr "Silfur"
 
+#: src/routes/_signed-in/_player/card.tsx:101
+msgid "Skill Ratings"
+msgstr "Einkunnir"
+
 #: src/routes/_signed-in/_player/run.tsx:520
 msgid "Skill Ratings that went up"
 msgstr "Einkunnir sem hækkuðu"
@@ -404,7 +433,7 @@ msgstr "Vera áfram í leikmannsham"
 msgid "Stop"
 msgstr "Hætta"
 
-#: src/routes/_signed-in/_player/player.tsx:45
+#: src/routes/_signed-in/_player/player.tsx:51
 msgid "Switch Player"
 msgstr "Skipta um leikmann"
 
@@ -423,6 +452,10 @@ msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið nota
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:106
 msgid "The new PIN is set."
 msgstr "Nýja PIN-ið er komið."
+
+#: src/routes/_signed-in/_player/card.tsx:36
+msgid "The Player Card couldn't be loaded. Try again."
+msgstr "Ekki tókst að sækja leikmannaspjaldið. Reyndu aftur."
 
 #: src/routes/_signed-in/pick-player/index.tsx:22
 msgid "The Players couldn't be loaded. Try again."
@@ -454,7 +487,7 @@ msgstr "Skjárinn gæti sofnað"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettið. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/player.tsx:63
+#: src/routes/_signed-in/_player/player.tsx:69
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettin. Reyndu aftur."
 
