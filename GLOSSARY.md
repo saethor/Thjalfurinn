@@ -45,7 +45,7 @@ A football ability that an **Exercise** trains, such as Speed, Dribbling or Tric
 _Avoid_: Category, tag
 
 **Difficulty**:
-How hard an **Exercise** is: Beginner, Intermediate or Advanced. Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**.
+How hard an **Exercise** is: Beginner, Intermediate or Advanced. Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**. A **Session** with a locked **Exercise** in it is locked as a whole.
 _Avoid_: Level, tier, stage
 
 **Collection**:
@@ -57,15 +57,15 @@ A real footballer a **Player** wants to be like, from a list the **Admin** curat
 _Avoid_: Idol, role model
 
 **Session**:
-An ordered list of **Exercises**, run at one **Intensity**, that a **Player** goes through from start to finish. Can be saved and repeated. Built by the **Admin** (built-in, visible to everyone), by a **Parent** (for their own **Players**), by a **Coach** (shared with chosen **Players**) or by a **Player** (for themselves).
+An ordered list of **Exercises** that a **Player** goes through from start to finish. Has no **Intensity** of its own. Can be saved and repeated. Built by the **Admin** (built-in, visible to everyone), by a **Parent** (for their own **Players**), by a **Coach** (shared with chosen **Players**) or by a **Player** (for themselves).
 _Avoid_: Playlist, workout, program
 
 **Intensity**:
-How hard a **Session** is run: Létt, Miðlungs or Erfitt. Sets the work and rest times and multiplies the **Skill Points** earned.
+How hard a **Session Run** is: Létt, Miðlungs or Erfitt, chosen by the **Player** each time they start one. Sets the work and rest times and multiplies the **Skill Points** earned.
 _Avoid_: Level, difficulty, mode
 
 **Session Run**:
-One time a **Player** goes through a **Session**, ended by finishing its last **Exercise** or by the **Player** stopping early. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
+One time a **Player** goes through a **Session** at one **Intensity**, ended by finishing its last **Exercise** or by the **Player** stopping early. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
 _Avoid_: Attempt, play, workout
 
 **Video**:
