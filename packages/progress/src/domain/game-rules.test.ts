@@ -1,3 +1,4 @@
+import type { Skill } from '@thjalfurinn/shared';
 import { describe, expect, it } from 'vitest';
 import {
   awardRuns,
@@ -16,7 +17,7 @@ function runOn(startedAt: Date, run: Pick<Run, 'intensity' | 'exercises'>): Run 
   return { startedAt, timeZone: 'Atlantic/Reykjavik', ...run };
 }
 
-function exercise(difficulty: Difficulty, skills: string[]) {
+function exercise(difficulty: Difficulty, skills: Skill[]) {
   return { difficulty, skills, plannedSeconds: 40, doneSeconds: 40 };
 }
 
@@ -73,7 +74,7 @@ describe('the game rules', () => {
   it('shares the Daily Cap of 300 by runs in the order given, then by Exercises in run order', () => {
     const fiveAdvancedAtErfitt = runOn(monday, {
       intensity: 'hard',
-      exercises: ['BOL', 'REK', 'GAB', 'SNE', 'SPY'].map((skill) => exercise('advanced', [skill])),
+      exercises: (['BOL', 'REK', 'GAB', 'SNE', 'SPY'] as const).map((skill) => exercise('advanced', [skill])),
     });
     const laterThatDay = runOn(monday, { intensity: 'light', exercises: [exercise('beginner', ['VIN'])] });
 
@@ -114,7 +115,7 @@ describe('the game rules', () => {
   });
 
   it('averages all six Skill Ratings for the Overall Rating, untrained Skills as 0, rounding half up', () => {
-    const oneSkillAt99 = new Map([['BOL', 6000]]);
+    const oneSkillAt99 = new Map<Skill, number>([['BOL', 6000]]);
 
     expect(overallRating(oneSkillAt99)).toBe(17);
   });

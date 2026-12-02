@@ -1,3 +1,5 @@
+import { type Skill, skills } from '@thjalfurinn/shared';
+
 // The game rules (ADRs 0006–0008): pure functions of Session Run facts. Every number lives in this block.
 
 /** An Exercise is completed once done work reaches this share of its planned work. */
@@ -17,8 +19,8 @@ export const DAILY_CAP = 300;
 /** Skill Rating = min(MAX, floor(100 × (1 − e^(−points / RATING_CURVE_POINTS)))). */
 export const RATING_CURVE_POINTS = 1200;
 export const MAX_SKILL_RATING = 99;
-/** The Overall Rating averages this many Skill Ratings: all six, untrained ones as 0. Becomes `shared`'s list (#41). */
-export const SKILL_COUNT = 6;
+/** The Overall Rating averages this many Skill Ratings: all of `shared`'s Skills, untrained ones as 0. */
+export const SKILL_COUNT = skills.length;
 
 /** Tiers by the total Skill Points that reach them, lowest first: Brons, Silfur, Gull, Platína, Demantur, Goðsögn. */
 export const TIER_THRESHOLDS = [
@@ -33,8 +35,6 @@ export const TIER_THRESHOLDS = [
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
 export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
-/** One of the six Skills. Narrow to `shared`'s Skill type once it exists (#41). */
-export type Skill = string;
 
 export interface RunExercise {
   plannedSeconds: number;
