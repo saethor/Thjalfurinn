@@ -85,7 +85,7 @@ function PlayerC({ state, set }: VariantProps) {
 }
 
 /** The Player's scoreboard (#65, variant B), stacked for a portrait phone. */
-function Mirror({ state }: { state: VariantProps['state'] }) {
+export function Mirror({ state }: { state: VariantProps['state'] }) {
   const next = difficulties.find((d) => difficultyState(state, d) === 'locked');
   const from = next === undefined ? 0 : threshold[difficulties[difficulties.indexOf(next) - 1] ?? 'beginner'];
   const size = next === undefined ? 1 : threshold[next] - from;
@@ -140,7 +140,7 @@ function Mirror({ state }: { state: VariantProps['state'] }) {
   );
 }
 
-function SettingRow({ label, value, sub, onClick }: { label: string; value: string; sub?: string | undefined; onClick: () => void }) {
+export function SettingRow({ label, value, sub, onClick }: { label: string; value: string; sub?: string | undefined; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -159,13 +159,19 @@ function SettingRow({ label, value, sub, onClick }: { label: string; value: stri
   );
 }
 
-function GoalC({ state, set }: VariantProps) {
+export function GoalC({
+  state,
+  set,
+  name = 'Óliver',
+  onBack,
+}: VariantProps & { name?: string; onBack?: () => void }) {
+  const back = onBack ?? (() => set({ screen: 'player' }));
   const pending = pendingGoal(state);
   return (
     <>
-      <Back label="Óliver" onClick={() => set({ screen: 'player' })} />
+      <Back label={name} onClick={back} />
       <h1 className="text-3xl font-black">Vikumarkmið</h1>
-      <Note>Hversu marga daga í viku Óliver ætti að æfa. Dagur sem fellur úr núllstillir ekkert.</Note>
+      <Note>Hversu marga daga í viku {name} ætti að æfa. Dagur sem fellur úr núllstillir ekkert.</Note>
       <div className="flex flex-col items-center gap-2 rounded-[14px] bg-print-ink px-4 py-6">
         <div className="flex items-center gap-6">
           <BigStep label="Lækka" disabled={state.setGoal <= 1} onClick={() => set(withGoal(state, state.setGoal - 1))}>
@@ -196,7 +202,7 @@ function GoalC({ state, set }: VariantProps) {
       </dl>
       {pending !== null ? (
         <Note>
-          <strong className="text-sticker-white">Hækkun gildir frá mánudegi</strong>, svo markið færist ekki frá Óliver í miðri
+          <strong className="text-sticker-white">Hækkun gildir frá mánudegi</strong>, svo markið færist ekki frá {name} í miðri
           viku. Lækkun gildir strax, og vika sem hefur náðst helst náð.
         </Note>
       ) : (
@@ -220,15 +226,21 @@ function BigStep({ label, disabled, onClick, children }: { label: string; disabl
   );
 }
 
-function DifficultyC({ state, set }: VariantProps) {
+export function DifficultyC({
+  state,
+  set,
+  name = 'Óliver',
+  onBack,
+}: VariantProps & { name?: string; onBack?: () => void }) {
+  const back = onBack ?? (() => set({ screen: 'player' }));
   const floor = difficulties.indexOf(earned(state));
   const top = difficulties.indexOf(openTo(state));
   return (
     <>
-      <Back label="Óliver" onClick={() => set({ screen: 'player' })} />
+      <Back label={name} onClick={back} />
       <h1 className="text-3xl font-black">Erfiðleikastig</h1>
       <Note>
-        Óliver opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr. Það sem æfingin hefur opnað helst opið.
+        {name} opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr. Það sem æfingin hefur opnað helst opið.
       </Note>
       <fieldset className="flex flex-col gap-3">
         <legend className="sr-only">Opið upp í</legend>

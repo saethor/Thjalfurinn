@@ -12,6 +12,7 @@ import {
 import { VariantA } from './parent-view-variant-a.tsx';
 import { VariantB } from './parent-view-variant-b.tsx';
 import { VariantC } from './parent-view-variant-c.tsx';
+import { VariantD } from './parent-view-variant-d.tsx';
 import { PrototypeSwitcher } from './switcher.tsx';
 
 export type VariantProps = {
@@ -23,6 +24,7 @@ export const variants = {
   A: { name: 'One Player page', Component: VariantA },
   B: { name: 'All on the Parent home', Component: VariantB },
   C: { name: 'Mirror and settings', Component: VariantC },
+  D: { name: 'Every Player on one page', Component: VariantD },
 } as const;
 export type VariantKey = keyof typeof variants;
 
@@ -38,7 +40,7 @@ export function ParentViewPrototype({ variant, onVariant }: { variant: VariantKe
   const { Component } = variants[variant];
   return (
     <div className={`pp-page fixed inset-0 z-10 overflow-y-auto ${params.get('still') ? 'pp-still' : ''}`}>
-      <Phone>
+      <Phone wide={variant === 'D'}>
         <Component state={state} set={set} />
       </Phone>
       <StatePanel state={state} set={set} />
@@ -52,9 +54,15 @@ export function ParentViewPrototype({ variant, onVariant }: { variant: VariantKe
   );
 }
 
-/** The phone's width on a laptop; the whole page on a phone. */
-function Phone({ children }: { children: ReactNode }) {
-  return <div className="mx-auto flex min-h-full w-full max-w-[430px] flex-col gap-6 px-5 pt-6 pb-28">{children}</div>;
+/** The phone's width on a laptop; the whole page on a phone. Wide variants use the laptop's width. */
+function Phone({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return (
+    <div
+      className={`mx-auto flex min-h-full w-full flex-col gap-6 px-5 pt-6 pb-28 ${wide ? 'max-w-[1360px] md:gap-8 md:px-8 md:pt-10' : 'max-w-[430px]'}`}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** Not part of the design: the knobs standing in for real data. */
