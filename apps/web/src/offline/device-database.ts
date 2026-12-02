@@ -1,14 +1,16 @@
 // The app's IndexedDB database: what is kept on the device beyond the service worker's caches.
 // `session-run` holds the run in progress (one, under one key); `outbox` holds finished runs the
-// server hasn't recorded, by run id (ADR 0012).
+// server hasn't recorded, by run id (ADR 0012); `scoreboard` holds the last `progress.scoreboard`
+// answer per Player id, which the locks follow (ADR 0020).
 
 const DATABASE = 'thjalfurinn';
 /** Bump it, and create the new store in `upgradeneeded`, when another store is needed. */
-const VERSION = 2;
+const VERSION = 3;
 
 export const RUN_STORE = 'session-run';
 export const OUTBOX_STORE = 'outbox';
-type Store = typeof RUN_STORE | typeof OUTBOX_STORE;
+export const SCOREBOARD_STORE = 'scoreboard';
+type Store = typeof RUN_STORE | typeof OUTBOX_STORE | typeof SCOREBOARD_STORE;
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -17,6 +19,7 @@ function openDatabase(): Promise<IDBDatabase> {
       const database = opening.result;
       if (!database.objectStoreNames.contains(RUN_STORE)) database.createObjectStore(RUN_STORE);
       if (!database.objectStoreNames.contains(OUTBOX_STORE)) database.createObjectStore(OUTBOX_STORE);
+      if (!database.objectStoreNames.contains(SCOREBOARD_STORE)) database.createObjectStore(SCOREBOARD_STORE);
     };
     opening.onsuccess = () => resolve(opening.result);
     opening.onerror = () => reject(opening.error);

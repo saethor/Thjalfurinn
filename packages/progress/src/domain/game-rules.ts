@@ -32,6 +32,15 @@ export const TIER_THRESHOLDS = [
   { tier: 'legend', from: 15_000 },
 ] as const;
 
+/**
+ * The Difficulties above Byrjandi by the Trained Days that open them, in order (ADR 0018). Byrjandi is
+ * always open. Tune these only if no Player loses a Difficulty they already have open.
+ */
+export const UNLOCK_THRESHOLDS = [
+  { difficulty: 'intermediate', from: 3 },
+  { difficulty: 'advanced', from: 10 },
+] as const;
+
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
 export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
@@ -124,6 +133,34 @@ export function skillRating(points: number): number {
 export function overallRating(pointsBySkill: ReadonlyMap<Skill, number>): number {
   const sum = [...pointsBySkill.values()].reduce((total, points) => total + skillRating(points), 0);
   return Math.floor(sum / SKILL_COUNT + 1 / 2);
+}
+
+/**
+ * The Player's Trained Days: the Days with at least one completed run, each run on its own Day, in any
+ * order. The Daily Cap plays no part.
+ */
+export function trainedDays(
+  runs: readonly (Pick<Run, 'startedAt' | 'timeZone'> & { exercises: readonly RunExercise[] })[],
+): Set<Day> {
+  return new Set(runs.filter(isRunCompleted).map(dayOf));
+}
+
+/** The next Difficulty training hasn't opened: the Trained Days that open it, and those its span starts at. */
+export type NextDifficulty = { difficulty: Difficulty; threshold: number; spanFrom: number };
+
+/**
+ * What training has opened with this many Trained Days: the highest open Difficulty, and the next one
+ * with its span (`null` once Framhald is open). Framhald's span starts at Miðstig's threshold.
+ */
+export function openedByTraining(days: number): { open: Difficulty; next: NextDifficulty | null } {
+  let open: Difficulty = 'beginner';
+  let spanFrom = 0;
+  for (const { difficulty, from } of UNLOCK_THRESHOLDS) {
+    if (days < from) return { open, next: { difficulty, threshold: from, spanFrom } };
+    open = difficulty;
+    spanFrom = from;
+  }
+  return { open, next: null };
 }
 
 /** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */

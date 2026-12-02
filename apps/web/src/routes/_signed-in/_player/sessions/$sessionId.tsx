@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isDefinedError } from '@orpc/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, Navigate, useNavigate } from '@tanstack/react-router';
 import { INTENSITY_SECONDS, type Intensity, intensities } from '@thjalfurinn/shared/contract';
 import { formatDuration } from '@thjalfurinn/ui/lib/format';
 import { intensityNames } from '../../../../i18n/intensity-names.ts';
@@ -11,6 +11,9 @@ import { couldNotReach } from '../../../../offline/could-not-reach.ts';
 import { AnimationNotOnDevice, sessionOnDeviceQuery } from '../../../../offline/on-device.ts';
 import { askToKeepStorage } from '../../../../offline/service-worker.ts';
 import { deviceQuery } from '../../../../player-mode/device-query.ts';
+import { scoreboardQuery } from '../../../../progress/kept-scoreboard.ts';
+import { isLocked } from '../../../../progress/locks.ts';
+import { Scoreboard } from '../../../../progress/scoreboard.tsx';
 import { ExerciseStill } from '../../../../session-run/exercise-still.tsx';
 import { useLastIntensity } from '../../../../session-run/last-intensity.ts';
 import { putOnScreen, savedRunQuery, saveRun } from '../../../../session-run/saved-run.ts';
@@ -22,8 +25,10 @@ type StartSearch = {
   intensity?: Intensity;
 };
 
-// The start screen: what's coming in a Session, the Intensity to run it at, and Start. No points
-// preview: the Daily Cap would make it wrong.
+// The start screen: the scoreboard, what's coming in a Session, the Intensity to run it at, and
+// Start. No points preview: the Daily Cap would make it wrong. A locked Session has none: opened by
+// URL, it goes back to the home (ADR 0020). The lock is checked only here, before a run starts, so a
+// run in progress is never stopped.
 export const Route = createFileRoute('/_signed-in/_player/sessions/$sessionId')({
   validateSearch: (search: Record<string, unknown>): StartSearch => {
     const intensity = intensities.find((each) => each === search.intensity);
@@ -44,12 +49,22 @@ function StartScreen() {
   const lastIntensity = useLastIntensity();
   const { intensity = lastIntensity } = Route.useSearch();
   const session = useQuery(orpc.library.session.queryOptions({ input: { sessionId } }));
+  const { data: device } = useQuery(deviceQuery);
+  const playerId = device?.mode === 'player' ? device.player.id : null;
+  // Asked again each time the screen opens; with no wifi, the last answer kept here.
+  const scoreboard = useQuery({ ...scoreboardQuery(playerId ?? ''), enabled: playerId !== null });
+  // Until the device knows what's open, fresh or kept, the Session isn't shown.
+  const lockKnown = playerId !== null && !scoreboard.isPending;
 
+  if (lockKnown && session.data && isLocked(session.data.difficulty, scoreboard.data?.difficulties ?? null)) {
+    return <Navigate to="/player" replace />;
+  }
   return (
     <>
       <Link to="/player" className="self-start underline">
         <Trans>Back</Trans>
       </Link>
+      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} nudged={0} />}
       {needsConnection(session) && (
         <p role="alert">
           <Trans>Needs a connection</Trans>
@@ -64,7 +79,7 @@ function StartScreen() {
           )}
         </p>
       )}
-      {session.data !== undefined && (
+      {session.data !== undefined && lockKnown && (
         <>
           <h1 className="text-4xl font-black uppercase">{localized(session.data.name, i18n.locale)}</h1>
           <ol className="grid grid-cols-3 gap-3">

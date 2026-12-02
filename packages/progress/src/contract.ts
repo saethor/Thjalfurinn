@@ -8,6 +8,8 @@ import { z } from 'zod';
 /** Brons, Silfur, Gull, Platína, Demantur, Goðsögn, lowest first. */
 const tier = z.enum(['bronze', 'silver', 'gold', 'platinum', 'diamond', 'legend']);
 const skill = z.enum(skills);
+/** Byrjandi, Miðstig, Framhald, easiest first. */
+const difficulty = z.enum(['beginner', 'intermediate', 'advanced']);
 
 /** Where the Player stood: every Skill's rating in the fixed order, the Overall Rating and the Tier. */
 const standing = z.object({
@@ -40,6 +42,26 @@ export const progressContract = {
       ]),
     )
     .errors({ RunNotFound }),
+
+  /**
+   * Player. What the scoreboard and the device's locks need, with every run recorded so far awarded.
+   * The device keeps the last answer per Player and locks from it (ADR 0020). `timeZone` is the
+   * device's IANA time zone, for the Player's week.
+   */
+  scoreboard: oc.input(z.object({ timeZone: z.string() })).output(
+    z.object({
+      difficulties: z.object({
+        /** The highest open Difficulty: every one up to it is open. */
+        open: difficulty,
+        trainedDays: z.int(),
+        /**
+         * The next locked Difficulty, the Trained Days that open it, and those its span starts at
+         * (the previous threshold). Null when all are open.
+         */
+        next: z.object({ difficulty, threshold: z.int(), spanFrom: z.int() }).nullable(),
+      }),
+    }),
+  ),
 
   /** Player. The Player's own Player Card: where they stand now, with every run recorded so far awarded. */
   playerCard: oc.output(
