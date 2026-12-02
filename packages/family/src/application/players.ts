@@ -59,3 +59,15 @@ export async function playerOf(adapters: FamilyAdapters, parent: ParentId, playe
   if (player === null || player.parent !== parent) throw new NotYourPlayer(playerId);
   return player;
 }
+
+/**
+ * Published reader: the ids of the Parent's Players, oldest first. `training` checks a Session
+ * Run's Player against it (ADR 0016).
+ */
+export async function playersOfParent(
+  adapters: Pick<FamilyAdapters, 'players'>,
+  parent: ParentId,
+): Promise<PlayerId[]> {
+  const players = await adapters.players.ofParent(parent);
+  return players.map((player) => player.id);
+}

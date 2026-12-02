@@ -19,6 +19,9 @@
   --color-skill-spyrnur: #00b2d6;
   --color-skill-vinstri: #8f5bff;
 
+  /* Tier text on the Tier pill. */
+  --color-tier-silfur: #d9dee8;
+
   --font-sans: Archivo, system-ui, sans-serif;
 }
 

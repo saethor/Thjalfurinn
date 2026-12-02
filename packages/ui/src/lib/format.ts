@@ -16,6 +16,11 @@ export function formatDuration(seconds: number): string {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
+/** A whole number of Skill Points or a rating in `locale`, for example "1.200" in Icelandic. */
+export function formatPoints(points: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(points);
+}
+
 /** An instant written out in `locale` and this device's time zone, for example "2. des. 2026, 18:40". */
 export function formatInstant(instant: Date, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(instant);

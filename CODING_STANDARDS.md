@@ -93,6 +93,12 @@ A Session Run can finish offline and sync later. Its ID is made on the device, s
 
 Review only.
 
+### The run-recording contract only grows
+
+A finished Session Run can wait on a device through a deploy, and an old tab sends it in the old shape. So `training.recordRun`'s input changes only additively (expand, then contract once no device can still hold the old shape), and a run naming a since-Retired **Exercise** is still accepted ([ADR 0012](./docs/adr/0012-finished-session-runs-wait-on-the-device-per-parent.md)).
+
+Review only.
+
 ### The game rules are pure functions
 
 Points, the Daily Cap, ratings, Tiers and unlocking live in `progress`'s `domain` as pure functions of Session Runs and time. Their numbers (12 points per Difficulty step, the Intensity multipliers, the cap of 300, the Tier thresholds, the unlock counts) are named constants in one place, never repeated in the web app.
