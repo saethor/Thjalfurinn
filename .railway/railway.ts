@@ -14,9 +14,10 @@ export default defineRailway(() => {
     // After Railpack installs the workspace: builds apps/web into apps/web/dist, which the API
     // serves. VITE_SENTRY_DSN is read here, at build time.
     build: 'pnpm build',
-    // Every context's migrations, before the new version takes traffic. If it fails, the
-    // running version stays. Migrations are expand/contract, so the old version keeps working.
-    preDeploy: 'node apps/api/src/migrate.ts',
+    // Every context's migrations, then the built-in content sync (ADR 0015), before the new
+    // version takes traffic. If either fails, the running version stays. Migrations are
+    // expand/contract, so the old version keeps working.
+    preDeploy: 'node apps/api/src/migrate.ts && node apps/api/src/sync-content.ts',
     // Node runs the TypeScript directly; there is no API build step.
     start: 'node apps/api/src/main.ts',
     // The new version takes traffic only once this answers.

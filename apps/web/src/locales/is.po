@@ -7,13 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: is\n"
 
+#: src/i18n/skill-names.ts:10
+msgid "Agility"
+msgstr "Snerpa"
+
+#: src/i18n/skill-names.ts:7
+msgid "Ball control"
+msgstr "Boltastjórn"
+
+#: src/i18n/skill-names.ts:8
+msgid "Dribbling"
+msgstr "Rekjur"
+
+#: src/i18n/skill-names.ts:9
+msgid "Feints"
+msgstr "Gabb"
+
 #: src/routes/index.tsx:12
 msgid "Football training for the living room."
 msgstr "Fótboltaæfingar fyrir stofuna."
 
+#: src/i18n/skill-names.ts:11
+msgid "Kicking"
+msgstr "Spyrnur"
+
 #: src/i18n/language-picker.tsx:14
 msgid "Language"
 msgstr "Tungumál"
+
+#: src/i18n/skill-names.ts:12
+msgid "Left foot"
+msgstr "Vinstri"
 
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."

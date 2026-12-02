@@ -5,3 +5,4 @@ export { createSharedRouter, type SharedContext } from './adapters/rpc.ts';
 export type { SharedAdapters } from './application/shared-adapters.ts';
 export { scrubErrorReport } from './domain/personal-data.ts';
 export type { ParentId, PlayerId, SignedIn } from './domain/signed-in.ts';
+export { type Skill, skills } from './domain/skill.ts';
