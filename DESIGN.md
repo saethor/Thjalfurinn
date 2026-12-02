@@ -16,6 +16,7 @@ colors:
   skill-vinstri: "#8f5bff"
   tier-silfur: "#d9dee8"
   tier-gull: "#ffcf3f"
+  stone-speckle: "#9aa1b2"
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -189,7 +190,8 @@ A cobalt album page, white sticker stock and near-black print ink, with six full
 - **Print Ink** (print-ink): text on every coloured or white fill, sticker name plates, the Tier pill, the builder's bottom tray, and the line work of the Exercise figure.
 - **Sticker White** (sticker-white): sticker borders, filled slots, the countdown and headlines on cobalt, primary action fills, and every "now" or "selected" mark (current slot, selected sticker, Intensity tag, step bullets).
 - **Cobalt Ink Tint** (cobalt-ink-tint): secondary text on cobalt (totals, meta lines, "Næst" label, helper lines).
-- **Peel Grey** (peel-grey): only the underside of a sticker's peeled corner.
+- **Peel Grey** (peel-grey): the underside of a sticker's peeled corner, and Steini's stone body and ears. Nothing else.
+- **Stone Speckle** (stone-speckle): the few darker dots on Steini's stone. Nothing else.
 
 ### Named Rules
 **The One Hue Per Skill Rule.** A Skill's hue is its identity. Anywhere a Skill is named, shown or counted, it wears its hue as a solid fill; no other element may borrow a Skill hue for decoration.
@@ -298,6 +300,27 @@ A 5:7 card framed in foil (the only place foil appears), with a cobalt inner pan
 ### Session tray
 A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×46px, numbered) for the picked Exercises, a dashed empty tile for the next free slot, and the Go button.
 
+## Steini and the Wordmark
+
+**Steini** (GLOSSARY.md) is the elf who coaches the Player. He is drawn in the album's own colours, never a Skill hue, so he can stand on any Skill face without reading as a Skill. His face is white with no skin tone, for the same reason the Player Card uses a photo instead of a drawn avatar. Source drawings: `prototypes/brand/steini.html` (Steinn) and `prototypes/brand/wordmark.html` (version 1).
+
+### Steini
+- **Body:** a small round stone in Peel Grey with a few Stone Speckle dots, pointed stone ears either side, short ink arms and two ink feet. A cartoon in Print Ink outlines (6 units on a 240-unit drawing, round caps and joins), not the stick figure.
+- **Face:** ink oval eyes with a small white shine, ink brows, a Cobalt Ink Tint nose outlined in ink, an ink mouth.
+- **Hat:** a tall cone in Album Cobalt with a Deep Cobalt band. Its right side slopes up to a fold, and the tip flops over to the right, ending in a white football with an ink pentagon. On the Run sticker and the sign-in screen the tip sways gently; it stays still under reduced motion.
+- **Moods:** he speaks, so the face carries the line. *Explaining*: raised brows, a small round open mouth. *Pushing*: brows angled down, a wide open mouth. *Praising*: eyes closed in happy arcs, a big open smile. *Idle*: open eyes, a closed smile.
+- The Exercise animations still use the plain ink stick figure (ADR 0013). Bringing Steini into them is an open decision.
+
+### Wordmark
+- **ÞJÁLFURINN** in Archivo 900 at 125% width, uppercase, tracking -0.01em. **ÞJ** in Album Cobalt and **ÁLFURINN** in Print Ink, so the *álfur* reads on a second look. It sits on a white sticker plate with 0.2em corners and the Sticker lift.
+- **The A wears Steini's hat** instead of an accent. It is the same hat, not a redrawing: its band hugs the A's peak, so the peak disappears inside it, with the band's bottom about 27% of the cap height below the peak and the band 60% of the A's width. It is tilted 12° to the right, so the tip flops where the acute would lean. Outlines are about 3% of the type size.
+- **One colour:** where only ink is possible, the hat and band turn Print Ink, with a white line separating the band.
+- **Sizes:** the wordmark keeps the hat down to 22px (the app header). In email, where web fonts and SVG don't load, it is a PNG.
+- **Lockup:** the app icon to the left of the wordmark.
+
+### App icon
+Steini's head and hat, die-cut with a thick white border and the Sticker lift, on the Album Cobalt page with its dot screen, with 22.5% corners. It must still read at 16px in a browser tab, where only the outline of the hat and ears survives.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -310,6 +333,8 @@ A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×4
 - **Do** keep the Session Run countdown, controls and next Exercise legible from 3 m (countdown never below 110px, controls never below 64px).
 
 ### Don't:
+- **Don't** put any of Steini besides his hat into the wordmark, and don't redraw the hat for it.
+- **Don't** colour Steini with a Skill hue, give him a skin tone, or swap his hat.
 - **Don't** use a dark or neon game palette, gold glows, or coloured shadows.
 - **Don't** show time or progress as a ring; time is a number and a straight bar, Session progress is the slot strip.
 - **Don't** apply foil anywhere except the Player Card's Tier frame.
