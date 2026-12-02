@@ -4,6 +4,8 @@ A **Player** unlocks Miðstig, then Framhald, by training on enough different **
 
 Like ratings ([ADR 0008](./0008-ratings-and-tiers-are-derived-and-never-go-down.md)), an unlock earned by training is never stored: it is calculated from the recorded runs whenever it's read. Runs are never deleted, so an unlock can't be lost. The thresholds may be tuned only if no **Player** loses a **Difficulty** they already have open. Before launch, they can be tuned freely.
 
+Runs recorded before locking shipped count like any other. Nothing a **Player** used while every **Difficulty** was open stays open unless they earned it or their **Parent** opens it.
+
 ## Considered Options
 
 - **Unlock by Tier or by total Skill Points**: rejected. Unlocking would move whenever the **Daily Cap**, points or **Tier** thresholds were tuned, and points are not a goal a child can read. "Two more **Days**" is.
