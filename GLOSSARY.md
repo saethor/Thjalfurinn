@@ -65,7 +65,7 @@ How hard a **Session** is run: Létt, Miðlungs or Erfitt. Sets the work and res
 _Avoid_: Level, difficulty, mode
 
 **Session Run**:
-One time a **Player** goes through a **Session**. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
+One time a **Player** goes through a **Session**, ended by finishing its last **Exercise** or by the **Player** stopping early. An **Exercise** in the run counts as completed once at least half its time has passed; the run counts as completed once at least half its **Exercises** are.
 _Avoid_: Attempt, play, workout
 
 **Video**:
@@ -75,27 +75,27 @@ _Avoid_: Clip, recording
 ### Progress
 
 **Day**:
-A calendar day in the time zone of the device a **Session Run** happened on. Each **Session Run** belongs to the **Day** it happened, wherever the **Player** was.
+A calendar day in the time zone of the device a **Session Run** happened on. Each **Session Run** belongs to the **Day** it started, wherever the **Player** was.
 _Avoid_: Date, 24 hours
 
 **Skill Points**:
-Points a **Player** earns towards one **Skill** by completing **Exercises** that train it. Limited by a **Daily Cap**.
+Points a **Player** earns towards one **Skill** by completing **Exercises** that train it. An **Exercise** that trains several **Skills** earns its full points in each. Limited by a **Daily Cap**.
 _Avoid_: XP, score, stars
 
 **Daily Cap**:
-The most **Skill Points** a **Player** can earn in one **Day**.
+The most **Skill Points** a **Player** can earn in one **Day**, counted across all **Skills**. Training goes on after it is reached; it just earns nothing more that **Day**.
 _Avoid_: Limit, max
 
 **Skill Rating**:
-A 0–99 number for one **Skill**, derived from the **Player's** **Skill Points** in it.
+A 0–99 number for one **Skill**, derived from the **Player's** **Skill Points** in it. It starts at 0, rises fastest at first, and never goes down.
 _Avoid_: Skill level, stat
 
 **Overall Rating**:
-The average of a **Player's** **Skill Ratings**.
+The average of all of a **Player's** **Skill Ratings**, untrained **Skills** included, as a whole number. Never goes down.
 _Avoid_: OVR, total rating
 
 **Tier**:
-The rank of a **Player Card**, from Brons through Silfur, Gull, Platína and Demantur to Goðsögn, reached by total **Skill Points**. Going up a Tier is what "leveling up" means.
+The rank of a **Player Card**, from Brons through Silfur, Gull, Platína and Demantur to Goðsögn, reached by total **Skill Points** across all **Skills**. Every new **Player** starts at Brons, and a Tier is never lost. Going up a Tier is what "leveling up" means.
 _Avoid_: Level, rank, league
 
 **Player Card**:
