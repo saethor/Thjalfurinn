@@ -16,7 +16,7 @@ msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilrau
 msgid "{browser} on {system}"
 msgstr "{browser} á {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:67
+#: src/routes/_signed-in/_player/player.tsx:80
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 
@@ -28,13 +28,17 @@ msgstr "{count} af 4 tölustöfum komnir"
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Of oft rangt PIN. Reyndu aftur eftir # sekúndu.} other {Of oft rangt PIN. Reyndu aftur eftir # sekúndur.}}"
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:107
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:169
 msgid "{work} work · {rest} rest"
 msgstr "{work} átak · {rest} hvíld"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:28
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "Foreldri þarf að staðfesta til að fara úr leikmannsham á þessu tæki."
+
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:113
+msgid "A run is waiting. Continue it or stop it before starting another."
+msgstr "Æfing bíður. Haltu henni áfram eða hættu henni áður en þú byrjar á annarri."
 
 #: src/routes/_signed-in/_parent/passkey.tsx:36
 #: src/sign-in/passkey.tsx:57
@@ -66,7 +70,7 @@ msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:38
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:41
 #: src/routes/_signed-in/pick-player/$playerId.tsx:104
 #: src/routes/_signed-in/pick-player/index.tsx:43
 msgid "Back"
@@ -75,6 +79,15 @@ msgstr "Til baka"
 #: src/i18n/skill-names.ts:7
 msgid "Ball control"
 msgstr "Boltastjórn"
+
+#: src/routes/_signed-in/_player/run.tsx:343
+msgid "Continue"
+msgstr "Halda áfram"
+
+#: src/routes/_signed-in/_player/player.tsx:35
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:116
+msgid "Continue the run"
+msgstr "Halda æfingunni áfram"
 
 #: src/routes/_signed-in/_parent/index.tsx:70
 #: src/routes/_signed-in/_parent/players/new.tsx:35
@@ -85,6 +98,10 @@ msgstr "Búa til leikmann"
 #: src/routes/_signed-in/_parent/players/new.tsx:69
 msgid "Creating the Player failed. Try again."
 msgstr "Ekki tókst að búa til leikmanninn. Reyndu aftur."
+
+#: src/routes/_signed-in/_player/run.tsx:413
+msgid "Done"
+msgstr "Búið"
 
 #: src/i18n/skill-names.ts:8
 msgid "Dribbling"
@@ -110,9 +127,21 @@ msgstr "Sláðu inn netfangið þitt og við sendum þér hlekk til að skrá þ
 msgid "Erase"
 msgstr "Stroka út"
 
+#: src/routes/_signed-in/_player/run.tsx:294
+msgid "Exercise {current} of {planned}"
+msgstr "Æfing {current} af {planned}"
+
+#: src/routes/_signed-in/_player/run.tsx:391
+msgid "Exercises completed"
+msgstr "Kláraðar æfingar"
+
 #: src/i18n/skill-names.ts:9
 msgid "Feints"
 msgstr "Gabb"
+
+#: src/routes/_signed-in/_player/run.tsx:252
+msgid "Get ready · first {name}"
+msgstr "Gerðu þig klár · fyrst {name}"
 
 #: src/i18n/intensity-names.ts:9
 msgid "Hard"
@@ -126,7 +155,7 @@ msgstr "Hvernig við förum með gögnin þín"
 msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 msgstr "Ég er foreldri eða forráðamaður barnsins og samþykki að Þjálfurinn geymi nafn þess, treyjunúmer og framfarir í æfingum eins og <0>lýst er hér</0>."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:89
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:151
 msgid "Intensity"
 msgstr "Ákefð"
 
@@ -147,7 +176,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Síðast notað {lastUsed}, skráð inn {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:36
+#: src/routes/_signed-in/_player/player.tsx:49
 msgid "Leave Player Mode"
 msgstr "Fara úr leikmannsham"
 
@@ -175,6 +204,14 @@ msgstr "Nafn"
 msgid "New PIN (4 digits)"
 msgstr "Nýtt PIN (4 tölustafir)"
 
+#: src/routes/_signed-in/_player/run.tsx:287
+msgid "Next"
+msgstr "Næst"
+
+#: src/routes/_signed-in/_player/run.tsx:380
+msgid "No Exercise was completed, so this run wasn't kept."
+msgstr "Engin æfing var kláruð, svo þessu setti var ekki haldið."
+
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:61
 msgid "No passkey was used. Try again, or send yourself a link."
 msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða sendu þér hlekk."
@@ -192,6 +229,14 @@ msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa
 msgid "Not now"
 msgstr "Ekki núna"
 
+#: src/routes/_signed-in/_player/run.tsx:168
+msgid "Pause"
+msgstr "Gera hlé"
+
+#: src/routes/_signed-in/_player/run.tsx:335
+msgid "Paused"
+msgstr "Hlé"
+
 #: src/players/player-fields.tsx:42
 msgid "PIN (4 digits)"
 msgstr "PIN (4 tölustafir)"
@@ -199,6 +244,10 @@ msgstr "PIN (4 tölustafir)"
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:101
 msgid "Reset PIN"
 msgstr "Nýtt PIN"
+
+#: src/routes/_signed-in/_player/run.tsx:258
+msgid "Rest · next {name}"
+msgstr "Hvíld · næst {name}"
 
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:82
 msgid "Save"
@@ -216,6 +265,10 @@ msgstr "Senda mér hlekk"
 #: src/routes/sign-in.tsx:78
 msgid "Sending the link failed. Try again."
 msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
+
+#: src/routes/_signed-in/_player/run.tsx:376
+msgid "Session over"
+msgstr "Settinu er lokið"
 
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:115
 msgid "Set new PIN"
@@ -262,6 +315,10 @@ msgstr "Ekki tókst að skrá út. Reyndu aftur."
 msgid "Signing that device out failed. Try again."
 msgstr "Ekki tókst að skrá tækið út. Reyndu aftur."
 
+#: src/routes/_signed-in/_player/run.tsx:171
+msgid "Skip"
+msgstr "Sleppa æfingu"
+
 #: src/routes/__root.tsx:36
 msgid "Something went wrong."
 msgstr "Eitthvað fór úrskeiðis."
@@ -270,7 +327,7 @@ msgstr "Eitthvað fór úrskeiðis."
 msgid "Something went wrong. Try again."
 msgstr "Eitthvað fór úrskeiðis. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:70
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:129
 msgid "Start"
 msgstr "Byrja"
 
@@ -278,7 +335,11 @@ msgstr "Byrja"
 msgid "Stay in Player Mode"
 msgstr "Vera áfram í leikmannsham"
 
-#: src/routes/_signed-in/_player/player.tsx:33
+#: src/routes/_signed-in/_player/run.tsx:350
+msgid "Stop"
+msgstr "Hætta"
+
+#: src/routes/_signed-in/_player/player.tsx:45
 msgid "Switch Player"
 msgstr "Skipta um leikmann"
 
@@ -302,11 +363,28 @@ msgstr "Nýja PIN-ið er komið."
 msgid "The Players couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja leikmennina. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:45
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:133
+msgid "The run couldn't be started. Try again."
+msgstr "Ekki tókst að byrja. Reyndu aftur."
+
+#: src/routes/_signed-in/_player/run.tsx:386
+msgid "The run counted."
+msgstr "Settið taldi."
+
+#: src/routes/_signed-in/_player/run.tsx:388
+msgid "The run didn't count: fewer than half the Exercises were completed."
+msgstr "Settið taldi ekki: færri en helmingur æfinganna var kláraður."
+
+#: src/routes/_signed-in/_player/run.tsx:164
+msgid "The screen may go to sleep"
+msgstr "Skjárinn gæti sofnað"
+
+#: src/routes/_signed-in/_player/run.tsx:77
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:48
 msgid "The Session couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettið. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/player.tsx:49
+#: src/routes/_signed-in/_player/player.tsx:62
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettin. Reyndu aftur."
 
@@ -314,7 +392,7 @@ msgstr "Ekki tókst að sækja æfingasettin. Reyndu aftur."
 msgid "This device"
 msgstr "Þetta tæki"
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:43
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:46
 msgid "This Session doesn't exist any more."
 msgstr "Þetta æfingasett er ekki lengur til."
 
@@ -323,7 +401,7 @@ msgstr "Þetta æfingasett er ekki lengur til."
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar mínútur."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:80
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:142
 msgid "Total {length}"
 msgstr "Samtals {length}"
 

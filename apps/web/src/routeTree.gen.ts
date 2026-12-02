@@ -20,6 +20,7 @@ import { Route as SignedInParentDevicesRouteImport } from './routes/_signed-in/_
 import { Route as SignedInParentPasskeyRouteImport } from './routes/_signed-in/_parent/passkey'
 import { Route as SignedInPlayerLeavePlayerModeRouteImport } from './routes/_signed-in/_player/leave-player-mode'
 import { Route as SignedInPlayerPlayerRouteImport } from './routes/_signed-in/_player/player'
+import { Route as SignedInPlayerRunRouteImport } from './routes/_signed-in/_player/run'
 import { Route as SignedInPickPlayerIndexRouteImport } from './routes/_signed-in/pick-player/index'
 import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed-in/pick-player/$playerId'
 import { Route as SignedInParentPlayersPlayerIdRouteImport } from './routes/_signed-in/_parent/players/$playerId'
@@ -79,6 +80,11 @@ const SignedInPlayerPlayerRoute = SignedInPlayerPlayerRouteImport.update({
   path: '/player',
   getParentRoute: () => SignedInPlayerRoute,
 } as any)
+const SignedInPlayerRunRoute = SignedInPlayerRunRouteImport.update({
+  id: '/run',
+  path: '/run',
+  getParentRoute: () => SignedInPlayerRoute,
+} as any)
 const SignedInPickPlayerIndexRoute = SignedInPickPlayerIndexRouteImport.update({
   id: '/pick-player/',
   path: '/pick-player/',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/passkey': typeof SignedInParentPasskeyRoute
   '/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/player': typeof SignedInPlayerPlayerRoute
+  '/run': typeof SignedInPlayerRunRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player/': typeof SignedInPickPlayerIndexRoute
   '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/passkey': typeof SignedInParentPasskeyRoute
   '/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/player': typeof SignedInPlayerPlayerRoute
+  '/run': typeof SignedInPlayerRunRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player': typeof SignedInPickPlayerIndexRoute
   '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/_signed-in/_parent/passkey': typeof SignedInParentPasskeyRoute
   '/_signed-in/_player/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/_signed-in/_player/player': typeof SignedInPlayerPlayerRoute
+  '/_signed-in/_player/run': typeof SignedInPlayerRunRoute
   '/_signed-in/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/_signed-in/_parent/': typeof SignedInParentIndexRoute
   '/_signed-in/pick-player/': typeof SignedInPickPlayerIndexRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/passkey'
     | '/leave-player-mode'
     | '/player'
+    | '/run'
     | '/pick-player/$playerId'
     | '/pick-player/'
     | '/players/$playerId'
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
     | '/passkey'
     | '/leave-player-mode'
     | '/player'
+    | '/run'
     | '/pick-player/$playerId'
     | '/pick-player'
     | '/players/$playerId'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/_signed-in/_parent/passkey'
     | '/_signed-in/_player/leave-player-mode'
     | '/_signed-in/_player/player'
+    | '/_signed-in/_player/run'
     | '/_signed-in/pick-player/$playerId'
     | '/_signed-in/_parent/'
     | '/_signed-in/pick-player/'
@@ -295,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInPlayerPlayerRouteImport
       parentRoute: typeof SignedInPlayerRoute
     }
+    '/_signed-in/_player/run': {
+      id: '/_signed-in/_player/run'
+      path: '/run'
+      fullPath: '/run'
+      preLoaderRoute: typeof SignedInPlayerRunRouteImport
+      parentRoute: typeof SignedInPlayerRoute
+    }
     '/_signed-in/pick-player/': {
       id: '/_signed-in/pick-player/'
       path: '/pick-player'
@@ -356,12 +375,14 @@ const SignedInParentRouteWithChildren = SignedInParentRoute._addFileChildren(
 interface SignedInPlayerRouteChildren {
   SignedInPlayerLeavePlayerModeRoute: typeof SignedInPlayerLeavePlayerModeRoute
   SignedInPlayerPlayerRoute: typeof SignedInPlayerPlayerRoute
+  SignedInPlayerRunRoute: typeof SignedInPlayerRunRoute
   SignedInPlayerSessionsSessionIdRoute: typeof SignedInPlayerSessionsSessionIdRoute
 }
 
 const SignedInPlayerRouteChildren: SignedInPlayerRouteChildren = {
   SignedInPlayerLeavePlayerModeRoute: SignedInPlayerLeavePlayerModeRoute,
   SignedInPlayerPlayerRoute: SignedInPlayerPlayerRoute,
+  SignedInPlayerRunRoute: SignedInPlayerRunRoute,
   SignedInPlayerSessionsSessionIdRoute: SignedInPlayerSessionsSessionIdRoute,
 }
 

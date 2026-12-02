@@ -29,3 +29,8 @@ export function startErrorReports(): void {
     tracesSampleRate: 0,
   });
 }
+
+/** Reports an error nothing else will see, such as a failed save to the device. A no-op without a DSN. */
+export function reportError(error: unknown): void {
+  Sentry.captureException(error);
+}

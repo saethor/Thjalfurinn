@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
 
 // The second flow (spec #35): a Player enters Player Mode, runs a Session and sees the points.
-// For now it ends on the Player Mode home; the Session Run tickets carry it on from there.
+// For now it stops an empty run; recording a run (#49) carries it on to the points.
 test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await inEnglish(page);
   await signInByMagicLink(page, newParentEmail());
@@ -38,4 +38,28 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await expect(page.getByText('Total 6:45')).toBeVisible();
   await page.getByRole('link', { name: /Hard/ }).click();
   await expect(page.getByText('Total 8:30')).toBeVisible();
+
+  // Start: the lead-in previews the first Exercise; skipping it goes to work.
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByText('Get ready · first Tipp-tapp')).toBeVisible();
+  await page.getByRole('button', { name: 'Skip' }).click();
+  await expect(page.getByRole('heading', { name: 'Tipp-tapp' })).toBeVisible();
+  await expect(page.getByText('Get ready')).toBeHidden();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // A closed tab's run comes back paused, and blocks Switch Player and another Session.
+  await page.goto('/player');
+  await expect(page.getByRole('link', { name: 'Continue the run' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeHidden();
+  await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeHidden();
+  await page.getByRole('link', { name: 'Continue the run' }).click();
+  await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+
+  // Stopped before half an Exercise: nothing was completed, so the run isn't kept.
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByText("No Exercise was completed, so this run wasn't kept.")).toBeVisible();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
 });
