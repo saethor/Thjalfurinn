@@ -61,7 +61,7 @@ A football ability that an **Exercise** trains, one of a fixed six: Boltastjórn
 _Avoid_: Category, tag
 
 **Difficulty**:
-How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them by completing **Session Runs**. A **Session** with a locked **Exercise** in it is locked as a whole.
+How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them, in order, by reaching enough **Trained Days**, or their **Parent** unlocks them. A **Session**'s Difficulty is that of its hardest **Exercise**, so a **Session** with a locked **Exercise** in it is locked as a whole.
 _Avoid_: Level, tier, stage
 
 **Retired**:
@@ -102,6 +102,10 @@ _Avoid_: Clip, recording
 A calendar day in the time zone of the device a **Session Run** happened on. Each **Session Run** belongs to the **Day** it started, wherever the **Player** was.
 _Avoid_: Date, 24 hours
 
+**Trained Day**:
+A **Day** on which a **Player** completed at least one **Session Run**. A **Day** that reached the **Daily Cap** still counts. Belongs to the week (Monday to Sunday) its **Day** falls in.
+_Avoid_: Workout day, streak day, active day
+
 **Skill Points**:
 Points a **Player** earns towards one **Skill** by completing **Exercises** that train it. An **Exercise** that trains several **Skills** earns its full points in each. Limited by a **Daily Cap**.
 _Avoid_: XP, score, stars
@@ -127,8 +131,8 @@ A **Player's** identity in the app: their photo framed by their **Tier**, with t
 _Avoid_: Avatar, profile card
 
 **Weekly Goal**:
-The number of **Days** in a week (Monday to Sunday) a **Player** should train, set by their **Parent**.
-_Avoid_: Streak, target
+The number of **Trained Days**, 1 to 7, a **Player** should have in a week (Monday to Sunday), set by any of their **Parents**. Every **Player** has one, starting at 3. Lowering it counts from the current week; raising it counts from next Monday. A week is met when its **Trained Days** reach the lowest goal it had, and a met week is never lost.
+_Avoid_: Streak, weeks in a row, target
 
 **Badge**:
 An achievement a **Player** earns once by meeting a condition.
