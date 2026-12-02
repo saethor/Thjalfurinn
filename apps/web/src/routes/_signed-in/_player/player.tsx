@@ -6,6 +6,7 @@ import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device.ts';
 import { firstIntensity } from '../../../session-run/first-intensity.ts';
+import { savedRunQuery } from '../../../session-run/saved-run.ts';
 import { sessionLength } from '../../../session-run/session-length.ts';
 
 // The Player Mode home: who is training on this device, the built-in Session cards, and Switch
@@ -16,6 +17,7 @@ export const Route = createFileRoute('/_signed-in/_player/player')({
 
 function PlayerModeHome() {
   const { data: device } = useQuery(deviceQuery);
+  const saved = useQuery(savedRunQuery);
   if (device?.mode !== 'player') return null;
   const { player } = device;
 
@@ -25,13 +27,24 @@ function PlayerModeHome() {
         <span className="text-5xl tabular-nums">{player.number}</span>
         <span className="text-4xl">{player.name}</span>
       </h1>
+      {saved.data && (
+        <Link
+          to="/run"
+          className="rounded-[14px] bg-sticker-white px-5 py-4 text-2xl font-black text-album-cobalt uppercase"
+        >
+          <Trans>Continue the run</Trans>
+        </Link>
+      )}
       <SessionCards />
-      <Link
-        to="/pick-player"
-        className="mt-auto self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
-      >
-        <Trans>Switch Player</Trans>
-      </Link>
+      {/* Hidden during a run: the run belongs to this Player. */}
+      {saved.data === null && (
+        <Link
+          to="/pick-player"
+          className="mt-auto self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
+        >
+          <Trans>Switch Player</Trans>
+        </Link>
+      )}
       <Link to="/leave-player-mode" className="self-start underline">
         <Trans>Leave Player Mode</Trans>
       </Link>
