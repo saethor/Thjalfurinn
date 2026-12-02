@@ -7,6 +7,7 @@
     "start": "node src/main.ts",
     "db:migrate": "node --env-file-if-exists=../../.env src/migrate.ts",
     "db:content": "node --env-file-if-exists=../../.env src/sync-content.ts",
+    "db:seed": "node --env-file-if-exists=../../.env src/seed.ts",
     "db:clean-up": "node --env-file-if-exists=../../.env src/clean-up-sign-ins.ts",
     "typecheck": "tsc",
     "test": "vitest run",
