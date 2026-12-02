@@ -178,3 +178,46 @@ describe("a run's result on the scoring screen", () => {
     await expect(parent.runResult({ runId: run.id })).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 });
+
+describe("the Player's own Player Card", () => {
+  it('shows a new Player at Brons with every Rating at 0, and 1000 Skill Points to Silfur', async () => {
+    const { as } = progress();
+
+    expect(await as(sara).playerCard()).toEqual({
+      skills: untrained.map(({ skill }) => ({ skill, points: 0, rating: 0 })),
+      overallRating: 0,
+      tier: 'bronze',
+      totalPoints: 0,
+      nextThreshold: 1000,
+    });
+  });
+
+  it("awards the Player's recorded runs first, and counts only the Player's own", async () => {
+    const { as, recorded } = progress();
+    recorded(sara);
+    recorded(jon, fillsTheDay);
+
+    expect(await as(sara).playerCard()).toEqual({
+      skills: [
+        { skill: 'BOL', points: 18, rating: 1 },
+        { skill: 'REK', points: 36, rating: 2 },
+        { skill: 'GAB', points: 36, rating: 2 },
+        { skill: 'SNE', points: 0, rating: 0 },
+        { skill: 'SPY', points: 0, rating: 0 },
+        { skill: 'VIN', points: 0, rating: 0 },
+      ],
+      overallRating: 1,
+      tier: 'bronze',
+      totalPoints: 90,
+      nextThreshold: 1000,
+    });
+  });
+
+  it('is refused outside Player Mode', async () => {
+    const parent = createRouterClient(createProgressRouter(createProgressFakes()), {
+      context: { signedIn: { parent: 'parent-anna', device: 'device-tablet', activePlayer: null, isAdmin: false } },
+    });
+
+    await expect(parent.playerCard()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});

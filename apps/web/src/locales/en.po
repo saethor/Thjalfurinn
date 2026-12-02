@@ -16,7 +16,7 @@ msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:81
+#: src/routes/_signed-in/_player/player.tsx:87
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 
@@ -24,9 +24,21 @@ msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 msgid "{count} of 4 digits typed"
 msgstr "{count} of 4 digits typed"
 
+#: src/routes/_signed-in/_player/card.tsx:140
+msgid "{points} Skill Points"
+msgstr "{points} Skill Points"
+
 #: src/routes/_signed-in/pick-player/$playerId.tsx:146
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+
+#: src/routes/_signed-in/_player/card.tsx:129
+msgid "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
+msgstr "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
+
+#: src/routes/_signed-in/_player/card.tsx:81
+msgid "{tierName} · {total} Skill Points"
+msgstr "{tierName} · {total} Skill Points"
 
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:196
 msgid "{work} work · {rest} rest"
@@ -78,6 +90,7 @@ msgstr "Another of your Players already has that name."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/_player/card.tsx:28
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:51
 #: src/routes/_signed-in/pick-player/$playerId.tsx:104
 #: src/routes/_signed-in/pick-player/index.tsx:43
@@ -96,7 +109,7 @@ msgstr "Bronze"
 msgid "Continue"
 msgstr "Continue"
 
-#: src/routes/_signed-in/_player/player.tsx:35
+#: src/routes/_signed-in/_player/player.tsx:41
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:134
 msgid "Continue the run"
 msgstr "Continue the run"
@@ -200,7 +213,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:49
+#: src/routes/_signed-in/_player/player.tsx:55
 msgid "Leave Player Mode"
 msgstr "Leave Player Mode"
 
@@ -270,6 +283,10 @@ msgstr "No Players yet. Create one so they can start training."
 msgid "Not now"
 msgstr "Not now"
 
+#: src/routes/_signed-in/_player/card.tsx:62
+msgid "Overall"
+msgstr "Overall"
+
 #: src/routes/_signed-in/_player/run.tsx:528
 msgid "Overall Rating {rating}"
 msgstr "Overall Rating {rating}"
@@ -290,9 +307,17 @@ msgstr "PIN (4 digits)"
 msgid "Platinum"
 msgstr "Platinum"
 
+#: src/routes/_signed-in/_player/player.tsx:34
+msgid "Player Card"
+msgstr "Player Card"
+
 #: src/routes/_signed-in/_player/run.tsx:489
 msgid "Points"
 msgstr "Points"
+
+#: src/routes/_signed-in/_player/card.tsx:90
+msgid "Points to the next Tier"
+msgstr "Points to the next Tier"
 
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:101
 msgid "Reset PIN"
@@ -372,6 +397,10 @@ msgstr "Signing that device out failed. Try again."
 msgid "Silver"
 msgstr "Silver"
 
+#: src/routes/_signed-in/_player/card.tsx:101
+msgid "Skill Ratings"
+msgstr "Skill Ratings"
+
 #: src/routes/_signed-in/_player/run.tsx:516
 msgid "Skill Ratings that went up"
 msgstr "Skill Ratings that went up"
@@ -400,7 +429,7 @@ msgstr "Stay in Player Mode"
 msgid "Stop"
 msgstr "Stop"
 
-#: src/routes/_signed-in/_player/player.tsx:45
+#: src/routes/_signed-in/_player/player.tsx:51
 msgid "Switch Player"
 msgstr "Switch Player"
 
@@ -419,6 +448,10 @@ msgstr "That sign-in link has expired or was already used. Ask for a new one."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:106
 msgid "The new PIN is set."
 msgstr "The new PIN is set."
+
+#: src/routes/_signed-in/_player/card.tsx:36
+msgid "The Player Card couldn't be loaded. Try again."
+msgstr "The Player Card couldn't be loaded. Try again."
 
 #: src/routes/_signed-in/pick-player/index.tsx:22
 msgid "The Players couldn't be loaded. Try again."
@@ -450,7 +483,7 @@ msgstr "The screen may go to sleep"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "The Session couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_player/player.tsx:63
+#: src/routes/_signed-in/_player/player.tsx:69
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "The Sessions couldn't be loaded. Try again."
 

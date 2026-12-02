@@ -1,5 +1,6 @@
 import { implement } from '@orpc/server';
 import { playerAudience, type SharedContext } from '@thjalfurinn/shared';
+import { playerCard } from '../application/player-card.ts';
 import type { ProgressAdapters } from '../application/progress-adapters.ts';
 import { runResult } from '../application/run-result.ts';
 import { progressContract } from '../contract.ts';
@@ -28,6 +29,10 @@ export function createProgressRouter(adapters: ProgressAdapters) {
         throw error;
       }
     }),
+
+    playerCard: os.playerCard
+      .use(playerAudience)
+      .handler(async ({ context }) => await playerCard(adapters, context.player)),
   });
 }
 

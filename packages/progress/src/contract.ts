@@ -40,4 +40,17 @@ export const progressContract = {
       ]),
     )
     .errors({ RunNotFound }),
+
+  /** Player. The Player's own Player Card: where they stand now, with every run recorded so far awarded. */
+  playerCard: oc.output(
+    z.object({
+      /** All six Skills in the fixed order, untrained ones with 0. */
+      skills: z.array(z.object({ skill, points: z.int(), rating: z.int() })),
+      overallRating: z.int(),
+      tier,
+      totalPoints: z.int(),
+      /** The total Skill Points that reach the next Tier; null at Goðsögn. */
+      nextThreshold: z.int().nullable(),
+    }),
+  ),
 };

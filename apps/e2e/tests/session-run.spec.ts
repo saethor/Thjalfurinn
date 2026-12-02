@@ -88,6 +88,20 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
 
+  // The Player Card counts the run: still Bronze, 48 of the 1,000 Skill Points to Silver.
+  await page.getByRole('link', { name: 'Player Card' }).click();
+  await expect(page.getByRole('heading', { name: 'Sara' })).toBeVisible();
+  await expect(page.getByText('Bronze · 48 of 1,000 Skill Points to Silver')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Skill Ratings' }).getByRole('listitem')).toHaveText([
+    '1Ball control 24 Skill Points',
+    '0Dribbling 0 Skill Points',
+    '0Feints 0 Skill Points',
+    '1Agility 24 Skill Points',
+    '0Kicking 0 Skill Points',
+    '0Left foot 0 Skill Points',
+  ]);
+  await page.getByRole('link', { name: 'Back' }).click();
+
   // The next run starts on the Intensity of the last.
   await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
   await expect(page.getByText('Total 8:30')).toBeVisible();
