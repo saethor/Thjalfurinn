@@ -18,6 +18,7 @@ import { Route as SignedInPlayerRouteImport } from './routes/_signed-in/_player'
 import { Route as SignedInParentIndexRouteImport } from './routes/_signed-in/_parent/index'
 import { Route as SignedInParentDevicesRouteImport } from './routes/_signed-in/_parent/devices'
 import { Route as SignedInParentPasskeyRouteImport } from './routes/_signed-in/_parent/passkey'
+import { Route as SignedInPlayerLeavePlayerModeRouteImport } from './routes/_signed-in/_player/leave-player-mode'
 import { Route as SignedInPlayerPlayerRouteImport } from './routes/_signed-in/_player/player'
 import { Route as SignedInPickPlayerIndexRouteImport } from './routes/_signed-in/pick-player/index'
 import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed-in/pick-player/$playerId'
@@ -66,6 +67,12 @@ const SignedInParentPasskeyRoute = SignedInParentPasskeyRouteImport.update({
   path: '/passkey',
   getParentRoute: () => SignedInParentRoute,
 } as any)
+const SignedInPlayerLeavePlayerModeRoute =
+  SignedInPlayerLeavePlayerModeRouteImport.update({
+    id: '/leave-player-mode',
+    path: '/leave-player-mode',
+    getParentRoute: () => SignedInPlayerRoute,
+  } as any)
 const SignedInPlayerPlayerRoute = SignedInPlayerPlayerRouteImport.update({
   id: '/player',
   path: '/player',
@@ -102,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
   '/passkey': typeof SignedInParentPasskeyRoute
+  '/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/player': typeof SignedInPlayerPlayerRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player/': typeof SignedInPickPlayerIndexRoute
@@ -115,6 +123,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
   '/passkey': typeof SignedInParentPasskeyRoute
+  '/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/player': typeof SignedInPlayerPlayerRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player': typeof SignedInPickPlayerIndexRoute
@@ -131,6 +140,7 @@ export interface FileRoutesById {
   '/_signed-in/_player': typeof SignedInPlayerRouteWithChildren
   '/_signed-in/_parent/devices': typeof SignedInParentDevicesRoute
   '/_signed-in/_parent/passkey': typeof SignedInParentPasskeyRoute
+  '/_signed-in/_player/leave-player-mode': typeof SignedInPlayerLeavePlayerModeRoute
   '/_signed-in/_player/player': typeof SignedInPlayerPlayerRoute
   '/_signed-in/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/_signed-in/_parent/': typeof SignedInParentIndexRoute
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/devices'
     | '/passkey'
+    | '/leave-player-mode'
     | '/player'
     | '/pick-player/$playerId'
     | '/pick-player/'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/devices'
     | '/passkey'
+    | '/leave-player-mode'
     | '/player'
     | '/pick-player/$playerId'
     | '/pick-player'
@@ -175,6 +187,7 @@ export interface FileRouteTypes {
     | '/_signed-in/_player'
     | '/_signed-in/_parent/devices'
     | '/_signed-in/_parent/passkey'
+    | '/_signed-in/_player/leave-player-mode'
     | '/_signed-in/_player/player'
     | '/_signed-in/pick-player/$playerId'
     | '/_signed-in/_parent/'
@@ -255,6 +268,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInParentPasskeyRouteImport
       parentRoute: typeof SignedInParentRoute
     }
+    '/_signed-in/_player/leave-player-mode': {
+      id: '/_signed-in/_player/leave-player-mode'
+      path: '/leave-player-mode'
+      fullPath: '/leave-player-mode'
+      preLoaderRoute: typeof SignedInPlayerLeavePlayerModeRouteImport
+      parentRoute: typeof SignedInPlayerRoute
+    }
     '/_signed-in/_player/player': {
       id: '/_signed-in/_player/player'
       path: '/player'
@@ -314,10 +334,12 @@ const SignedInParentRouteWithChildren = SignedInParentRoute._addFileChildren(
 )
 
 interface SignedInPlayerRouteChildren {
+  SignedInPlayerLeavePlayerModeRoute: typeof SignedInPlayerLeavePlayerModeRoute
   SignedInPlayerPlayerRoute: typeof SignedInPlayerPlayerRoute
 }
 
 const SignedInPlayerRouteChildren: SignedInPlayerRouteChildren = {
+  SignedInPlayerLeavePlayerModeRoute: SignedInPlayerLeavePlayerModeRoute,
   SignedInPlayerPlayerRoute: SignedInPlayerPlayerRoute,
 }
 

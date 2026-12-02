@@ -36,6 +36,14 @@ export class PasskeyNotUsed extends Error {
   }
 }
 
+/** Leaving Player Mode: the passkey used belongs to someone other than the Parent who started it. */
+export class NotThisParentsPasskey extends Error {
+  constructor() {
+    super("The passkey isn't the Parent's who started Player Mode.");
+    this.name = 'NotThisParentsPasskey';
+  }
+}
+
 type BetterAuthError = { code?: string | undefined; message?: string | undefined; status: number };
 
 function failure(error: BetterAuthError): Error {
@@ -46,6 +54,7 @@ function failure(error: BetterAuthError): Error {
 /** A WebAuthn failure (cancelled, timed out, no passkey) is 400; a passkey the server doesn't know, 401. */
 function passkeyFailure(error: BetterAuthError): Error {
   if (error.status === 400 || error.status === 401) return new PasskeyNotUsed();
+  if (error.status === 403) return new NotThisParentsPasskey();
   return failure(error);
 }
 
@@ -60,6 +69,23 @@ export async function emailSignInLink(email: string): Promise<void> {
     email,
     callbackURL: '/',
     newUserCallbackURL: '/passkey',
+    errorCallbackURL: '/sign-in?link=expired',
+  });
+  if (error) throw failure(error);
+}
+
+/**
+ * Leaving Player Mode by email (ADR 0011): sends a sign-in link to the Parent whose session holds
+ * the Player, the only address the server will send one to. Opening it on this device ends Player
+ * Mode here.
+ */
+export async function emailLeavingLink(): Promise<void> {
+  const session = await betterAuth.getSession();
+  if (session.error) throw failure(session.error);
+  if (session.data === null) throw new SignInServiceFailed('signed out');
+  const { error } = await betterAuth.signIn.magicLink({
+    email: session.data.user.email,
+    callbackURL: '/',
     errorCallbackURL: '/sign-in?link=expired',
   });
   if (error) throw failure(error);
@@ -83,7 +109,10 @@ export function passkeysWork(): boolean {
   return typeof window.PublicKeyCredential === 'function';
 }
 
-/** Signs a Parent in with a passkey on this device, whichever Parent's it is. */
+/**
+ * Signs a Parent in with a passkey on this device. In Player Mode it's the way out, and only the
+ * passkey of the Parent who started Player Mode works (`NotThisParentsPasskey` otherwise).
+ */
 export async function signInWithPasskey(): Promise<void> {
   const { error } = await betterAuth.signIn.passkey();
   if (error) throw passkeyFailure(error);
