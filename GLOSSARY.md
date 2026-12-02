@@ -42,6 +42,10 @@ _Avoid_: Trainer
 The person who curates the shared **Exercise** library.
 _Avoid_: Owner, superuser
 
+**Steini**:
+The elf who coaches every **Player** in the app: he shows each **Exercise** in its animation and speaks to the **Player** during a **Session Run**. Not a person, and not a **Coach**.
+_Avoid_: Elf, mascot, coach, Þjálfurinn (the app's name)
+
 ### Training
 
 **Exercise**:
