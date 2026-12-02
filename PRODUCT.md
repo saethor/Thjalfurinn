@@ -12,7 +12,7 @@ web
 - **Parent**: an adult who owns their children's Player profiles. Mostly on their own phone (portrait), sometimes on a laptop: creates Players, uploads the Player Card photo, sets the Weekly Goal, builds Sessions, invites other Parents, and unlocks Difficulties by hand. Confirms leaving Player Mode with the device lock.
 - **Admin**: the owner (also a Parent). Curates the Exercise library, Collections, Heroes and built-in Sessions through an Admin page, mainly on a laptop.
 
-A handful of families, all Icelandic, invited Parent to Parent. Players never see each other.
+A handful of families, all Icelandic. Parents sign up for themselves; invites later let two Parents share a Player. Players never see each other.
 
 ## Product Purpose
 
