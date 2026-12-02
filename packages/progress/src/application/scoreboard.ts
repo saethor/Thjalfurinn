@@ -1,7 +1,7 @@
 import type { PlayerId } from '@thjalfurinn/shared';
 import {
+  currentWeeklyGoal,
   type Day,
-  DEFAULT_WEEKLY_GOAL,
   type Difficulty,
   dayOf,
   isWeekMet,
@@ -10,6 +10,7 @@ import {
   openedByTraining,
   trainedDays,
   trainedDaysByWeek,
+  weeklyGoalOf,
   weeksMet,
 } from '../domain/game-rules.ts';
 import { awardPendingRuns } from './award-pending-runs.ts';
@@ -39,6 +40,9 @@ export type Scoreboard = {
 /** What training alone has opened: the Parent's setting plays no part (ADR 0019). */
 export type Earned = Scoreboard['difficulties'];
 
+/** The Player's Weekly Goal as a Parent sets it: now, and a raise waiting for next Monday, or null. */
+export type WeeklyGoalSetting = { current: number; pending: number | null };
+
 /**
  * The Player's scoreboard, from all their recorded runs (ADR 0018): a run recorded before locking
  * shipped, or one that synced late, counts on its own Day and so in its own week. "This week" is the
@@ -53,21 +57,23 @@ export async function progressOf(
   adapters: ProgressAdapters,
   player: PlayerId,
   timeZone: string,
-): Promise<{ scoreboard: Scoreboard; earned: Earned }> {
+): Promise<{ scoreboard: Scoreboard; earned: Earned; weeklyGoal: WeeklyGoalSetting }> {
   await awardPendingRuns(adapters, player);
   const days = trainedDays(await adapters.sessionRuns.recordedAfter(player, 0));
   const monday = mondayOf(dayOf({ startedAt: adapters.clock.now(), timeZone }));
   const thisWeek = trainedDaysByWeek(days).get(monday) ?? [];
-  // Every Player's goal is the default until a Parent can set it.
-  const goal = DEFAULT_WEEKLY_GOAL;
+  const changes = await adapters.weeklyGoals.changesOf(player);
+  const goal = weeklyGoalOf(changes, monday);
+  const current = currentWeeklyGoal(changes);
   const earned = { ...openedByTraining(days.size), trainedDays: days.size };
   return {
     scoreboard: {
       week: { monday, trainedDays: thisWeek, goal, met: isWeekMet(thisWeek.length, goal) },
-      weeksMet: weeksMet(days, () => goal),
+      weeksMet: weeksMet(days, (week) => weeklyGoalOf(changes, week)),
       // Until a Parent can open Difficulties sooner, what is open is what training earned.
       difficulties: earned,
     },
     earned,
+    weeklyGoal: { current, pending: current > goal ? current : null },
   };
 }

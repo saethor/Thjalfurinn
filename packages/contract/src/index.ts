@@ -18,3 +18,5 @@ export type Contract = typeof contract;
 
 // The limits on a Player's details, so the web app's form fields match the check.
 export { NAME_LENGTH, NUMBER_RANGE } from '@thjalfurinn/family/contract';
+// The Weekly Goals a Parent can set, so the web app's control matches the check.
+export { WEEKLY_GOAL_RANGE } from '@thjalfurinn/progress/contract';

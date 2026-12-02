@@ -1,16 +1,32 @@
 import { type Skill, systemClock } from '@thjalfurinn/shared';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import type { Awards, OwnProgressAdapters } from '../../application/progress-adapters.ts';
+import type { Awards, OwnProgressAdapters, WeeklyGoals } from '../../application/progress-adapters.ts';
 import type { RunAward } from '../../domain/standing.ts';
-import { players, runAwards, skillAwards } from './schema.ts';
+import { players, runAwards, skillAwards, weeklyGoalChanges } from './schema.ts';
 
 /**
  * Progress's real adapters, on the connection main.ts opens. `sessionRuns` and `exercises` are other
  * contexts' published readers, which apps/api wires in.
  */
 export function createProgressAdapters({ db }: { db: NodePgDatabase }): OwnProgressAdapters {
-  return { awards: createAwards(db), clock: systemClock };
+  return { awards: createAwards(db), weeklyGoals: createWeeklyGoals(db), clock: systemClock };
+}
+
+function createWeeklyGoals(db: NodePgDatabase): WeeklyGoals {
+  return {
+    async changesOf(player) {
+      return await db
+        .select({ goal: weeklyGoalChanges.goal, at: weeklyGoalChanges.at, day: weeklyGoalChanges.day })
+        .from(weeklyGoalChanges)
+        .where(eq(weeklyGoalChanges.playerId, player))
+        .orderBy(asc(weeklyGoalChanges.at), asc(weeklyGoalChanges.id));
+    },
+
+    async add(player, { goal, at, day }) {
+      await db.insert(weeklyGoalChanges).values({ playerId: player, goal, at, day });
+    },
+  };
 }
 
 function createAwards(db: NodePgDatabase): Awards {
