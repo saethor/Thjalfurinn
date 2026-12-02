@@ -20,7 +20,7 @@ allowed='POSTGRES_USER|useRoute|useReducer|useRef|userAgent|hasUserVerification|
 banned='user|kid|workout|playlist|avatar'
 
 found=$(git grep --untracked -I -n -i -E "$banned" -- \
-  apps packages scripts .github docker-compose.yml '*.json' '*.ts' '*.tsx' '*.cjs' \
+  apps packages scripts ops .github docker-compose.yml '*.json' '*.ts' '*.tsx' '*.cjs' \
   ':!apps/api/src/auth/**' ':!apps/web/src/sign-in/sign-in.ts' ':!*.md' ':!pnpm-lock.yaml' \
   ':!scripts/check-vocabulary*.sh' ':!skills-lock.json' \
   ':!.agents/**' ':!.claude/**' ':!.codex/**' ':!.github/skills/**' ':!.github/agents/**' ':!.github/hooks/**' \
