@@ -126,6 +126,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          # setup-node would otherwise read `packageManager` and look for pnpm, which this job
+          # doesn't install: it needs only npm for the Railway CLI.
+          package-manager-cache: false
       - run: npm install --global @railway/cli@5.77.1
       - run: railway up --ci --service api
       # The two crons (.railway/railway.ts): the daily sign-in cleanup runs the API's code, the
