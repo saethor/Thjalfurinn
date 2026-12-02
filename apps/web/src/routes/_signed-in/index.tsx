@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { PasskeyReminder } from '../../sign-in/passkey.tsx';
 import { signOut } from '../../sign-in/sign-in.ts';
 
 // The Parent home. Empty until there are Players: creating one arrives with #44.
@@ -22,6 +23,7 @@ function ParentHome() {
 
   return (
     <>
+      <PasskeyReminder />
       <h1 className="text-4xl font-black">
         <Trans>Your Players</Trans>
       </h1>
@@ -35,9 +37,12 @@ function ParentHome() {
       >
         <Trans>Create Player</Trans>
       </a>
+      <Link to="/devices" className="mt-auto self-start underline">
+        <Trans>Signed-in devices</Trans>
+      </Link>
       <button
         type="button"
-        className="mt-auto self-start underline"
+        className="self-start underline"
         disabled={signingOut.isPending}
         onClick={() => signingOut.mutate()}
       >

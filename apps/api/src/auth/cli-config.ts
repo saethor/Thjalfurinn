@@ -10,6 +10,7 @@ export const auth = betterAuth(
   loginOptions({
     // `schemaName` steers Better Auth's CLI into the `auth` schema.
     database: drizzleAdapter(drizzle.mock(), { provider: 'pg', schema, schemaName: 'auth' }),
+    passkeySite: { rpID: 'localhost', origin: 'http://localhost:5173' },
     sendMagicLink: async () => {},
   }),
 );

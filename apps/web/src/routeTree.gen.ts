@@ -14,6 +14,8 @@ import { Route as PersonuverndRouteImport } from './routes/personuvernd'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignedInIndexRouteImport } from './routes/_signed-in/index'
+import { Route as SignedInDevicesRouteImport } from './routes/_signed-in/devices'
+import { Route as SignedInPasskeyRouteImport } from './routes/_signed-in/passkey'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -39,17 +41,31 @@ const SignedInIndexRoute = SignedInIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SignedInRoute,
 } as any)
+const SignedInDevicesRoute = SignedInDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => SignedInRoute,
+} as any)
+const SignedInPasskeyRoute = SignedInPasskeyRouteImport.update({
+  id: '/passkey',
+  path: '/passkey',
+  getParentRoute: () => SignedInRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
+  '/devices': typeof SignedInDevicesRoute
+  '/passkey': typeof SignedInPasskeyRoute
 }
 export interface FileRoutesByTo {
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
+  '/devices': typeof SignedInDevicesRoute
+  '/passkey': typeof SignedInPasskeyRoute
   '/': typeof SignedInIndexRoute
 }
 export interface FileRoutesById {
@@ -58,19 +74,24 @@ export interface FileRoutesById {
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
+  '/_signed-in/devices': typeof SignedInDevicesRoute
+  '/_signed-in/passkey': typeof SignedInPasskeyRoute
   '/_signed-in/': typeof SignedInIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/personuvernd' | '/privacy' | '/sign-in'
+  fullPaths:
+    '/' | '/personuvernd' | '/privacy' | '/sign-in' | '/devices' | '/passkey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/personuvernd' | '/privacy' | '/sign-in' | '/'
+  to: '/personuvernd' | '/privacy' | '/sign-in' | '/devices' | '/passkey' | '/'
   id:
     | '__root__'
     | '/_signed-in'
     | '/personuvernd'
     | '/privacy'
     | '/sign-in'
+    | '/_signed-in/devices'
+    | '/_signed-in/passkey'
     | '/_signed-in/'
   fileRoutesById: FileRoutesById
 }
@@ -118,14 +139,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInIndexRouteImport
       parentRoute: typeof SignedInRoute
     }
+    '/_signed-in/devices': {
+      id: '/_signed-in/devices'
+      path: '/devices'
+      fullPath: '/devices'
+      preLoaderRoute: typeof SignedInDevicesRouteImport
+      parentRoute: typeof SignedInRoute
+    }
+    '/_signed-in/passkey': {
+      id: '/_signed-in/passkey'
+      path: '/passkey'
+      fullPath: '/passkey'
+      preLoaderRoute: typeof SignedInPasskeyRouteImport
+      parentRoute: typeof SignedInRoute
+    }
   }
 }
 
 interface SignedInRouteChildren {
+  SignedInDevicesRoute: typeof SignedInDevicesRoute
+  SignedInPasskeyRoute: typeof SignedInPasskeyRoute
   SignedInIndexRoute: typeof SignedInIndexRoute
 }
 
 const SignedInRouteChildren: SignedInRouteChildren = {
+  SignedInDevicesRoute: SignedInDevicesRoute,
+  SignedInPasskeyRoute: SignedInPasskeyRoute,
   SignedInIndexRoute: SignedInIndexRoute,
 }
 
