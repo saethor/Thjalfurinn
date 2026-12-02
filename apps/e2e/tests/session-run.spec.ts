@@ -22,10 +22,10 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await expect(page.getByRole('alert')).toHaveText('Wrong PIN. 4 tries left.');
   for (const digit of ['1', '2', '3', '4']) await page.getByRole('button', { name: digit, exact: true }).click();
 
-  // The Player Mode home, with the Session cards at Miðlungs.
+  // The Player Mode home, with the Session cards at Miðlungs, each naming its Difficulty.
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
   await expect(page.getByRole('heading', { name: '7 Sara' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Fyrsta æfing/ })).toContainText('7 Exercises · 6:45');
+  await expect(page.getByRole('link', { name: /Fyrsta æfing/ })).toContainText('Beginner · 6 Exercises · 5:45');
 
   // Player Mode survives a reload, and Parent screens are closed.
   await page.goto('/players/new');
@@ -43,10 +43,10 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
 
   // The start screen: the Exercises in order, and the length at the picked Intensity.
   await expect(page.getByRole('heading', { name: 'Fyrsta æfing' })).toBeVisible();
-  await expect(page.getByRole('listitem')).toHaveCount(7);
-  await expect(page.getByText('Total 6:45')).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveCount(6);
+  await expect(page.getByText('Total 5:45')).toBeVisible();
   await page.getByRole('link', { name: /Hard/ }).click();
-  await expect(page.getByText('Total 8:30')).toBeVisible();
+  await expect(page.getByText('Total 7:15')).toBeVisible();
 
   // The wifi drops: a Session opened before starts and runs from the device, even after a reload.
   await context.setOffline(true);
@@ -111,5 +111,5 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
 
   // The next run starts on the Intensity of the last.
   await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
-  await expect(page.getByText('Total 8:30')).toBeVisible();
+  await expect(page.getByText('Total 7:15')).toBeVisible();
 });

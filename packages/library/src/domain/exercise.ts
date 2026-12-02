@@ -8,6 +8,14 @@ export type ExerciseKind = 'drill' | 'fitnessExercise';
 /** Byrjandi, Miðstig or Framhald in the UI. */
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 
+/** The Difficulties from easiest to hardest: the order they unlock in, and the order Sessions are listed in. */
+export const DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const satisfies readonly Difficulty[];
+
+/** The harder of two Difficulties. */
+export function harder(a: Difficulty, b: Difficulty): Difficulty {
+  return DIFFICULTIES.indexOf(a) >= DIFFICULTIES.indexOf(b) ? a : b;
+}
+
 /** Text in each language. Icelandic is required and is the fallback; English is added later, in the Admin page. */
 export type Localized<T> = { is: T; en?: T };
 

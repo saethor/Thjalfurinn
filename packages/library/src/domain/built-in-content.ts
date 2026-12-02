@@ -1,10 +1,11 @@
 import {
+  NoBeginnerSession,
   SessionRepeatsExerciseBackToBack,
   SessionSizeOutOfRange,
   SessionUsesRetiredExercise,
   SessionUsesUnknownExercise,
 } from './errors.ts';
-import type { Exercise, ExerciseId, Localized } from './exercise.ts';
+import { type Difficulty, type Exercise, type ExerciseId, harder, type Localized } from './exercise.ts';
 
 /** A built-in Session's stable ASCII slug, such as `fyrsta-aefing`. Session Runs keep it after it's gone (ADR 0009). */
 export type SessionId = string;
@@ -45,4 +46,22 @@ function checkSize({ id, exerciseIds }: BuiltInSession): void {
   if (exerciseIds.length < SESSION_SIZE.min || exerciseIds.length > SESSION_SIZE.max) {
     throw new SessionSizeOutOfRange(id, exerciseIds.length);
   }
+}
+
+/**
+ * A Session's Difficulty: its hardest Exercise's, so a Session may mix Difficulties. Derived, never
+ * stored. An Exercise the library doesn't have counts for nothing.
+ */
+export function sessionDifficulty(session: BuiltInSession, exercises: readonly Exercise[]): Difficulty {
+  const byId = new Map(exercises.map((exercise) => [exercise.id, exercise.difficulty]));
+  return session.exerciseIds.reduce<Difficulty>(
+    (hardest, id) => harder(hardest, byId.get(id) ?? 'beginner'),
+    'beginner',
+  );
+}
+
+/** Throws when no Session works out to Byrjandi, which would leave a new Player nothing to open (ADR 0015). */
+export function checkABeginnerSession(content: BuiltInContent): void {
+  const some = content.sessions.some((session) => sessionDifficulty(session, content.exercises) === 'beginner');
+  if (!some) throw new NoBeginnerSession();
 }

@@ -3,7 +3,7 @@ import type { Exercise } from '@thjalfurinn/library/content';
 export const yta: Exercise = {
   id: 'yta',
   kind: 'drill',
-  difficulty: 'intermediate',
+  difficulty: 'beginner',
   skills: ['BOL'],
   text: {
     is: {

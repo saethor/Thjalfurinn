@@ -26,7 +26,7 @@ msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:128
+#: src/routes/_signed-in/_player/player.tsx:130
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 
@@ -70,8 +70,8 @@ msgstr "<0>{points}</0> Skill Points · Daily Cap reached, more tomorrow"
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "A Parent confirms it's them to leave Player Mode on this device."
 
-#: src/routes/_signed-in/_player/player.tsx:49
-#: src/routes/_signed-in/_player/player.tsx:68
+#: src/routes/_signed-in/_player/player.tsx:50
+#: src/routes/_signed-in/_player/player.tsx:69
 msgid "A Parent needs to sign in"
 msgstr "A Parent needs to sign in"
 
@@ -95,6 +95,10 @@ msgstr "Add a passkey?"
 #: src/sign-in/passkey.tsx:24
 msgid "Adding a passkey failed. Try again."
 msgstr "Adding a passkey failed. Try again."
+
+#: src/i18n/difficulty-names.ts:13
+msgid "Advanced"
+msgstr "Advanced"
 
 #: src/i18n/skill-names.ts:10
 msgid "Agility"
@@ -120,6 +124,10 @@ msgstr "Back"
 msgid "Ball control"
 msgstr "Ball control"
 
+#: src/i18n/difficulty-names.ts:11
+msgid "Beginner"
+msgstr "Beginner"
+
 #: src/i18n/tier-names.ts:7
 msgid "Bronze"
 msgstr "Bronze"
@@ -128,7 +136,7 @@ msgstr "Bronze"
 msgid "Continue"
 msgstr "Continue"
 
-#: src/routes/_signed-in/_player/player.tsx:82
+#: src/routes/_signed-in/_player/player.tsx:83
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:139
 msgid "Continue the run"
 msgstr "Continue the run"
@@ -215,6 +223,10 @@ msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn k
 msgid "Intensity"
 msgstr "Intensity"
 
+#: src/i18n/difficulty-names.ts:12
+msgid "Intermediate"
+msgstr "Intermediate"
+
 #: src/i18n/skill-names.ts:11
 msgid "Kicking"
 msgstr "Kicking"
@@ -232,7 +244,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:96
+#: src/routes/_signed-in/_player/player.tsx:97
 msgid "Leave Player Mode"
 msgstr "Leave Player Mode"
 
@@ -330,7 +342,7 @@ msgstr "Platinum"
 msgid "Play the animation"
 msgstr "Play the animation"
 
-#: src/routes/_signed-in/_player/player.tsx:75
+#: src/routes/_signed-in/_player/player.tsx:76
 msgid "Player Card"
 msgstr "Player Card"
 
@@ -383,7 +395,7 @@ msgstr "Setting the PIN failed. Try again."
 msgid "Shirt number"
 msgstr "Shirt number"
 
-#: src/routes/_signed-in/_player/player.tsx:52
+#: src/routes/_signed-in/_player/player.tsx:53
 #: src/routes/sign-in.tsx:41
 msgid "Sign in"
 msgstr "Sign in"
@@ -457,7 +469,7 @@ msgstr "Stay in Player Mode"
 msgid "Stop"
 msgstr "Stop"
 
-#: src/routes/_signed-in/_player/player.tsx:92
+#: src/routes/_signed-in/_player/player.tsx:93
 msgid "Switch Player"
 msgstr "Switch Player"
 
@@ -511,7 +523,7 @@ msgstr "The screen may go to sleep"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "The Session couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_player/player.tsx:110
+#: src/routes/_signed-in/_player/player.tsx:111
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "The Sessions couldn't be loaded. Try again."
 
