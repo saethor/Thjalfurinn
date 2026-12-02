@@ -3,7 +3,7 @@ import { inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
 
 // The second flow (spec #35): a Player enters Player Mode, runs a Session and sees the points.
 // For now it stops an empty run; recording a run (#49) carries it on to the points.
-test('a Player enters Player Mode with their PIN', async ({ page }) => {
+test('a Player enters Player Mode with their PIN', async ({ page, context }) => {
   await inEnglish(page);
   await signInByMagicLink(page, newParentEmail());
   await page.getByRole('button', { name: 'Not now' }).click();
@@ -30,6 +30,13 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await expect(page).toHaveURL(/\/player$/);
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
 
+  // With no wifi, a Session never opened on this device can't start.
+  await context.setOffline(true);
+  await page.getByRole('link', { name: /Yamal-tækni/ }).click();
+  await expect(page.getByText('Needs a connection')).toBeVisible();
+  await context.setOffline(false);
+  await page.getByRole('link', { name: 'Back' }).click();
+
   await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
 
   // The start screen: the Exercises in order, and the length at the picked Intensity.
@@ -38,6 +45,10 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await expect(page.getByText('Total 6:45')).toBeVisible();
   await page.getByRole('link', { name: /Hard/ }).click();
   await expect(page.getByText('Total 8:30')).toBeVisible();
+
+  // The wifi drops: a Session opened before starts and runs from the device, even after a reload.
+  await context.setOffline(true);
+  await page.reload();
 
   // Start: the lead-in previews the first Exercise; skipping it goes to work.
   await page.getByRole('button', { name: 'Start' }).click();
@@ -48,7 +59,11 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  // A closed tab's run comes back paused, and blocks Switch Player and another Session.
+  // The page reloads with no wifi: the run comes back from the device, paused.
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+
+  // A closed tab's run comes back paused, and blocks Switch Player and another Session, still offline.
   await page.goto('/player');
   await expect(page.getByRole('link', { name: 'Continue the run' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeHidden();
@@ -56,6 +71,7 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start' })).toBeHidden();
   await page.getByRole('link', { name: 'Continue the run' }).click();
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+  await context.setOffline(false);
 
   // Stopped before half an Exercise: nothing was completed, so the run isn't kept.
   await page.getByRole('button', { name: 'Stop' }).click();

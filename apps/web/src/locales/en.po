@@ -28,7 +28,7 @@ msgstr "{count} of 4 digits typed"
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:169
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:195
 msgid "{work} work · {rest} rest"
 msgstr "{work} work · {rest} rest"
 
@@ -36,7 +36,7 @@ msgstr "{work} work · {rest} rest"
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "A Parent confirms it's them to leave Player Mode on this device."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:113
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:130
 msgid "A run is waiting. Continue it or stop it before starting another."
 msgstr "A run is waiting. Continue it or stop it before starting another."
 
@@ -70,7 +70,7 @@ msgstr "Another of your Players already has that name."
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId.tsx:45
 #: src/routes/_signed-in/_parent/players/new.tsx:78
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:41
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:50
 #: src/routes/_signed-in/pick-player/$playerId.tsx:104
 #: src/routes/_signed-in/pick-player/index.tsx:43
 msgid "Back"
@@ -80,12 +80,12 @@ msgstr "Back"
 msgid "Ball control"
 msgstr "Ball control"
 
-#: src/routes/_signed-in/_player/run.tsx:343
+#: src/routes/_signed-in/_player/run.tsx:355
 msgid "Continue"
 msgstr "Continue"
 
 #: src/routes/_signed-in/_player/player.tsx:35
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:116
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:133
 msgid "Continue the run"
 msgstr "Continue the run"
 
@@ -99,7 +99,7 @@ msgstr "Create Player"
 msgid "Creating the Player failed. Try again."
 msgstr "Creating the Player failed. Try again."
 
-#: src/routes/_signed-in/_player/run.tsx:413
+#: src/routes/_signed-in/_player/run.tsx:425
 msgid "Done"
 msgstr "Done"
 
@@ -127,11 +127,11 @@ msgstr "Enter your email and we'll send you a link to sign in. New here? The sam
 msgid "Erase"
 msgstr "Erase"
 
-#: src/routes/_signed-in/_player/run.tsx:294
+#: src/routes/_signed-in/_player/run.tsx:306
 msgid "Exercise {current} of {planned}"
 msgstr "Exercise {current} of {planned}"
 
-#: src/routes/_signed-in/_player/run.tsx:391
+#: src/routes/_signed-in/_player/run.tsx:403
 msgid "Exercises completed"
 msgstr "Exercises completed"
 
@@ -139,7 +139,7 @@ msgstr "Exercises completed"
 msgid "Feints"
 msgstr "Feints"
 
-#: src/routes/_signed-in/_player/run.tsx:252
+#: src/routes/_signed-in/_player/run.tsx:261
 msgid "Get ready · first {name}"
 msgstr "Get ready · first {name}"
 
@@ -155,7 +155,7 @@ msgstr "How we look after your data"
 msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:151
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:177
 msgid "Intensity"
 msgstr "Intensity"
 
@@ -192,6 +192,10 @@ msgstr "Left foot"
 msgid "Light"
 msgstr "Light"
 
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:146
+msgid "Loading…"
+msgstr "Loading…"
+
 #: src/i18n/intensity-names.ts:8
 msgid "Medium"
 msgstr "Medium"
@@ -200,15 +204,20 @@ msgstr "Medium"
 msgid "Name"
 msgstr "Name"
 
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:54
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:151
+msgid "Needs a connection"
+msgstr "Needs a connection"
+
 #: src/players/player-fields.tsx:42
 msgid "New PIN (4 digits)"
 msgstr "New PIN (4 digits)"
 
-#: src/routes/_signed-in/_player/run.tsx:287
+#: src/routes/_signed-in/_player/run.tsx:299
 msgid "Next"
 msgstr "Next"
 
-#: src/routes/_signed-in/_player/run.tsx:380
+#: src/routes/_signed-in/_player/run.tsx:392
 msgid "No Exercise was completed, so this run wasn't kept."
 msgstr "No Exercise was completed, so this run wasn't kept."
 
@@ -233,7 +242,7 @@ msgstr "Not now"
 msgid "Pause"
 msgstr "Pause"
 
-#: src/routes/_signed-in/_player/run.tsx:335
+#: src/routes/_signed-in/_player/run.tsx:347
 msgid "Paused"
 msgstr "Paused"
 
@@ -245,7 +254,7 @@ msgstr "PIN (4 digits)"
 msgid "Reset PIN"
 msgstr "Reset PIN"
 
-#: src/routes/_signed-in/_player/run.tsx:258
+#: src/routes/_signed-in/_player/run.tsx:267
 msgid "Rest · next {name}"
 msgstr "Rest · next {name}"
 
@@ -266,7 +275,7 @@ msgstr "Send me a link"
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
 
-#: src/routes/_signed-in/_player/run.tsx:376
+#: src/routes/_signed-in/_player/run.tsx:388
 msgid "Session over"
 msgstr "Session over"
 
@@ -327,7 +336,7 @@ msgstr "Something went wrong."
 msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:129
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:146
 msgid "Start"
 msgstr "Start"
 
@@ -335,7 +344,7 @@ msgstr "Start"
 msgid "Stay in Player Mode"
 msgstr "Stay in Player Mode"
 
-#: src/routes/_signed-in/_player/run.tsx:350
+#: src/routes/_signed-in/_player/run.tsx:362
 msgid "Stop"
 msgstr "Stop"
 
@@ -363,15 +372,15 @@ msgstr "The new PIN is set."
 msgid "The Players couldn't be loaded. Try again."
 msgstr "The Players couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:133
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:159
 msgid "The run couldn't be started. Try again."
 msgstr "The run couldn't be started. Try again."
 
-#: src/routes/_signed-in/_player/run.tsx:386
+#: src/routes/_signed-in/_player/run.tsx:398
 msgid "The run counted."
 msgstr "The run counted."
 
-#: src/routes/_signed-in/_player/run.tsx:388
+#: src/routes/_signed-in/_player/run.tsx:400
 msgid "The run didn't count: fewer than half the Exercises were completed."
 msgstr "The run didn't count: fewer than half the Exercises were completed."
 
@@ -380,7 +389,8 @@ msgid "The screen may go to sleep"
 msgstr "The screen may go to sleep"
 
 #: src/routes/_signed-in/_player/run.tsx:77
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:48
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:62
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:153
 msgid "The Session couldn't be loaded. Try again."
 msgstr "The Session couldn't be loaded. Try again."
 
@@ -392,7 +402,7 @@ msgstr "The Sessions couldn't be loaded. Try again."
 msgid "This device"
 msgstr "This device"
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:46
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:60
 msgid "This Session doesn't exist any more."
 msgstr "This Session doesn't exist any more."
 
@@ -401,7 +411,7 @@ msgstr "This Session doesn't exist any more."
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Too many sign-in links were asked for. Try again in a few minutes."
 
-#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:142
+#: src/routes/_signed-in/_player/sessions/$sessionId.tsx:168
 msgid "Total {length}"
 msgstr "Total {length}"
 

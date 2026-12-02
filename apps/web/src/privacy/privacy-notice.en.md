@@ -58,7 +58,7 @@ An account that is no longer used is not deleted automatically.
 
 - a cookie that keeps you signed in;
 - the language picked on the device;
-- a copy of the app itself, so it opens without a connection;
+- a copy of the app itself, the Sessions opened on the device, and the name and number of the Player in Player Mode, so it opens without a connection. The name and number are removed when you sign out;
 - training in progress, or waiting to be sent when the connection comes back.
 
 ## Your rights

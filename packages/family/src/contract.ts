@@ -27,13 +27,18 @@ const PinLocked = {
 };
 
 export const familyContract = {
-  /** Family. Which mode this device is in: the Parent's, or Player Mode for one of their Players. */
-  device: oc.output(
-    z.discriminatedUnion('mode', [
-      z.object({ mode: z.literal('parent'), isAdmin: z.boolean() }),
-      z.object({ mode: z.literal('player'), player: playerSummary }),
-    ]),
-  ),
+  /**
+   * Family. Which mode this device is in: the Parent's, or Player Mode for one of their Players.
+   * GET, so the device can keep the last answer and open Player Mode with no wifi.
+   */
+  device: oc
+    .route({ method: 'GET' })
+    .output(
+      z.discriminatedUnion('mode', [
+        z.object({ mode: z.literal('parent'), isAdmin: z.boolean() }),
+        z.object({ mode: z.literal('player'), player: playerSummary }),
+      ]),
+    ),
 
   /**
    * Family. Puts this device into Player Mode for one of the Parent's Players, from the Parent home

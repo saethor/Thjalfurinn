@@ -7,6 +7,9 @@ import { formatDuration } from '@thjalfurinn/ui/lib/format';
 import { intensityNames } from '../../../../i18n/intensity-names.ts';
 import { localized } from '../../../../i18n/localized.ts';
 import { orpc } from '../../../../lib/orpc.ts';
+import { couldNotReach } from '../../../../offline/could-not-reach.ts';
+import { sessionOnDeviceQuery } from '../../../../offline/on-device.ts';
+import { askToKeepStorage } from '../../../../offline/service-worker.ts';
 import { deviceQuery } from '../../../../player-mode/device.ts';
 import { ExerciseStill } from '../../../../session-run/exercise-still.tsx';
 import { firstIntensity } from '../../../../session-run/first-intensity.ts';
@@ -29,6 +32,12 @@ export const Route = createFileRoute('/_signed-in/_player/sessions/$sessionId')(
   component: StartScreen,
 });
 
+/** A Session never opened on this device can't be read with no wifi. */
+function needsConnection(session: { data: unknown; fetchStatus: string; isError: boolean; error: unknown }): boolean {
+  if (session.data !== undefined) return false;
+  return session.fetchStatus === 'paused' || (session.isError && couldNotReach(session.error));
+}
+
 function StartScreen() {
   const { i18n } = useLingui();
   const { sessionId } = Route.useParams();
@@ -40,7 +49,12 @@ function StartScreen() {
       <Link to="/player" className="self-start underline">
         <Trans>Back</Trans>
       </Link>
-      {session.isError && (
+      {needsConnection(session) && (
+        <p role="alert">
+          <Trans>Needs a connection</Trans>
+        </p>
+      )}
+      {session.isError && !couldNotReach(session.error) && (
         <p role="alert">
           {isDefinedError(session.error) && session.error.code === 'SessionNotFound' ? (
             <Trans>This Session doesn't exist any more.</Trans>
@@ -83,9 +97,12 @@ function Start({ session, intensity }: { session: { id: string; exercises: { id:
   const queryClient = useQueryClient();
   const saved = useQuery(savedRunQuery);
   const { data: device } = useQuery(deviceQuery);
+  // The run must not break halfway if the wifi drops: Start waits until the Session is kept here.
+  const onDevice = useQuery(sessionOnDeviceQuery(session.id));
   const start = useMutation({
     mutationFn: async () => {
       if (device?.mode !== 'player') throw new Error('Start was pressed outside Player Mode.');
+      askToKeepStorage();
       const run = startRun(
         {
           id: crypto.randomUUID(),
@@ -122,12 +139,21 @@ function Start({ session, intensity }: { session: { id: string; exercises: { id:
     <>
       <button
         type="button"
-        disabled={saved.isPending || device?.mode !== 'player' || start.isPending}
+        disabled={saved.isPending || device?.mode !== 'player' || !onDevice.isSuccess || start.isPending}
         onClick={() => start.mutate()}
         className={startClassName}
       >
-        <Trans>Start</Trans>
+        {onDevice.isSuccess ? <Trans>Start</Trans> : <Trans>Loading…</Trans>}
       </button>
+      {onDevice.isError && (
+        <p role="alert">
+          {couldNotReach(onDevice.error) ? (
+            <Trans>Needs a connection</Trans>
+          ) : (
+            <Trans>The Session couldn't be loaded. Try again.</Trans>
+          )}
+        </p>
+      )}
       {start.isError && (
         <p role="alert">
           <Trans>The run couldn't be started. Try again.</Trans>
