@@ -2,7 +2,7 @@
 // read this file when it deploys: apply a change with `railway config plan`, then
 // `railway config apply`. Code reaches the `api` service through CI's `railway up --ci` on `main`.
 // A resource left out of this file is deleted on apply, so every service the project has is here.
-import { defineRailway, postgres, project, service } from 'railway/iac';
+import { defineRailway, postgres, preserve, project, service } from 'railway/iac';
 
 const amsterdam = 'europe-west4-drams3a';
 
@@ -28,8 +28,35 @@ export default defineRailway(() => {
     domains: [{ domain: 'thjalfurinn.saethor.is', port: 4000 }],
   });
 
-  // The weekly encrypted backup cron (ADR 0014). Its command and schedule arrive with its ticket.
-  const backup = service('backup', { replicas: { [amsterdam]: 1 } });
+  // The weekly encrypted backup (ADR 0014): pg_dump over the private network, encrypted with the
+  // owner's public `age` key, uploaded to the private EU backups bucket in R2. Mondays 02:00 UTC.
+  // CI uploads ops/backup alone (`railway up ops/backup --path-as-root`), so its Dockerfile is at
+  // the root of what Railway builds.
+  const backup = service('backup', {
+    replicas: { [amsterdam]: 1 },
+    build: { builder: 'DOCKERFILE', dockerfilePath: 'Dockerfile' },
+    // Set by scripts/provision.sh; preserve() keeps them through an apply. Only the public key.
+    variables: {
+      DATABASE_URL: database.env.DATABASE_URL,
+      BACKUP_AGE_PUBLIC_KEY: preserve(),
+      R2_ACCOUNT_ID: preserve(),
+      BACKUP_R2_BUCKET: preserve(),
+      BACKUP_R2_ACCESS_KEY_ID: preserve(),
+      BACKUP_R2_SECRET_ACCESS_KEY: preserve(),
+    },
+    deploy: { cronSchedule: '0 2 * * 1', restartPolicyType: 'NEVER' },
+  });
 
-  return project('thjalfurinn', { resources: [database, api, backup] });
+  // Daily: deletes expired sign-in sessions and magic-link tokens (ADR 0017). Same code as the
+  // API, run once and exiting. 03:00 UTC.
+  const authCleanup = service('auth-cleanup', {
+    replicas: { [amsterdam]: 1 },
+    // Railpack installs the workspace; Node runs the TypeScript directly, so nothing to build.
+    build: 'true',
+    start: 'node apps/api/src/clean-up-sign-ins.ts',
+    variables: { DATABASE_URL: database.env.DATABASE_URL },
+    deploy: { cronSchedule: '0 3 * * *', restartPolicyType: 'NEVER' },
+  });
+
+  return project('thjalfurinn', { resources: [database, api, backup, authCleanup] });
 });

@@ -57,6 +57,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:adapters
 
+  # The backup's restore test (ADR 0014): the backup image dumps, encrypts and uploads to a local
+  # S3-compatible store, the freshness check passes, and restore.sh brings the dump back.
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install --yes age
+      - run: sh ops/backup/is-fresh.test.sh
+      - run: sh ops/backup/round-trip.test.sh
+
   # The end-to-end flows (apps/e2e): Playwright on Chromium against the API serving the built web
   # app, on a database made afresh next to TEST_DATABASE_URL. Traces are uploaded when a flow fails.
   e2e:
@@ -103,7 +113,7 @@ jobs:
   # .railway/railway.ts.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, adapters, e2e]
+    needs: [check, adapters, backup, e2e]
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-production
@@ -118,3 +128,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install --global @railway/cli@5.77.1
       - run: railway up --ci --service api
+      # The two crons (.railway/railway.ts): the daily sign-in cleanup runs the API's code, the
+      # weekly backup only its own folder.
+      - run: railway up --ci --service auth-cleanup
+      - run: railway up ops/backup --path-as-root --ci --service backup

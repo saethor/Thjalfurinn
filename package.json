@@ -21,6 +21,7 @@
     "db:up": "docker compose up -d",
     "db:migrate": "pnpm --filter @thjalfurinn/api db:migrate",
     "db:content": "pnpm --filter @thjalfurinn/api db:content",
+    "db:clean-up": "pnpm --filter @thjalfurinn/api db:clean-up",
     "db:down": "docker compose down",
     "i18n:extract": "pnpm --filter @thjalfurinn/web i18n:extract",
     "i18n:compile": "pnpm --filter @thjalfurinn/web i18n:compile"
