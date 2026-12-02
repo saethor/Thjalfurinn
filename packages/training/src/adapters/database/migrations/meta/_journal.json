@@ -8,6 +8,13 @@
       "when": 1796236392129,
       "tag": "0000_create_training_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796241021869,
+      "tag": "0001_record_session_runs",
+      "breakpoints": true
     }
   ]
 }

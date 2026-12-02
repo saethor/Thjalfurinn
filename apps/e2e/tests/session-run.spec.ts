@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 import { inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
 
 // The second flow (spec #35): a Player enters Player Mode, runs a Session and sees the points.
-// For now it stops an empty run; recording a run (#49) carries it on to the points.
-test('a Player enters Player Mode with their PIN', async ({ page }) => {
+test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', async ({ page }) => {
+  // The run's time is the page's clock, so the flow can jump through an Exercise's work.
+  await page.clock.install();
   await inEnglish(page);
   await signInByMagicLink(page, newParentEmail());
   await page.getByRole('button', { name: 'Not now' }).click();
@@ -57,9 +58,21 @@ test('a Player enters Player Mode with their PIN', async ({ page }) => {
   await page.getByRole('link', { name: 'Continue the run' }).click();
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
 
-  // Stopped before half an Exercise: nothing was completed, so the run isn't kept.
+  // Half of Tipp-tapp's 60 s at Erfitt completes it; stopping there leaves one Exercise completed.
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.clock.fastForward('00:31');
+  await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Stop' }).click();
-  await expect(page.getByText("No Exercise was completed, so this run wasn't kept.")).toBeVisible();
+
+  // The scoring screen: the completed Exercise at once, then the points once the run is recorded.
+  await expect(page.getByText("The run didn't count: fewer than half the Exercises were completed.")).toBeVisible();
+  const points = page.getByRole('region', { name: 'Points' });
+  await expect(points.getByRole('list').first().getByRole('listitem')).toHaveText(['Agility+24', 'Ball control+24']);
+  await expect(points.getByText('48 Skill Points')).toBeVisible();
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('link', { name: 'Switch Player' })).toBeVisible();
+
+  // The next run starts on the Intensity of the last.
+  await page.getByRole('link', { name: /Fyrsta æfing/ }).click();
+  await expect(page.getByText('Total 8:30')).toBeVisible();
 });

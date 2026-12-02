@@ -5,7 +5,7 @@ import { formatDuration } from '@thjalfurinn/ui/lib/format';
 import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device.ts';
-import { firstIntensity } from '../../../session-run/first-intensity.ts';
+import { useLastIntensity } from '../../../session-run/first-intensity.ts';
 import { savedRunQuery } from '../../../session-run/saved-run.ts';
 import { sessionLength } from '../../../session-run/session-length.ts';
 
@@ -55,6 +55,7 @@ function PlayerModeHome() {
 function SessionCards() {
   const { i18n } = useLingui();
   const sessions = useQuery(orpc.library.sessions.queryOptions());
+  const intensity = useLastIntensity();
 
   if (sessions.isError) {
     return (
@@ -67,7 +68,7 @@ function SessionCards() {
     <ul className="flex flex-col gap-4">
       {sessions.data?.map((session) => {
         const count = session.exerciseIds.length;
-        const length = formatDuration(sessionLength(count, firstIntensity));
+        const length = formatDuration(sessionLength(count, intensity));
         return (
           <li key={session.id}>
             <Link
