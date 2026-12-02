@@ -12,11 +12,14 @@ if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 const testDatabaseUrl = process.env.TEST_DATABASE_URL;
 if (!testDatabaseUrl) throw new Error('TEST_DATABASE_URL is not set (see .env.example).');
 
+// The port the API serves the flows on. Another checkout running the flows at the same time sets
+// its own E2E_PORT, which also gives it a database of its own.
+const port = Number(process.env.E2E_PORT ?? 4173);
+
 // The flows' own database, next to the test database on the same server, made afresh each run.
 const e2eDatabaseUrl = new URL(testDatabaseUrl);
-e2eDatabaseUrl.pathname = `${e2eDatabaseUrl.pathname}_e2e`;
+e2eDatabaseUrl.pathname = `${e2eDatabaseUrl.pathname}_e2e${port === 4173 ? '' : `_${port}`}`;
 
-const port = 4173;
 const baseURL = `http://localhost:${port}`;
 
 const api = fileURLToPath(new URL('../api/src', import.meta.url));
