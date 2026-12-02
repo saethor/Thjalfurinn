@@ -1,4 +1,4 @@
-import type { PlayerId, Skill } from '@thjalfurinn/shared';
+import type { Clock, PlayerId, Skill } from '@thjalfurinn/shared';
 import type { Difficulty, Intensity } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
@@ -11,10 +11,12 @@ export type ProgressAdapters = {
   awards: Awards;
   sessionRuns: RecordedRuns;
   exercises: ScoredExercises;
+  /** The server's clock, for what "today" is. */
+  clock: Clock;
 };
 
 /** The ports Progress keeps itself: the rest read other contexts. */
-export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards'>;
+export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards' | 'clock'>;
 
 /** The Skill Points each Session Run earned, stored once when it was awarded (ADR 0007). */
 export type Awards = {

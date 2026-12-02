@@ -44,7 +44,7 @@ function needsConnection(session: { data: unknown; fetchStatus: string; isError:
 }
 
 function StartScreen() {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   const { sessionId } = Route.useParams();
   const lastIntensity = useLastIntensity();
   const { intensity = lastIntensity } = Route.useSearch();
@@ -82,7 +82,7 @@ function StartScreen() {
       {session.data !== undefined && lockKnown && (
         <>
           <h1 className="text-4xl font-black uppercase">{localized(session.data.name, i18n.locale)}</h1>
-          <ol className="grid grid-cols-3 gap-3">
+          <ol aria-label={t`Exercises`} className="grid grid-cols-3 gap-3">
             {session.data.exercises.map((exercise, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a Session may repeat an Exercise, and its order never changes on this screen, so the place is the identity.
               <li key={`${index}-${exercise.id}`}>

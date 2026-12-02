@@ -23,7 +23,9 @@ function progress() {
     });
   /** `training` records the run: the next in the recorded sequence. */
   const recorded = (player: string, run: Partial<RecordedRun> = {}) => fakes.sessionRuns.record(player, aRun(run));
-  return { as, recorded };
+  /** The server's clock now reads `at`. */
+  const now = (at: Date) => fakes.clock.set(at);
+  return { as, recorded, now };
 }
 
 let runs = 0;
@@ -305,6 +307,117 @@ describe("the Player's open Difficulties on the scoreboard", () => {
     await expect(parent.scoreboard(reykjavik)).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 });
+
+describe("the Player's week on the scoreboard", () => {
+  it("starts a new Player's week at 0 of the goal of 3, not met, with no weeks met", async () => {
+    const { as, now } = progress();
+    now(march(5));
+
+    const { week, weeksMet } = await as(sara).scoreboard(reykjavik);
+
+    expect({ week, weeksMet }).toEqual({
+      week: { monday: '2026-03-02', trainedDays: [], goal: 3, met: false },
+      weeksMet: 0,
+    });
+  });
+
+  it("shows this week's Trained Days, and meets the week on the 3rd", async () => {
+    const { as, recorded, now } = progress();
+    now(march(6));
+    recorded(sara, { startedAt: march(1) });
+    for (const day of [2, 4]) recorded(sara, { startedAt: march(day) });
+    const before = (await as(sara).scoreboard(reykjavik)).week;
+    recorded(sara, { startedAt: march(6) });
+
+    expect([before, (await as(sara).scoreboard(reykjavik)).week]).toEqual([
+      { monday: '2026-03-02', trainedDays: ['2026-03-02', '2026-03-04'], goal: 3, met: false },
+      { monday: '2026-03-02', trainedDays: ['2026-03-02', '2026-03-04', '2026-03-06'], goal: 3, met: true },
+    ]);
+  });
+
+  it('keeps counting past the goal', async () => {
+    const { as, recorded, now } = progress();
+    now(march(8));
+    for (const day of [2, 3, 4, 5, 6]) recorded(sara, { startedAt: march(day) });
+
+    expect((await as(sara).scoreboard(reykjavik)).week).toMatchObject({ trainedDays: { length: 5 }, met: true });
+  });
+
+  it('counts several runs on one Day once', async () => {
+    const { as, recorded, now } = progress();
+    now(march(6));
+    for (const hour of ['09', '12', '17']) recorded(sara, { startedAt: new Date(`2026-03-02T${hour}:00:00Z`) });
+    recorded(sara, { startedAt: march(3) });
+
+    expect((await as(sara).scoreboard(reykjavik)).week).toMatchObject({
+      trainedDays: ['2026-03-02', '2026-03-03'],
+      met: false,
+    });
+  });
+
+  it('starts again at 0 on Monday, saying nothing of last week', async () => {
+    const { as, recorded, now } = progress();
+    for (const day of [3, 5]) recorded(sara, { startedAt: march(day) });
+    now(new Date('2026-03-09T08:00:00Z'));
+
+    expect(await as(sara).scoreboard(reykjavik)).toMatchObject({
+      week: { monday: '2026-03-09', trainedDays: [], goal: 3, met: false },
+      weeksMet: 0,
+    });
+  });
+
+  it('lands a run that synced late in its own week, where it can meet a week that has ended', async () => {
+    const { as, recorded, now } = progress();
+    now(march(10));
+    for (const day of [2, 3]) recorded(sara, { startedAt: march(day) });
+    recorded(sara, { startedAt: march(10) });
+    // Last Sunday's run, sent on Tuesday.
+    recorded(sara, { startedAt: march(8) });
+
+    expect(await as(sara).scoreboard(reykjavik)).toMatchObject({
+      week: { monday: '2026-03-09', trainedDays: ['2026-03-10'], met: false },
+      weeksMet: 1,
+    });
+  });
+
+  it('lands a run started on Monday in another time zone in the new week', async () => {
+    const { as, recorded, now } = progress();
+    now(march(10));
+    // Monday 00:30 in Oslo, while it was still Sunday in Reykjavík.
+    recorded(sara, { startedAt: new Date('2026-03-08T23:30:00Z'), timeZone: 'Europe/Oslo' });
+
+    expect((await as(sara).scoreboard(reykjavik)).week.trainedDays).toEqual(['2026-03-09']);
+  });
+
+  it("shows the week of today in the device's time zone", async () => {
+    const { as, now } = progress();
+    // Sunday 23:30 in Reykjavík, Monday 00:30 in Oslo.
+    now(new Date('2026-03-08T23:30:00Z'));
+
+    const weeks = await Promise.all(
+      ['Atlantic/Reykjavik', 'Europe/Oslo'].map(
+        async (timeZone) => (await as(sara).scoreboard({ timeZone })).week.monday,
+      ),
+    );
+
+    expect(weeks).toEqual(['2026-03-02', '2026-03-09']);
+  });
+
+  it('counts only the weeks that were met in weeks met', async () => {
+    const { as, recorded, now } = progress();
+    now(april(1));
+    for (const day of [2, 4, 6]) recorded(sara, { startedAt: march(day) });
+    for (const day of [9, 10]) recorded(sara, { startedAt: march(day) });
+    for (const day of [23, 24, 25, 26]) recorded(sara, { startedAt: march(day) });
+
+    expect((await as(sara).scoreboard(reykjavik)).weeksMet).toBe(2);
+  });
+});
+
+/** 17:00 in Reykjavík on that day of April 2026. */
+function april(day: number): Date {
+  return new Date(`2026-04-${String(day).padStart(2, '0')}T17:00:00Z`);
+}
 
 describe('the Difficulty a run opened, on its scoring screen', () => {
   /** Each run's `opened`, in the order given. */

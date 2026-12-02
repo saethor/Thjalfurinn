@@ -1,4 +1,4 @@
-import type { Skill } from '@thjalfurinn/shared';
+import { type Skill, systemClock } from '@thjalfurinn/shared';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import type { Awards, OwnProgressAdapters } from '../../application/progress-adapters.ts';
@@ -10,7 +10,7 @@ import { players, runAwards, skillAwards } from './schema.ts';
  * contexts' published readers, which apps/api wires in.
  */
 export function createProgressAdapters({ db }: { db: NodePgDatabase }): OwnProgressAdapters {
-  return { awards: createAwards(db) };
+  return { awards: createAwards(db), clock: systemClock };
 }
 
 function createAwards(db: NodePgDatabase): Awards {

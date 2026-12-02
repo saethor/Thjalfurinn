@@ -2,18 +2,89 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { difficultyNames } from '../i18n/difficulty-names.ts';
 import { LockIcon, OpenLockIcon } from './lock-icons.tsx';
 import { nextToOpen, type Scoreboard as ScoreboardAnswer } from './locks.ts';
+import { todayHere, type Week, weekdays } from './week.ts';
+import { CheckIcon, PennantIcon } from './week-icons.tsx';
 
 /**
  * The scoreboard band under the Player's name, on the Player Mode home and the start screen: a black
- * band of cells. For now it holds the Næst opnast cell. `nudged` counts taps on locked cards: each
- * one pulses the cell again.
+ * band of cells, Vikan, Markmiði náð and Næst opnast. `nudged` counts taps on locked cards: each one
+ * pulses the Næst opnast cell again. Missed weeks are never shown: no gaps, no weeks in a row.
  */
 export function Scoreboard({ scoreboard, nudged }: { scoreboard: ScoreboardAnswer; nudged: number }) {
   const { t } = useLingui();
   return (
-    <section aria-label={t`Scoreboard`} className="grid grid-cols-1 rounded-[14px] bg-print-ink sm:max-w-md">
+    <section
+      aria-label={t`Scoreboard`}
+      className="grid grid-cols-1 divide-y-2 divide-sticker-white/15 rounded-[14px] bg-print-ink sm:grid-cols-[1.25fr_0.75fr_1.2fr] sm:divide-x-2 sm:divide-y-0"
+    >
+      <WeekCell week={scoreboard.week} />
+      <WeeksMetCell weeksMet={scoreboard.weeksMet} />
       <NextToOpenCell key={nudged} scoreboard={scoreboard} pulse={nudged > 0} />
     </section>
+  );
+}
+
+const bigNumeral = 'text-[clamp(48px,9vh,84px)] leading-none font-black tabular-nums';
+
+function WeekCell({ week }: { week: Week }) {
+  const { i18n, t } = useLingui();
+  const letter = new Intl.DateTimeFormat(i18n.locale, { weekday: 'narrow', timeZone: 'UTC' });
+  const name = new Intl.DateTimeFormat(i18n.locale, { weekday: 'long', timeZone: 'UTC' });
+  return (
+    <div className="flex flex-col gap-3 px-6 py-5">
+      <h2 className="text-lg font-black text-cobalt-ink-tint uppercase">
+        <Trans>This week</Trans>
+      </h2>
+      <div className="flex flex-wrap items-center gap-4">
+        <span className={bigNumeral}>
+          {week.trainedDays.length}
+          <span className="text-cobalt-ink-tint">/{week.goal}</span>
+        </span>
+        {week.met && (
+          <span className="flex items-center gap-1.5 rounded-[8px] bg-sticker-white px-3 py-1.5 text-xl font-black text-album-cobalt uppercase">
+            <CheckIcon className="size-6" /> <Trans>Reached</Trans>
+          </span>
+        )}
+      </div>
+      <ol className="flex gap-1.5">
+        {weekdays(week, todayHere()).map(({ day, trained, today }) => {
+          const weekday = name.format(new Date(`${day}T00:00:00Z`));
+          return (
+            <li
+              key={day}
+              aria-label={trained ? t`${weekday}, trained` : weekday}
+              aria-current={today ? 'date' : undefined}
+              className={`grid size-9 place-items-center rounded-full text-base font-black ${
+                trained
+                  ? 'bg-sticker-white text-print-ink'
+                  : today
+                    ? 'border-[3px] border-sticker-white text-sticker-white'
+                    : 'text-sticker-white/45'
+              } ${trained && today ? 'outline-[3px] outline-offset-2 outline-sticker-white' : ''}`}
+            >
+              {letter.format(new Date(`${day}T00:00:00Z`))}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function WeeksMetCell({ weeksMet }: { weeksMet: number }) {
+  return (
+    <div className="flex flex-col gap-3 px-6 py-5">
+      <h2 className="text-lg font-black text-cobalt-ink-tint uppercase">
+        <Trans>Goal reached</Trans>
+      </h2>
+      <span className="flex items-center gap-3">
+        <PennantIcon className="size-10" />
+        <span className={bigNumeral}>{weeksMet}</span>
+      </span>
+      <span className="text-lg font-bold text-cobalt-ink-tint">
+        <Plural value={weeksMet} one="week" other="weeks" />
+      </span>
+    </div>
   );
 }
 
