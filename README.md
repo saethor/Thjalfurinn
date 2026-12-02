@@ -72,7 +72,7 @@ Players never see each other. There are no friend lists and no leaderboards. See
 Modelled on [VArda](https://github.com/saethor/VArda) ([ADR 0003](./docs/adr/0003-varda-stack-and-four-contexts.md)):
 
 - **Monorepo:** pnpm + Turborepo, TypeScript throughout, Node 24
-- **Web:** Vite + React SPA, TanStack Router, Query and Form, Tailwind v4 + shadcn, Rive for animations. It is an installable PWA, and a Session Run can finish offline and sync afterwards.
+- **Web:** Vite + React SPA, TanStack Router, Query and Form, Tailwind v4 + shadcn, Rive for animations. It works offline in the browser: a Session Run can finish without wifi and syncs afterwards ([ADR 0012](./docs/adr/0012-finished-session-runs-wait-on-the-device-per-parent.md)).
 - **API:** Hono + contract-first oRPC, Zod
 - **Data:** Postgres via Drizzle, with one schema per context: `family`, `library`, `training`, `progress` (+ `shared`)
 - **Auth:** Better Auth for Parents (magic link + passkeys, `admin` plugin). Players use Player Mode inside the Parent's session ([ADR 0004](./docs/adr/0004-player-mode-lives-in-the-parent-session.md)).
