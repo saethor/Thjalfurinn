@@ -44,7 +44,7 @@ Upplýsingar um barnið eru eingöngu geymdar og unnar innan EES.
 ## Hve lengi
 
 - Aðgangurinn þinn, leikmenn og æfingar þeirra: þar til þú biður um að þeim sé eytt.
-- Innskráningar: 7 dögum eftir að þær voru síðast notaðar.
+- Innskráningar: renna út 60 dögum eftir að þær voru síðast notaðar og þeim er eytt innan sólarhrings.
 - Annálar Railway (IP-tala og vafri): 7 dagar.
 - Tölvupóstur og annálar hjá Resend: 30 dagar.
 - Villuboð hjá Sentry: 30 dagar.

@@ -44,7 +44,7 @@ Your child's data is stored and processed only in the EU/EEA.
 ## How long it is kept
 
 - Your account, your children's profiles and their training: until you ask for them to be erased.
-- Sign-ins: 7 days after they were last used.
+- Sign-ins: they expire 60 days after they were last used and are deleted within a day.
 - Railway logs (IP address and browser): 7 days.
 - Emails and logs at Resend: 30 days.
 - Error reports at Sentry: 30 days.
