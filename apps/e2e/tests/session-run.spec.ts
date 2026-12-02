@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
+import { allowAnimations, inEnglish, newParentEmail, signInByMagicLink } from '../support.ts';
 
 // The second flow (spec #35): a Player enters Player Mode, runs a Session and sees the points.
 test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', async ({ page, context }) => {
   // The run's time is the page's clock, so the flow can jump through an Exercise's work.
   await page.clock.install();
   await inEnglish(page);
+  await allowAnimations(context);
   await signInByMagicLink(page, newParentEmail());
   await page.getByRole('button', { name: 'Not now' }).click();
   await page.getByRole('link', { name: 'Create Player' }).click();

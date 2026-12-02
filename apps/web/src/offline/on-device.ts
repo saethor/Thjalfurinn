@@ -30,10 +30,19 @@ const onDevice: ContractRouterClient<Contract> = createORPCClient(
   }),
 );
 
+/** An Exercise's animation couldn't be kept on the device, so the run could break halfway with no wifi. */
+export class AnimationNotOnDevice extends Error {
+  constructor(cause: unknown) {
+    super("An Exercise's animation couldn't be kept on the device.", { cause });
+    this.name = 'AnimationNotOnDevice';
+  }
+}
+
 /**
  * The Session and its Exercises, once they are kept on the device for a run with no wifi, with
- * every animation kept and loaded too. Start waits for it ("Hleð…"). An animation that can't be
- * loaded doesn't hold Start up: its Exercise shows the placeholder figure instead.
+ * every animation kept and loaded too. Start waits for it ("Hleð…"); while an animation can't be
+ * fetched it stays disabled, needing a connection. Only an Exercise with no animation shows the
+ * placeholder figure.
  */
 export function sessionOnDeviceQuery(sessionId: string) {
   return queryOptions({
@@ -41,7 +50,11 @@ export function sessionOnDeviceQuery(sessionId: string) {
     queryFn: async () => {
       const session = await onDevice.library.session({ sessionId });
       const urls = new Set(session.exercises.flatMap(({ animation }) => (animation === null ? [] : [animation.url])));
-      await Promise.allSettled([...urls].map(preloadAnimation));
+      try {
+        await Promise.all([...urls].map(preloadAnimation));
+      } catch (error) {
+        throw new AnimationNotOnDevice(error);
+      }
       return session;
     },
   });

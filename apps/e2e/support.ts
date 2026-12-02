@@ -1,10 +1,24 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, type Page } from '@playwright/test';
+import { type BrowserContext, expect, type Page } from '@playwright/test';
 
 /** Where the API writes magic links instead of sending them (`RESEND_API_KEY=off`). */
 export const outboxDir = fileURLToPath(new URL('./test-results/outbox', import.meta.url));
+
+/** The production animations bucket, which the flows' content points at (playwright.config.ts). */
+const animationsBucket = 'https://animations.thjalfurinn.saethor.is';
+
+/**
+ * Lets the flow's origin read the animations: the bucket's CORS policy allows only production's.
+ * The real `.riv` passes through with this origin allowed, so Start waits for it as on a tablet.
+ */
+export async function allowAnimations(context: BrowserContext): Promise<void> {
+  await context.route(`${animationsBucket}/**`, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), 'access-control-allow-origin': '*' } });
+  });
+}
 
 /** An email no earlier run has used: the database keeps its rows. */
 export function newParentEmail(): string {
