@@ -221,3 +221,91 @@ describe("the Player's own Player Card", () => {
     await expect(parent.playerCard()).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 });
+
+const reykjavik = { timeZone: 'Atlantic/Reykjavik' };
+
+describe("the Player's open Difficulties on the scoreboard", () => {
+  it('opens only Byrjandi for a new Player, with Miðstig next at 3 Trained Days', async () => {
+    const { as } = progress();
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties).toEqual({
+      open: 'beginner',
+      trainedDays: 0,
+      next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 },
+    });
+  });
+
+  it('opens Miðstig on the 3rd Trained Day and Framhald on the 10th, counting Framhald from 3', async () => {
+    const { as, recorded } = progress();
+    const after = async (days: number[]) => {
+      for (const day of days) recorded(sara, { startedAt: march(day) });
+      return (await as(sara).scoreboard(reykjavik)).difficulties;
+    };
+
+    expect([await after([2, 3]), await after([4]), await after([5, 6, 7, 8, 9, 10]), await after([11])]).toEqual([
+      { open: 'beginner', trainedDays: 2, next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 } },
+      { open: 'intermediate', trainedDays: 3, next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 } },
+      { open: 'intermediate', trainedDays: 9, next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 } },
+      { open: 'advanced', trainedDays: 10, next: null },
+    ]);
+  });
+
+  it('counts several runs on one Day once', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: new Date('2026-03-02T09:00:00Z') });
+    recorded(sara, { startedAt: new Date('2026-03-02T17:00:00Z') });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties.trainedDays).toBe(1);
+  });
+
+  it("doesn't count a Day whose only run wasn't completed", async () => {
+    const { as, recorded } = progress();
+    recorded(sara, {
+      exercises: [
+        { exerciseId: 'toe-taps', plannedSeconds: 45, doneSeconds: 45 },
+        { exerciseId: 'inside-outside', plannedSeconds: 45, doneSeconds: 10 },
+        { exerciseId: 'inside-outside', plannedSeconds: 45, doneSeconds: 0 },
+      ],
+    });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties.trainedDays).toBe(0);
+  });
+
+  it('still counts a Day that reached the Daily Cap', async () => {
+    const { as, recorded } = progress();
+    for (const day of [2, 3, 4]) recorded(sara, { ...fillsTheDay, startedAt: march(day) });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties).toMatchObject({ open: 'intermediate', trainedDays: 3 });
+  });
+
+  it('counts a run that synced late on its own Day', async () => {
+    const { as, recorded } = progress();
+    recorded(sara, { startedAt: march(4) });
+    recorded(sara, { startedAt: march(3) });
+    recorded(sara, { startedAt: march(4) });
+    // Monday 22:00 in New York: Tuesday in Reykjavík, but Monday where it was run.
+    recorded(sara, { startedAt: new Date('2026-03-03T03:00:00Z'), timeZone: 'America/New_York' });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties).toMatchObject({ open: 'intermediate', trainedDays: 3 });
+  });
+
+  it("counts only the Player's own runs", async () => {
+    const { as, recorded } = progress();
+    for (const day of [2, 3, 4]) recorded(jon, { startedAt: march(day) });
+
+    expect((await as(sara).scoreboard(reykjavik)).difficulties).toMatchObject({ open: 'beginner', trainedDays: 0 });
+  });
+
+  it('is refused outside Player Mode', async () => {
+    const parent = createRouterClient(createProgressRouter(createProgressFakes()), {
+      context: { signedIn: { parent: 'parent-anna', device: 'device-tablet', activePlayer: null, isAdmin: false } },
+    });
+
+    await expect(parent.scoreboard(reykjavik)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});
+
+/** 17:00 in Reykjavík on that day of March 2026. */
+function march(day: number): Date {
+  return new Date(`2026-03-${String(day).padStart(2, '0')}T17:00:00Z`);
+}

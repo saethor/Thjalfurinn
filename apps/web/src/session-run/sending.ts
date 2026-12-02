@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { reportError, reportRejectedRun } from '../error-reports.ts';
 import { client, orpc } from '../lib/orpc.ts';
 import { deviceQuery } from '../player-mode/device-query.ts';
+import { refreshScoreboard } from '../progress/kept-scoreboard.ts';
 import { afterSending, failedWith, nextRetryAt, type OutboxRun, type Outcome, type Reason, toSend } from './outbox.ts';
 import { outboxQuery, readOutbox, updateOutboxRun } from './outbox-store.ts';
 import { setParentMustSignIn } from './parent-must-sign-in.ts';
@@ -61,7 +62,10 @@ async function sendOnce(queryClient: QueryClient, reason: Reason): Promise<void>
   }
 
   await queryClient.invalidateQueries({ queryKey: outboxQuery.queryKey });
-  if (recordedAny) await queryClient.invalidateQueries({ queryKey: orpc.training.lastIntensity.key() });
+  if (recordedAny) {
+    await queryClient.invalidateQueries({ queryKey: orpc.training.lastIntensity.key() });
+    await refreshPlayersScoreboard(queryClient);
+  }
   retryLater(queryClient, nextRetryAt(await readOutbox(), parentId));
 }
 
@@ -74,6 +78,17 @@ async function signedInParent(queryClient: QueryClient): Promise<string | null> 
   } catch (error) {
     if (error instanceof ORPCError && error.status === 401) setParentMustSignIn(true);
     return null;
+  }
+}
+
+/** The server has new runs: the Player in Player Mode here gets their scoreboard, and so their locks, again. */
+async function refreshPlayersScoreboard(queryClient: QueryClient): Promise<void> {
+  const device = queryClient.getQueryData(deviceQuery.queryKey);
+  if (device?.mode !== 'player') return;
+  try {
+    await refreshScoreboard(queryClient, device.player.id);
+  } catch (error) {
+    reportError(error);
   }
 }
 

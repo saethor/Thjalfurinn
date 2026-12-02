@@ -2,11 +2,16 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatDuration } from '@thjalfurinn/ui/lib/format';
+import { useState } from 'react';
 import { difficultyNames } from '../../../i18n/difficulty-names.ts';
 import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { lastDeviceQuery } from '../../../offline/on-device.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
+import { scoreboardQuery } from '../../../progress/kept-scoreboard.ts';
+import { LockIcon } from '../../../progress/lock-icons.tsx';
+import { isLocked, type OpenDifficulties } from '../../../progress/locks.ts';
+import { Scoreboard } from '../../../progress/scoreboard.tsx';
 import { useLastIntensity } from '../../../session-run/last-intensity.ts';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { useParentMustSignIn } from '../../../session-run/parent-must-sign-in.ts';
@@ -14,9 +19,10 @@ import { savedRunQuery } from '../../../session-run/saved-run.ts';
 import { sessionLength } from '../../../session-run/session-length.ts';
 import { signedInQuery } from '../../../sign-in/signed-in.ts';
 
-// The Player Mode home: who is training on this device, the way to their Player Card, the built-in
-// Session cards, and Switch Player for a sibling. Once the Parent's session has ended with runs
-// waiting, it stays, saying a Parent needs to sign in, with the way to (story 88).
+// The Player Mode home: who is training on this device, their scoreboard, the way to their Player
+// Card, the built-in Session cards (locked ones taped over), and Switch Player for a sibling. Once
+// the Parent's session has ended with runs waiting, it stays, saying a Parent needs to sign in, with
+// the way to (story 88).
 export const Route = createFileRoute('/_signed-in/_player/player')({
   component: PlayerModeHome,
 });
@@ -37,7 +43,7 @@ function PlayerModeHome() {
         <span className="text-5xl tabular-nums">{player.number}</span>
         <span className="text-4xl">{player.name}</span>
       </h1>
-      {signedOut ? <ParentMustSignIn /> : <Training />}
+      {signedOut ? <ParentMustSignIn /> : <Training playerId={player.id} />}
     </>
   );
 }
@@ -56,13 +62,18 @@ function ParentMustSignIn() {
   );
 }
 
-function Training() {
+function Training({ playerId }: { playerId: string }) {
   const saved = useQuery(savedRunQuery);
   const { data: outbox = [] } = useQuery(outboxQuery);
   const parentMustSignIn = useParentMustSignIn();
+  // Asked again each time the home opens; with no wifi, the last answer kept here (ADR 0020).
+  const scoreboard = useQuery(scoreboardQuery(playerId));
+  // Taps on a locked card: each pulses the Næst opnast cell again.
+  const [nudged, setNudged] = useState(0);
 
   return (
     <>
+      {scoreboard.data && <Scoreboard scoreboard={scoreboard.data} nudged={nudged} />}
       {/* The Parent's session ended while runs wait: they only send once the Parent signs in (ADR 0012). */}
       {parentMustSignIn && outbox.some((run) => run.status === 'waiting') && (
         <p role="alert" className="text-xl font-bold">
@@ -83,7 +94,10 @@ function Training() {
           <Trans>Continue the run</Trans>
         </Link>
       )}
-      <SessionCards />
+      {/* Until the device knows what's open, fresh or kept, no card shows as open or locked. */}
+      {!scoreboard.isPending && (
+        <SessionCards open={scoreboard.data?.difficulties ?? null} onLockedTap={() => setNudged((n) => n + 1)} />
+      )}
       {/* Hidden during a run: the run belongs to this Player. */}
       {saved.data === null && (
         <Link
@@ -100,10 +114,14 @@ function Training() {
   );
 }
 
-function SessionCards() {
-  const { i18n } = useLingui();
+const lift = 'shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]';
+
+function SessionCards({ open, onLockedTap }: { open: OpenDifficulties | null; onLockedTap: () => void }) {
+  const { i18n, t } = useLingui();
   const sessions = useQuery(orpc.library.sessions.queryOptions());
   const intensity = useLastIntensity();
+  // The locked card last tapped, and which tap, so a second tap wiggles it again.
+  const [tapped, setTapped] = useState<{ id: string; tap: number } | null>(null);
 
   if (sessions.isError) {
     return (
@@ -117,17 +135,47 @@ function SessionCards() {
       {sessions.data?.map((session) => {
         const count = session.exerciseIds.length;
         const length = formatDuration(sessionLength(count, intensity));
+        const name = localized(session.name, i18n.locale);
+        const difficulty = i18n._(difficultyNames[session.difficulty]);
+
+        if (isLocked(session.difficulty, open)) {
+          const wiggling = tapped?.id === session.id;
+          return (
+            <li
+              key={wiggling ? `${session.id}-${tapped.tap}` : session.id}
+              className={wiggling ? 'motion-safe:animate-wiggle' : undefined}
+            >
+              {/* Not a link: a locked Session has no start screen. A tap shows the way to open it. */}
+              <button
+                type="button"
+                aria-label={t`${name}, locked until ${difficulty} opens`}
+                onClick={() => {
+                  setTapped({ id: session.id, tap: (tapped?.tap ?? 0) + 1 });
+                  onLockedTap();
+                }}
+                className="relative flex w-full flex-col gap-1 overflow-hidden rounded-[14px] bg-sticker-white/35 px-5 py-4 text-left text-album-cobalt-deep"
+              >
+                <span className="text-2xl font-black uppercase">{name}</span>
+                <span className="font-bold tabular-nums">
+                  <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
+                </span>
+                <span className="tape absolute inset-x-[-10%] top-1/2 flex -translate-y-1/2 -rotate-3 items-center justify-center gap-2 border-y-4 border-sticker-white py-2 text-xl font-black text-sticker-white uppercase">
+                  <LockIcon className="size-6" /> {difficulty}
+                </span>
+              </button>
+            </li>
+          );
+        }
         return (
           <li key={session.id}>
             <Link
               to="/sessions/$sessionId"
               params={{ sessionId: session.id }}
-              className="flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt shadow-[0_6px_14px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.3)]"
+              className={`flex flex-col gap-1 rounded-[14px] bg-sticker-white px-5 py-4 text-album-cobalt ${lift}`}
             >
-              <span className="text-2xl font-black uppercase">{localized(session.name, i18n.locale)}</span>
+              <span className="text-2xl font-black uppercase">{name}</span>
               <span className="font-bold tabular-nums">
-                {i18n._(difficultyNames[session.difficulty])} ·{' '}
-                <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
+                {difficulty} · <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
               </span>
             </Link>
           </li>

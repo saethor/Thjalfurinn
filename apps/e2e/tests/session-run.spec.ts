@@ -27,6 +27,28 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await expect(page.getByRole('heading', { name: '7 Sara' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Fyrsta æfing/ })).toContainText('Beginner · 6 Exercises · 5:45');
 
+  // A new Player has only Byrjandi open: the Miðstig and Framhald cards are taped over, not links,
+  // and the scoreboard says how many Days until Miðstig opens.
+  const scoreboard = page.getByRole('region', { name: 'Scoreboard' });
+  await expect(scoreboard).toContainText('Next to open');
+  await expect(scoreboard).toContainText('Intermediate');
+  await expect(scoreboard).toContainText('3 more days');
+  for (const { name, difficulty } of [
+    { name: 'Yamal-tækni', difficulty: 'Intermediate' },
+    { name: 'Rekja og snúa', difficulty: 'Intermediate' },
+    { name: 'Framhald', difficulty: 'Advanced' },
+    { name: 'Töframenn', difficulty: 'Advanced' },
+  ]) {
+    await expect(page.getByRole('button', { name: `${name}, locked until ${difficulty} opens` })).toBeVisible();
+    await expect(page.getByRole('link', { name: new RegExp(name) })).toHaveCount(0);
+  }
+  await page.getByRole('button', { name: 'Yamal-tækni, locked until Intermediate opens' }).click();
+  await expect(page).toHaveURL(/\/player$/);
+  // Its start screen, opened by URL, goes back to the home.
+  await page.goto('/sessions/yamal-taekni');
+  await expect(page).toHaveURL(/\/player$/);
+  await expect(page.getByRole('button', { name: 'Yamal-tækni, locked until Intermediate opens' })).toBeVisible();
+
   // Player Mode survives a reload, and Parent screens are closed.
   await page.goto('/players/new');
   await expect(page).toHaveURL(/\/player$/);
@@ -34,7 +56,7 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
 
   // With no wifi, a Session never opened on this device can't start.
   await context.setOffline(true);
-  await page.getByRole('link', { name: /Yamal-tækni/ }).click();
+  await page.getByRole('link', { name: /Snertingar/ }).click();
   await expect(page.getByText('Needs a connection')).toBeVisible();
   await context.setOffline(false);
   await page.getByRole('link', { name: 'Back' }).click();

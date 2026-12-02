@@ -148,6 +148,20 @@ components:
   session-tray:
     backgroundColor: "{colors.print-ink}"
     padding: "12px 16px"
+  scoreboard:
+    backgroundColor: "{colors.print-ink}"
+    textColor: "{colors.sticker-white}"
+    rounded: "{rounded.sticker}"
+    padding: "20px 24px"
+  session-card-taped:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.album-cobalt-deep}"
+    rounded: "{rounded.sticker}"
+    padding: "16px 20px"
+  tape:
+    backgroundColor: "{colors.album-cobalt-deep}"
+    textColor: "{colors.sticker-white}"
+    typography: "{typography.label}"
 ---
 
 # Design System: Þjálfurinn
@@ -297,6 +311,15 @@ A 5:7 card framed in foil (the only place foil appears), with a cobalt inner pan
 
 ### Session tray
 A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×46px, numbered) for the picked Exercises, a dashed empty tile for the next free slot, and the Go button.
+
+### Scoreboard
+A Print Ink band with 14px corners, printed flat on the page (no lift), under the Player's name on the Player Mode home and under Back on the start screen. It is a row of cells split by 2px rules of white at 15%; each cell has a Cobalt Ink Tint label in expanded black uppercase, then its value in Sticker White. It shows only what the server last said for the Player, never a guess from runs still waiting to send.
+- **Næst opnast:** a lock and the label, the next locked Difficulty's name in expanded black, a 16px Deep Cobalt trough with a white fill over that Difficulty's own span (Framhald's 7 Days after Miðstig, so the bar starts empty again once Miðstig opens), and "N dagar í viðbót". With everything open it reads "Allt opið" over a large open lock.
+- **Nudge:** tapping a locked Session card pulses the cell twice (scale 1.04, 500ms on the expo-out curve). None under reduced motion.
+
+### Session card
+A white card with 14px corners and Sticker lift: the Session's name in expanded black, then "Difficulty · N æfingar · length". The list runs Byrjandi, Miðstig, Framhald.
+- **Taped (locked):** the same card dimmed to white at 35% with Deep Cobalt text and no lift, taped over by a band of striped Deep Cobalt (the locked sticker back's stripes) with 4px white edges, tilted -3° and running past both sides. The tape names the Difficulty it waits for beside a lock. It isn't a link: a tap wiggles the card twice (±2°, 300ms) and nudges the Næst opnast cell. No wiggle under reduced motion.
 
 ## Do's and Don'ts
 

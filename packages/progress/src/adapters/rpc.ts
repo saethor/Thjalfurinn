@@ -3,6 +3,7 @@ import { playerAudience, type SharedContext } from '@thjalfurinn/shared';
 import { playerCard } from '../application/player-card.ts';
 import type { ProgressAdapters } from '../application/progress-adapters.ts';
 import { runResult } from '../application/run-result.ts';
+import { scoreboard } from '../application/scoreboard.ts';
 import { progressContract } from '../contract.ts';
 import { RunNotFound } from '../domain/errors.ts';
 import type { Standing } from '../domain/standing.ts';
@@ -29,6 +30,10 @@ export function createProgressRouter(adapters: ProgressAdapters) {
         throw error;
       }
     }),
+
+    scoreboard: os.scoreboard
+      .use(playerAudience)
+      .handler(async ({ context }) => await scoreboard(adapters, context.player)),
 
     playerCard: os.playerCard
       .use(playerAudience)
