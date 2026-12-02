@@ -22,8 +22,14 @@ function App() {
 }
 
 function Page({ children }: { children: ReactNode }) {
-  // A screen held to a phone's width unless its route says it's wide.
-  const wide = useMatches({ select: (matches) => matches.some((match) => match.staticData.wide === true) });
+  // A screen held to a phone's width unless its route says otherwise.
+  const page = useMatches({ select: (matches) => matches.findLast((match) => match.staticData.page)?.staticData.page });
+  if (page === 'album') {
+    return (
+      <main className="flex min-h-dvh flex-col gap-6 px-5 py-6 sm:gap-[3vh] sm:px-[3vw] sm:py-[4vh]">{children}</main>
+    );
+  }
+  const wide = page === 'wide';
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between gap-4 px-5 py-4">

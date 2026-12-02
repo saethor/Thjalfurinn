@@ -55,7 +55,9 @@ describe('the Session cards', () => {
   it("gives each Session its hardest Exercise's Difficulty, Byrjandi first, then file order", async () => {
     const { player } = await library();
 
-    expect(await player.sessions()).toEqual([
+    const cards = await player.sessions();
+
+    expect(cards.map(({ id, name, difficulty, exerciseIds }) => ({ id, name, difficulty, exerciseIds }))).toEqual([
       { id: 'fyrsta-aefing', name: { is: 'Fyrsta æfing' }, difficulty: 'beginner', exerciseIds: ['tipp'] },
       {
         id: 'yamal-taekni',
@@ -71,6 +73,14 @@ describe('the Session cards', () => {
         exerciseIds: ['tipp', 'skaeri', 'tipp'],
       },
     ]);
+  });
+
+  it("gives each card its Exercises' Skills in the Session's order, a repeated one each time, for its minis", async () => {
+    const { player } = await library();
+
+    const yamal = (await player.sessions()).find((card) => card.id === 'yamal-taekni');
+
+    expect(yamal?.exerciseSkills).toEqual([['SNE', 'BOL'], ['BOL'], ['SNE', 'BOL']]);
   });
 });
 

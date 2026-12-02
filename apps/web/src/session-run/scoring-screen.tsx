@@ -8,14 +8,15 @@ import { type Difficulty, difficultyNames } from '../i18n/difficulty-names.ts';
 import { localized } from '../i18n/localized.ts';
 import { skillNames } from '../i18n/skill-names.ts';
 import { tierNames } from '../i18n/tier-names.ts';
-import { lift } from '../lib/lift.ts';
+import { bigAction, lift } from '../lib/lift.ts';
 import { orpc } from '../lib/orpc.ts';
 import { scoreboardQuery } from '../progress/kept-scoreboard.ts';
 import { OpenLockIcon } from '../progress/lock-icons.tsx';
 import { Scoreboard } from '../progress/scoreboard.tsx';
 import { markSeen } from '../progress/seen-difficulty.ts';
 import { celebratesWeekMet, todayHere } from '../progress/week.ts';
-import { ExerciseStill } from './exercise-still.tsx';
+import { ExerciseStill, stickerTilt } from './exercise-still.tsx';
+import { Minis } from './minis.tsx';
 import type { OutboxRun } from './outbox.ts';
 import { outboxQuery } from './outbox-store.ts';
 import type { PlayableExercise } from './playable-exercise.ts';
@@ -52,7 +53,7 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
   }
   return (
     <>
-      <h1 className="text-4xl font-black uppercase">
+      <h1 className="wide text-[clamp(32px,min(8vh,10vw),80px)] leading-[0.95] [overflow-wrap:anywhere]">
         <Trans>Session over</Trans>
       </h1>
       {facts === null ? (
@@ -73,35 +74,40 @@ export function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: 
               <Trans>The run didn't count: fewer than half the Exercises were completed.</Trans>
             )}
           </p>
-          <ol className="grid grid-cols-3 gap-3" aria-label={t`Exercises completed`}>
-            {facts.exercises.map((ran, index) => {
-              const exercise = exercises[index];
-              return (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a Session may repeat an Exercise; the place is the identity.
-                <li key={`${index}-${ran.exerciseId}`}>
-                  {isCompleted(ran) && exercise !== undefined ? (
-                    <ExerciseStill
-                      name={localized(exercise.text, i18n.locale).name}
-                      skills={exercise.skills}
-                      animation={exercise.animation}
-                    />
-                  ) : (
-                    <div className="aspect-5/6 rounded-[10px] border-[3px] border-dashed border-sticker-white/50" />
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          <Points scored={scored} />
+          {/* The album sheet: the page's slots, each sticker over its printed slot number, then the points. */}
+          <div className="sheet flex flex-col gap-[3vh] rounded-[20px] px-4 py-5 sm:px-[2.2vw] sm:py-[3vh]">
+            <ol className="grid grid-cols-3 gap-4 sm:grid-cols-6" aria-label={t`Exercises completed`}>
+              {facts.exercises.map((ran, index) => {
+                const exercise = exercises[index];
+                return (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a Session may repeat an Exercise; the place is the identity.
+                  <li key={`${index}-${ran.exerciseId}`} className="flex min-w-0 flex-col items-center gap-1">
+                    {isCompleted(ran) && exercise !== undefined ? (
+                      <ExerciseStill
+                        name={localized(exercise.text, i18n.locale).name}
+                        skills={exercise.skills}
+                        animation={exercise.animation}
+                        tilt={stickerTilt(index)}
+                      />
+                    ) : (
+                      <div className="aspect-5/6 w-full rounded-[10px] border-[3px] border-dashed border-sticker-white/50" />
+                    )}
+                    <span aria-hidden="true" className="num text-sm text-cobalt-ink-tint">
+                      {index + 1}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <Points scored={scored} />
+          </div>
         </>
       )}
-      <button
-        type="button"
-        onClick={() => void done()}
-        className="self-start rounded-[14px] bg-sticker-white px-6 py-4 text-2xl font-black text-album-cobalt uppercase"
-      >
-        <Trans>Done</Trans>
-      </button>
+      <div className="mt-auto flex justify-end">
+        <button type="button" onClick={() => void done()} className={bigAction}>
+          <Trans>Done</Trans>
+        </button>
+      </div>
     </>
   );
 }
@@ -153,29 +159,28 @@ function Unlocked({
       <span className="grid size-36 place-items-center rounded-full bg-sticker-white text-album-cobalt motion-safe:animate-slap">
         <OpenLockIcon className="size-20" />
       </span>
-      <h1 className="flex flex-col items-center font-black uppercase">
-        <span className="text-[clamp(64px,16vh,160px)] leading-[0.9] tracking-[-0.03em]">{name}</span>
-        <span className="text-[clamp(36px,7vh,64px)]">
+      <h1 className="flex flex-col items-center motion-safe:animate-rise" style={{ animationDelay: '200ms' }}>
+        <span className="num text-[clamp(48px,min(20vh,14vw),190px)] leading-[0.86] tracking-[-0.03em] uppercase">
+          {name}
+        </span>
+        <span className="wide text-[clamp(24px,min(7vh,7vw),64px)]">
           <Trans>is open!</Trans>
         </span>
       </h1>
-      <ul className="flex flex-wrap justify-center gap-4">
+      <ul className="flex flex-wrap justify-center gap-4 motion-safe:animate-rise" style={{ animationDelay: '450ms' }}>
         {sessions.data
           ?.filter((session) => session.difficulty === difficulty)
           .map((session) => (
             <li
               key={session.id}
-              className={`rounded-[14px] bg-sticker-white px-5 py-4 text-xl font-black text-album-cobalt uppercase ${lift}`}
+              className={`flex flex-col gap-2 rounded-[14px] bg-sticker-white p-4 text-left text-album-cobalt ${lift}`}
             >
-              {localized(session.name, i18n.locale)}
+              <span className="wide text-xl">{localized(session.name, i18n.locale)}</span>
+              <Minis exerciseSkills={session.exerciseSkills} />
             </li>
           ))}
       </ul>
-      <button
-        type="button"
-        onClick={onwards}
-        className="rounded-[14px] bg-sticker-white px-10 py-5 text-3xl font-black text-album-cobalt uppercase"
-      >
+      <button type="button" onClick={onwards} className={bigAction}>
         <Trans>Onwards</Trans>
       </button>
     </section>
@@ -238,7 +243,7 @@ function Awarded({ result }: { result: AwardedRun }) {
   return (
     <section
       aria-label={t`Points`}
-      className="flex flex-col gap-4 border-t-2 border-dashed border-sticker-white/25 pt-4"
+      className="flex flex-col gap-4 border-t-2 border-dashed border-sticker-white/25 pt-[3vh]"
     >
       <ul className="flex flex-wrap gap-3">
         {result.points.map(({ skill, points: earned }) => (

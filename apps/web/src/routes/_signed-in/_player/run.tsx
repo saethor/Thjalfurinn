@@ -22,6 +22,7 @@ export const Route = createFileRoute('/_signed-in/_player/run')({
   staleTime: Number.POSITIVE_INFINITY,
   gcTime: 0,
   component: RunScreen,
+  staticData: { page: 'album' },
 });
 
 function RunScreen() {

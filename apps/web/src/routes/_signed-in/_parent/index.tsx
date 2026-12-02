@@ -18,7 +18,7 @@ import { signOut } from '../../../sign-in/sign-in.ts';
 // side by side from about 1000px wide.
 export const Route = createFileRoute('/_signed-in/_parent/')({
   component: ParentHome,
-  staticData: { wide: true },
+  staticData: { page: 'wide' },
 });
 
 /** How many of the signed-in Parent's finished runs are waiting to be sent, and how many were rejected. */
@@ -178,9 +178,9 @@ function PlayerColumn({ player, progress }: { player: Player; progress: TheirPro
   const { name } = player;
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3">
-      <h2 id={headingId} className="flex items-baseline gap-2.5 font-black uppercase">
-        <span className="text-3xl tabular-nums">{player.number}</span>
-        <span className="text-2xl">{player.name}</span>
+      <h2 id={headingId} className="flex items-baseline gap-2.5">
+        <span className="num text-3xl">{player.number}</span>
+        <span className="wide text-2xl">{player.name}</span>
       </h2>
       {progress && <Scoreboard scoreboard={progress} layout="stack" lockedTaps={0} celebrateWeek={false} />}
       <nav
