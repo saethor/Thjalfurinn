@@ -51,6 +51,8 @@ const UnknownExercise = {
   data: z.object({ exerciseId: z.string() }),
 };
 const RunIdTaken = { status: 409, message: 'Another family’s Session Run has that id.' };
+/** The domain's own check of a run (domain/session-run.ts), behind the input's: reached only by a run the input lets through. */
+const InvalidSessionRun = { status: 400, message: 'The run breaks a rule of Session Runs.' };
 
 export const trainingContract = {
   /**
@@ -60,7 +62,7 @@ export const trainingContract = {
   recordRun: oc
     .input(sessionRun)
     .output(z.object({ runId: z.string() }))
-    .errors({ NotYourPlayer, UnknownExercise, RunIdTaken }),
+    .errors({ NotYourPlayer, UnknownExercise, RunIdTaken, InvalidSessionRun }),
 
   /** Player. The Intensity of the Player's most recent run by start instant: Miðlungs before the first. */
   lastIntensity: oc.output(z.enum(intensities)),
