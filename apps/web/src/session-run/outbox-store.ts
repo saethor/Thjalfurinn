@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import { inTransaction, OUTBOX_STORE } from '../offline/device-database.ts';
-import { type KeptRun, waiting } from './outbox.ts';
+import { type OutboxRun, waiting } from './outbox.ts';
 import type { SessionRunFacts } from './session-run.ts';
 
 // The outbox on the device: finished runs by run id, kept until the server has recorded them, through
@@ -20,16 +20,16 @@ export function keepInOutbox(transaction: IDBTransaction, facts: SessionRunFacts
 }
 
 /** Every finished run on the device the server hasn't recorded, any Parent's. */
-export function readKeptRuns(): Promise<KeptRun[]> {
+export function readOutbox(): Promise<OutboxRun[]> {
   return inTransaction([OUTBOX_STORE], 'readonly', (transaction) => {
     const all = transaction.objectStore(OUTBOX_STORE).getAll();
-    // Only this module writes the store, so whatever is there is a KeptRun.
-    return () => all.result as KeptRun[];
+    // Only this module writes the store, so whatever is there is a OutboxRun.
+    return () => all.result as OutboxRun[];
   });
 }
 
 /** Writes the run as it is after a try to send it: null once the server has it. */
-export function updateKeptRun(id: string, run: KeptRun | null): Promise<void> {
+export function updateOutboxRun(id: string, run: OutboxRun | null): Promise<void> {
   return inTransaction([OUTBOX_STORE], 'readwrite', (transaction) => {
     const store = transaction.objectStore(OUTBOX_STORE);
     // Only a run still kept is updated: one forgotten meanwhile (sent by another tab) stays gone.
@@ -44,9 +44,9 @@ export function updateKeptRun(id: string, run: KeptRun | null): Promise<void> {
 }
 
 /** The outbox, for the screens that show what is waiting: device data, so it never waits for the network. */
-export const keptRunsQuery = queryOptions({
-  queryKey: ['kept-runs'],
-  queryFn: readKeptRuns,
+export const outboxQuery = queryOptions({
+  queryKey: ['outbox'],
+  queryFn: readOutbox,
   staleTime: 0,
   networkMode: 'always',
 });

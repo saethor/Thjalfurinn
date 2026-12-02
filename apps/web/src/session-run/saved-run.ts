@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import { inTransaction, OUTBOX_STORE, RUN_STORE } from '../offline/device-database.ts';
-import { keepInOutbox } from './kept-runs.ts';
+import { keepInOutbox } from './outbox-store.ts';
 import { runFacts, type SessionRun, stoppedOnLeaving } from './session-run.ts';
 
 // The run on screen, saved in IndexedDB as it goes, so a tab that was closed, discarded or ran out

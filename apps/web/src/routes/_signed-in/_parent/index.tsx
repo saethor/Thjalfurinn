@@ -3,8 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { orpc } from '../../../lib/orpc.ts';
-import { deviceQuery } from '../../../player-mode/device.ts';
-import { keptRunsQuery } from '../../../session-run/kept-runs.ts';
+import { deviceQuery } from '../../../player-mode/device-query.ts';
+import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { PasskeyReminder } from '../../../sign-in/passkey.tsx';
 import { signOut } from '../../../sign-in/sign-in.ts';
 
@@ -14,10 +14,10 @@ export const Route = createFileRoute('/_signed-in/_parent/')({
 });
 
 /** How many of the signed-in Parent's finished runs are waiting to be sent, and how many were rejected. */
-function useKeptRunCounts() {
+function useOutboxCounts() {
   const { data: device } = useQuery(deviceQuery);
-  const { data: kept = [] } = useQuery(keptRunsQuery);
-  const theirs = kept.filter((run) => run.parentId === device?.parentId);
+  const { data: outbox = [] } = useQuery(outboxQuery);
+  const theirs = outbox.filter((run) => run.parentId === device?.parentId);
   return {
     waiting: theirs.filter((run) => run.status === 'waiting').length,
     failed: theirs.filter((run) => run.status === 'failed').length,
@@ -28,7 +28,7 @@ function ParentHome() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const players = useQuery(orpc.family.players.queryOptions());
-  const counts = useKeptRunCounts();
+  const counts = useOutboxCounts();
   // Signing out with runs waiting asks first: they stay on the device, but only send once this
   // Parent signs in here again (ADR 0012).
   const [askingToSignOut, setAskingToSignOut] = useState(false);

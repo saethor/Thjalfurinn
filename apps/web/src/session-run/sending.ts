@@ -1,25 +1,16 @@
 import { ORPCError } from '@orpc/client';
-import { type QueryClient, queryOptions, useQueryClient } from '@tanstack/react-query';
+import { type QueryClient, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { reportError, reportRejectedRun } from '../error-reports.ts';
 import { client, orpc } from '../lib/orpc.ts';
-import { keptRunsQuery, readKeptRuns, updateKeptRun } from './kept-runs.ts';
-import { afterSending, failedWith, type KeptRun, nextRetryAt, type Outcome, type Reason, toSend } from './outbox.ts';
+import { deviceQuery } from '../player-mode/device-query.ts';
+import { afterSending, failedWith, nextRetryAt, type OutboxRun, type Outcome, type Reason, toSend } from './outbox.ts';
+import { outboxQuery, readOutbox, updateOutboxRun } from './outbox-store.ts';
+import { setParentMustSignIn } from './parent-must-sign-in.ts';
 
-// Sends the outbox (ADR 0012), in the page: on finishing a run, on app start, when the device comes
+// Sends the Outbox (ADR 0012), in the page: on finishing a run, on app start, when the device comes
 // online and when the app comes into view, then on a timer with backoff. `outbox.ts` decides what
 // is sent and when; this only does the I/O.
-
-/**
- * Whether the last try found the Parent's session ended while runs wait (signed out remotely, or
- * expired): someone has to sign in for them to be sent. Device state, kept in the query cache.
- */
-export const parentMustSignInQuery = queryOptions({
-  queryKey: ['parent-must-sign-in'],
-  queryFn: () => false,
-  staleTime: Number.POSITIVE_INFINITY,
-  networkMode: 'always',
-});
 
 let sending: Promise<void> | null = null;
 let nudgedWhileSending = false;
@@ -27,9 +18,9 @@ let timer: number | undefined;
 
 /**
  * Sends the signed-in Parent's waiting runs. One send at a time: a nudge during a send runs another
- * once it's done, so a run kept meanwhile isn't left for the timer.
+ * once it's done, so a run put in the Outbox meanwhile isn't left for the timer.
  */
-export function sendKeptRuns(queryClient: QueryClient, reason: Reason): Promise<void> {
+export function sendOutbox(queryClient: QueryClient, reason: Reason): Promise<void> {
   if (sending !== null) {
     if (reason === 'nudged') nudgedWhileSending = true;
     return sending;
@@ -39,47 +30,54 @@ export function sendKeptRuns(queryClient: QueryClient, reason: Reason): Promise<
     sending = null;
     if (nudgedWhileSending) {
       nudgedWhileSending = false;
-      sendKeptRuns(queryClient, 'nudged').catch(reportError);
+      nudgeOutbox(queryClient);
     }
   });
   return sending;
 }
 
+/**
+ * Something makes trying now worth it (a run finished or stopped, the app started, came online or
+ * into view): sends every waiting run. Nothing waits on it; a failure is reported, and the runs
+ * stay in the Outbox for the next try.
+ */
+export function nudgeOutbox(queryClient: QueryClient): void {
+  sendOutbox(queryClient, 'nudged').catch(reportError);
+}
+
 async function sendOnce(queryClient: QueryClient, reason: Reason): Promise<void> {
-  const kept = await readKeptRuns();
-  if (!kept.some((run) => run.status === 'waiting')) return;
+  const outbox = await readOutbox();
+  if (!outbox.some((run) => run.status === 'waiting')) return;
   const parentId = await signedInParent(queryClient);
   if (parentId === null) return;
 
   let recordedAny = false;
-  for (const run of toSend(kept, parentId, Date.now(), reason)) {
+  for (const run of toSend(outbox, parentId, Date.now(), reason)) {
     const outcome = await send(run);
-    await updateKeptRun(run.facts.id, afterSending(run, outcome, Date.now()));
+    await updateOutboxRun(run.facts.id, afterSending(run, outcome, Date.now()));
     recordedAny ||= outcome === 'recorded';
-    queryClient.setQueryData(parentMustSignInQuery.queryKey, outcome === 'signedOut');
+    setParentMustSignIn(outcome === 'signedOut');
     if (outcome === 'signedOut') break;
   }
 
-  await queryClient.invalidateQueries({ queryKey: keptRunsQuery.queryKey });
+  await queryClient.invalidateQueries({ queryKey: outboxQuery.queryKey });
   if (recordedAny) await queryClient.invalidateQueries({ queryKey: orpc.training.lastIntensity.key() });
-  retryLater(queryClient, nextRetryAt(await readKeptRuns(), parentId));
+  retryLater(queryClient, nextRetryAt(await readOutbox(), parentId));
 }
 
 /** The Parent signed in on the device, or null when nobody is or Þjálfurinn can't say. */
 async function signedInParent(queryClient: QueryClient): Promise<string | null> {
   try {
-    const device = await client.family.device();
-    queryClient.setQueryData(parentMustSignInQuery.queryKey, false);
+    const device = await queryClient.fetchQuery(deviceQuery);
+    setParentMustSignIn(false);
     return device.parentId;
   } catch (error) {
-    if (error instanceof ORPCError && error.status === 401) {
-      queryClient.setQueryData(parentMustSignInQuery.queryKey, true);
-    }
+    if (error instanceof ORPCError && error.status === 401) setParentMustSignIn(true);
     return null;
   }
 }
 
-async function send(run: KeptRun): Promise<Outcome> {
+async function send(run: OutboxRun): Promise<Outcome> {
   try {
     await client.training.recordRun(run.facts);
     return 'recorded';
@@ -95,19 +93,17 @@ function retryLater(queryClient: QueryClient, at: number | null) {
   if (at === null) return;
   timer = window.setTimeout(
     () => {
-      sendKeptRuns(queryClient, 'timer').catch(reportError);
+      sendOutbox(queryClient, 'timer').catch(reportError);
     },
     Math.max(0, at - Date.now()),
   );
 }
 
-/** Sends the outbox when the app starts, comes online and comes into view. Mounted once, at the root. */
-export function useSendingKeptRuns() {
+/** Sends the Outbox when the app starts, comes online and comes into view. Mounted once, at the root. */
+export function useSendingOutbox() {
   const queryClient = useQueryClient();
   useEffect(() => {
-    const nudge = () => {
-      sendKeptRuns(queryClient, 'nudged').catch(reportError);
-    };
+    const nudge = () => nudgeOutbox(queryClient);
     const onVisible = () => {
       if (document.visibilityState === 'visible') nudge();
     };

@@ -10,7 +10,7 @@ import { orpc } from '../../../../lib/orpc.ts';
 import { couldNotReach } from '../../../../offline/could-not-reach.ts';
 import { sessionOnDeviceQuery } from '../../../../offline/on-device.ts';
 import { askToKeepStorage } from '../../../../offline/service-worker.ts';
-import { deviceQuery } from '../../../../player-mode/device.ts';
+import { deviceQuery } from '../../../../player-mode/device-query.ts';
 import { ExerciseStill } from '../../../../session-run/exercise-still.tsx';
 import { useLastIntensity } from '../../../../session-run/last-intensity.ts';
 import { putOnScreen, savedRunQuery, saveRun } from '../../../../session-run/saved-run.ts';

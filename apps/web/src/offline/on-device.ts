@@ -1,4 +1,4 @@
-import { createORPCClient } from '@orpc/client';
+import { createORPCClient, ORPCError } from '@orpc/client';
 import { RPCLink } from '@orpc/client/fetch';
 import { type ContractRouterClient, inferRPCMethodFromContractRouter } from '@orpc/contract';
 import { queryOptions } from '@tanstack/react-query';
@@ -46,6 +46,39 @@ export function sessionOnDeviceQuery(sessionId: string) {
     },
   });
 }
+
+/** The device cache's answer to the request, or a 404 when it has none. */
+async function keptInDeviceCache(request: Request): Promise<Response> {
+  const kept = 'caches' in window ? await (await caches.open(DEVICE_CACHE)).match(request) : undefined;
+  return kept ?? new Response(null, { status: 404 });
+}
+
+const lastAnswers: ContractRouterClient<Contract> = createORPCClient(
+  new RPCLink({
+    url: `${window.location.origin}/rpc`,
+    method: inferRPCMethodFromContractRouter(contract),
+    fetch: keptInDeviceCache,
+  }),
+);
+
+/**
+ * The last answer to `family.device` the device kept, which outlives the Parent's session: where
+ * a Device goes once nobody is signed in on it, and whose Player Mode home it shows then (story 88).
+ * Null when none is kept.
+ */
+export const lastDeviceQuery = queryOptions({
+  queryKey: ['on-device', 'family.device'],
+  queryFn: async () => {
+    try {
+      return await lastAnswers.family.device();
+    } catch (error) {
+      if (error instanceof ORPCError && error.status === 404) return null;
+      throw error;
+    }
+  },
+  staleTime: 0,
+  networkMode: 'always',
+});
 
 /** Forgets which Player this device was in Player Mode for, once no Parent is signed in on it. */
 export async function forgetDeviceMode(): Promise<void> {

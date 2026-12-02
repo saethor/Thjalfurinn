@@ -13,7 +13,7 @@ import { tierNames } from '../../../i18n/tier-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { ExerciseFigure } from '../../../session-run/exercise-figure.tsx';
 import { ExerciseStill } from '../../../session-run/exercise-still.tsx';
-import { keptRunsQuery } from '../../../session-run/kept-runs.ts';
+import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { type AwardedRun, scoringChanges } from '../../../session-run/run-result.ts';
 import {
   forgetSavedRun,
@@ -24,7 +24,7 @@ import {
   saveFinishedRun,
   saveRun,
 } from '../../../session-run/saved-run.ts';
-import { sendKeptRuns } from '../../../session-run/sending.ts';
+import { sendOutbox } from '../../../session-run/sending.ts';
 import {
   completedSoFar,
   isCompleted,
@@ -72,13 +72,13 @@ function Player({ saved }: { saved: SessionRun }) {
   const [run, dispatch] = useReducer(sessionRun, saved, onScreen);
   const session = useQuery(orpc.library.session.queryOptions({ input: { sessionId: run.plan.sessionId } }));
 
-  const finishedRunKept = useKeptOnDevice(run);
+  const finishedRunSaved = useSavedFinishedRun(run);
   usePausedWhenHidden(dispatch);
   useTicking(run, dispatch);
 
   if (run.phase === 'finished') {
     // The scoring screen shows once the run is safe in the outbox (ADR 0012).
-    return finishedRunKept ? <ScoringScreen run={run} exercises={session.data?.exercises ?? []} /> : null;
+    return finishedRunSaved ? <ScoringScreen run={run} exercises={session.data?.exercises ?? []} /> : null;
   }
   if (session.isError) {
     return (
@@ -95,11 +95,11 @@ function Player({ saved }: { saved: SessionRun }) {
  * Saves the run on the device as it goes. Once it has finished, its facts go to the outbox, which
  * then starts sending; returns whether that has happened.
  */
-function useKeptOnDevice(run: SessionRun): boolean {
+function useSavedFinishedRun(run: SessionRun): boolean {
   const queryClient = useQueryClient();
   const latest = useRef(run);
   latest.current = run;
-  const [finishedRunKept, setFinishedRunKept] = useState(false);
+  const [finishedRunSaved, setFinishedRunSaved] = useState(false);
 
   useEffect(() => {
     putOnScreen(run);
@@ -110,9 +110,9 @@ function useKeptOnDevice(run: SessionRun): boolean {
     const keep = async () => {
       await saveFinishedRun(run);
       queryClient.setQueryData(savedRunQuery.queryKey, null);
-      await queryClient.invalidateQueries({ queryKey: keptRunsQuery.queryKey });
-      setFinishedRunKept(true);
-      await sendKeptRuns(queryClient, 'nudged');
+      await queryClient.invalidateQueries({ queryKey: outboxQuery.queryKey });
+      setFinishedRunSaved(true);
+      await sendOutbox(queryClient, 'nudged');
     };
     keep().catch(reportError);
   }, [run, queryClient]);
@@ -125,7 +125,7 @@ function useKeptOnDevice(run: SessionRun): boolean {
     },
     [],
   );
-  return finishedRunKept;
+  return finishedRunSaved;
 }
 
 /** The run pauses by itself whenever the page is hidden or the tablet sleeps. */
@@ -459,10 +459,10 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
  * pending (ADR 0016). Until it's sent, it says why the points aren't there yet.
  */
 function Points({ facts }: { facts: SessionRunFacts }) {
-  const kept = useQuery(keptRunsQuery);
-  const waiting = kept.data?.find((run) => run.facts.id === facts.id);
+  const outbox = useQuery(outboxQuery);
+  const waiting = outbox.data?.find((run) => run.facts.id === facts.id);
   // Out of the outbox means the server has it: an unsent run would be RunNotFound, not pending.
-  const sent = kept.isSuccess && waiting === undefined;
+  const sent = outbox.isSuccess && waiting === undefined;
   const result = useQuery({
     ...orpc.progress.runResult.queryOptions({ input: { runId: facts.id } }),
     enabled: sent,

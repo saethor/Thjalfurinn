@@ -1,5 +1,6 @@
 import '@thjalfurinn/ui/styles.css';
 import { I18nProvider } from '@lingui/react';
+import { ORPCError } from '@orpc/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
@@ -14,6 +15,10 @@ startErrorReports();
 
 const i18n = activateRememberedLanguage();
 
+function refused(error: unknown): boolean {
+  return error instanceof ORPCError && error.status >= 400 && error.status < 500;
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -21,7 +26,8 @@ const queryClient = new QueryClient({
       // answers, the query fails at once rather than retrying, so a screen can say it needs a
       // connection (and a route guard isn't held up); it's asked again when the wifi is back.
       networkMode: 'offlineFirst',
-      retry: (failures, error) => !couldNotReach(error) && failures < 3,
+      // A refusal (4xx, such as a session that has ended) is the server's answer: asking again won't change it.
+      retry: (failures, error) => !couldNotReach(error) && !refused(error) && failures < 3,
     },
   },
 });

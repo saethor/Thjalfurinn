@@ -26,7 +26,7 @@ msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:97
+#: src/routes/_signed-in/_player/player.tsx:128
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# Exercise} other {# Exercises}}"
 
@@ -70,7 +70,8 @@ msgstr "<0>{points}</0> Skill Points · Daily Cap reached, more tomorrow"
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "A Parent confirms it's them to leave Player Mode on this device."
 
-#: src/routes/_signed-in/_player/player.tsx:37
+#: src/routes/_signed-in/_player/player.tsx:49
+#: src/routes/_signed-in/_player/player.tsx:68
 msgid "A Parent needs to sign in"
 msgstr "A Parent needs to sign in"
 
@@ -127,7 +128,7 @@ msgstr "Bronze"
 msgid "Continue"
 msgstr "Continue"
 
-#: src/routes/_signed-in/_player/player.tsx:51
+#: src/routes/_signed-in/_player/player.tsx:82
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:139
 msgid "Continue the run"
 msgstr "Continue the run"
@@ -231,7 +232,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:65
+#: src/routes/_signed-in/_player/player.tsx:96
 msgid "Leave Player Mode"
 msgstr "Leave Player Mode"
 
@@ -259,7 +260,7 @@ msgstr "Loading…"
 msgid "Medium"
 msgstr "Medium"
 
-#: src/players/player-fields.tsx:14
+#: src/players/player-fields.tsx:15
 msgid "Name"
 msgstr "Name"
 
@@ -268,7 +269,7 @@ msgstr "Name"
 msgid "Needs a connection"
 msgstr "Needs a connection"
 
-#: src/players/player-fields.tsx:42
+#: src/players/player-fields.tsx:50
 msgid "New PIN (4 digits)"
 msgstr "New PIN (4 digits)"
 
@@ -317,7 +318,7 @@ msgstr "Pause"
 msgid "Paused"
 msgstr "Paused"
 
-#: src/players/player-fields.tsx:42
+#: src/players/player-fields.tsx:50
 msgid "PIN (4 digits)"
 msgstr "PIN (4 digits)"
 
@@ -329,7 +330,7 @@ msgstr "Platinum"
 msgid "Play the animation"
 msgstr "Play the animation"
 
-#: src/routes/_signed-in/_player/player.tsx:44
+#: src/routes/_signed-in/_player/player.tsx:75
 msgid "Player Card"
 msgstr "Player Card"
 
@@ -378,10 +379,11 @@ msgstr "Set new PIN"
 msgid "Setting the PIN failed. Try again."
 msgstr "Setting the PIN failed. Try again."
 
-#: src/players/player-fields.tsx:20
+#: src/players/player-fields.tsx:28
 msgid "Shirt number"
 msgstr "Shirt number"
 
+#: src/routes/_signed-in/_player/player.tsx:52
 #: src/routes/sign-in.tsx:41
 msgid "Sign in"
 msgstr "Sign in"
@@ -455,7 +457,7 @@ msgstr "Stay in Player Mode"
 msgid "Stop"
 msgstr "Stop"
 
-#: src/routes/_signed-in/_player/player.tsx:61
+#: src/routes/_signed-in/_player/player.tsx:92
 msgid "Switch Player"
 msgstr "Switch Player"
 
@@ -509,7 +511,7 @@ msgstr "The screen may go to sleep"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "The Session couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/_player/player.tsx:79
+#: src/routes/_signed-in/_player/player.tsx:110
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "The Sessions couldn't be loaded. Try again."
 
