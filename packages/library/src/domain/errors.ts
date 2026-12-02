@@ -42,6 +42,15 @@ export class SessionRepeatsExerciseBackToBack extends Error {
   }
 }
 
+/** An Exercise's animation key has no `.riv` in R2. The owner uploads it before merging the PR that points at it. */
+export class AnimationMissing extends Error {
+  override name = 'AnimationMissing';
+
+  constructor(exerciseId: string, key: string) {
+    super(`Exercise ${exerciseId}'s animation ${key} isn't in R2. Upload it first.`);
+  }
+}
+
 /** No built-in Session has this id: it never existed, or a deploy removed it. */
 export class SessionNotFound extends Error {
   override name = 'SessionNotFound';

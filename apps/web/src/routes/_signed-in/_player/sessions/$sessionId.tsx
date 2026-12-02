@@ -70,7 +70,11 @@ function StartScreen() {
             {session.data.exercises.map((exercise, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a Session may repeat an Exercise, and its order never changes on this screen, so the place is the identity.
               <li key={`${index}-${exercise.id}`}>
-                <ExerciseStill name={localized(exercise.text, i18n.locale).name} skills={exercise.skills} />
+                <ExerciseStill
+                  name={localized(exercise.text, i18n.locale).name}
+                  skills={exercise.skills}
+                  animation={exercise.animation}
+                />
               </li>
             ))}
           </ol>

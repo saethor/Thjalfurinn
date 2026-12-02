@@ -407,7 +407,11 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
                 // biome-ignore lint/suspicious/noArrayIndexKey: a Session may repeat an Exercise; the place is the identity.
                 <li key={`${index}-${ran.exerciseId}`}>
                   {isCompleted(ran) && exercise !== undefined ? (
-                    <ExerciseStill name={localized(exercise.text, i18n.locale).name} skills={exercise.skills} />
+                    <ExerciseStill
+                      name={localized(exercise.text, i18n.locale).name}
+                      skills={exercise.skills}
+                      animation={exercise.animation}
+                    />
                   ) : (
                     <div className="aspect-5/6 rounded-[10px] border-[3px] border-dashed border-sticker-white/50" />
                   )}
