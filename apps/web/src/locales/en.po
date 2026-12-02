@@ -11,13 +11,30 @@ msgstr ""
 msgid "Agility"
 msgstr "Agility"
 
+#: src/routes/_signed-in/players/$playerId.tsx:75
+#: src/routes/_signed-in/players/new.tsx:67
+msgid "Another of your Players already has that name."
+msgstr "Another of your Players already has that name."
+
+#: src/routes/_signed-in/players/$playerId.tsx:33
+#: src/routes/_signed-in/players/$playerId.tsx:45
+#: src/routes/_signed-in/players/new.tsx:78
+msgid "Back"
+msgstr "Back"
+
 #: src/i18n/skill-names.ts:7
 msgid "Ball control"
 msgstr "Ball control"
 
-#: src/routes/_signed-in/index.tsx:36
+#: src/routes/_signed-in/index.tsx:60
+#: src/routes/_signed-in/players/new.tsx:35
+#: src/routes/_signed-in/players/new.tsx:74
 msgid "Create Player"
 msgstr "Create Player"
+
+#: src/routes/_signed-in/players/new.tsx:69
+msgid "Creating the Player failed. Try again."
+msgstr "Creating the Player failed. Try again."
 
 #: src/i18n/skill-names.ts:8
 msgid "Dribbling"
@@ -43,6 +60,10 @@ msgstr "Feints"
 msgid "How we look after your data"
 msgstr "How we look after your data"
 
+#: src/routes/_signed-in/players/new.tsx:54
+msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
+msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
+
 #: src/i18n/skill-names.ts:11
 msgid "Kicking"
 msgstr "Kicking"
@@ -59,23 +80,59 @@ msgstr "Last updated {lastUpdated}"
 msgid "Left foot"
 msgstr "Left foot"
 
-#: src/routes/_signed-in/index.tsx:29
+#: src/players/player-fields.tsx:14
+msgid "Name"
+msgstr "Name"
+
+#: src/players/player-fields.tsx:42
+msgid "New PIN (4 digits)"
+msgstr "New PIN (4 digits)"
+
+#: src/routes/_signed-in/index.tsx:37
 msgid "No Players yet. Create one so they can start training."
 msgstr "No Players yet. Create one so they can start training."
+
+#: src/players/player-fields.tsx:42
+msgid "PIN (4 digits)"
+msgstr "PIN (4 digits)"
+
+#: src/routes/_signed-in/players/$playerId.tsx:101
+msgid "Reset PIN"
+msgstr "Reset PIN"
+
+#: src/routes/_signed-in/players/$playerId.tsx:82
+msgid "Save"
+msgstr "Save"
+
+#: src/routes/_signed-in/players/$playerId.tsx:77
+msgid "Saving failed. Try again."
+msgstr "Saving failed. Try again."
 
 #: src/routes/sign-in.tsx:72
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
 
+#: src/routes/_signed-in/players/$playerId.tsx:115
+msgid "Set new PIN"
+msgstr "Set new PIN"
+
+#: src/routes/_signed-in/players/$playerId.tsx:111
+msgid "Setting the PIN failed. Try again."
+msgstr "Setting the PIN failed. Try again."
+
+#: src/players/player-fields.tsx:20
+msgid "Shirt number"
+msgstr "Shirt number"
+
 #: src/routes/sign-in.tsx:31
 msgid "Sign in"
 msgstr "Sign in"
 
-#: src/routes/_signed-in/index.tsx:44
+#: src/routes/_signed-in/index.tsx:68
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/routes/_signed-in/index.tsx:48
+#: src/routes/_signed-in/index.tsx:72
 msgid "Signing out failed. Try again."
 msgstr "Signing out failed. Try again."
 
@@ -86,6 +143,10 @@ msgstr "Something went wrong."
 #: src/routes/sign-in.tsx:46
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "That sign-in link has expired or was already used. Ask for a new one."
+
+#: src/routes/_signed-in/players/$playerId.tsx:106
+msgid "The new PIN is set."
+msgstr "The new PIN is set."
 
 #: src/routes/sign-in.tsx:70
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
@@ -103,10 +164,22 @@ msgstr "Use another email"
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 
+#: src/routes/_signed-in/players/$playerId.tsx:30
+msgid "You have no such Player."
+msgstr "You have no such Player."
+
 #: src/routes/sign-in.tsx:63
 msgid "you@example.com"
 msgstr "you@example.com"
 
-#: src/routes/_signed-in/index.tsx:26
+#: src/routes/_signed-in/players/new.tsx:49
+msgid "Your child types this PIN to start training. You can set a new one later, but never see it."
+msgstr "Your child types this PIN to start training. You can set a new one later, but never see it."
+
+#: src/routes/_signed-in/index.tsx:28
 msgid "Your Players"
 msgstr "Your Players"
+
+#: src/routes/_signed-in/index.tsx:32
+msgid "Your Players couldn't be loaded. Try again."
+msgstr "Your Players couldn't be loaded. Try again."

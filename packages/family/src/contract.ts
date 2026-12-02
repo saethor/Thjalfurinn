@@ -1,3 +1,37 @@
-// Public to apps/web: the Family context's part of the oRPC contract.
-// Each procedure is built on one of shared's audience bases (ADR 0016).
-export const familyContract = {};
+import { oc } from '@orpc/contract';
+import { z } from 'zod';
+
+// Public to apps/web: the Family context's part of the oRPC contract. Each procedure's comment names
+// its audience (ADR 0016); its handler runs that audience's middleware from shared.
+
+// The same limits the domain holds (domain/player.ts).
+const name = z.string().trim().min(1).max(50);
+const number = z.number().int().min(0).max(99);
+const pin = z.string().regex(/^\d{4}$/);
+const playerId = z.uuid();
+
+/** What the Parent's own screens and the Switch Player picker see of a Player, and nothing more. */
+const playerSummary = z.object({ id: z.string(), name: z.string(), number: z.number() });
+
+const NameTaken = { status: 409, message: 'Another of your Players already has that name.' };
+const NotYourPlayer = { status: 404, message: 'You have no Player with that id.' };
+
+export const familyContract = {
+  /** Family. The Parent's Players, oldest first. */
+  players: oc.output(z.array(playerSummary)),
+
+  /** Parent. Needs the Parent's Consent (ADR 0017). The PIN is stored hashed and never returned. */
+  createPlayer: oc
+    .input(z.object({ name, number, pin, consent: z.literal(true) }))
+    .output(playerSummary)
+    .errors({ NameTaken }),
+
+  /** Parent. */
+  updatePlayer: oc
+    .input(z.object({ playerId, name, number }))
+    .output(playerSummary)
+    .errors({ NotYourPlayer, NameTaken }),
+
+  /** Parent. A new PIN, which also clears any wrong-PIN lockout. */
+  setPin: oc.input(z.object({ playerId, pin })).errors({ NotYourPlayer }),
+};

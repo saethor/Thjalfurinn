@@ -14,6 +14,8 @@ import { Route as PersonuverndRouteImport } from './routes/personuvernd'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignedInIndexRouteImport } from './routes/_signed-in/index'
+import { Route as SignedInPlayersPlayerIdRouteImport } from './routes/_signed-in/players/$playerId'
+import { Route as SignedInPlayersNewRouteImport } from './routes/_signed-in/players/new'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -39,18 +41,32 @@ const SignedInIndexRoute = SignedInIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SignedInRoute,
 } as any)
+const SignedInPlayersPlayerIdRoute = SignedInPlayersPlayerIdRouteImport.update({
+  id: '/players/$playerId',
+  path: '/players/$playerId',
+  getParentRoute: () => SignedInRoute,
+} as any)
+const SignedInPlayersNewRoute = SignedInPlayersNewRouteImport.update({
+  id: '/players/new',
+  path: '/players/new',
+  getParentRoute: () => SignedInRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
+  '/players/$playerId': typeof SignedInPlayersPlayerIdRoute
+  '/players/new': typeof SignedInPlayersNewRoute
 }
 export interface FileRoutesByTo {
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
   '/': typeof SignedInIndexRoute
+  '/players/$playerId': typeof SignedInPlayersPlayerIdRoute
+  '/players/new': typeof SignedInPlayersNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +75,26 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
   '/_signed-in/': typeof SignedInIndexRoute
+  '/_signed-in/players/$playerId': typeof SignedInPlayersPlayerIdRoute
+  '/_signed-in/players/new': typeof SignedInPlayersNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/personuvernd' | '/privacy' | '/sign-in'
+  fullPaths:
+    | '/'
+    | '/personuvernd'
+    | '/privacy'
+    | '/sign-in'
+    | '/players/$playerId'
+    | '/players/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/personuvernd' | '/privacy' | '/sign-in' | '/'
+  to:
+    | '/personuvernd'
+    | '/privacy'
+    | '/sign-in'
+    | '/'
+    | '/players/$playerId'
+    | '/players/new'
   id:
     | '__root__'
     | '/_signed-in'
@@ -72,6 +102,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sign-in'
     | '/_signed-in/'
+    | '/_signed-in/players/$playerId'
+    | '/_signed-in/players/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,15 +150,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInIndexRouteImport
       parentRoute: typeof SignedInRoute
     }
+    '/_signed-in/players/$playerId': {
+      id: '/_signed-in/players/$playerId'
+      path: '/players/$playerId'
+      fullPath: '/players/$playerId'
+      preLoaderRoute: typeof SignedInPlayersPlayerIdRouteImport
+      parentRoute: typeof SignedInRoute
+    }
+    '/_signed-in/players/new': {
+      id: '/_signed-in/players/new'
+      path: '/players/new'
+      fullPath: '/players/new'
+      preLoaderRoute: typeof SignedInPlayersNewRouteImport
+      parentRoute: typeof SignedInRoute
+    }
   }
 }
 
 interface SignedInRouteChildren {
   SignedInIndexRoute: typeof SignedInIndexRoute
+  SignedInPlayersPlayerIdRoute: typeof SignedInPlayersPlayerIdRoute
+  SignedInPlayersNewRoute: typeof SignedInPlayersNewRoute
 }
 
 const SignedInRouteChildren: SignedInRouteChildren = {
   SignedInIndexRoute: SignedInIndexRoute,
+  SignedInPlayersPlayerIdRoute: SignedInPlayersPlayerIdRoute,
+  SignedInPlayersNewRoute: SignedInPlayersNewRoute,
 }
 
 const SignedInRouteWithChildren = SignedInRoute._addFileChildren(

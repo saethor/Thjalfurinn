@@ -13,6 +13,7 @@
       "env": ["TEST_DATABASE_URL", "BETTER_AUTH_SECRET", "BETTER_AUTH_URL"]
     },
     "test:e2e": {
+      "dependsOn": ["@thjalfurinn/web#build"],
       "cache": false,
       "env": ["TEST_DATABASE_URL", "BETTER_AUTH_SECRET", "CI"]
     },
