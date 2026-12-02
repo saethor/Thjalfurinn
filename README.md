@@ -32,7 +32,7 @@ A gamified football training app for children. Every exercise can be done indoor
 ### People
 
 - **Player**: the child. Has no email or password. Switches into their profile with a PIN on a device a Parent has signed in on.
-- **Parent**: signs in, creates and owns Player profiles, uploads the photo, sets the Weekly Goal, and builds Sessions. Families join by one Parent inviting another.
+- **Parent**: signs in, creates and owns Player profiles, uploads the photo, sets the Weekly Goal, and builds Sessions. Anyone can sign up as a Parent (ADR 0010); invites later let two Parents share a Player.
 - **Admin**: curates the Exercise library, Collections, Heroes and built-in Sessions through an Admin page.
 - **Coach** *(after the MVP)*: builds Sessions for Players whose Parents have approved them.
 
