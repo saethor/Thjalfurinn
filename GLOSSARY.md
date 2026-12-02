@@ -119,8 +119,8 @@ A **Player's** identity in the app: their photo framed by their **Tier**, with t
 _Avoid_: Avatar, profile card
 
 **Weekly Goal**:
-The number of **Trained Days**, 1 to 7, a **Player** should have in a week (Monday to Sunday), set by any of their **Parents**. Every **Player** has one, starting at 3. A change counts from the current week; past weeks keep the goal they ended with.
-_Avoid_: Streak, target
+The number of **Trained Days**, 1 to 7, a **Player** should have in a week (Monday to Sunday), set by any of their **Parents**. Every **Player** has one, starting at 3. Lowering it counts from the current week; raising it counts from next Monday. A week is met when its **Trained Days** reach the lowest goal it had, and a met week is never lost.
+_Avoid_: Streak, weeks in a row, target
 
 **Badge**:
 An achievement a **Player** earns once by meeting a condition.
