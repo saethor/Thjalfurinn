@@ -41,6 +41,11 @@ export function loginOptions({
       expiresIn: 60 * days,
       updateAge: 1 * days,
       cookieCache: { enabled: false },
+      additionalFields: {
+        // Player Mode (ADR 0004): the Player this device is in Player Mode for. Written only by our
+        // server when a Player types their PIN (family.enterPlayerMode), never by a client.
+        activePlayerId: { type: 'string', required: false, input: false },
+      },
     },
     // On in every environment, so the limits hold in development and tests as in production. Kept
     // in the database, so a deploy doesn't reset them.

@@ -36,6 +36,7 @@ export const session = authSchema.table(
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
     impersonatedBy: text('impersonated_by'),
+    activePlayerId: text('active_player_id'),
   },
   (table) => [index('session_userId_idx').on(table.userId)],
 );

@@ -1,9 +1,10 @@
 import { implement } from '@orpc/server';
 import { familyAudience, parentAudience, type SharedContext } from '@thjalfurinn/shared';
 import type { FamilyAdapters } from '../application/family-adapters.ts';
+import { deviceMode, enterPlayerMode } from '../application/player-mode.ts';
 import { createPlayer, setPin, updatePlayer } from '../application/players.ts';
 import { familyContract } from '../contract.ts';
-import { NameTaken, NotYourPlayer } from '../domain/errors.ts';
+import { NameTaken, NotYourPlayer, PinLocked, WrongPin } from '../domain/errors.ts';
 import type { Player } from '../domain/player.ts';
 
 const os = implement(familyContract).$context<SharedContext>();
@@ -12,6 +13,24 @@ const os = implement(familyContract).$context<SharedContext>();
 // rethrows them as the procedure's typed errors (`errors.X({ data })`); anything else is a 500.
 export function createFamilyRouter(adapters: FamilyAdapters) {
   return os.router({
+    device: os.device.use(familyAudience).handler(async ({ context }) => {
+      const mode = await deviceMode(adapters, context);
+      return mode.mode === 'parent' ? mode : { mode: 'player' as const, player: summary(mode.player) };
+    }),
+
+    enterPlayerMode: os.enterPlayerMode.use(familyAudience).handler(async ({ context, input, errors }) => {
+      try {
+        await enterPlayerMode(adapters, context, input.playerId, input.pin);
+      } catch (error) {
+        if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
+        if (error instanceof WrongPin) throw errors.WrongPin({ data: { attemptsLeft: error.attemptsLeft } });
+        if (error instanceof PinLocked) {
+          throw errors.PinLocked({ data: { retryAfterSeconds: error.retryAfterSeconds } });
+        }
+        throw error;
+      }
+    }),
+
     players: os.players.use(familyAudience).handler(async ({ context }) => {
       const players = await adapters.players.ofParent(context.parent);
       return players.map(summary);

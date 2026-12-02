@@ -23,7 +23,7 @@ const signedInOnly = os.middleware(async ({ context, next }) => {
 export function createRouter(adapters: AppAdapters) {
   return os.use(signedInOnly).router({
     shared: createSharedRouter(adapters.shared),
-    family: createFamilyRouter(adapters.family),
+    family: createFamilyRouter({ ...adapters.family, devices: adapters.auth.devices }),
     library: createLibraryRouter(adapters.library),
     training: createTrainingRouter(adapters.training),
     progress: createProgressRouter(adapters.progress),
