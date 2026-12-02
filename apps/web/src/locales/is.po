@@ -35,6 +35,10 @@ msgstr "Spyrnur"
 msgid "Language"
 msgstr "Tungumál"
 
+#: src/routes/personuvernd.tsx:27
+msgid "Last updated {lastUpdated}"
+msgstr "Síðast uppfært {lastUpdated}"
+
 #: src/i18n/skill-names.ts:12
 msgid "Left foot"
 msgstr "Vinstri"

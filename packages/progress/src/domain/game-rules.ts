@@ -1,0 +1,137 @@
+// The game rules (ADRs 0006–0008): pure functions of Session Run facts. Every number lives in this block.
+
+/** An Exercise is completed once done work reaches this share of its planned work. */
+export const EXERCISE_COMPLETED_AT = 1 / 2;
+/** A Session Run is completed once this share of its Exercises are. */
+export const RUN_COMPLETED_AT = 1 / 2;
+
+/** Skill Points per completed Exercise, per Skill, before the Difficulty factor and Intensity multiplier. */
+export const POINTS_PER_DIFFICULTY_STEP = 12;
+export const DIFFICULTY_FACTOR = { beginner: 1, intermediate: 2, advanced: 3 } as const;
+/** Létt, Miðlungs, Erfitt. */
+export const INTENSITY_MULTIPLIER = { light: 1, medium: 1.5, hard: 2 } as const;
+
+/** The most Skill Points a Player earns in one Day, across all Skills. */
+export const DAILY_CAP = 300;
+
+/** Skill Rating = min(MAX, floor(100 × (1 − e^(−points / RATING_CURVE_POINTS)))). */
+export const RATING_CURVE_POINTS = 1200;
+export const MAX_SKILL_RATING = 99;
+/** The Overall Rating averages this many Skill Ratings: all six, untrained ones as 0. Becomes `shared`'s list (#41). */
+export const SKILL_COUNT = 6;
+
+/** Tiers by the total Skill Points that reach them, lowest first: Brons, Silfur, Gull, Platína, Demantur, Goðsögn. */
+export const TIER_THRESHOLDS = [
+  { tier: 'bronze', from: 0 },
+  { tier: 'silver', from: 1000 },
+  { tier: 'gold', from: 3000 },
+  { tier: 'platinum', from: 6000 },
+  { tier: 'diamond', from: 10_000 },
+  { tier: 'legend', from: 15_000 },
+] as const;
+
+export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
+export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
+export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
+/** One of the six Skills. Narrow to `shared`'s Skill type once it exists (#41). */
+export type Skill = string;
+
+export interface RunExercise {
+  plannedSeconds: number;
+  doneSeconds: number;
+}
+
+/** A Session Run's facts joined with its Exercises' Difficulty and Skills, as the rules need them. */
+export interface Run {
+  startedAt: Date;
+  /** The device's IANA time zone. */
+  timeZone: string;
+  intensity: Intensity;
+  exercises: readonly (RunExercise & { difficulty: Difficulty; skills: readonly Skill[] })[];
+}
+
+/** A Day as an ISO local date, `YYYY-MM-DD`. */
+export type Day = string;
+
+/** One run's award: Skill Points per Skill, in the order its completed Exercises list them. */
+export interface Award {
+  day: Day;
+  points: ReadonlyMap<Skill, number>;
+  /** The run's Day has reached the Daily Cap. */
+  dailyCapReached: boolean;
+}
+
+export function isExerciseCompleted(exercise: RunExercise): boolean {
+  return exercise.doneSeconds >= exercise.plannedSeconds * EXERCISE_COMPLETED_AT;
+}
+
+export function isRunCompleted(run: { exercises: readonly RunExercise[] }): boolean {
+  const completed = run.exercises.filter(isExerciseCompleted).length;
+  return completed >= run.exercises.length * RUN_COMPLETED_AT;
+}
+
+/**
+ * Awards each run once, in the order given, against what each Day has already earned (`earnedByDay`, from earlier
+ * awards). The Daily Cap is shared by the runs in that order, then by Exercises in run order.
+ */
+export function awardRuns(runs: readonly Run[], earnedByDay: ReadonlyMap<Day, number>): Award[] {
+  const earned = new Map(earnedByDay);
+  return runs.map((run) => {
+    const day = dayOf(run);
+    const points = new Map<Skill, number>();
+    let earnedOnDay = earned.get(day) ?? 0;
+    for (const exercise of run.exercises.filter(isExerciseCompleted)) {
+      const full =
+        POINTS_PER_DIFFICULTY_STEP * DIFFICULTY_FACTOR[exercise.difficulty] * INTENSITY_MULTIPLIER[run.intensity];
+      const shares = shareOfRoom(full, exercise.skills.length, DAILY_CAP - earnedOnDay);
+      exercise.skills.forEach((skill, index) => {
+        const share = shares[index] ?? 0;
+        points.set(skill, (points.get(skill) ?? 0) + share);
+        earnedOnDay += share;
+      });
+    }
+    earned.set(day, earnedOnDay);
+    return { day, points, dailyCapReached: earnedOnDay >= DAILY_CAP };
+  });
+}
+
+/** Each Skill's points from one Exercise: the full points in each, or the room left split evenly across them. */
+function shareOfRoom(full: number, skillCount: number, room: number): number[] {
+  if (full * skillCount <= room) return Array.from({ length: skillCount }, () => full);
+  const left = Math.max(0, room);
+  const even = Math.floor(left / skillCount);
+  return Array.from({ length: skillCount }, (_, index) => (index === 0 ? left - even * (skillCount - 1) : even));
+}
+
+/** The local date of the run's start instant in the run's own time zone. */
+export function dayOf(run: Pick<Run, 'startedAt' | 'timeZone'>): Day {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: run.timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(run.startedAt);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+/** A Skill's 0–99 rating from the Player's total Skill Points in it. */
+export function skillRating(points: number): number {
+  return Math.min(MAX_SKILL_RATING, Math.floor(100 * (1 - Math.exp(-points / RATING_CURVE_POINTS))));
+}
+
+/** The average of all six Skill Ratings, untrained Skills (absent from the map) as 0, rounded half up. */
+export function overallRating(pointsBySkill: ReadonlyMap<Skill, number>): number {
+  const sum = [...pointsBySkill.values()].reduce((total, points) => total + skillRating(points), 0);
+  return Math.floor(sum / SKILL_COUNT + 1 / 2);
+}
+
+/** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */
+export function tierOf(totalPoints: number): { tier: Tier; nextThreshold: number | null } {
+  const next = TIER_THRESHOLDS.findIndex(({ from }) => from > totalPoints);
+  const reached = next === -1 ? TIER_THRESHOLDS.length - 1 : next - 1;
+  return {
+    tier: TIER_THRESHOLDS[reached]?.tier ?? 'bronze',
+    nextThreshold: next === -1 ? null : (TIER_THRESHOLDS[next]?.from ?? null),
+  };
+}
