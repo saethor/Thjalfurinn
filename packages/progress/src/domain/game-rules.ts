@@ -43,8 +43,8 @@ export const UNLOCK_THRESHOLDS = [
 
 /** The Weekly Goal: the Trained Days a Player should have in a week, every Player's until a Parent sets it. */
 export const DEFAULT_WEEKLY_GOAL = 3;
-/** The Weekly Goals a Parent can set. */
-export const WEEKLY_GOAL_RANGE = { min: 1, max: 7 } as const;
+/** The Weekly Goals a Parent can set: in its own file, so the contract can carry it to apps/web. */
+export { WEEKLY_GOAL_RANGE } from './weekly-goal-range.ts';
 
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
@@ -198,6 +198,25 @@ export function isWeekMet(trainedDaysInWeek: number, goal: number): boolean {
 /** The number of met weeks, all-time: derived from the Trained Days and each week's goal, never stored. */
 export function weeksMet(days: ReadonlySet<Day>, goalOf: (monday: Day) => number): number {
   return [...trainedDaysByWeek(days)].filter(([monday, inWeek]) => isWeekMet(inWeek.length, goalOf(monday))).length;
+}
+
+/** A Parent's change of a Player's Weekly Goal: the goal, when, and the Day it was made on in their device's time zone. */
+export type WeeklyGoalChange = { goal: number; at: Date; day: Day };
+
+/** The Player's Weekly Goal now: the latest change, or the default with none. */
+export function currentWeeklyGoal(changes: readonly WeeklyGoalChange[]): number {
+  return changes.at(-1)?.goal ?? DEFAULT_WEEKLY_GOAL;
+}
+
+/**
+ * The goal of the week starting `monday`, from the Player's changes in the order they were made: the
+ * lowest of the goal in effect at its Monday and every goal set during it. So lowering counts this
+ * week, raising counts from next Monday, and a week keeps its goal whatever is set after it.
+ */
+export function weeklyGoalOf(changes: readonly WeeklyGoalChange[], monday: Day): number {
+  const atMonday = currentWeeklyGoal(changes.filter(({ day }) => day < monday));
+  const during = changes.filter(({ day }) => mondayOf(day) === monday).map(({ goal }) => goal);
+  return Math.min(atMonday, ...during);
 }
 
 /**

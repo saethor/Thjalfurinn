@@ -2,10 +2,10 @@ import type { PlayerId } from '@thjalfurinn/shared';
 import { RunNotFound } from '../domain/errors.ts';
 import {
   type Day,
-  DEFAULT_WEEKLY_GOAL,
   type Difficulty,
   openedWith,
   type TrainingRun,
+  weeklyGoalOf,
   weekMetWith,
 } from '../domain/game-rules.ts';
 import { type RunAward, type Standing, standingAfter } from '../domain/standing.ts';
@@ -41,14 +41,14 @@ export async function runResult(adapters: ProgressAdapters, player: PlayerId, ru
     throw new RunNotFound(runId);
   }
   const { before, run } = await runsUpTo(adapters, player, award);
+  const goals = await adapters.weeklyGoals.changesOf(player);
   return {
     status: 'awarded',
     award,
     before: standingAfter(awards.slice(0, index)),
     after: standingAfter(awards.slice(0, index + 1)),
     opened: openedWith(before, run),
-    // Every Player's goal is the default until a Parent can set it.
-    weekMet: weekMetWith(before, run, () => DEFAULT_WEEKLY_GOAL),
+    weekMet: weekMetWith(before, run, (monday) => weeklyGoalOf(goals, monday)),
   };
 }
 

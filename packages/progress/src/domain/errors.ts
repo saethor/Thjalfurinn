@@ -15,3 +15,12 @@ export class RunExerciseMissing extends Error {
     super(`Session Run ${runId} names Exercise ${exerciseId}, which the library doesn't have.`);
   }
 }
+
+/** The Parent has no Player with this id: another family's, or none. */
+export class NotYourPlayer extends Error {
+  override name = 'NotYourPlayer';
+
+  constructor(playerId: string) {
+    super(`The Parent has no Player ${playerId}.`);
+  }
+}
