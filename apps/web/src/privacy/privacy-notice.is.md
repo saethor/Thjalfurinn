@@ -58,7 +58,7 @@ Aðgangi sem ekki er notaður er ekki eytt sjálfkrafa.
 
 - vafrakaka sem heldur þér innskráðum;
 - tungumálið sem valið var á tækinu;
-- afrit af appinu sjálfu, svo það opnist án nets;
+- afrit af appinu sjálfu, æfingunum sem hafa verið opnaðar og nafni og númeri leikmannsins í leikmannsham, svo það opnist án nets. Nafninu og númerinu er eytt þegar þú skráir þig út;
 - æfingar sem eru í gangi eða bíða þess að verða sendar þegar netið kemur aftur.
 
 ## Réttindi þín

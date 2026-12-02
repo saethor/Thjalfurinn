@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
 import { orpc } from '../lib/orpc.ts';
+import { couldNotReach } from '../offline/could-not-reach.ts';
 import { signedInQuery } from '../sign-in/signed-in.ts';
 
 /**
@@ -11,16 +12,29 @@ export const deviceQuery = orpc.family.device.queryOptions({ staleTime: 0 });
 
 type Guarded = { context: { queryClient: QueryClient } };
 
+/**
+ * The device's mode, or null when Þjálfurinn can't be reached and the device has never kept an
+ * answer. The screen opens then: it can't reach the server either, which is the check.
+ */
+async function askDevice({ context }: Guarded) {
+  try {
+    return await context.queryClient.fetchQuery(deviceQuery);
+  } catch (error) {
+    if (couldNotReach(error)) return null;
+    throw error;
+  }
+}
+
 /** For a Parent screen's `beforeLoad`: a device in Player Mode goes to the Player Mode home. */
-export async function sendPlayerModeHome({ context }: Guarded) {
-  const device = await context.queryClient.fetchQuery(deviceQuery);
-  if (device.mode === 'player') throw redirect({ to: '/player' });
+export async function sendPlayerModeHome(guarded: Guarded) {
+  const device = await askDevice(guarded);
+  if (device?.mode === 'player') throw redirect({ to: '/player' });
 }
 
 /** For a Player Mode screen's `beforeLoad`: a device not in Player Mode goes to the Parent home. */
-export async function sendParentHome({ context }: Guarded) {
-  const device = await context.queryClient.fetchQuery(deviceQuery);
-  if (device.mode === 'parent') throw redirect({ to: '/' });
+export async function sendParentHome(guarded: Guarded) {
+  const device = await askDevice(guarded);
+  if (device?.mode === 'parent') throw redirect({ to: '/' });
 }
 
 /**
