@@ -17,7 +17,26 @@ it('signs a Parent in by magic link, and keeps the Admin role', async () => {
   expect([parent?.isAdmin, admin?.isAdmin]).toEqual([false, true]);
 });
 
+// Player Mode is a column on Better Auth's session in Postgres, read back on the next request.
+it("holds Player Mode on the device's session", async () => {
+  const cookie = await cookieFor(`parent-${crypto.randomUUID()}@example.com`);
+  const device = (await signedInWith(cookie))?.device ?? '';
+  const player = crypto.randomUUID();
+
+  await adapters.auth.devices.enterPlayerMode(device, player);
+
+  expect((await signedInWith(cookie))?.activePlayer).toBe(player);
+});
+
 async function signIn(email: string) {
+  return await signedInWith(await cookieFor(email));
+}
+
+async function signedInWith(cookie: string) {
+  return await adapters.auth.signedInFor(new Request('http://localhost:4000/rpc', { headers: { cookie } }));
+}
+
+async function cookieFor(email: string): Promise<string> {
   await app.request('http://localhost:4000/api/auth/sign-in/magic-link', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-real-ip': ip },
@@ -26,11 +45,10 @@ async function signIn(email: string) {
   const link = emails.findLast((sent) => sent.to === email)?.link;
   if (link === undefined) throw new Error(`No link was emailed to ${email}.`);
   const opened = await app.request(link);
-  const cookie = opened.headers
+  return opened.headers
     .getSetCookie()
     .map((set) => set.split(';')[0])
     .join('; ');
-  return await adapters.auth.signedInFor(new Request('http://localhost:4000/rpc', { headers: { cookie } }));
 }
 
 function randomByte(): number {

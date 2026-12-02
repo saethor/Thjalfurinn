@@ -2,7 +2,7 @@
 // place in the API that word may appear. Everything outside speaks of Parents.
 import type { SignedIn } from '@thjalfurinn/shared';
 import { type BetterAuthOptions, betterAuth } from 'better-auth';
-import { APIError, createAuthMiddleware } from 'better-auth/api';
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import type { Auth, Email } from '../adapters.ts';
 import { loginOptions, magicLinkLimits, type PasskeySite } from './options.ts';
 
@@ -42,6 +42,14 @@ export function createBetterAuthAdapter({
     trustedOrigins: [baseURL],
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        if (!openInPlayerMode.has(ctx.path)) {
+          // Player Mode (ADR 0011): every other endpoint, including any a new plugin adds, is
+          // closed while this device's session has an active Player.
+          const found = await getSessionFromCtx(ctx);
+          if (found?.session.activePlayerId) {
+            throw new APIError('FORBIDDEN', { message: 'Closed in Player Mode.' });
+          }
+        }
         if (ctx.path !== '/sign-in/magic-link') return;
         const to: unknown = ctx.body?.email;
         if (typeof to === 'string' && !mayAskForLink(to, Date.now())) {
@@ -66,15 +74,37 @@ export function createBetterAuthAdapter({
       if (!found) return null;
       const signedIn: SignedIn = {
         parent: found.user.id,
-        // Player Mode arrives with #45, as a server-only field on the session.
-        activePlayer: null,
+        device: found.session.id,
+        activePlayer: found.session.activePlayerId ?? null,
         isAdmin: (found.user.role ?? '').split(',').includes('admin'),
       };
       return signedIn;
     },
     handle: (request) => betterAuthInstance.handler(request),
+    devices: {
+      async enterPlayerMode(device, player) {
+        const { adapter } = await betterAuthInstance.$context;
+        await adapter.update({
+          model: 'session',
+          where: [{ field: 'id', value: device }],
+          update: { activePlayerId: player },
+        });
+      },
+    },
   };
 }
+
+/**
+ * Better Auth's endpoints a device in Player Mode may still reach (ADR 0011): reading the session,
+ * and the two ways out, passkey sign-in and magic-link sign-in.
+ */
+const openInPlayerMode = new Set([
+  '/get-session',
+  '/passkey/generate-authenticate-options',
+  '/passkey/verify-authentication',
+  '/sign-in/magic-link',
+  '/magic-link/verify',
+]);
 
 function sameEmail(a: string, b: string): boolean {
   return a.trim().toLowerCase() === b.trim().toLowerCase();

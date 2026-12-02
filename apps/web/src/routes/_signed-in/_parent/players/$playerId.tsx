@@ -2,17 +2,17 @@ import { Trans } from '@lingui/react/macro';
 import { isDefinedError } from '@orpc/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { orpc } from '../../../lib/orpc.ts';
+import { orpc } from '../../../../lib/orpc.ts';
 import {
   buttonClassName,
   NameAndNumberFields,
   PinField,
   readNameAndNumber,
   readPin,
-} from '../../../players/player-fields.tsx';
+} from '../../../../players/player-fields.tsx';
 
 // Edit Player: the name and shirt number, and a new PIN. The old PIN is never shown.
-export const Route = createFileRoute('/_signed-in/players/$playerId')({
+export const Route = createFileRoute('/_signed-in/_parent/players/$playerId')({
   component: EditPlayer,
 });
 

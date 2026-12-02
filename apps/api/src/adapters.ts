@@ -1,4 +1,4 @@
-import type { FamilyAdapters } from '@thjalfurinn/family';
+import type { Devices, FamilyAdapters } from '@thjalfurinn/family';
 import type { LibraryAdapters } from '@thjalfurinn/library';
 import type { ProgressAdapters } from '@thjalfurinn/progress';
 import type { SharedAdapters, SignedIn } from '@thjalfurinn/shared';
@@ -19,6 +19,8 @@ export type Auth = {
   signedInFor(request: Request): Promise<SignedIn | null>;
   /** Answers a request to the sign-in endpoints under /api/auth. */
   handle(request: Request): Promise<Response>;
+  /** The Parents' signed-in devices, which Player Mode is held on: Family's `devices` port. */
+  devices: Devices;
 };
 
 /** An email with a magic link: sign-in content only, never anything about a Player. */
@@ -41,7 +43,8 @@ export type ErrorReports = {
 // main.ts passes the real adapters, tests pass in-memory fakes.
 export type AppAdapters = {
   shared: SharedAdapters;
-  family: FamilyAdapters;
+  /** Family's `devices` are the auth adapter's, wired in by createRouter. */
+  family: Omit<FamilyAdapters, 'devices'>;
   library: LibraryAdapters;
   training: TrainingAdapters;
   progress: ProgressAdapters;

@@ -15,8 +15,32 @@ const playerSummary = z.object({ id: z.string(), name: z.string(), number: z.num
 
 const NameTaken = { status: 409, message: 'Another of your Players already has that name.' };
 const NotYourPlayer = { status: 404, message: 'You have no Player with that id.' };
+const WrongPin = {
+  status: 403,
+  message: 'That PIN is wrong.',
+  data: z.object({ attemptsLeft: z.number().int() }),
+};
+const PinLocked = {
+  status: 429,
+  message: 'Too many wrong PINs. Wait a minute and try again.',
+  data: z.object({ retryAfterSeconds: z.number().int() }),
+};
 
 export const familyContract = {
+  /** Family. Which mode this device is in: the Parent's, or Player Mode for one of their Players. */
+  device: oc.output(
+    z.discriminatedUnion('mode', [
+      z.object({ mode: z.literal('parent'), isAdmin: z.boolean() }),
+      z.object({ mode: z.literal('player'), player: playerSummary }),
+    ]),
+  ),
+
+  /**
+   * Family. Puts this device into Player Mode for one of the Parent's Players, from the Parent home
+   * or as Switch Player (ADR 0011). Five wrong PINs in a row lock that Player for a minute.
+   */
+  enterPlayerMode: oc.input(z.object({ playerId, pin })).errors({ NotYourPlayer, WrongPin, PinLocked }),
+
   /** Family. The Parent's Players, oldest first. */
   players: oc.output(z.array(playerSummary)),
 

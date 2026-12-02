@@ -7,11 +7,24 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/routes/_signed-in/devices.tsx:91
+#. placeholder {0}: pad.attemptsLeft
+#: src/routes/_signed-in/pick-player/$playerId.tsx:157
+msgid "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
+msgstr "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
+
+#: src/routes/_signed-in/_parent/devices.tsx:91
 msgid "{browser} on {system}"
 msgstr "{browser} on {system}"
 
-#: src/routes/_signed-in/passkey.tsx:36
+#: src/routes/_signed-in/pick-player/$playerId.tsx:113
+msgid "{count} of 4 digits typed"
+msgstr "{count} of 4 digits typed"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:146
+msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+
+#: src/routes/_signed-in/_parent/passkey.tsx:36
 #: src/sign-in/passkey.tsx:57
 msgid "Add a passkey"
 msgstr "Add a passkey"
@@ -20,7 +33,7 @@ msgstr "Add a passkey"
 msgid "Add a passkey to sign in and leave Player Mode with this device's lock, without opening your email."
 msgstr "Add a passkey to sign in and leave Player Mode with this device's lock, without opening your email."
 
-#: src/routes/_signed-in/passkey.tsx:26
+#: src/routes/_signed-in/_parent/passkey.tsx:26
 msgid "Add a passkey?"
 msgstr "Add a passkey?"
 
@@ -32,15 +45,17 @@ msgstr "Adding a passkey failed. Try again."
 msgid "Agility"
 msgstr "Agility"
 
-#: src/routes/_signed-in/players/$playerId.tsx:75
-#: src/routes/_signed-in/players/new.tsx:67
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:75
+#: src/routes/_signed-in/_parent/players/new.tsx:67
 msgid "Another of your Players already has that name."
 msgstr "Another of your Players already has that name."
 
-#: src/routes/_signed-in/devices.tsx:37
-#: src/routes/_signed-in/players/$playerId.tsx:33
-#: src/routes/_signed-in/players/$playerId.tsx:45
-#: src/routes/_signed-in/players/new.tsx:78
+#: src/routes/_signed-in/_parent/devices.tsx:37
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:33
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:45
+#: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/pick-player/$playerId.tsx:104
+#: src/routes/_signed-in/pick-player/index.tsx:43
 msgid "Back"
 msgstr "Back"
 
@@ -48,13 +63,13 @@ msgstr "Back"
 msgid "Ball control"
 msgstr "Ball control"
 
-#: src/routes/_signed-in/index.tsx:62
-#: src/routes/_signed-in/players/new.tsx:35
-#: src/routes/_signed-in/players/new.tsx:74
+#: src/routes/_signed-in/_parent/index.tsx:70
+#: src/routes/_signed-in/_parent/players/new.tsx:35
+#: src/routes/_signed-in/_parent/players/new.tsx:74
 msgid "Create Player"
 msgstr "Create Player"
 
-#: src/routes/_signed-in/players/new.tsx:69
+#: src/routes/_signed-in/_parent/players/new.tsx:69
 msgid "Creating the Player failed. Try again."
 msgstr "Creating the Player failed. Try again."
 
@@ -70,9 +85,17 @@ msgstr "Email"
 msgid "Email me a sign-in link"
 msgstr "Email me a sign-in link"
 
+#: src/routes/_signed-in/_parent/index.tsx:63
+msgid "Enter Player Mode"
+msgstr "Enter Player Mode"
+
 #: src/routes/sign-in.tsx:56
 msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 msgstr "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:127
+msgid "Erase"
+msgstr "Erase"
 
 #: src/i18n/skill-names.ts:9
 msgid "Feints"
@@ -82,7 +105,7 @@ msgstr "Feints"
 msgid "How we look after your data"
 msgstr "How we look after your data"
 
-#: src/routes/_signed-in/players/new.tsx:54
+#: src/routes/_signed-in/_parent/players/new.tsx:54
 msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 msgstr "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 
@@ -98,7 +121,7 @@ msgstr "Language"
 msgid "Last updated {lastUpdated}"
 msgstr "Last updated {lastUpdated}"
 
-#: src/routes/_signed-in/devices.tsx:60
+#: src/routes/_signed-in/_parent/devices.tsx:60
 msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Last used {lastUsed}, signed in {signedIn}"
 
@@ -118,11 +141,11 @@ msgstr "New PIN (4 digits)"
 msgid "No passkey was used. Try again, or use the email link."
 msgstr "No passkey was used. Try again, or use the email link."
 
-#: src/routes/_signed-in/index.tsx:39
+#: src/routes/_signed-in/_parent/index.tsx:39
 msgid "No Players yet. Create one so they can start training."
 msgstr "No Players yet. Create one so they can start training."
 
-#: src/routes/_signed-in/passkey.tsx:39
+#: src/routes/_signed-in/_parent/passkey.tsx:39
 #: src/sign-in/passkey.tsx:67
 msgid "Not now"
 msgstr "Not now"
@@ -131,15 +154,15 @@ msgstr "Not now"
 msgid "PIN (4 digits)"
 msgstr "PIN (4 digits)"
 
-#: src/routes/_signed-in/players/$playerId.tsx:101
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:101
 msgid "Reset PIN"
 msgstr "Reset PIN"
 
-#: src/routes/_signed-in/players/$playerId.tsx:82
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:82
 msgid "Save"
 msgstr "Save"
 
-#: src/routes/_signed-in/players/$playerId.tsx:77
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:77
 msgid "Saving failed. Try again."
 msgstr "Saving failed. Try again."
 
@@ -147,11 +170,11 @@ msgstr "Saving failed. Try again."
 msgid "Sending the link failed. Try again."
 msgstr "Sending the link failed. Try again."
 
-#: src/routes/_signed-in/players/$playerId.tsx:115
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:115
 msgid "Set new PIN"
 msgstr "Set new PIN"
 
-#: src/routes/_signed-in/players/$playerId.tsx:111
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:111
 msgid "Setting the PIN failed. Try again."
 msgstr "Setting the PIN failed. Try again."
 
@@ -167,16 +190,16 @@ msgstr "Sign in"
 msgid "Sign in with a passkey"
 msgstr "Sign in with a passkey"
 
-#: src/routes/_signed-in/index.tsx:73
+#: src/routes/_signed-in/_parent/index.tsx:81
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/routes/_signed-in/devices.tsx:75
+#: src/routes/_signed-in/_parent/devices.tsx:75
 msgid "Sign out this device"
 msgstr "Sign out this device"
 
-#: src/routes/_signed-in/devices.tsx:24
-#: src/routes/_signed-in/index.tsx:65
+#: src/routes/_signed-in/_parent/devices.tsx:24
+#: src/routes/_signed-in/_parent/index.tsx:73
 msgid "Signed-in devices"
 msgstr "Signed-in devices"
 
@@ -184,11 +207,11 @@ msgstr "Signed-in devices"
 msgid "Signing in failed. Try again."
 msgstr "Signing in failed. Try again."
 
-#: src/routes/_signed-in/index.tsx:77
+#: src/routes/_signed-in/_parent/index.tsx:85
 msgid "Signing out failed. Try again."
 msgstr "Signing out failed. Try again."
 
-#: src/routes/_signed-in/devices.tsx:80
+#: src/routes/_signed-in/_parent/devices.tsx:80
 msgid "Signing that device out failed. Try again."
 msgstr "Signing that device out failed. Try again."
 
@@ -196,15 +219,31 @@ msgstr "Signing that device out failed. Try again."
 msgid "Something went wrong."
 msgstr "Something went wrong."
 
+#: src/routes/_signed-in/pick-player/$playerId.tsx:72
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
+#: src/routes/_signed-in/_player/player.tsx:26
+msgid "Switch Player"
+msgstr "Switch Player"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:77
+msgid "That Player isn't one of yours."
+msgstr "That Player isn't one of yours."
+
 #: src/routes/sign-in.tsx:52
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "That sign-in link has expired or was already used. Ask for a new one."
 
-#: src/routes/_signed-in/players/$playerId.tsx:106
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:106
 msgid "The new PIN is set."
 msgstr "The new PIN is set."
 
-#: src/routes/_signed-in/devices.tsx:66
+#: src/routes/_signed-in/pick-player/index.tsx:22
+msgid "The Players couldn't be loaded. Try again."
+msgstr "The Players couldn't be loaded. Try again."
+
+#: src/routes/_signed-in/_parent/devices.tsx:66
 msgid "This device"
 msgstr "This device"
 
@@ -216,7 +255,11 @@ msgstr "Too many sign-in links were asked for. Try again in a few minutes."
 msgid "Try again"
 msgstr "Try again"
 
-#: src/routes/_signed-in/devices.tsx:97
+#: src/routes/_signed-in/pick-player/$playerId.tsx:66
+msgid "Type your PIN"
+msgstr "Type your PIN"
+
+#: src/routes/_signed-in/_parent/devices.tsx:97
 msgid "Unknown device"
 msgstr "Unknown device"
 
@@ -228,11 +271,15 @@ msgstr "Use another email"
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 
-#: src/routes/_signed-in/passkey.tsx:29
+#: src/routes/_signed-in/pick-player/index.tsx:18
+msgid "Who's training?"
+msgstr "Who's training?"
+
+#: src/routes/_signed-in/_parent/passkey.tsx:29
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 
-#: src/routes/_signed-in/players/$playerId.tsx:30
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:30
 msgid "You have no such Player."
 msgstr "You have no such Player."
 
@@ -240,18 +287,18 @@ msgstr "You have no such Player."
 msgid "you@example.com"
 msgstr "you@example.com"
 
-#: src/routes/_signed-in/players/new.tsx:49
+#: src/routes/_signed-in/_parent/players/new.tsx:49
 msgid "Your child types this PIN to start training. You can set a new one later, but never see it."
 msgstr "Your child types this PIN to start training. You can set a new one later, but never see it."
 
-#: src/routes/_signed-in/devices.tsx:28
+#: src/routes/_signed-in/_parent/devices.tsx:28
 msgid "Your devices couldn't be loaded. Try again."
 msgstr "Your devices couldn't be loaded. Try again."
 
-#: src/routes/_signed-in/index.tsx:30
+#: src/routes/_signed-in/_parent/index.tsx:30
 msgid "Your Players"
 msgstr "Your Players"
 
-#: src/routes/_signed-in/index.tsx:34
+#: src/routes/_signed-in/_parent/index.tsx:34
 msgid "Your Players couldn't be loaded. Try again."
 msgstr "Your Players couldn't be loaded. Try again."

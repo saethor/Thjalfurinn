@@ -54,7 +54,7 @@ export async function setPin(
 }
 
 /** The Parent's Player with this id. Another family's Player and a missing one are both `NotYourPlayer`. */
-async function playerOf(adapters: FamilyAdapters, parent: ParentId, playerId: PlayerId): Promise<Player> {
+export async function playerOf(adapters: FamilyAdapters, parent: ParentId, playerId: PlayerId): Promise<Player> {
   const player = await adapters.players.byId(playerId);
   if (player === null || player.parent !== parent) throw new NotYourPlayer(playerId);
   return player;

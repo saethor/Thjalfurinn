@@ -37,6 +37,7 @@ describe('signing in by magic link', () => {
 
     expect(await signedInAs(testApp, cookie)).toEqual({
       parent: expect.any(String),
+      device: expect.any(String),
       activePlayer: null,
       isAdmin: false,
     });

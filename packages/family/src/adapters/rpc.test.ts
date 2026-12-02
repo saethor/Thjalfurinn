@@ -12,7 +12,9 @@ function family() {
   const router = createFamilyRouter(fakes);
   /** The contract as the Parent `parent` calls it, in Player Mode for `activePlayer` or not. */
   const as = (parent: string, activePlayer: string | null = null) =>
-    createRouterClient(router, { context: { signedIn: { parent, activePlayer, isAdmin: false } } });
+    createRouterClient(router, {
+      context: { signedIn: { parent, device: 'device-tablet', activePlayer, isAdmin: false } },
+    });
   return { fakes, as };
 }
 

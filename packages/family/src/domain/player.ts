@@ -18,6 +18,29 @@ export type Player = {
   lockedUntil: Date | null;
 };
 
+/** A Player's wrong PINs in a row, and their lockout. */
+export type WrongPins = Pick<Player, 'wrongPins' | 'lockedUntil'>;
+
+/** Wrong PINs in a row that lock a Player, and for how long (spec #35). */
+export const PIN_TRIES = 5;
+export const LOCKOUT_SECONDS = 60;
+
+/** Seconds until the Player can try a PIN again, rounded up, or 0 when they can now. */
+export function lockedFor({ lockedUntil }: WrongPins, now: Date): number {
+  if (lockedUntil === null) return 0;
+  return Math.max(0, Math.ceil((lockedUntil.getTime() - now.getTime()) / 1000));
+}
+
+/**
+ * The wrong PINs after one more. The fifth in a row locks the Player for a minute and starts the
+ * count again, so after the lockout they have five tries once more.
+ */
+export function afterWrongPin({ wrongPins }: WrongPins, now: Date): WrongPins {
+  const inARow = wrongPins + 1;
+  if (inARow < PIN_TRIES) return { wrongPins: inARow, lockedUntil: null };
+  return { wrongPins: 0, lockedUntil: new Date(now.getTime() + LOCKOUT_SECONDS * 1000) };
+}
+
 /** What the Parent sets and changes about a Player. */
 export type PlayerDetails = { name: string; number: number };
 

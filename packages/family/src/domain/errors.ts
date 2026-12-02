@@ -29,3 +29,27 @@ export class ConsentMissing extends Error {
     super('A Player is created only with the Parent’s Consent.');
   }
 }
+
+/** A wrong PIN for the Player. `attemptsLeft` more in a row lock the Player for a minute. */
+export class WrongPin extends Error {
+  override name = 'WrongPin';
+
+  readonly attemptsLeft: number;
+
+  constructor(attemptsLeft: number) {
+    super(`Wrong PIN; ${attemptsLeft} attempts left.`);
+    this.attemptsLeft = attemptsLeft;
+  }
+}
+
+/** Too many wrong PINs in a row: entering Player Mode as this Player is refused for a while. */
+export class PinLocked extends Error {
+  override name = 'PinLocked';
+
+  readonly retryAfterSeconds: number;
+
+  constructor(retryAfterSeconds: number) {
+    super(`Locked after too many wrong PINs; try again in ${retryAfterSeconds} s.`);
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}

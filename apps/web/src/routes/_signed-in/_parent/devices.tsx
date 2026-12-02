@@ -2,15 +2,15 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatInstant } from '@thjalfurinn/ui/lib/format';
-import { languageFor } from '../../i18n/language.ts';
-import { deviceName } from '../../sign-in/device-name.ts';
-import { PasskeyReminder } from '../../sign-in/passkey.tsx';
-import { type SignedInDevice, signOutDevice } from '../../sign-in/sign-in.ts';
-import { signedInDevicesQuery } from '../../sign-in/signed-in.ts';
+import { languageFor } from '../../../i18n/language.ts';
+import { deviceName } from '../../../sign-in/device-name.ts';
+import { PasskeyReminder } from '../../../sign-in/passkey.tsx';
+import { type SignedInDevice, signOutDevice } from '../../../sign-in/sign-in.ts';
+import { signedInDevicesQuery } from '../../../sign-in/signed-in.ts';
 
 // The Parent's signed-in devices. Signing one out from here is the way out when a tablet is stuck
 // in Player Mode (ADR 0011): it lands on the sign-in screen the next time it's used.
-export const Route = createFileRoute('/_signed-in/devices')({
+export const Route = createFileRoute('/_signed-in/_parent/devices')({
   component: SignedInDevices,
 });
 

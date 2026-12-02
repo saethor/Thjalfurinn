@@ -6,13 +6,13 @@ import type { Player } from '../domain/player.ts';
  * The Family ports' behaviour, held by the fakes and by the real adapters alike. The real
  * database keeps rows between runs, so every Parent here is new to the run.
  */
-export function describeFamilyAdapters(name: string, make: () => FamilyAdapters): void {
+export function describeFamilyAdapters(name: string, make: () => Omit<FamilyAdapters, 'devices'>): void {
   describe(name, () => {
     const run = Math.random().toString(36).slice(2, 10);
     let parents = 0;
     const newParent = () => `parent-${run}-${++parents}`;
 
-    const player = (adapters: FamilyAdapters, change: Partial<Player> = {}): Player => ({
+    const player = (adapters: Omit<FamilyAdapters, 'devices'>, change: Partial<Player> = {}): Player => ({
       id: adapters.ids.next(),
       parent: newParent(),
       name: 'Sara',
@@ -70,6 +70,38 @@ export function describeFamilyAdapters(name: string, make: () => FamilyAdapters)
         wrongPins: 0,
         lockedUntil: null,
       });
+    });
+
+    it('counts a PIN attempt only while the wrong PINs are still what the caller read', async () => {
+      const adapters = make();
+      const lockedUntil = new Date('2026-09-01T17:01:00Z');
+      const sara = player(adapters, { wrongPins: 4 });
+      await adapters.players.add(sara);
+
+      const first = await adapters.players.countPinAttempt(sara.id, sara, { wrongPins: 0, lockedUntil });
+      const second = await adapters.players.countPinAttempt(sara.id, sara, { wrongPins: 0, lockedUntil });
+      const fromLocked = await adapters.players.countPinAttempt(
+        sara.id,
+        { wrongPins: 0, lockedUntil },
+        { wrongPins: 1, lockedUntil: null },
+      );
+
+      expect([first, second, fromLocked, await adapters.players.byId(sara.id)]).toEqual([
+        true,
+        false,
+        true,
+        { ...sara, wrongPins: 1, lockedUntil: null },
+      ]);
+    });
+
+    it('clears the wrong-PIN count and lockout', async () => {
+      const adapters = make();
+      const sara = player(adapters, { wrongPins: 3, lockedUntil: new Date('2026-09-01T17:01:00Z') });
+      await adapters.players.add(sara);
+
+      await adapters.players.clearWrongPins(sara.id);
+
+      expect(await adapters.players.byId(sara.id)).toEqual({ ...sara, wrongPins: 0, lockedUntil: null });
     });
 
     it('hashes a PIN so that it matches only that PIN, and never the same way twice', async () => {
