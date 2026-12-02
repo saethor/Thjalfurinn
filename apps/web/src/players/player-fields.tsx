@@ -1,7 +1,8 @@
 import { Trans } from '@lingui/react/macro';
+import { NAME_LENGTH, NUMBER_RANGE } from '@thjalfurinn/contract';
 
-// The form fields of a Player, shared by Create Player and Edit Player. The limits match the
-// contract's (packages/family/src/contract.ts), which is the check: these only help the Parent.
+// The form fields of a Player, shared by Create Player and Edit Player. The limits are the
+// contract's, which is the check: these only help the Parent.
 
 export const inputClassName = 'rounded-lg bg-sticker-white px-4 py-3 text-print-ink';
 export const buttonClassName = 'self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink';
@@ -13,7 +14,14 @@ export function NameAndNumberFields({ name, number }: { name?: string; number?: 
         <span className="font-extrabold">
           <Trans>Name</Trans>
         </span>
-        <input name="name" required maxLength={50} autoComplete="off" defaultValue={name} className={inputClassName} />
+        <input
+          name="name"
+          required
+          maxLength={NAME_LENGTH.max}
+          autoComplete="off"
+          defaultValue={name}
+          className={inputClassName}
+        />
       </label>
       <label className="flex flex-col gap-2">
         <span className="font-extrabold">
@@ -23,8 +31,8 @@ export function NameAndNumberFields({ name, number }: { name?: string; number?: 
           name="number"
           type="number"
           required
-          min={0}
-          max={99}
+          min={NUMBER_RANGE.min}
+          max={NUMBER_RANGE.max}
           step={1}
           inputMode="numeric"
           defaultValue={number}

@@ -1,5 +1,6 @@
 import type { ParentId, PlayerId } from '@thjalfurinn/shared';
 import { InvalidPlayerDetails } from './errors.ts';
+import { NAME_LENGTH, NUMBER_RANGE, PIN_PATTERN } from './player-limits.ts';
 
 /** A Player as the Family context keeps it. Only the PIN's hash is ever stored (ADR 0001). */
 export type Player = {
@@ -44,9 +45,6 @@ export function afterWrongPin({ wrongPins }: WrongPins, now: Date): WrongPins {
 /** What the Parent sets and changes about a Player. */
 export type PlayerDetails = { name: string; number: number };
 
-const NAME_LENGTH = { min: 1, max: 50 };
-const NUMBER_RANGE = { min: 0, max: 99 };
-
 /** The details as stored: the name trimmed. Throws `InvalidPlayerDetails` when one is out of range. */
 export function checkDetails({ name, number }: PlayerDetails): PlayerDetails {
   const trimmed = name.trim();
@@ -61,7 +59,7 @@ export function checkDetails({ name, number }: PlayerDetails): PlayerDetails {
 
 /** Throws `InvalidPlayerDetails` unless the PIN is exactly four digits. */
 export function checkPin(pin: string): string {
-  if (!/^\d{4}$/.test(pin)) throw new InvalidPlayerDetails('A PIN is exactly 4 digits.');
+  if (!PIN_PATTERN.test(pin)) throw new InvalidPlayerDetails('A PIN is exactly 4 digits.');
   return pin;
 }
 

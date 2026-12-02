@@ -3,6 +3,9 @@ export const intensities = ['light', 'medium', 'hard'] as const;
 
 export type Intensity = (typeof intensities)[number];
 
+/** Miðlungs: the Intensity a Player starts on before their first Session Run. */
+export const FIRST_INTENSITY: Intensity = 'medium';
+
 /**
  * Each Intensity's work and rest interval, in whole seconds. The Session Run times itself by these,
  * and the web app shows a Session's length from them: display durations, not game rules.

@@ -1,13 +1,17 @@
 import { oc } from '@orpc/contract';
 import { z } from 'zod';
+import { NAME_LENGTH, NUMBER_RANGE, PIN_PATTERN } from './domain/player-limits.ts';
 
 // Public to apps/web: the Family context's part of the oRPC contract. Each procedure's comment names
 // its audience (ADR 0016); its handler runs that audience's middleware from shared.
 
-// The same limits the domain holds (domain/player.ts).
-const name = z.string().trim().min(1).max(50);
-const number = z.number().int().min(0).max(99);
-const pin = z.string().regex(/^\d{4}$/);
+// What a Player's name and shirt number may be, for the web app's form fields.
+export { NAME_LENGTH, NUMBER_RANGE } from './domain/player-limits.ts';
+
+// The limits the domain checks too (domain/player-limits.ts).
+const name = z.string().trim().min(NAME_LENGTH.min).max(NAME_LENGTH.max);
+const number = z.number().int().min(NUMBER_RANGE.min).max(NUMBER_RANGE.max);
+const pin = z.string().regex(PIN_PATTERN);
 const playerId = z.uuid();
 
 /** What the Parent's own screens and the Switch Player picker see of a Player, and nothing more. */

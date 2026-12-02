@@ -1,4 +1,4 @@
-import type { Intensity, ParentId, PlayerId } from '@thjalfurinn/shared';
+import { FIRST_INTENSITY, type Intensity, type ParentId, type PlayerId } from '@thjalfurinn/shared';
 import { NotYourPlayer, RunIdTaken, UnknownExercise } from '../domain/errors.ts';
 import { checkSessionRun, type SessionRun } from '../domain/session-run.ts';
 import type { TrainingAdapters } from './training-adapters.ts';
@@ -20,9 +20,6 @@ export async function recordRun(adapters: TrainingAdapters, parent: ParentId, in
   if (recordedUnder !== parent) throw new RunIdTaken(run.id);
   return run.id;
 }
-
-/** The Intensity the start screen starts on before a Player's first run: Miðlungs. */
-const FIRST_INTENSITY: Intensity = 'medium';
 
 /** The Intensity of the Player's most recent run by start instant, or Miðlungs before their first. */
 export async function lastIntensity(adapters: TrainingAdapters, player: PlayerId): Promise<Intensity> {
