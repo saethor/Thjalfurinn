@@ -1,5 +1,7 @@
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
+import { couldNotReach } from '../offline/could-not-reach.ts';
+import { forgetDeviceMode } from '../offline/on-device.ts';
 import { hasPasskey, isSignedIn, signedInDevices } from './sign-in.ts';
 
 /**
@@ -14,9 +16,19 @@ export const hasPasskeyQuery = queryOptions({ queryKey: ['has-passkey'], queryFn
 /** The devices the signed-in Parent is signed in on. */
 export const signedInDevicesQuery = queryOptions({ queryKey: ['signed-in-devices'], queryFn: signedInDevices });
 
-/** For a route's `beforeLoad`: a signed-out visitor is sent to sign in. */
+/**
+ * For a route's `beforeLoad`: a signed-out visitor is sent to sign in. With no wifi the device
+ * can't know, so the screen opens: whatever it sends waits until Þjálfurinn is reached, and asks.
+ */
 export async function sendSignedOutToSignIn({ context }: { context: { queryClient: QueryClient } }) {
-  if (!(await context.queryClient.fetchQuery(signedInQuery))) throw redirect({ to: '/sign-in' });
+  let signedIn: boolean;
+  try {
+    signedIn = await context.queryClient.fetchQuery(signedInQuery);
+  } catch (error) {
+    if (couldNotReach(error)) return;
+    throw error;
+  }
+  if (!signedIn) throw redirect({ to: '/sign-in' });
 }
 
 /**
@@ -26,4 +38,5 @@ export async function sendSignedOutToSignIn({ context }: { context: { queryClien
 export async function sendSignedInHome({ context }: { context: { queryClient: QueryClient } }) {
   if (await context.queryClient.fetchQuery(signedInQuery)) throw redirect({ to: '/' });
   context.queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== signedInQuery.queryKey[0] });
+  await forgetDeviceMode();
 }
