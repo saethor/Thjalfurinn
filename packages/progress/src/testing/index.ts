@@ -10,8 +10,9 @@ import type {
   RecordedRuns,
   ScoredExercise,
   ScoredExercises,
+  WeeklyGoals,
 } from '../application/progress-adapters.ts';
-import type { OpenedUpTo } from '../domain/game-rules.ts';
+import type { OpenedUpTo, WeeklyGoalChange } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 export { describeProgressAdapters } from './progress-adapters-behaviour.ts';
@@ -30,6 +31,7 @@ export type ProgressFakes = ProgressAdapters & {
 export function createProgressFakes(): ProgressFakes {
   return {
     awards: createFakeAwards(),
+    weeklyGoals: createFakeWeeklyGoals(),
     openedUpTo: createFakeOpenedUpTo(),
     players: createFakePlayers(),
     sessionRuns: createFakeSessionRuns(),
@@ -67,6 +69,18 @@ export function createFakeAwards(): Awards {
       awards.set(player, [...(awards.get(player) ?? []), ...structuredClone(added)]);
       lastAwarded.set(player, last.sequence);
       return true;
+    },
+  };
+}
+
+export function createFakeWeeklyGoals(): WeeklyGoals {
+  const changes = new Map<PlayerId, WeeklyGoalChange[]>();
+  return {
+    async changesOf(player) {
+      return structuredClone(changes.get(player) ?? []);
+    },
+    async add(player, change) {
+      changes.set(player, [...(changes.get(player) ?? []), structuredClone(change)]);
     },
   };
 }

@@ -5,10 +5,11 @@ import type { ContractRouterClient } from '@orpc/contract';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import type { Contract } from '@thjalfurinn/contract';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import type { Difficulty } from '../../../i18n/difficulty-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { deviceQuery } from '../../../player-mode/device-query.ts';
+import { ChevronIcon } from '../../../players/chevron-icon.tsx';
 import { Scoreboard } from '../../../progress/scoreboard.tsx';
 import { outboxQuery } from '../../../session-run/outbox-store.ts';
 import { signOut } from '../../../sign-in/sign-in.ts';
@@ -194,9 +195,19 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
         aria-label={t`Settings for ${name}`}
         className="flex flex-col overflow-hidden rounded-[14px] bg-sticker-white text-print-ink"
       >
-        <SettingRow label={<Trans>Weekly Goal</Trans>}>
-          {progress && <Plural value={progress.settings.weeklyGoal.thisWeek} one="# day" other="# days" />}
-        </SettingRow>
+        <Link
+          to="/players/$playerId/weekly-goal"
+          params={{ playerId: player.id }}
+          className="flex items-center justify-between gap-3 px-4 py-3.5"
+        >
+          <span className="font-extrabold">
+            <Trans>Weekly Goal</Trans>
+          </span>
+          <span className="flex items-center gap-1.5 text-right text-album-cobalt">
+            {progress && <WeeklyGoalValue weeklyGoal={progress.settings.weeklyGoal} />}
+            <ChevronIcon direction="forward" className="size-4 shrink-0" />
+          </span>
+        </Link>
         <Link
           to="/players/$playerId/difficulty"
           params={{ playerId: player.id }}
@@ -207,7 +218,7 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
           </span>
           <span className="flex items-center gap-1.5 text-right font-semibold text-album-cobalt">
             {progress && i18n._(openUpTo[progress.difficulties.open])}
-            <ChevronIcon className="size-4 shrink-0" />
+            <ChevronIcon direction="forward" className="size-4 shrink-0" />
           </span>
         </Link>
         <Link
@@ -216,34 +227,25 @@ function PlayerColumn({ player, progress }: { player: Player; progress: PlayerPr
           className="flex items-center justify-between gap-3 border-t-2 border-print-ink/10 px-4 py-3.5 font-extrabold"
         >
           <Trans>Name, number and PIN</Trans>
-          <ChevronIcon className="size-4 shrink-0 text-album-cobalt" />
+          <ChevronIcon direction="forward" className="size-4 shrink-0 text-album-cobalt" />
         </Link>
       </nav>
     </section>
   );
 }
 
-/** A setting's name and its value. */
-function SettingRow({ label, children }: { label: ReactNode; children: ReactNode }) {
+/** This week's goal, and under it a raise waiting for Monday: "5 dagar frá mánudegi". */
+function WeeklyGoalValue({ weeklyGoal }: { weeklyGoal: PlayerProgress['settings']['weeklyGoal'] }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-print-ink/10 px-4 py-3.5 not-first:border-t-2">
-      <span className="font-extrabold">{label}</span>
-      <span className="text-right font-semibold text-album-cobalt">{children}</span>
-    </div>
-  );
-}
-
-function ChevronIcon({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path
-        d="m9 5 7 7-7 7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span className="flex flex-col">
+      <span className="font-semibold">
+        <Plural value={weeklyGoal.thisWeek} one="# day" other="# days" />
+      </span>
+      {weeklyGoal.pending !== null && (
+        <span className="text-sm">
+          <Plural value={weeklyGoal.pending} one="# day from Monday" other="# days from Monday" />
+        </span>
+      )}
+    </span>
   );
 }

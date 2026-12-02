@@ -8,7 +8,7 @@ import type { RunAward } from '../domain/standing.ts';
  */
 export function describeProgressAdapters(
   name: string,
-  make: () => Pick<OwnProgressAdapters, 'awards' | 'openedUpTo'>,
+  make: () => Pick<OwnProgressAdapters, 'awards' | 'weeklyGoals' | 'openedUpTo'>,
 ): void {
   describe(name, () => {
     const prefix = Math.floor(Math.random() * 0xffff_ffff)
@@ -60,6 +60,20 @@ export function describeProgressAdapters(
         false,
         [first],
         1,
+      ]);
+    });
+
+    it("reads back a Player's Weekly Goal changes in the order they were made, and none for another Player", async () => {
+      const { weeklyGoals } = make();
+      const player = newId();
+      const lowered = { goal: 2, at: new Date('2026-03-04T09:00:00Z'), day: '2026-03-04' };
+      const raised = { goal: 5, at: new Date('2026-03-08T23:30:00Z'), day: '2026-03-09' };
+      await weeklyGoals.add(player, lowered);
+      await weeklyGoals.add(player, raised);
+
+      expect([await weeklyGoals.changesOf(player), await weeklyGoals.changesOf(newId())]).toEqual([
+        [lowered, raised],
+        [],
       ]);
     });
 

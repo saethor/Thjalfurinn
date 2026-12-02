@@ -509,7 +509,7 @@ describe("the Parent's view of each of their Players", () => {
           next: { difficulty: 'advanced', threshold: 10, spanFrom: 3 },
         },
         settings: {
-          weeklyGoal: { thisWeek: 3 },
+          weeklyGoal: { thisWeek: 3, current: 3, pending: null },
           openedUpTo: 'none',
           thresholds: { intermediate: 3, advanced: 10 },
           earned: {
@@ -529,7 +529,7 @@ describe("the Parent's view of each of their Players", () => {
           next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 },
         },
         settings: {
-          weeklyGoal: { thisWeek: 3 },
+          weeklyGoal: { thisWeek: 3, current: 3, pending: null },
           openedUpTo: 'none',
           thresholds: { intermediate: 3, advanced: 10 },
           earned: { open: 'beginner', trainedDays: 0, next: { difficulty: 'intermediate', threshold: 3, spanFrom: 0 } },
@@ -683,6 +683,140 @@ describe("the Parent's setting for how far a Player's Difficulties are open", ()
     family('parent-anna', sara);
 
     await expect(as(sara).setOpenedUpTo({ playerId: sara, openedUpTo: 'advanced' })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    });
+  });
+});
+
+describe('the Weekly Goal a Parent sets', () => {
+  it('counts a lowered goal this week, which can meet the week at once', async () => {
+    const { as, asParent, family, recorded, now } = progress();
+    family('parent-anna', sara);
+    now(march(5));
+    for (const day of [2, 3]) recorded(sara, { startedAt: march(day) });
+
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 2, ...reykjavik });
+
+    expect(await as(sara).scoreboard(reykjavik)).toMatchObject({ week: { goal: 2, met: true }, weeksMet: 1 });
+  });
+
+  it('keeps a raise pending until next Monday, then counts it', async () => {
+    const { as, asParent, family, now } = progress();
+    family('parent-anna', sara);
+    now(march(4));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 5, ...reykjavik });
+    const thisWeek = await asParent('parent-anna').familyProgress(reykjavik);
+    now(march(9));
+
+    expect([
+      thisWeek[0]?.settings.weeklyGoal,
+      (await asParent('parent-anna').familyProgress(reykjavik))[0]?.settings.weeklyGoal,
+      (await as(sara).scoreboard(reykjavik)).week.goal,
+    ]).toEqual([{ thisWeek: 3, current: 5, pending: 5 }, { thisWeek: 5, current: 5, pending: null }, 5]);
+  });
+
+  it('judges a week against the lowest goal it had, and lets later weeks keep theirs', async () => {
+    const { as, asParent, family, recorded, now } = progress();
+    family('parent-anna', sara);
+    for (const day of [2, 3]) recorded(sara, { startedAt: march(day) });
+    for (const day of [9, 10]) recorded(sara, { startedAt: march(day) });
+    now(march(4));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 2, ...reykjavik });
+    now(march(5));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 4, ...reykjavik });
+    now(march(11));
+
+    // The week of March 2 had 3 then 2 then 4: its goal is 2. The week of March 9 starts at 4.
+    expect(await as(sara).scoreboard(reykjavik)).toMatchObject({ week: { goal: 4, met: false }, weeksMet: 1 });
+  });
+
+  it('keeps a met week met after a raise', async () => {
+    const { as, asParent, family, recorded, now } = progress();
+    family('parent-anna', sara);
+    now(march(6));
+    const runIds = [2, 3, 4].map((day) => recorded(sara, { startedAt: march(day) }).id);
+
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 6, ...reykjavik });
+    const result = await as(sara).runResult({ runId: runIds[2] ?? '' });
+
+    expect([await as(sara).scoreboard(reykjavik), result.status === 'awarded' && result.weekMet]).toMatchObject([
+      { week: { goal: 3, met: true }, weeksMet: 1 },
+      '2026-03-02',
+    ]);
+  });
+
+  it("judges the run that met the week against the week's lowered goal", async () => {
+    const { as, asParent, family, recorded, now } = progress();
+    family('parent-anna', sara);
+    now(march(2));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 1, ...reykjavik });
+    const first = recorded(sara, { startedAt: march(2) });
+
+    expect(await as(sara).runResult({ runId: first.id })).toMatchObject({ weekMet: '2026-03-02' });
+  });
+
+  it('puts a change in the week of its Day in the Parent device’s time zone', async () => {
+    const { asParent, family, now } = progress();
+    family('parent-anna', sara);
+    // Sunday 23:30 in Reykjavík, Monday 00:30 in Oslo: a raise made in Oslo counts from that Monday.
+    now(new Date('2026-03-08T23:30:00Z'));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 5, timeZone: 'Europe/Oslo' });
+
+    expect((await asParent('parent-anna').familyProgress({ timeZone: 'Europe/Oslo' }))[0]?.settings.weeklyGoal).toEqual(
+      {
+        thisWeek: 3,
+        current: 5,
+        pending: 5,
+      },
+    );
+  });
+
+  it("lets any of the Player's Parents change it, and the latest change wins", async () => {
+    const { asParent, family, now } = progress();
+    family('parent-anna', sara);
+    family('parent-bjorn', sara);
+    now(march(4));
+    await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal: 5, ...reykjavik });
+    now(march(5));
+    await asParent('parent-bjorn').setWeeklyGoal({ playerId: sara, goal: 4, ...reykjavik });
+
+    expect((await asParent('parent-anna').familyProgress(reykjavik))[0]?.settings.weeklyGoal).toEqual({
+      thisWeek: 3,
+      current: 4,
+      pending: 4,
+    });
+  });
+
+  it("refuses another family's Player with NotYourPlayer, and changes nothing", async () => {
+    const { as, asParent, family } = progress();
+    family('parent-anna', sara);
+    family('parent-bjorn', 'player-other');
+
+    await expect(
+      asParent('parent-bjorn').setWeeklyGoal({ playerId: sara, goal: 1, ...reykjavik }),
+    ).rejects.toMatchObject({ code: 'NotYourPlayer' });
+    expect((await as(sara).scoreboard(reykjavik)).week.goal).toBe(3);
+  });
+
+  it('refuses a goal outside 1 to 7', async () => {
+    const { asParent, family } = progress();
+    family('parent-anna', sara);
+
+    await expect(
+      Promise.allSettled(
+        [0, 8].map(async (goal) => await asParent('parent-anna').setWeeklyGoal({ playerId: sara, goal, ...reykjavik })),
+      ),
+    ).resolves.toMatchObject([
+      { status: 'rejected', reason: { code: 'BAD_REQUEST' } },
+      { status: 'rejected', reason: { code: 'BAD_REQUEST' } },
+    ]);
+  });
+
+  it('is refused in Player Mode', async () => {
+    const { as, family } = progress();
+    family('parent-anna', sara);
+
+    await expect(as(sara).setWeeklyGoal({ playerId: sara, goal: 1, ...reykjavik })).rejects.toMatchObject({
       code: 'FORBIDDEN',
     });
   });

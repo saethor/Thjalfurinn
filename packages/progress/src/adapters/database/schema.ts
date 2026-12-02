@@ -45,6 +45,23 @@ export const runAwards = progress.table(
   (table) => [index('run_awards_player_sequence').on(table.playerId, table.sequence)],
 );
 
+// One row per change a Parent made to a Player's Weekly Goal, append-only: the goal now is the
+// latest. Player data: a Player's erasure (ADR 0017) deletes their rows.
+export const weeklyGoalChanges = progress.table(
+  'weekly_goal_changes',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    // An identity in `family`: no foreign key.
+    playerId: uuid('player_id').notNull(),
+    // 1–7.
+    goal: smallint('goal').notNull(),
+    at: timestamp('at', { withTimezone: true }).notNull(),
+    // The local date it was made on, in the Parent device's time zone: it puts the change in a week.
+    day: date('day', { mode: 'string' }).notNull(),
+  },
+  (table) => [index('weekly_goal_changes_player').on(table.playerId, table.at)],
+);
+
 // The award per run per Skill: the Skill Points it earned there, when more than 0.
 export const skillAwards = progress.table(
   'skill_awards',
@@ -71,7 +88,7 @@ export const openedUpToChanges = progress.table(
     // An identity in `family`: no foreign key.
     playerId: uuid('player_id').notNull(),
     openedUpTo: text('opened_up_to').$type<OpenedUpTo>().notNull(),
-    changedAt: timestamp('changed_at', { withTimezone: true }).notNull(),
+    at: timestamp('at', { withTimezone: true }).notNull(),
   },
   (table) => [
     index('opened_up_to_changes_player').on(table.playerId, table.id),

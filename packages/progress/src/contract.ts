@@ -1,6 +1,7 @@
 import { oc } from '@orpc/contract';
 import { skills } from '@thjalfurinn/shared/contract';
 import { z } from 'zod';
+import { WEEKLY_GOAL_RANGE } from './domain/weekly-goal-range.ts';
 
 // Public to apps/web: the Progress context's part of the oRPC contract. Each procedure's comment names
 // its audience (ADR 0016); its handler runs that audience's middleware from shared.
@@ -109,8 +110,14 @@ export const progressContract = {
       scoreboard.extend({
         playerId: z.string(),
         settings: z.object({
-          /** This week's Weekly Goal. */
-          weeklyGoal: z.object({ thisWeek: z.int() }),
+          weeklyGoal: z.object({
+            /** This week's Weekly Goal. */
+            thisWeek: z.int(),
+            /** The goal now: the latest a Parent set, or 3. */
+            current: z.int(),
+            /** A raise waiting for next Monday, or null. */
+            pending: z.int().nullable(),
+          }),
           /** The Parent's "opened up to" setting, `none` until they change it. */
           openedUpTo,
           /** What training alone has opened, with its Trained Days and the next threshold. */
@@ -121,6 +128,21 @@ export const progressContract = {
       }),
     ),
   ),
+
+  /**
+   * Parent. Sets one of the Parent's Players' Weekly Goal. Lowering it counts this week, raising it
+   * from next Monday. `timeZone` is the Parent device's IANA time zone, whose today puts the change
+   * in a week. Another family's Player is `NotYourPlayer`.
+   */
+  setWeeklyGoal: oc
+    .input(
+      z.object({
+        playerId: z.string(),
+        goal: z.int().min(WEEKLY_GOAL_RANGE.min).max(WEEKLY_GOAL_RANGE.max),
+        timeZone: z.string(),
+      }),
+    )
+    .errors({ NotYourPlayer }),
 
   /**
    * Parent. Opens one of the Parent's Players' Difficulties up to `openedUpTo`, from now on. A
@@ -142,3 +164,6 @@ export const progressContract = {
     }),
   ),
 };
+
+// The Weekly Goals a Parent can set, so the web app's control matches the check.
+export { WEEKLY_GOAL_RANGE };

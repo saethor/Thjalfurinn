@@ -1,13 +1,14 @@
 import type { ParentId, PlayerId } from '@thjalfurinn/shared';
 import { type OpenedUpTo, unlockThresholds } from '../domain/game-rules.ts';
 import type { ProgressAdapters } from './progress-adapters.ts';
-import { type Earned, progressOf, type Scoreboard } from './scoreboard.ts';
+import { type Earned, progressOf, type Scoreboard, type WeeklyGoalSetting } from './scoreboard.ts';
 
 /** One of the Parent's Players, on the Parent home: their scoreboard as they see it, and their settings. */
 export type PlayerProgress = Scoreboard & {
   playerId: PlayerId;
   settings: {
-    weeklyGoal: { thisWeek: number };
+    /** This week's goal, the goal now, and a raise waiting for next Monday or null. */
+    weeklyGoal: WeeklyGoalSetting & { thisWeek: number };
     /** The Parent's "opened up to" setting (ADR 0019). */
     openedUpTo: OpenedUpTo;
     /** What training alone has opened, whatever the Parent's setting. */
@@ -30,12 +31,12 @@ export async function familyProgress(
   const players = await adapters.players.ofParent(parent);
   return await Promise.all(
     players.map(async (playerId) => {
-      const { scoreboard, earned, openedUpTo } = await progressOf(adapters, playerId, timeZone);
+      const { scoreboard, earned, weeklyGoal, openedUpTo } = await progressOf(adapters, playerId, timeZone);
       return {
         playerId,
         ...scoreboard,
         settings: {
-          weeklyGoal: { thisWeek: scoreboard.week.goal },
+          weeklyGoal: { thisWeek: scoreboard.week.goal, ...weeklyGoal },
           openedUpTo,
           earned,
           thresholds: unlockThresholds(),

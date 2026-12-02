@@ -6,6 +6,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import type { Difficulty } from '../../../../../i18n/difficulty-names.ts';
 import { orpc } from '../../../../../lib/orpc.ts';
+import { ChevronIcon } from '../../../../../players/chevron-icon.tsx';
 import { type DifficultyChoice, difficultyChoices } from '../../../../../progress/difficulty-choices.ts';
 import { LockIcon } from '../../../../../progress/lock-icons.tsx';
 import { CheckIcon } from '../../../../../progress/week-icons.tsx';
@@ -160,16 +161,7 @@ function TrainingLine({ training: { done, of, by } }: { training: NonNullable<Di
 function BackLink({ label }: { label: ReactNode }) {
   return (
     <Link to="/" className="-ml-1 flex items-center gap-1 self-start py-1 font-bold">
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
-        <path
-          d="M15 5l-7 7 7 7"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <ChevronIcon direction="back" className="size-5" />
       {label}
     </Link>
   );

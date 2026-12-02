@@ -6,6 +6,7 @@ import type { ProgressAdapters } from '../application/progress-adapters.ts';
 import { runResult } from '../application/run-result.ts';
 import { scoreboard } from '../application/scoreboard.ts';
 import { setOpenedUpTo } from '../application/set-opened-up-to.ts';
+import { setWeeklyGoal } from '../application/weekly-goal.ts';
 import { progressContract } from '../contract.ts';
 import { NotYourPlayer, RunNotFound } from '../domain/errors.ts';
 import type { Standing } from '../domain/standing.ts';
@@ -42,6 +43,15 @@ export function createProgressRouter(adapters: ProgressAdapters) {
     familyProgress: os.familyProgress
       .use(parentAudience)
       .handler(async ({ context, input }) => await familyProgress(adapters, context.parent, input.timeZone)),
+
+    setWeeklyGoal: os.setWeeklyGoal.use(parentAudience).handler(async ({ context, input, errors }) => {
+      try {
+        await setWeeklyGoal(adapters, context.parent, input);
+      } catch (error) {
+        if (error instanceof NotYourPlayer) throw errors.NotYourPlayer();
+        throw error;
+      }
+    }),
 
     setOpenedUpTo: os.setOpenedUpTo.use(parentAudience).handler(async ({ context, input, errors }) => {
       try {

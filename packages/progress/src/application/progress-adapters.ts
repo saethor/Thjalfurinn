@@ -1,5 +1,5 @@
 import type { Clock, ParentId, PlayerId, Skill } from '@thjalfurinn/shared';
-import type { Difficulty, Intensity, OpenedUpTo } from '../domain/game-rules.ts';
+import type { Difficulty, Intensity, OpenedUpTo, WeeklyGoalChange } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
 /**
@@ -9,6 +9,7 @@ import type { RunAward } from '../domain/standing.ts';
  */
 export type ProgressAdapters = {
   awards: Awards;
+  weeklyGoals: WeeklyGoals;
   openedUpTo: OpenedUpToChanges;
   players: ParentsPlayers;
   sessionRuns: RecordedRuns;
@@ -18,7 +19,7 @@ export type ProgressAdapters = {
 };
 
 /** The ports Progress keeps itself: the rest read other contexts. */
-export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards' | 'openedUpTo' | 'clock'>;
+export type OwnProgressAdapters = Pick<ProgressAdapters, 'awards' | 'weeklyGoals' | 'openedUpTo' | 'clock'>;
 
 /** The Skill Points each Session Run earned, stored once when it was awarded (ADR 0007). */
 export type Awards = {
@@ -34,7 +35,15 @@ export type Awards = {
   add(player: PlayerId, from: number, awards: readonly RunAward[]): Promise<boolean>;
 };
 
-/** The Parents' "opened up to" changes, one per change, never rewritten (ADR 0019). */
+/** The Parents' changes of each Player's Weekly Goal, kept append-only. Player data (ADR 0017). */
+export type WeeklyGoals = {
+  /** The Player's Weekly Goal changes, in the order they were made. */
+  changesOf(player: PlayerId): Promise<WeeklyGoalChange[]>;
+  /** Stores a change as the Player's latest. */
+  add(player: PlayerId, change: WeeklyGoalChange): Promise<void>;
+};
+
+/** The Parents' "opened up to" changes, kept append-only (ADR 0019). Player data (ADR 0017). */
 export type OpenedUpToChanges = {
   /** The Player's latest setting, or `none` before any change. */
   latest(player: PlayerId): Promise<OpenedUpTo>;

@@ -7,18 +7,23 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: is\n"
 
-#. placeholder {0}: progress.settings.weeklyGoal.thisWeek
-#: src/routes/_signed-in/_parent/index.tsx:198
+#. placeholder {0}: weeklyGoal.pending
+#: src/routes/_signed-in/_parent/index.tsx:246
+msgid "{0, plural, one {# day from Monday} other {# days from Monday}}"
+msgstr "{0, plural, one {# dagur frá mánudegi} other {# dagar frá mánudegi}}"
+
+#. placeholder {0}: weeklyGoal.thisWeek
+#: src/routes/_signed-in/_parent/index.tsx:242
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# dagur} other {# dagar}}"
 
 #. placeholder {0}: counts.failed
-#: src/routes/_signed-in/_parent/index.tsx:56
+#: src/routes/_signed-in/_parent/index.tsx:57
 msgid "{0, plural, one {# finished run couldn't be counted. It has been reported.} other {# finished runs couldn't be counted. They have been reported.}}"
 msgstr "{0, plural, one {Ekki tókst að skrá # æfingu. Tilkynnt hefur verið um það.} other {Ekki tókst að skrá # æfingar. Tilkynnt hefur verið um það.}}"
 
 #. placeholder {0}: counts.waiting
-#: src/routes/_signed-in/_parent/index.tsx:108
+#: src/routes/_signed-in/_parent/index.tsx:109
 msgid "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}}"
 msgstr "{0, plural, one {# æfing hefur ekki verið send} other {# æfingar hafa ekki verið sendar}}"
 
@@ -44,15 +49,15 @@ msgstr "{count} af 4 tölustöfum komnir"
 msgid "{daysLeft, plural, one {# more day} other {# more days}}"
 msgstr "{daysLeft, plural, one {# dagur í viðbót} other {# dagar í viðbót}}"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:147
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:153
 msgid "{done} of {of} training days"
 msgstr "{done} af {of} æfingadögum"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:145
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:147
 msgid "{done} of {of} training days · you opened"
 msgstr "{done} af {of} æfingadögum · þú opnaðir"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:70
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:71
 msgid "{name} opens Difficulties by training. You can open them sooner. What training has opened stays open."
 msgstr "{name} opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr. Það sem æfingin hefur opnað helst opið."
 
@@ -60,7 +65,7 @@ msgstr "{name} opnar erfiðleikastig með því að æfa. Þú getur opnað fyrr
 msgid "{name}, locked until {difficulty} opens"
 msgstr "{name}, læst þar til {difficulty} opnast"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:143
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:144
 msgid "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
 msgstr "{of, plural, one {Opnaðist með æfingu eftir # dag} other {Opnaðist með æfingu eftir # daga}}"
 
@@ -104,6 +109,10 @@ msgstr "<0>{points}</0> stig"
 msgid "<0>{points}</0> Skill Points · Daily Cap reached, more tomorrow"
 msgstr "<0>{points}</0> stig · hámarki dagsins náð, ný stig á morgun"
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:121
+msgid "<0>A raise counts from Monday</0>, so the finish line doesn't move away from {name} mid-week. Lowering counts now, and a met week stays met."
+msgstr "<0>Hækkun gildir frá mánudegi</0>, svo markið færist ekki frá {name} í miðri viku. Lækkun gildir strax, og vika sem hefur náðst helst náð."
+
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:28
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "Foreldri þarf að staðfesta til að fara úr leikmannsham á þessu tæki."
@@ -143,7 +152,7 @@ msgid "Agility"
 msgstr "Snerpa"
 
 #: src/progress/scoreboard.tsx:167
-#: src/routes/_signed-in/_parent/index.tsx:178
+#: src/routes/_signed-in/_parent/index.tsx:179
 msgid "All open"
 msgstr "Allt opið"
 
@@ -153,9 +162,10 @@ msgid "Another of your Players already has that name."
 msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 
 #: src/routes/_signed-in/_parent/devices.tsx:35
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:55
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:56
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:33
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:45
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:36
 #: src/routes/_signed-in/_parent/players/new.tsx:78
 #: src/routes/_signed-in/_player/card.tsx:28
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:65
@@ -189,7 +199,7 @@ msgstr "Halda æfingunni áfram"
 msgid "Counting the points…"
 msgstr "Stigin eru talin…"
 
-#: src/routes/_signed-in/_parent/index.tsx:79
+#: src/routes/_signed-in/_parent/index.tsx:80
 #: src/routes/_signed-in/_parent/players/new.tsx:35
 #: src/routes/_signed-in/_parent/players/new.tsx:74
 msgid "Create Player"
@@ -199,12 +209,16 @@ msgstr "Búa til leikmann"
 msgid "Creating the Player failed. Try again."
 msgstr "Ekki tókst að búa til leikmanninn. Reyndu aftur."
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:105
+msgid "days a week"
+msgstr "dagar á viku"
+
 #: src/i18n/tier-names.ts:11
 msgid "Diamond"
 msgstr "Demantur"
 
-#: src/routes/_signed-in/_parent/index.tsx:206
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:67
+#: src/routes/_signed-in/_parent/index.tsx:217
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:68
 msgid "Difficulty"
 msgstr "Erfiðleikastig"
 
@@ -216,7 +230,7 @@ msgstr "Búið"
 msgid "Dribbling"
 msgstr "Rekjur"
 
-#: src/routes/_signed-in/_parent/index.tsx:69
+#: src/routes/_signed-in/_parent/index.tsx:70
 msgid "Each column shows how things stand, as the Player sees it."
 msgstr "Hvert spjald sýnir stöðuna eins og leikmaðurinn sér hana."
 
@@ -228,7 +242,7 @@ msgstr "Netfang"
 msgid "Email me a sign-in link"
 msgstr "Senda mér innskráningarhlekk"
 
-#: src/routes/_signed-in/_parent/index.tsx:75
+#: src/routes/_signed-in/_parent/index.tsx:76
 msgid "Enter Player Mode"
 msgstr "Fara í leikmannsham"
 
@@ -256,6 +270,10 @@ msgstr "Kláraðar æfingar"
 msgid "Feints"
 msgstr "Gabb"
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:117
+msgid "From Monday"
+msgstr "Frá mánudegi"
+
 #: src/session-run/running-screen.tsx:114
 msgid "Get ready · first {name}"
 msgstr "Gerðu þig klár · fyrst {name}"
@@ -271,6 +289,10 @@ msgstr "Gull"
 #: src/i18n/intensity-names.ts:9
 msgid "Hard"
 msgstr "Erfitt"
+
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:82
+msgid "How many days a week {name} should train. A missed day resets nothing."
+msgstr "Hversu marga daga í viku {name} ætti að æfa. Dagur sem fellur úr núllstillir ekkert."
 
 #: src/routes/sign-in.tsx:104
 msgid "How we look after your data"
@@ -333,6 +355,14 @@ msgstr "Létt"
 msgid "Loading…"
 msgstr "Hleð…"
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:87
+msgid "Lower"
+msgstr "Lækka"
+
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:126
+msgid "Lowering counts now, and a met week stays met. Raising counts from next Monday."
+msgstr "Lækkun gildir strax, og vika sem hefur náðst helst náð. Hækkun gildir frá næsta mánudegi."
+
 #: src/i18n/intensity-names.ts:8
 msgid "Medium"
 msgstr "Miðlungs"
@@ -341,7 +371,7 @@ msgstr "Miðlungs"
 msgid "Name"
 msgstr "Nafn"
 
-#: src/routes/_signed-in/_parent/index.tsx:218
+#: src/routes/_signed-in/_parent/index.tsx:229
 msgid "Name, number and PIN"
 msgstr "Nafn, númer og PIN"
 
@@ -382,7 +412,7 @@ msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða sendu þér hlekk.
 msgid "No passkey was used. Try again, or use the email link."
 msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða notaðu hlekk í tölvupósti."
 
-#: src/routes/_signed-in/_parent/index.tsx:90
+#: src/routes/_signed-in/_parent/index.tsx:91
 msgid "No Players yet. Create one so they can start training."
 msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa."
 
@@ -391,8 +421,8 @@ msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa
 msgid "Not now"
 msgstr "Ekki núna"
 
-#: src/routes/_signed-in/_parent/index.tsx:176
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:22
+#: src/routes/_signed-in/_parent/index.tsx:177
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:23
 msgid "Only Beginner"
 msgstr "Bara Byrjandi"
 
@@ -400,7 +430,7 @@ msgstr "Bara Byrjandi"
 msgid "Onwards"
 msgstr "Áfram"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:76
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:77
 msgid "Open up to"
 msgstr "Opið upp í"
 
@@ -444,6 +474,10 @@ msgstr "Stig"
 msgid "Points to the next Tier"
 msgstr "Stig upp í næsta þrep"
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:97
+msgid "Raise"
+msgstr "Hækka"
+
 #: src/progress/scoreboard.tsx:112
 msgid "Reached"
 msgstr "Náð"
@@ -460,8 +494,9 @@ msgstr "Hvíld · næst {name}"
 msgid "Save"
 msgstr "Vista"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:88
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:89
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:77
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:110
 msgid "Saving failed. Try again."
 msgstr "Ekki tókst að vista. Reyndu aftur."
 
@@ -491,7 +526,7 @@ msgstr "Vista nýtt PIN"
 msgid "Setting the PIN failed. Try again."
 msgstr "Ekki tókst að vista PIN-ið. Reyndu aftur."
 
-#: src/routes/_signed-in/_parent/index.tsx:194
+#: src/routes/_signed-in/_parent/index.tsx:195
 msgid "Settings for {name}"
 msgstr "Stillingar fyrir {name}"
 
@@ -508,11 +543,11 @@ msgstr "Innskráning"
 msgid "Sign in with a passkey"
 msgstr "Skrá inn með aðgangslykli"
 
-#: src/routes/_signed-in/_parent/index.tsx:103
+#: src/routes/_signed-in/_parent/index.tsx:104
 msgid "Sign out"
 msgstr "Skrá út"
 
-#: src/routes/_signed-in/_parent/index.tsx:124
+#: src/routes/_signed-in/_parent/index.tsx:125
 msgid "Sign out anyway"
 msgstr "Skrá út samt"
 
@@ -521,7 +556,7 @@ msgid "Sign out this device"
 msgstr "Skrá þetta tæki út"
 
 #: src/routes/_signed-in/_parent/devices.tsx:22
-#: src/routes/_signed-in/_parent/index.tsx:95
+#: src/routes/_signed-in/_parent/index.tsx:96
 msgid "Signed-in devices"
 msgstr "Innskráð tæki"
 
@@ -529,7 +564,7 @@ msgstr "Innskráð tæki"
 msgid "Signing in failed. Try again."
 msgstr "Ekki tókst að skrá inn. Reyndu aftur."
 
-#: src/routes/_signed-in/_parent/index.tsx:131
+#: src/routes/_signed-in/_parent/index.tsx:132
 msgid "Signing out failed. Try again."
 msgstr "Ekki tókst að skrá út. Reyndu aftur."
 
@@ -647,6 +682,11 @@ msgstr "Þetta æfingasett er ekki lengur til."
 msgid "This week"
 msgstr "Vikan"
 
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:114
+msgctxt "Weekly Goal screen"
+msgid "This week"
+msgstr "Þessi vika"
+
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:94
 #: src/routes/sign-in.tsx:89
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
@@ -668,12 +708,12 @@ msgstr "Sláðu inn PIN-númerið þitt"
 msgid "Unknown device"
 msgstr "Óþekkt tæki"
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:24
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:25
 msgid "Up to Advanced"
 msgstr "Upp í Framhald"
 
-#: src/routes/_signed-in/_parent/index.tsx:177
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:23
+#: src/routes/_signed-in/_parent/index.tsx:178
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:24
 msgid "Up to Intermediate"
 msgstr "Upp í Miðstig"
 
@@ -685,7 +725,7 @@ msgstr "Nota annað netfang"
 msgid "Use my passkey"
 msgstr "Nota aðgangslykilinn minn"
 
-#: src/routes/_signed-in/_parent/index.tsx:116
+#: src/routes/_signed-in/_parent/index.tsx:117
 msgid "Wait"
 msgstr "Bíða"
 
@@ -697,7 +737,8 @@ msgstr "Við sendum innskráningarhlekk á <0>{email}</0>. Opnaðu hann í tæki
 msgid "We sent you a link. Open it on this device to leave Player Mode."
 msgstr "Við sendum þér hlekk. Opnaðu hann á þessu tæki til að fara úr leikmannsham."
 
-#: src/routes/_signed-in/_parent/index.tsx:197
+#: src/routes/_signed-in/_parent/index.tsx:204
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:79
 msgid "Weekly Goal"
 msgstr "Vikumarkmið"
 
@@ -709,8 +750,9 @@ msgstr "Hver ætlar að æfa?"
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "Með aðgangslykli skráirðu þig inn með lás tækisins í stað þess að opna tölvupóstinn. Hann er líka fljótlegasta leiðin úr leikmannsham."
 
-#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:53
+#: src/routes/_signed-in/_parent/players/$playerId/difficulty.tsx:54
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:30
+#: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:33
 msgid "You have no such Player."
 msgstr "Þú átt engan slíkan leikmann."
 
@@ -726,14 +768,14 @@ msgstr "Barnið slær inn þetta PIN til að byrja að æfa. Þú getur sett ný
 msgid "Your devices couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja tækin þín. Reyndu aftur."
 
-#: src/routes/_signed-in/_parent/index.tsx:66
+#: src/routes/_signed-in/_parent/index.tsx:67
 msgid "Your Players"
 msgstr "Leikmennirnir þínir"
 
-#: src/routes/_signed-in/_parent/index.tsx:85
+#: src/routes/_signed-in/_parent/index.tsx:86
 msgid "Your Players couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja leikmennina þína. Reyndu aftur."
 
-#: src/routes/_signed-in/_parent/index.tsx:154
+#: src/routes/_signed-in/_parent/index.tsx:155
 msgid "Your Players' progress couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja stöðu leikmannanna. Reyndu aftur."
