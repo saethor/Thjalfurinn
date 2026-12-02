@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:32:56+00:00",
+  "generatedAt": "2026-12-02T21:53:43+00:00",
   "title": "Design System: Þjálfurinn",
   "extensions": {
     "colorMeta": {
@@ -213,6 +213,21 @@
           "oklch(86% 0.092 89)",
           "oklch(95% 0.073 89)"
         ]
+      },
+      "stone-speckle": {
+        "role": "neutral",
+        "displayName": "Stone Speckle",
+        "canonical": "oklch(70.9% 0.026 268)",
+        "tonalRamp": [
+          "oklch(15% 0.012 268)",
+          "oklch(27% 0.016 268)",
+          "oklch(39% 0.020 268)",
+          "oklch(51% 0.024 268)",
+          "oklch(63% 0.023 268)",
+          "oklch(75% 0.019 268)",
+          "oklch(86% 0.015 268)",
+          "oklch(95% 0.012 268)"
+        ]
       }
     },
     "typographyMeta": {
@@ -402,73 +417,91 @@
       "description": "The foil-framed football card: photo, Overall Rating, ink name plate, Tier pill. Only place foil appears.",
       "html": "<div class=\"ds-wrap\"><div class=\"ds-pc\"><div class=\"ds-in\"><div class=\"ds-ph\"><div class=\"ds-ovr\"><b>41</b>HEILD</div></div><div class=\"ds-np\"><b>Óliver</b><span>34</span></div></div><span class=\"ds-tier\">Silfur</span></div></div>",
       "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-wrap{padding:24px 24px 40px;background:var(--page)}.ds-pc{font-family:Archivo,system-ui,sans-serif;position:relative;width:240px;aspect-ratio:5/7;border-radius:22px;padding:14px;background:linear-gradient(115deg,#7f889b 0%,#dfe4ec 12%,#a99fd0 24%,#ffffff 30%,#9fd3e3 36%,#707a8f 50%,#e6d79a 63%,#9aa3b6 76%,#e4e8f0 88%,#848da0 100%);background-size:260% 100%;background-position:100% 0;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);animation:ds-foil 1600ms var(--slap) 200ms both}@keyframes ds-foil{from{background-position:0 0}to{background-position:100% 0}}.ds-in{height:100%;border-radius:12px;background:var(--page);overflow:hidden;display:grid;grid-template-rows:1fr auto}.ds-ph{position:relative;background:#8e98ad}.ds-ovr{position:absolute;top:8px;right:10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--ink);line-height:.9}.ds-ovr b{display:block;font-size:44px;font-weight:900;font-stretch:125%;letter-spacing:0}.ds-np{background:var(--ink);color:var(--paper);padding:10px 12px;display:flex;align-items:baseline}.ds-np b{font-size:22px;font-weight:900;font-stretch:120%;text-transform:uppercase}.ds-np span{margin-left:auto;font-size:26px;font-weight:900;font-stretch:125%}.ds-tier{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--ink);color:#d9dee8;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:var(--lift)}@media (prefers-reduced-motion:reduce){.ds-pc{animation:none}}"
+    },
+    {
+      "name": "Wordmark",
+      "kind": "custom",
+      "refersTo": "wordmark",
+      "description": "ÞJÁLFURINN on a white sticker plate: ÞJ in Album Cobalt, ÁLFURINN in Print Ink, and the A wears Steini's floppy hat in place of the accent.",
+      "html": "<span class=\"ds-wm\" aria-label=\"Þjálfurinn\"><span class=\"ds-wm-thj\">ÞJ</span><span class=\"ds-wm-a\">A<svg viewBox=\"0 0 95.4 100\" aria-hidden=\"true\"><g transform=\"translate(48.64 33.28) rotate(12) scale(0.4200) translate(-120 -120)\"><g class=\"ds-st-ct\" style=\"stroke-width:7.38\"><g transform=\"translate(0 0)\"><g ><path class=\"ds-st-hat\" d=\"M60 118 Q58 64 96 36 Q122 16 152 18 Q190 22 204 54 Q184 44 158 50 Q166 86 180 118 Z\"/><circle class=\"ds-st-w\" style=\"stroke-width:6.27\" cx=\"206\" cy=\"62\" r=\"13\"/><polygon class=\"ds-st-ink ds-st-nostroke\" points=\"206.0,56.5 211.2,60.3 209.2,66.4 202.8,66.4 200.8,60.3\"/></g><path class=\"ds-st-band\" d=\"M54 108 Q120 92 186 108 L188 126 Q120 112 52 126 Z\"/></g></g></g></svg></span>LFURINN</span>",
+      "css": ".ds-st-ct{stroke:#0d0f1a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ds-st-w{fill:#fff}.ds-st-hat{fill:#1b2fa8}.ds-st-band{fill:#14238a}.ds-st-tint{fill:#c9d2ff}.ds-st-stone{fill:#c7ccd6}.ds-st-ink{fill:#0d0f1a}.ds-st-none{fill:none}.ds-st-thin{stroke-width:4}.ds-st-nostroke{stroke:none}.ds-st-cut *{stroke:#fff!important;fill:#fff!important;stroke-width:26!important}.ds-st-cut{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}.ds-wm{display:inline-flex;align-items:center;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:56px;text-transform:uppercase;letter-spacing:-.01em;line-height:1;white-space:nowrap;background:#fff;color:#0d0f1a;border-radius:.2em;padding:.62em .42em .3em;box-shadow:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3)}.ds-wm-thj{color:#1b2fa8}.ds-wm-a{position:relative;display:inline-block}.ds-wm-a svg{position:absolute;left:0;top:0;width:.954em;height:1em;overflow:visible}"
+    },
+    {
+      "name": "Steini App Icon",
+      "kind": "custom",
+      "refersTo": "app-icon",
+      "description": "Steini's head and hat, die-cut with a white border and lifted, on the dotted Album Cobalt page. Must read at 16px.",
+      "html": "<span class=\"ds-app-icon\"><svg width=\"100%\" height=\"100%\" viewBox=\"-12 -26 264 264\" aria-hidden=\"true\"><g class=\"ds-st-ct ds-st-cut\">\n      \n      <path class=\"ds-st-stone\" d=\"M66 128 Q40 116 22 100 Q36 134 66 152 Z\"/>\n      <path class=\"ds-st-stone\" d=\"M182 128 Q208 116 226 100 Q212 134 182 152 Z\"/>\n      <path class=\"ds-st-stone\" d=\"M60 210 Q30 160 58 120 Q84 80 126 80 Q182 82 194 140 Q206 180 178 210 Q122 222 60 210 Z\"/>\n      <g class=\"ds-st-nostroke\"><circle cx=\"80\" cy=\"190\" r=\"4\" fill=\"#9aa1b2\"/><circle cx=\"170\" cy=\"196\" r=\"5\" fill=\"#9aa1b2\"/><circle cx=\"152\" cy=\"218\" r=\"3.5\" fill=\"#9aa1b2\"/><circle cx=\"98\" cy=\"214\" r=\"3\" fill=\"#9aa1b2\"/></g>\n      <g transform=\"translate(6 -8)\"><g ><path class=\"ds-st-hat\" d=\"M60 118 Q58 64 96 36 Q122 16 152 18 Q190 22 204 54 Q184 44 158 50 Q166 86 180 118 Z\"/><circle class=\"ds-st-w\" cx=\"206\" cy=\"62\" r=\"13\"/><polygon class=\"ds-st-ink ds-st-nostroke\" points=\"206.0,56.5 211.2,60.3 209.2,66.4 202.8,66.4 200.8,60.3\"/></g><path class=\"ds-st-band\" d=\"M54 108 Q120 92 186 108 L188 126 Q120 112 52 126 Z\"/></g>\n      <g transform=\"translate(128 146) scale(.92)\"><ellipse class=\"ds-st-ink ds-st-nostroke\" cx=\"-18\" cy=\"0\" rx=\"9\" ry=\"12\"/><ellipse class=\"ds-st-ink ds-st-nostroke\" cx=\"18\" cy=\"0\" rx=\"9\" ry=\"12\"/><circle class=\"ds-st-w ds-st-nostroke\" cx=\"-15\" cy=\"-5\" r=\"3.5\"/><circle class=\"ds-st-w ds-st-nostroke\" cx=\"21\" cy=\"-5\" r=\"3.5\"/><path class=\"ds-st-none\" d=\"M-32 -20 Q-19 -27 -7 -20 M7 -20 Q19 -27 32 -20\"/><ellipse class=\"ds-st-tint ds-st-thin\" cx=\"0\" cy=\"13\" rx=\"6\" ry=\"5\"/><path class=\"ds-st-none\" d=\"M-18 24 Q0 38 18 24\"/></g></g><g class=\"ds-st-ct\">\n      \n      <path class=\"ds-st-stone\" d=\"M66 128 Q40 116 22 100 Q36 134 66 152 Z\"/>\n      <path class=\"ds-st-stone\" d=\"M182 128 Q208 116 226 100 Q212 134 182 152 Z\"/>\n      <path class=\"ds-st-stone\" d=\"M60 210 Q30 160 58 120 Q84 80 126 80 Q182 82 194 140 Q206 180 178 210 Q122 222 60 210 Z\"/>\n      <g class=\"ds-st-nostroke\"><circle cx=\"80\" cy=\"190\" r=\"4\" fill=\"#9aa1b2\"/><circle cx=\"170\" cy=\"196\" r=\"5\" fill=\"#9aa1b2\"/><circle cx=\"152\" cy=\"218\" r=\"3.5\" fill=\"#9aa1b2\"/><circle cx=\"98\" cy=\"214\" r=\"3\" fill=\"#9aa1b2\"/></g>\n      <g transform=\"translate(6 -8)\"><g ><path class=\"ds-st-hat\" d=\"M60 118 Q58 64 96 36 Q122 16 152 18 Q190 22 204 54 Q184 44 158 50 Q166 86 180 118 Z\"/><circle class=\"ds-st-w\" cx=\"206\" cy=\"62\" r=\"13\"/><polygon class=\"ds-st-ink ds-st-nostroke\" points=\"206.0,56.5 211.2,60.3 209.2,66.4 202.8,66.4 200.8,60.3\"/></g><path class=\"ds-st-band\" d=\"M54 108 Q120 92 186 108 L188 126 Q120 112 52 126 Z\"/></g>\n      <g transform=\"translate(128 146) scale(.92)\"><ellipse class=\"ds-st-ink ds-st-nostroke\" cx=\"-18\" cy=\"0\" rx=\"9\" ry=\"12\"/><ellipse class=\"ds-st-ink ds-st-nostroke\" cx=\"18\" cy=\"0\" rx=\"9\" ry=\"12\"/><circle class=\"ds-st-w ds-st-nostroke\" cx=\"-15\" cy=\"-5\" r=\"3.5\"/><circle class=\"ds-st-w ds-st-nostroke\" cx=\"21\" cy=\"-5\" r=\"3.5\"/><path class=\"ds-st-none\" d=\"M-32 -20 Q-19 -27 -7 -20 M7 -20 Q19 -27 32 -20\"/><ellipse class=\"ds-st-tint ds-st-thin\" cx=\"0\" cy=\"13\" rx=\"6\" ry=\"5\"/><path class=\"ds-st-none\" d=\"M-18 24 Q0 38 18 24\"/></g></g></svg></span>",
+      "css": ".ds-st-ct{stroke:#0d0f1a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ds-st-w{fill:#fff}.ds-st-hat{fill:#1b2fa8}.ds-st-band{fill:#14238a}.ds-st-tint{fill:#c9d2ff}.ds-st-stone{fill:#c7ccd6}.ds-st-ink{fill:#0d0f1a}.ds-st-none{fill:none}.ds-st-thin{stroke-width:4}.ds-st-nostroke{stroke:none}.ds-st-cut *{stroke:#fff!important;fill:#fff!important;stroke-width:26!important}.ds-st-cut{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}.ds-app-icon{display:block;width:180px;height:180px;border-radius:22.5%;overflow:hidden;background-color:#1b2fa8;background-image:radial-gradient(rgba(255,255,255,.08) 1.6px,transparent 1.8px);background-size:12px 12px;box-shadow:0 2px 6px rgba(0,0,0,.35)}"
     }
   ],
   "narrative": {
     "northStar": "The Player's Own Sticker Album",
-    "overview": "Every surface is a page of a tournament sticker album: a cobalt page with a printed dot screen, Exercises as white die-cut stickers with a peel corner, a Session as numbered slots that fill as the Player trains, and the Player Card as the foil shiny. The system is loud, flat-coloured and chunky because it is read from three metres by an early reader. Each Skill owns one full-strength hue everywhere. Archivo is pushed to its widest black cut for names and numbers and kept at normal width for steps. It rejects the dark neon game UI with gold glow and the rounded progress-ring timer.",
+    "overview": "Every surface is a page of a tournament sticker album. The background is the album page itself: a saturated cobalt printed with a faint dot screen. Exercises are die-cut stickers with a white border and a small peeled corner; a Session is a page of numbered slots that fill as the Player trains; the Player Card is the foil shiny at the back of the album. Nothing is a generic panel or card: if it holds an Exercise it is a sticker, if it waits for one it is a dashed empty slot. The interface speaks the album's language too: a Session is a \"síða\" (page) and an Exercise an \"æfing\" on screen, and every sticker keeps its fixed library number wherever it appears.\n\nThe system is loud, flat-coloured and chunky because it is read from three metres by an early reader. Colour carries meaning before words do: each Skill owns one full-strength hue, and that hue follows the Skill onto sticker faces, chips, tallies, rating bars and the Session timeline. Type is one variable family, Archivo, pushed to its widest black cut for names and numbers and kept at normal width for the few words of instruction.\n\nThe world rejects the dark neon game UI with gold glow and the rounded progress-ring fitness timer. Progress is a page filling up, never a ring closing.",
     "keyCharacteristics": [
-      "Cobalt album page with a printed dot screen",
-      "White die-cut stickers with a peel corner, slightly tilted, softly lifted",
-      "One hue per Skill, everywhere the Skill appears",
-      "Archivo expanded black for names and numbers; normal width for steps",
-      "Empty is dashed white, done is solid white, now is a heavier white border lifted",
-      "Foil only on the Player Card's Tier frame"
+      "Cobalt album page with a printed dot screen; never a flat or dark-mode background.",
+      "White die-cut stickers with a peel corner, slightly tilted, lifted by a soft shadow.",
+      "One hue per Skill, everywhere the Skill appears.",
+      "Archivo expanded black (900) for names and numbers; normal width for steps.",
+      "Empty means a dashed white outline; done means solid white; now means a heavier white border, lifted.",
+      "Foil only on the Tier frame of the Player Card."
     ],
     "rules": [
       {
         "name": "The One Hue Per Skill Rule",
-        "body": "A Skill's hue is its identity; anywhere a Skill is named, shown or counted it wears its hue as a solid fill, and nothing else borrows a Skill hue for decoration.",
+        "body": "A Skill's hue is its identity. Anywhere a Skill is named, shown or counted, it wears its hue as a solid fill;",
         "section": "colors"
       },
       {
         "name": "The Ink On Colour Rule",
-        "body": "Text on a Skill hue is Print Ink; text on white is Album Cobalt (or Print Ink on a sticker); never white on a Skill hue.",
-        "section": "colors"
-      },
-      {
-        "name": "The Rest Is Yellow Rule",
-        "body": "During rest the countdown and progress bar turn Snerpa yellow; work is white.",
+        "body": "Text on a Skill hue is always Print Ink; text on white is Album Cobalt (or Print Ink on a sticker).",
         "section": "colors"
       },
       {
         "name": "The Now Is White Rule",
-        "body": "The current or selected thing is marked in Sticker White, never a hue: current slot 5px white border lifted 6px, selected sticker 4px white outline, status tags and start actions white with cobalt text. A hue means a Skill; the only built exceptions are Snerpa yellow for rest and the focus ring, not precedent for new states.",
+        "body": "The current or selected thing is marked in Sticker White, never in a hue: the current slot takes a solid 5px white border and lifts 6px, a selected builder sticker takes a 4px white outline, and status tags and start actions are white with cobalt text. A hue means a Skill, so \"now\" and \"selected\" cannot borrow one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rest Is Yellow Rule",
+        "body": "During rest, the countdown and the progress bar switch from white to the Snerpa yellow; work is white.",
         "section": "colors"
       },
       {
         "name": "The Wide For Names Rule",
-        "body": "Names and numbers are expanded black; instructions are normal width.",
+        "body": "Names and numbers are set expanded and black; instructions are set at normal width.",
         "section": "typography"
       },
       {
         "name": "The Two Steps Rule",
-        "body": "Session Run shows at most two short steps under 26ch; the animation teaches.",
+        "body": "Session Run shows at most two short steps per Exercise, each under 26ch; the animation teaches, the steps confirm.",
         "section": "typography"
       },
       {
         "name": "The Stuck Or Printed Rule",
-        "body": "An element is printed flat on the page or stuck onto it with Sticker lift; there is no third elevation.",
+        "body": "An element either sits on the page (flat) or is stuck onto it (Sticker lift). There is no third elevation for UI chrome.",
         "section": "elevation"
       }
     ],
     "dos": [
       "Do put every Exercise on a sticker: white border, Skill-hue face, ink line animation, ink name plate, peel corner.",
-      "Do colour every Skill by its own hue as a solid fill with ink text.",
-      "Do show empty as a dashed white outline and done as solid white.",
+      "Do colour every Skill by its own hue as a solid fill with ink text, wherever the Skill appears.",
+      "Do show \"empty\" as a dashed white outline and \"done\" as solid white; the page filling up is the progress.",
       "Do mark the current or selected item in Sticker White (heavier border, lift, or outline).",
-      "Do use the 240ms slap on cubic-bezier(0.16, 1, 0.3, 1) when a sticker lands; drop it under reduced motion.",
-      "Do set names and numbers in Archivo 900 at 115-125% width and steps at normal width.",
-      "Do keep the Run countdown at least 110px and controls at least 64px."
+      "Do use the 240ms slap on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) when a sticker lands; drop it under reduced motion.",
+      "Do set names and numbers in Archivo 900 at 115–125% width and steps at normal width.",
+      "Do keep the Session Run countdown, controls and next Exercise legible from 3 m (countdown never below 110px, controls never below 64px)."
     ],
     "donts": [
-      "Don't use a dark or neon game palette, gold glows or coloured shadows.",
-      "Don't show time or progress as a ring.",
+      "Don't put any of Steini besides his hat into the wordmark, and don't redraw the hat for it.",
+      "Don't colour Steini with a Skill hue, give him a skin tone, or swap his hat.",
+      "Don't use a dark or neon game palette, gold glows, or coloured shadows.",
+      "Don't show time or progress as a ring; time is a number and a straight bar, Session progress is the slot strip.",
       "Don't apply foil anywhere except the Player Card's Tier frame.",
-      "Don't put white text on a Skill hue or tint a Skill hue to a pastel.",
-      "Don't give now, selected or start its own hue; any hue reads as a Skill.",
-      "Don't add a third elevation.",
-      "Don't tilt stickers more than 2 degrees at rest."
+      "Don't put white text on a Skill hue, or tint a Skill hue down to a pastel.",
+      "Don't give \"now\", \"selected\" or \"start\" its own hue; any hue reads as a Skill.",
+      "Don't add a third elevation; things are printed on the page or stuck onto it.",
+      "Don't tilt stickers more than 2° at rest."
     ]
   }
 }
