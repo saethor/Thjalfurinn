@@ -25,7 +25,8 @@
     "db:down": "docker compose down",
     "i18n:extract": "pnpm --filter @thjalfurinn/web i18n:extract",
     "i18n:compile": "pnpm --filter @thjalfurinn/web i18n:compile",
-    "prototype:progress": "pnpm --filter @thjalfurinn/web exec vite --open /prototype-player-progress"
+    "prototype:progress": "pnpm --filter @thjalfurinn/web exec vite --open /prototype-player-progress",
+    "prototype:parent": "pnpm --filter @thjalfurinn/web exec vite --open /prototype-parent-view"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",

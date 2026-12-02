@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignedInRouteImport } from './routes/_signed-in'
 import { Route as PersonuverndRouteImport } from './routes/personuvernd'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrototypeParentViewRouteImport } from './routes/prototype-parent-view'
 import { Route as PrototypePlayerProgressRouteImport } from './routes/prototype-player-progress'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignedInParentRouteImport } from './routes/_signed-in/_parent'
@@ -40,6 +41,11 @@ const PersonuverndRoute = PersonuverndRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrototypeParentViewRoute = PrototypeParentViewRouteImport.update({
+  id: '/prototype-parent-view',
+  path: '/prototype-parent-view',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrototypePlayerProgressRoute = PrototypePlayerProgressRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-parent-view': typeof PrototypeParentViewRoute
   '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-parent-view': typeof PrototypeParentViewRoute
   '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/devices': typeof SignedInParentDevicesRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/_signed-in': typeof SignedInRouteWithChildren
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
+  '/prototype-parent-view': typeof PrototypeParentViewRoute
   '/prototype-player-progress': typeof PrototypePlayerProgressRoute
   '/sign-in': typeof SignInRoute
   '/_signed-in/_parent': typeof SignedInParentRouteWithChildren
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-parent-view'
     | '/prototype-player-progress'
     | '/sign-in'
     | '/devices'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-parent-view'
     | '/prototype-player-progress'
     | '/sign-in'
     | '/devices'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/_signed-in'
     | '/personuvernd'
     | '/privacy'
+    | '/prototype-parent-view'
     | '/prototype-player-progress'
     | '/sign-in'
     | '/_signed-in/_parent'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   SignedInRoute: typeof SignedInRouteWithChildren
   PersonuverndRoute: typeof PersonuverndRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrototypeParentViewRoute: typeof PrototypeParentViewRoute
   PrototypePlayerProgressRoute: typeof PrototypePlayerProgressRoute
   SignInRoute: typeof SignInRoute
 }
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prototype-parent-view': {
+      id: '/prototype-parent-view'
+      path: '/prototype-parent-view'
+      fullPath: '/prototype-parent-view'
+      preLoaderRoute: typeof PrototypeParentViewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prototype-player-progress': {
@@ -432,6 +452,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignedInRoute: SignedInRouteWithChildren,
   PersonuverndRoute: PersonuverndRoute,
   PrivacyRoute: PrivacyRoute,
+  PrototypeParentViewRoute: PrototypeParentViewRoute,
   PrototypePlayerProgressRoute: PrototypePlayerProgressRoute,
   SignInRoute: SignInRoute,
 }
