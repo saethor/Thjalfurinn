@@ -2,6 +2,7 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { formatDuration } from '@thjalfurinn/ui/lib/format';
+import { difficultyNames } from '../../../i18n/difficulty-names.ts';
 import { localized } from '../../../i18n/localized.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { lastDeviceQuery } from '../../../offline/on-device.ts';
@@ -125,6 +126,7 @@ function SessionCards() {
             >
               <span className="text-2xl font-black uppercase">{localized(session.name, i18n.locale)}</span>
               <span className="font-bold tabular-nums">
+                {i18n._(difficultyNames[session.difficulty])} ·{' '}
                 <Plural value={count} one="# Exercise" other="# Exercises" /> · {length}
               </span>
             </Link>

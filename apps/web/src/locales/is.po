@@ -26,7 +26,7 @@ msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilrau
 msgid "{browser} on {system}"
 msgstr "{browser} á {system}"
 
-#: src/routes/_signed-in/_player/player.tsx:128
+#: src/routes/_signed-in/_player/player.tsx:130
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 
@@ -70,8 +70,8 @@ msgstr "<0>{points}</0> stig · hámarki dagsins náð, ný stig á morgun"
 msgid "A Parent confirms it's them to leave Player Mode on this device."
 msgstr "Foreldri þarf að staðfesta til að fara úr leikmannsham á þessu tæki."
 
-#: src/routes/_signed-in/_player/player.tsx:49
-#: src/routes/_signed-in/_player/player.tsx:68
+#: src/routes/_signed-in/_player/player.tsx:50
+#: src/routes/_signed-in/_player/player.tsx:69
 msgid "A Parent needs to sign in"
 msgstr "Foreldri þarf að skrá sig inn"
 
@@ -95,6 +95,10 @@ msgstr "Bæta við aðgangslykli?"
 #: src/sign-in/passkey.tsx:24
 msgid "Adding a passkey failed. Try again."
 msgstr "Ekki tókst að bæta við aðgangslykli. Reyndu aftur."
+
+#: src/i18n/difficulty-names.ts:13
+msgid "Advanced"
+msgstr "Framhald"
 
 #: src/i18n/skill-names.ts:10
 msgid "Agility"
@@ -120,6 +124,10 @@ msgstr "Til baka"
 msgid "Ball control"
 msgstr "Boltastjórn"
 
+#: src/i18n/difficulty-names.ts:11
+msgid "Beginner"
+msgstr "Byrjandi"
+
 #: src/i18n/tier-names.ts:7
 msgid "Bronze"
 msgstr "Brons"
@@ -128,7 +136,7 @@ msgstr "Brons"
 msgid "Continue"
 msgstr "Halda áfram"
 
-#: src/routes/_signed-in/_player/player.tsx:82
+#: src/routes/_signed-in/_player/player.tsx:83
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:139
 msgid "Continue the run"
 msgstr "Halda æfingunni áfram"
@@ -215,6 +223,10 @@ msgstr "Ég er foreldri eða forráðamaður barnsins og samþykki að Þjálfur
 msgid "Intensity"
 msgstr "Ákefð"
 
+#: src/i18n/difficulty-names.ts:12
+msgid "Intermediate"
+msgstr "Miðstig"
+
 #: src/i18n/skill-names.ts:11
 msgid "Kicking"
 msgstr "Spyrnur"
@@ -232,7 +244,7 @@ msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Síðast notað {lastUsed}, skráð inn {signedIn}"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:25
-#: src/routes/_signed-in/_player/player.tsx:96
+#: src/routes/_signed-in/_player/player.tsx:97
 msgid "Leave Player Mode"
 msgstr "Fara úr leikmannsham"
 
@@ -330,7 +342,7 @@ msgstr "Platína"
 msgid "Play the animation"
 msgstr "Spila hreyfimyndina"
 
-#: src/routes/_signed-in/_player/player.tsx:75
+#: src/routes/_signed-in/_player/player.tsx:76
 msgid "Player Card"
 msgstr "Leikmannaspjald"
 
@@ -383,7 +395,7 @@ msgstr "Ekki tókst að vista PIN-ið. Reyndu aftur."
 msgid "Shirt number"
 msgstr "Treyjunúmer"
 
-#: src/routes/_signed-in/_player/player.tsx:52
+#: src/routes/_signed-in/_player/player.tsx:53
 #: src/routes/sign-in.tsx:41
 msgid "Sign in"
 msgstr "Innskráning"
@@ -457,7 +469,7 @@ msgstr "Vera áfram í leikmannsham"
 msgid "Stop"
 msgstr "Hætta"
 
-#: src/routes/_signed-in/_player/player.tsx:92
+#: src/routes/_signed-in/_player/player.tsx:93
 msgid "Switch Player"
 msgstr "Skipta um leikmann"
 
@@ -511,7 +523,7 @@ msgstr "Skjárinn gæti sofnað"
 msgid "The Session couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettið. Reyndu aftur."
 
-#: src/routes/_signed-in/_player/player.tsx:110
+#: src/routes/_signed-in/_player/player.tsx:111
 msgid "The Sessions couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja æfingasettin. Reyndu aftur."
 

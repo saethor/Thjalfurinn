@@ -4,6 +4,7 @@ import {
   AnimationMissing,
   BuiltInContentMalformed,
   ExerciseRemovedFromContent,
+  NoBeginnerSession,
   SessionRepeatsExerciseBackToBack,
   SessionSizeOutOfRange,
   SessionUsesRetiredExercise,
@@ -33,11 +34,13 @@ function session(id: string, exerciseIds: string[]): BuiltInSession {
 
 const tipp = exercise('tipp');
 const rulla = exercise('rulla');
+/** A Byrjandi Session on Rúlla: content always needs one (ADR 0015). */
+const byrjun = session('byrjun', ['rulla']);
 
 describe('syncBuiltInContent', () => {
   it('refuses content that leaves out an Exercise the library has', async () => {
     const adapters = createLibraryFakes();
-    await syncBuiltInContent(adapters, { exercises: [tipp, rulla], sessions: [] });
+    await syncBuiltInContent(adapters, { exercises: [tipp, rulla], sessions: [byrjun] });
 
     const withoutRulla: BuiltInContent = { exercises: [tipp], sessions: [] };
 
@@ -99,6 +102,15 @@ describe('syncBuiltInContent', () => {
     await expect(syncBuiltInContent(createLibraryFakes(), content)).rejects.toThrow(SessionRepeatsExerciseBackToBack);
   });
 
+  it('refuses content where no Session works out to Byrjandi, leaving a new Player nothing to open', async () => {
+    const content: BuiltInContent = {
+      exercises: [tipp, exercise('klippa', { difficulty: 'intermediate' })],
+      sessions: [session('fyrsta-aefing', ['tipp', 'klippa'])],
+    };
+
+    await expect(syncBuiltInContent(createLibraryFakes(), content)).rejects.toThrow(NoBeginnerSession);
+  });
+
   it('refuses an Exercise whose animation isn’t in storage', async () => {
     const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
     const animated = exercise('rulla', { animation: { key: 'exercises/rulla.2.riv', stateMachine: 'Exercise' } });
@@ -112,7 +124,7 @@ describe('syncBuiltInContent', () => {
     const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
     const animated = exercise('rulla', { animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' } });
 
-    await syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [] });
+    await syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [session('byrjun', ['tipp'])] });
 
     expect(await adapters.exercises.byIds(['rulla'])).toEqual([animated]);
   });
@@ -143,9 +155,12 @@ describe('syncBuiltInContent', () => {
 
   it('writes an edited Exercise over the one in the library', async () => {
     const adapters = createLibraryFakes();
-    await syncBuiltInContent(adapters, { exercises: [tipp], sessions: [] });
+    await syncBuiltInContent(adapters, { exercises: [tipp, rulla], sessions: [byrjun] });
 
-    await syncBuiltInContent(adapters, { exercises: [{ ...tipp, difficulty: 'advanced' }], sessions: [] });
+    await syncBuiltInContent(adapters, {
+      exercises: [{ ...tipp, difficulty: 'advanced' }, rulla],
+      sessions: [byrjun],
+    });
 
     expect(await exercisesByIds(adapters, ['tipp'])).toEqual([
       { id: 'tipp', difficulty: 'advanced', skills: ['BOL'], retired: false },
@@ -168,7 +183,7 @@ describe('exercisesByIds', () => {
   it('includes Retired Exercises and leaves out ids that never existed', async () => {
     const adapters = createLibraryFakes();
     const lofti = exercise('lofti', { difficulty: 'intermediate', skills: ['BOL', 'SNE'], retired: true });
-    await syncBuiltInContent(adapters, { exercises: [tipp, lofti], sessions: [] });
+    await syncBuiltInContent(adapters, { exercises: [tipp, lofti], sessions: [session('byrjun', ['tipp'])] });
 
     expect(await exercisesByIds(adapters, ['lofti', 'tip'])).toEqual([
       { id: 'lofti', difficulty: 'intermediate', skills: ['BOL', 'SNE'], retired: true },
