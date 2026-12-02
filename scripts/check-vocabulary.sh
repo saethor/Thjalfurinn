@@ -8,7 +8,8 @@
 #   workout  -> Exercise or Session
 #   playlist -> Session
 #   avatar   -> Player Card
-# Docs (*.md) may name the words they avoid. dependency-cruiser sees imports, not identifiers,
+# Docs (*.md) may name the words they avoid. Vendored agent skills and the throwaway design
+# prototype (prototypes/) are not our domain code. dependency-cruiser sees imports, not identifiers,
 # hence a grep.
 
 # Third-party names, not ours: TanStack Router's useRouter/useRouteContext and React's
@@ -21,7 +22,9 @@ banned='user|kid|workout|playlist|avatar'
 found=$(git grep --untracked -I -n -i -E "$banned" -- \
   apps packages scripts .github docker-compose.yml '*.json' '*.ts' '*.tsx' '*.cjs' \
   ':!apps/api/src/auth/**' ':!apps/web/src/sign-in/sign-in.ts' ':!*.md' ':!pnpm-lock.yaml' \
-  ':!scripts/check-vocabulary*.sh' ':!skills-lock.json' |
+  ':!scripts/check-vocabulary*.sh' ':!skills-lock.json' \
+  ':!.agents/**' ':!.claude/**' ':!.codex/**' ':!.github/skills/**' ':!.github/agents/**' ':!.github/hooks/**' \
+  ':!.impeccable/**' ':!prototypes/**' |
   awk -v allowed="$allowed" -v banned="$banned" '{
     # Look past "path:line:" at the matched text, with the allowed names taken out.
     text = $0; sub(/^[^:]*:[0-9]+:/, "", text); gsub(allowed, "", text)
