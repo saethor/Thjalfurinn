@@ -24,8 +24,30 @@ export default defineRailway(() => {
     healthcheck: '/health',
     healthcheckTimeout: 60,
     deploy: { restartPolicyType: 'ON_FAILURE', restartPolicyMaxRetries: 10 },
-    // DNS-only (grey cloud) CNAME in Cloudflare; the API listens on PORT, set to 4000 on Railway.
+    // DNS-only (grey cloud) CNAME in Cloudflare; the API listens on PORT.
     domains: [{ domain: 'thjalfurinn.saethor.is', port: 4000 }],
+    // Every variable main.ts, migrate.ts and sync-content.ts read, plus VITE_SENTRY_DSN for the
+    // build. Secrets and per-environment values are set by scripts/provision.sh or by hand, and
+    // preserve() keeps them through an apply. A new variable in env.ts must be added here too, or
+    // `railway config plan` refuses to run.
+    variables: {
+      DATABASE_URL: database.env.DATABASE_URL,
+      PORT: '4000',
+      ADMIN_EMAIL: preserve(),
+      BETTER_AUTH_SECRET: preserve(),
+      BETTER_AUTH_URL: preserve(),
+      PASSKEY_ORIGIN: preserve(),
+      PASSKEY_RP_ID: preserve(),
+      EMAIL_FROM: preserve(),
+      RESEND_API_KEY: preserve(),
+      SENTRY_DSN: preserve(),
+      VITE_SENTRY_DSN: preserve(),
+      R2_ACCOUNT_ID: preserve(),
+      R2_ACCESS_KEY_ID: preserve(),
+      R2_SECRET_ACCESS_KEY: preserve(),
+      R2_ANIMATIONS_BUCKET: preserve(),
+      R2_PUBLIC_BASE_URL: preserve(),
+    },
   });
 
   // The weekly encrypted backup (ADR 0014): pg_dump over the private network, encrypted with the
