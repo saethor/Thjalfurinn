@@ -49,7 +49,7 @@ A football coach for the living room, built around one child's goal of playing l
 
 ## Evidence on Hand
 
-- 29 Drills with Icelandic names, steps, Skills, Difficulty and Yamal "why" texts, from the earlier Artifact prototype (in git history at commit `1138fbd`, `legacy/artifact/`). Its look is not a reference for the new design.
+- 29 Drills with Icelandic names, steps, Skills, Difficulty and Yamal "why" texts, from the earlier Artifact prototype, in [`legacy/artifact/`](./legacy/artifact/) (the original HTML and a `drills.json` export). Its look is not a reference for the new design.
 - No photos, logos, illustrations or animations exist yet. No testimonials or users beyond the owner's family; none may be invented.
 
 ## Product Principles
