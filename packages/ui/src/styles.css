@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Apps import this file, so Tailwind must also scan the components here. */
+@source "./components";
+
+/* The base of DESIGN.md's palette; the rest of its tokens arrive with the screens that use them. */
+@theme {
+  --color-album-cobalt: #1b2fa8;
+  --color-print-ink: #0d0f1a;
+  --color-sticker-white: #ffffff;
+
+  --font-sans: Archivo, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-album-cobalt);
+    color: var(--color-sticker-white);
+  }
+}

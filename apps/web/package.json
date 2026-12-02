@@ -2,7 +2,41 @@
   "name": "@thjalfurinn/web",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "i18n:extract": "lingui extract --clean",
+    "i18n:compile": "lingui compile --strict"
+  },
+  "dependencies": {
+    "@lingui/core": "6.12.0",
+    "@lingui/react": "6.12.0",
+    "@orpc/client": "1.16.2",
+    "@orpc/contract": "1.16.2",
+    "@orpc/tanstack-query": "1.16.2",
+    "@sentry/react": "11.23.0",
+    "@tanstack/react-query": "5.107.1",
+    "@tanstack/react-router": "1.170.46",
+    "@thjalfurinn/ui": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
   "devDependencies": {
-    "@thjalfurinn/config": "workspace:*"
+    "@lingui/cli": "6.12.0",
+    "@lingui/conf": "6.12.0",
+    "@lingui/vite-plugin": "6.12.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-plugin": "1.169.0",
+    "@thjalfurinn/config": "workspace:*",
+    "@thjalfurinn/contract": "workspace:*",
+    "@thjalfurinn/shared": "workspace:*",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.8"
   }
 }

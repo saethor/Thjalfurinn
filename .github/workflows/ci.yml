@@ -20,7 +20,8 @@ jobs:
       - run: pnpm lint:vocabulary
       - run: sh scripts/check-vocabulary.test.sh
       - run: pnpm depcruise
-      # Add `pnpm i18n:compile` here once apps/web has Lingui.
+      # Fails on a missing translation in either language.
+      - run: pnpm i18n:compile
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
@@ -58,3 +59,24 @@ jobs:
 
   # An `e2e` job (Playwright on Chromium, traces uploaded on failure) is added with the first
   # end-to-end flow in apps/e2e.
+
+  # Every push to `main` that passes the other jobs is deployed. Railway builds it, runs the
+  # migrations in pre-deploy (a failure leaves the running version in place), and moves traffic
+  # only once /health answers. The service's settings live in .railway/railway.ts.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, adapters]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      # A project token for the `production` environment (scripts/provision.sh sets it).
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global @railway/cli@5.77.1
+      - run: railway up --ci --service api
