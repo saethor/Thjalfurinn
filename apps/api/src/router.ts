@@ -30,6 +30,7 @@ export function createRouter(adapters: AppAdapters) {
   };
   const progress: ProgressAdapters = {
     ...adapters.progress,
+    players: { ofParent: async (parent) => await playersOfParent(adapters.family, parent) },
     sessionRuns: {
       recordedAfter: async (player, sequence) => await sessionRunsRecordedAfter(adapters.training, player, sequence),
     },

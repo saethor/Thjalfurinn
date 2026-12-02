@@ -188,6 +188,7 @@ function ScoredScoreboard({ playerId, result }: { playerId: string; result: RunR
   return (
     <Scoreboard
       scoreboard={scoreboard.data}
+      layout="band"
       nudged={0}
       celebrateWeek={celebratesWeekMet(awarded.weekMet, todayHere())}
     />

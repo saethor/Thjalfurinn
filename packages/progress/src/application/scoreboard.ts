@@ -36,21 +36,38 @@ export type Scoreboard = {
   };
 };
 
+/** What training alone has opened: the Parent's setting plays no part (ADR 0019). */
+export type Earned = Scoreboard['difficulties'];
+
 /**
  * The Player's scoreboard, from all their recorded runs (ADR 0018): a run recorded before locking
  * shipped, or one that synced late, counts on its own Day and so in its own week. "This week" is the
  * week of the server clock's today in `timeZone`. Awards any recorded runs first (ADR 0016).
  */
 export async function scoreboard(adapters: ProgressAdapters, player: PlayerId, timeZone: string): Promise<Scoreboard> {
+  return (await progressOf(adapters, player, timeZone)).scoreboard;
+}
+
+/** The Player's scoreboard, and what training alone has opened, as `scoreboard` works them out. */
+export async function progressOf(
+  adapters: ProgressAdapters,
+  player: PlayerId,
+  timeZone: string,
+): Promise<{ scoreboard: Scoreboard; earned: Earned }> {
   await awardPendingRuns(adapters, player);
   const days = trainedDays(await adapters.sessionRuns.recordedAfter(player, 0));
   const monday = mondayOf(dayOf({ startedAt: adapters.clock.now(), timeZone }));
   const thisWeek = trainedDaysByWeek(days).get(monday) ?? [];
   // Every Player's goal is the default until a Parent can set it.
   const goal = DEFAULT_WEEKLY_GOAL;
+  const earned = { ...openedByTraining(days.size), trainedDays: days.size };
   return {
-    week: { monday, trainedDays: thisWeek, goal, met: isWeekMet(thisWeek.length, goal) },
-    weeksMet: weeksMet(days, () => goal),
-    difficulties: { ...openedByTraining(days.size), trainedDays: days.size },
+    scoreboard: {
+      week: { monday, trainedDays: thisWeek, goal, met: isWeekMet(thisWeek.length, goal) },
+      weeksMet: weeksMet(days, () => goal),
+      // Until a Parent can open Difficulties sooner, what is open is what training earned.
+      difficulties: earned,
+    },
+    earned,
   };
 }

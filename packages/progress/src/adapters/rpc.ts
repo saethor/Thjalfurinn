@@ -1,5 +1,6 @@
 import { implement } from '@orpc/server';
-import { playerAudience, type SharedContext } from '@thjalfurinn/shared';
+import { parentAudience, playerAudience, type SharedContext } from '@thjalfurinn/shared';
+import { familyProgress } from '../application/family-progress.ts';
 import { playerCard } from '../application/player-card.ts';
 import type { ProgressAdapters } from '../application/progress-adapters.ts';
 import { runResult } from '../application/run-result.ts';
@@ -36,6 +37,10 @@ export function createProgressRouter(adapters: ProgressAdapters) {
     scoreboard: os.scoreboard
       .use(playerAudience)
       .handler(async ({ context, input }) => await scoreboard(adapters, context.player, input.timeZone)),
+
+    familyProgress: os.familyProgress
+      .use(parentAudience)
+      .handler(async ({ context, input }) => await familyProgress(adapters, context.parent, input.timeZone)),
 
     playerCard: os.playerCard
       .use(playerAudience)
