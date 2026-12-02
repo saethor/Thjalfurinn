@@ -13,6 +13,8 @@ export type RunPlan = {
   /** Made on the device, so sending the run twice counts once. */
   id: string;
   playerId: string;
+  /** The Parent signed in when Start was pressed: the run is only ever sent under them (ADR 0012). */
+  parentId: string;
   sessionId: string;
   intensity: Intensity;
   /** In Session order; a Session may repeat an Exercise. */
@@ -180,6 +182,15 @@ function stopped(run: SessionRun, at: number): SessionRun {
   if (run.phase !== 'work') return finished(run, at);
   const doneSeconds = run.doneSeconds.with(run.exercise, Math.floor(elapsed(run, at) / 1000));
   return finished({ ...run, doneSeconds }, at);
+}
+
+/**
+ * A saved run when the Parent leaves Player Mode at `at`: it can't outlive the Player Mode it
+ * started in, so it is stopped like any run the Player stops, with no work counted after it was
+ * last seen (spec #35, story 96).
+ */
+export function stoppedOnLeaving(saved: SessionRun, at: number): SessionRun {
+  return sessionRun(sessionRun(saved, { type: 'restored' }), { type: 'stopped', at });
 }
 
 /**

@@ -72,7 +72,6 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await expect(page.getByRole('button', { name: 'Start' })).toBeHidden();
   await page.getByRole('link', { name: 'Continue the run' }).click();
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
-  await context.setOffline(false);
 
   // Half of Tipp-tapp's 60 s at Erfitt completes it; stopping there leaves one Exercise completed.
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -80,8 +79,15 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Stop' }).click();
 
-  // The scoring screen: the completed Exercise at once, then the points once the run is recorded.
+  // The scoring screen, still offline: the completed Exercise at once, and the points to come. The
+  // run waits in the outbox, so a reload keeps the scoring screen.
   await expect(page.getByText("The run didn't count: fewer than half the Exercises were completed.")).toBeVisible();
+  await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('The points will show once the device is online.')).toBeVisible();
+
+  // Back online, the run is sent and the points show in place.
+  await context.setOffline(false);
   const points = page.getByRole('region', { name: 'Points' });
   await expect(points.getByRole('list').first().getByRole('listitem')).toHaveText(['Agility+24', 'Ball control+24']);
   await expect(points.getByText('48 Skill Points')).toBeVisible();

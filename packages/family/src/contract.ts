@@ -29,14 +29,15 @@ const PinLocked = {
 export const familyContract = {
   /**
    * Family. Which mode this device is in: the Parent's, or Player Mode for one of their Players.
-   * GET, so the device can keep the last answer and open Player Mode with no wifi.
+   * GET, so the device can keep the last answer and open Player Mode with no wifi. `parentId` is
+   * the signed-in Parent, whose Players' finished runs the device sends (ADR 0012).
    */
   device: oc
     .route({ method: 'GET' })
     .output(
       z.discriminatedUnion('mode', [
-        z.object({ mode: z.literal('parent'), isAdmin: z.boolean() }),
-        z.object({ mode: z.literal('player'), player: playerSummary }),
+        z.object({ mode: z.literal('parent'), parentId: z.string(), isAdmin: z.boolean() }),
+        z.object({ mode: z.literal('player'), parentId: z.string(), player: playerSummary }),
       ]),
     ),
 

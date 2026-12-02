@@ -21,7 +21,7 @@ describe('leaving Player Mode with a passkey', () => {
       left.status,
       await deviceOf(testApp, left.cookie),
       await deviceOf(testApp, tablet.cookie).catch(() => 'signed out'),
-    ]).toEqual([200, { mode: 'parent', isAdmin: false }, 'signed out']);
+    ]).toMatchObject([200, { mode: 'parent', isAdmin: false }, 'signed out']);
   });
 
   it("refuses another Parent's passkey and keeps the device in Player Mode", async () => {
@@ -54,10 +54,10 @@ describe('leaving Player Mode with an emailed link', () => {
     });
     const fresh = cookiesSetBy(opened);
 
-    expect([await deviceOf(testApp, fresh), await deviceOf(testApp, tablet.cookie).catch(() => 'signed out')]).toEqual([
-      { mode: 'parent', isAdmin: false },
-      'signed out',
-    ]);
+    expect([
+      await deviceOf(testApp, fresh),
+      await deviceOf(testApp, tablet.cookie).catch(() => 'signed out'),
+    ]).toMatchObject([{ mode: 'parent', isAdmin: false }, 'signed out']);
   });
 });
 

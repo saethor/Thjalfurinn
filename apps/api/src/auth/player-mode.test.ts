@@ -65,7 +65,7 @@ describe('Player Mode on a signed-in device', () => {
   it('holds the Player on the session, across requests', async () => {
     const { tablet, sara } = await tabletInPlayerMode();
 
-    expect(await tablet.family.device()).toEqual({ mode: 'player', player: sara });
+    expect(await tablet.family.device()).toMatchObject({ mode: 'player', player: sara });
   });
 
   it('closes Parent procedures on that device', async () => {
@@ -80,7 +80,7 @@ describe('Player Mode on a signed-in device', () => {
     const { testApp } = await tabletInPlayerMode();
     const phone = clientFor(testApp, await signIn(testApp, 'anna@example.com'));
 
-    expect(await phone.family.device()).toEqual({ mode: 'parent', isAdmin: true });
+    expect(await phone.family.device()).toMatchObject({ mode: 'parent', isAdmin: true });
   });
 });
 
@@ -135,5 +135,5 @@ it('never lets a client put its own session into Player Mode', async () => {
 
   await post(testApp, cookie, '/update-session', { activePlayerId: sara.id });
 
-  expect(await phone.family.device()).toEqual({ mode: 'parent', isAdmin: false });
+  expect(await phone.family.device()).toMatchObject({ mode: 'parent', isAdmin: false });
 });
