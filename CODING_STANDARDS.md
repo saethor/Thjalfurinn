@@ -31,13 +31,13 @@ Players are children. These rules exist because a mistake here is not a bug repo
 
 ### Every procedure says who may call it
 
-Each procedure in the contract is declared for exactly one audience: a **Parent** (acting for their own **Players**), a **Player** in **Player Mode**, or the **Admin**. The check runs on the server, in the procedure's middleware, against the session; the web app hiding a button is never the check. A **Player** is only ever resolved from the session's **Player Mode**, never from an ID the client sends.
+Each procedure in the contract is declared for exactly one of four audiences ([ADR 0016](./docs/adr/0016-four-audiences-and-awards-catch-up.md)): a **Parent** with no active **Player** (acting for their own **Players**), a **Player** in **Player Mode**, the **Admin**, or **Family** (the **Parent's** session, in **Player Mode** or not). The check runs on the server, in the procedure's middleware, against the session; the web app hiding a button is never the check. A **Player** procedure resolves the **Player** only from the session's **Player Mode**, never from an ID the client sends. A **Parent** or **Family** procedure that takes a **Player** ID checks that it belongs to the session's **Parent**.
 
 Review only; each audience's refusal is covered by a test (see [`TESTING_STANDARDS.md`](./docs/TESTING_STANDARDS.md)).
 
 ### Nothing about one Player reaches another
 
-No procedure returns another family's **Players**, and nothing a **Player** can call returns anything about any other **Player**. There are no friend lists, leaderboards or shared views.
+No procedure returns another family's **Players**, and nothing a **Player** can call returns anything about any other **Player**, with one exception: **Family** procedures return the same **Parent's** **Players'** names and shirt numbers, for the Switch Player picker, and never their progress or photo. There are no friend lists, leaderboards or shared views.
 
 Review only.
 
