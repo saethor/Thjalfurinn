@@ -78,7 +78,7 @@ Modelled on [VArda](https://github.com/saethor/VArda) ([ADR 0003](./docs/adr/000
 - **Auth:** Better Auth for Parents (magic link + passkeys, `admin` plugin). Players use Player Mode inside the Parent's session ([ADR 0004](./docs/adr/0004-player-mode-lives-in-the-parent-session.md)).
 - **i18n:** Lingui with English source strings, Icelandic as the default locale, strict compile, and a language picker
 - **Quality:** Biome, dependency-cruiser, a vocabulary check against the glossary, and Vitest (fakes / adapters) + Playwright
-- **Hosting:** Player data stays in the EU/EEA ([ADR 0014](./docs/adr/0014-player-data-stays-in-the-eu-eea.md)). The app and Postgres run on Railway (Amsterdam), files on Cloudflare R2 (EU jurisdiction), email through Resend (sent from the EU, Parent data only) and errors in Sentry (EU). The site is `thjalfurinn.saethor.is`. Deploys run through GitHub Actions, and a Railway cron service sends an encrypted weekly `pg_dump` to R2.
+- **Hosting:** Player data stays in the EU/EEA ([ADR 0014](./docs/adr/0014-player-data-stays-in-the-eu-eea.md)). The app and Postgres run on Railway (Amsterdam), files on Cloudflare R2 (EU jurisdiction), email through Resend (sent from the EU, Parent data only) and errors in Sentry (EU). The site is `thjalfurinn.saethor.is`. Deploys run through GitHub Actions, and a Railway cron service sends an encrypted weekly `pg_dump` to R2. To set up the accounts, DNS and secrets, run `scripts/provision.sh`, which walks you through each step.
 
 ## Repository layout
 
