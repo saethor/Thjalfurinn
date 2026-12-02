@@ -250,3 +250,13 @@ export function phaseProgress(run: SessionRun, now: number): number {
   const length = phaseLength(run);
   return length === 0 ? 1 : Math.min(1, elapsed(run, now) / length);
 }
+
+/** Whether the run's clock is going: not paused, and not finished. */
+export function isRunning(run: SessionRun): boolean {
+  return run.phase !== 'finished' && run.runningSince !== null;
+}
+
+/** Whether the running phase's time is up at `now`, so the run must be told (`ticked`). */
+export function timeIsUp(run: SessionRun, now: number): boolean {
+  return run.runningSince !== null && phaseProgress(run, now) >= 1;
+}
