@@ -1,7 +1,11 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
+import { reportError } from '../error-reports.ts';
 import { orpc } from '../lib/orpc.ts';
 import { couldNotReach } from '../offline/could-not-reach.ts';
+import { keptRunsQuery } from '../session-run/kept-runs.ts';
+import { readSavedRun, savedRunQuery, stopSavedRun } from '../session-run/saved-run.ts';
+import { sendKeptRuns } from '../session-run/sending.ts';
 import { signedInQuery } from '../sign-in/signed-in.ts';
 
 /**
@@ -25,10 +29,23 @@ async function askDevice({ context }: Guarded) {
   }
 }
 
-/** For a Parent screen's `beforeLoad`: a device in Player Mode goes to the Player Mode home. */
+/**
+ * For a Parent screen's `beforeLoad`: a device in Player Mode goes to the Player Mode home. On a
+ * device out of Player Mode, a run saved there is stopped and goes to the outbox, however Player
+ * Mode was left (the passkey, or the emailed link opened here): a run never outlives it.
+ */
 export async function sendPlayerModeHome(guarded: Guarded) {
   const device = await askDevice(guarded);
   if (device?.mode === 'player') throw redirect({ to: '/player' });
+  if (device?.mode === 'parent') await stopRunLeftInPlayerMode(guarded.context.queryClient);
+}
+
+async function stopRunLeftInPlayerMode(queryClient: QueryClient) {
+  if ((await readSavedRun()) === null) return;
+  await stopSavedRun(Date.now());
+  queryClient.setQueryData(savedRunQuery.queryKey, null);
+  await queryClient.invalidateQueries({ queryKey: keptRunsQuery.queryKey });
+  sendKeptRuns(queryClient, 'nudged').catch(reportError);
 }
 
 /** For a Player Mode screen's `beforeLoad`: a device not in Player Mode goes to the Parent home. */

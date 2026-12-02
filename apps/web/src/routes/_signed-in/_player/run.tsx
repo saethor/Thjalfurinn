@@ -1,11 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { isDefinedError } from '@orpc/client';
 import type { ContractRouterClient } from '@orpc/contract';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import type { Contract } from '@thjalfurinn/contract';
 import { formatDuration, formatPoints } from '@thjalfurinn/ui/lib/format';
-import { type ActionDispatch, type ReactNode, useEffect, useMemo, useReducer, useRef } from 'react';
+import { type ActionDispatch, type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { reportError } from '../../../error-reports.ts';
 import { intensityNames } from '../../../i18n/intensity-names.ts';
 import { localized } from '../../../i18n/localized.ts';
@@ -14,6 +13,7 @@ import { tierNames } from '../../../i18n/tier-names.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { ExerciseFigure } from '../../../session-run/exercise-figure.tsx';
 import { ExerciseStill } from '../../../session-run/exercise-still.tsx';
+import { keptRunsQuery } from '../../../session-run/kept-runs.ts';
 import { type AwardedRun, scoringChanges } from '../../../session-run/run-result.ts';
 import {
   forgetSavedRun,
@@ -21,8 +21,10 @@ import {
   putOnScreen,
   readSavedRun,
   savedRunQuery,
+  saveFinishedRun,
   saveRun,
 } from '../../../session-run/saved-run.ts';
+import { sendKeptRuns } from '../../../session-run/sending.ts';
 import {
   completedSoFar,
   isCompleted,
@@ -70,11 +72,14 @@ function Player({ saved }: { saved: SessionRun }) {
   const [run, dispatch] = useReducer(sessionRun, saved, onScreen);
   const session = useQuery(orpc.library.session.queryOptions({ input: { sessionId: run.plan.sessionId } }));
 
-  useKeptOnDevice(run);
+  const finishedRunKept = useKeptOnDevice(run);
   usePausedWhenHidden(dispatch);
   useTicking(run, dispatch);
 
-  if (run.phase === 'finished') return <ScoringScreen run={run} exercises={session.data?.exercises ?? []} />;
+  if (run.phase === 'finished') {
+    // The scoring screen shows once the run is safe in the outbox (ADR 0012).
+    return finishedRunKept ? <ScoringScreen run={run} exercises={session.data?.exercises ?? []} /> : null;
+  }
   if (session.isError) {
     return (
       <p role="alert">
@@ -86,11 +91,15 @@ function Player({ saved }: { saved: SessionRun }) {
   return <RunningScreen run={run} dispatch={dispatch} name={session.data.name} exercises={session.data.exercises} />;
 }
 
-/** Saves the run on the device as it goes, and forgets it once it has finished. */
-function useKeptOnDevice(run: SessionRun) {
+/**
+ * Saves the run on the device as it goes. Once it has finished, its facts go to the outbox, which
+ * then starts sending; returns whether that has happened.
+ */
+function useKeptOnDevice(run: SessionRun): boolean {
   const queryClient = useQueryClient();
   const latest = useRef(run);
   latest.current = run;
+  const [finishedRunKept, setFinishedRunKept] = useState(false);
 
   useEffect(() => {
     putOnScreen(run);
@@ -98,9 +107,14 @@ function useKeptOnDevice(run: SessionRun) {
       saveRun(run).catch(reportError);
       return;
     }
-    forgetSavedRun()
-      .then(() => queryClient.setQueryData(savedRunQuery.queryKey, null))
-      .catch(reportError);
+    const keep = async () => {
+      await saveFinishedRun(run);
+      queryClient.setQueryData(savedRunQuery.queryKey, null);
+      await queryClient.invalidateQueries({ queryKey: keptRunsQuery.queryKey });
+      setFinishedRunKept(true);
+      await sendKeptRuns(queryClient, 'nudged');
+    };
+    keep().catch(reportError);
   }, [run, queryClient]);
 
   // Leaving the screen mid-run (the browser's back button) leaves the run paused.
@@ -111,6 +125,7 @@ function useKeptOnDevice(run: SessionRun) {
     },
     [],
   );
+  return finishedRunKept;
 }
 
 /** The run pauses by itself whenever the page is hidden or the tablet sleeps. */
@@ -383,6 +398,7 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
   const facts = useMemo(() => runFacts(run), [run]);
 
   const done = async () => {
+    await forgetSavedRun();
     queryClient.setQueryData(savedRunQuery.queryKey, null);
     await navigate({ to: '/player' });
   };
@@ -439,34 +455,31 @@ function ScoringScreen({ run, exercises }: { run: SessionRun; exercises: Playabl
 }
 
 /**
- * Sends the finished run, then shows its points once Progress has awarded them, polling while
- * they're pending (ADR 0016). Until then, and with no network, it says the points are coming.
+ * The run's points, once the outbox has sent it and Progress has awarded them, polling while they're
+ * pending (ADR 0016). Until it's sent, it says why the points aren't there yet.
  */
 function Points({ facts }: { facts: SessionRunFacts }) {
-  const queryClient = useQueryClient();
-  const record = useMutation(
-    orpc.training.recordRun.mutationOptions({
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.training.lastIntensity.key() }),
-    }),
-  );
-  const { mutate } = record;
-  // Synchronises the finished run with the server, once, when the scoring screen appears. Sending
-  // it again is harmless: the server records a run id once.
-  useEffect(() => mutate(facts), [mutate, facts]);
+  const kept = useQuery(keptRunsQuery);
+  const waiting = kept.data?.find((run) => run.facts.id === facts.id);
+  // Out of the outbox means the server has it: an unsent run would be RunNotFound, not pending.
+  const sent = kept.isSuccess && waiting === undefined;
   const result = useQuery({
     ...orpc.progress.runResult.queryOptions({ input: { runId: facts.id } }),
-    enabled: record.isSuccess,
+    enabled: sent,
     refetchInterval: (query) => (query.state.data?.status === 'pending' ? 1000 : false),
   });
 
-  if (record.isError) {
+  if (waiting?.status === 'failed') {
     return (
       <p role="status" className="text-xl font-bold">
-        {isDefinedError(record.error) ? (
-          <Trans>This run couldn't be counted.</Trans>
-        ) : (
-          <Trans>The points will show once the device is online.</Trans>
-        )}
+        <Trans>This run couldn't be counted.</Trans>
+      </p>
+    );
+  }
+  if (waiting !== undefined && waiting.failures > 0) {
+    return (
+      <p role="status" className="text-xl font-bold">
+        <Trans>The points will show once the device is online.</Trans>
       </p>
     );
   }

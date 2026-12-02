@@ -26,7 +26,7 @@ describe("the device's mode", () => {
   it('is the Parent, and says whether they are the Admin, until a Player enters Player Mode', async () => {
     const { on } = family();
 
-    expect(await on('tablet', anna, true).device()).toEqual({ mode: 'parent', isAdmin: true });
+    expect(await on('tablet', anna, true).device()).toMatchObject({ mode: 'parent', isAdmin: true });
   });
 
   it('is Player Mode for the Player who typed their PIN, with their name and number', async () => {
@@ -35,7 +35,17 @@ describe("the device's mode", () => {
 
     await on('tablet').enterPlayerMode({ playerId: id, pin: '1234' });
 
-    expect(await on('tablet').device()).toEqual({ mode: 'player', player: { id, name: 'Sara', number: 7 } });
+    expect(await on('tablet').device()).toMatchObject({ mode: 'player', player: { id, name: 'Sara', number: 7 } });
+  });
+
+  it('names the Parent signed in on the device, in Player Mode or not', async () => {
+    const { on } = family();
+    const { id } = await on('tablet', bjorn).createPlayer(sara);
+    const before = await on('tablet', bjorn).device();
+
+    await on('tablet', bjorn).enterPlayerMode({ playerId: id, pin: '1234' });
+
+    expect([before.parentId, (await on('tablet', bjorn).device()).parentId]).toEqual([bjorn, bjorn]);
   });
 });
 
@@ -58,7 +68,7 @@ describe('entering Player Mode', () => {
       code: 'WrongPin',
       data: { attemptsLeft: 3 },
     });
-    expect(await on('tablet').device()).toEqual({ mode: 'parent', isAdmin: false });
+    expect(await on('tablet').device()).toMatchObject({ mode: 'parent', isAdmin: false });
   });
 
   it('starts the count again after a right PIN', async () => {
@@ -78,7 +88,7 @@ describe('entering Player Mode', () => {
 
     await on('tablet').enterPlayerMode({ playerId: id, pin: '1234' });
 
-    expect(await on('phone').device()).toEqual({ mode: 'parent', isAdmin: false });
+    expect(await on('phone').device()).toMatchObject({ mode: 'parent', isAdmin: false });
   });
 
   it('lets two siblings be in Player Mode on two tablets at once', async () => {
@@ -89,7 +99,7 @@ describe('entering Player Mode', () => {
     await on('tablet-1').enterPlayerMode({ playerId: saraId, pin: '1234' });
     await on('tablet-2').enterPlayerMode({ playerId: jonId, pin: '5678' });
 
-    expect([(await on('tablet-1').device()).mode, await on('tablet-2').device()]).toEqual([
+    expect([(await on('tablet-1').device()).mode, await on('tablet-2').device()]).toMatchObject([
       'player',
       { mode: 'player', player: { id: jonId, name: 'Jón', number: 9 } },
     ]);
@@ -184,7 +194,10 @@ describe('Switch Player', () => {
 
     await on('tablet').enterPlayerMode({ playerId: jonId, pin: '5678' });
 
-    expect(await on('tablet').device()).toEqual({ mode: 'player', player: { id: jonId, name: 'Jón', number: 9 } });
+    expect(await on('tablet').device()).toMatchObject({
+      mode: 'player',
+      player: { id: jonId, name: 'Jón', number: 9 },
+    });
   });
 
   it("keeps the Player in Player Mode when a sibling's PIN is wrong", async () => {

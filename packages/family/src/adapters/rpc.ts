@@ -15,7 +15,10 @@ export function createFamilyRouter(adapters: FamilyAdapters) {
   return os.router({
     device: os.device.use(familyAudience).handler(async ({ context }) => {
       const mode = await deviceMode(adapters, context);
-      return mode.mode === 'parent' ? mode : { mode: 'player' as const, player: summary(mode.player) };
+      const parentId = context.parent;
+      return mode.mode === 'parent'
+        ? { ...mode, parentId }
+        : { mode: 'player' as const, parentId, player: summary(mode.player) };
     }),
 
     enterPlayerMode: os.enterPlayerMode.use(familyAudience).handler(async ({ context, input, errors }) => {

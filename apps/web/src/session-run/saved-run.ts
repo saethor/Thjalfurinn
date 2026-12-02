@@ -1,42 +1,23 @@
 import { queryOptions } from '@tanstack/react-query';
-import type { SessionRun } from './session-run.ts';
+import { inTransaction, OUTBOX_STORE, RUN_STORE } from '../offline/device-database.ts';
+import { keepInOutbox } from './kept-runs.ts';
+import { runFacts, type SessionRun, stoppedOnLeaving } from './session-run.ts';
 
-// The run in progress, saved in IndexedDB as it goes, so a tab that was closed, discarded or ran
-// out of battery brings it back paused. Only one run exists at a time: it lives under one key.
+// The run on screen, saved in IndexedDB as it goes, so a tab that was closed, discarded or ran out
+// of battery brings it back paused. Only one run exists at a time: it lives under one key. A
+// finished run stays until the Player taps Done, so a reload keeps the scoring screen; its facts are
+// in the outbox from the moment it finished.
 
-const DATABASE = 'thjalfurinn';
-/** Bump it, and add the new store in `upgradeneeded`, when another store is needed (the outbox). */
-const VERSION = 1;
-const RUN_STORE = 'session-run';
 const RUN_KEY = 'current';
 
-function openDatabase(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const opening = indexedDB.open(DATABASE, VERSION);
-    opening.onupgradeneeded = () => {
-      if (!opening.result.objectStoreNames.contains(RUN_STORE)) opening.result.createObjectStore(RUN_STORE);
-    };
-    opening.onsuccess = () => resolve(opening.result);
-    opening.onerror = () => reject(opening.error);
+function inRunStore<T>(mode: IDBTransactionMode, request: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  return inTransaction([RUN_STORE], mode, (transaction) => {
+    const asked = request(transaction.objectStore(RUN_STORE));
+    return () => asked.result;
   });
 }
 
-async function inRunStore<T>(mode: IDBTransactionMode, request: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const database = await openDatabase();
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      const transaction = database.transaction(RUN_STORE, mode);
-      const asked = request(transaction.objectStore(RUN_STORE));
-      transaction.oncomplete = () => resolve(asked.result);
-      transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(transaction.error);
-    });
-  } finally {
-    database.close();
-  }
-}
-
-/** The run saved on this device, or null when there is none. */
+/** The run saved on this device, finished or not, or null when there is none. */
 export async function readSavedRun(): Promise<SessionRun | null> {
   const saved: unknown = await inRunStore('readonly', (store) => store.get(RUN_KEY));
   // Only this module writes the store, so whatever is there is a SessionRun.
@@ -57,14 +38,57 @@ export function saveRun(run: SessionRun): Promise<void> {
   return inOrder(() => inRunStore('readwrite', (store) => store.put(run, RUN_KEY)));
 }
 
+/**
+ * Saves a finished run and, in the same transaction, puts its facts in the outbox tagged with its
+ * Parent: once this resolves, the run can't be lost (ADR 0012). Finishing it again changes nothing.
+ */
+export function saveFinishedRun(run: SessionRun): Promise<void> {
+  return inOrder(() =>
+    inTransaction([RUN_STORE, OUTBOX_STORE], 'readwrite', (transaction) => {
+      transaction.objectStore(RUN_STORE).put(run, RUN_KEY);
+      const facts = runFacts(run);
+      if (facts !== null) keepInOutbox(transaction, facts, run.plan.parentId);
+      return () => undefined;
+    }),
+  );
+}
+
 export function forgetSavedRun(): Promise<void> {
   return inOrder(() => inRunStore('readwrite', (store) => store.delete(RUN_KEY)));
 }
 
-/** The saved run, for the screens that block a second one: device data, so it never waits for the network. */
+/**
+ * Leaving Player Mode: a saved run that hasn't finished is stopped where it was last seen and its
+ * facts go to the outbox, like any stopped run; the saved run is then forgotten.
+ */
+export function stopSavedRun(at: number): Promise<void> {
+  return inOrder(() =>
+    inTransaction([RUN_STORE, OUTBOX_STORE], 'readwrite', (transaction) => {
+      const store = transaction.objectStore(RUN_STORE);
+      const saved = store.get(RUN_KEY);
+      saved.onsuccess = () => {
+        const run = saved.result as SessionRun | undefined;
+        if (run === undefined) return;
+        const facts = runFacts(stoppedOnLeaving(run, at));
+        if (facts !== null) keepInOutbox(transaction, facts, run.plan.parentId);
+        store.delete(RUN_KEY);
+      };
+      return () => undefined;
+    }),
+  );
+}
+
+/**
+ * The run still going (paused or left behind), for the screens that block a second one: device
+ * data, so it never waits for the network. A finished run doesn't count: it's only kept for its
+ * scoring screen.
+ */
 export const savedRunQuery = queryOptions({
   queryKey: ['saved-run'],
-  queryFn: readSavedRun,
+  queryFn: async () => {
+    const saved = await readSavedRun();
+    return saved?.phase === 'finished' ? null : saved;
+  },
   staleTime: 0,
   networkMode: 'always',
 });

@@ -1,6 +1,7 @@
-import { Trans, useLingui } from '@lingui/react/macro';
-import { useMutation } from '@tanstack/react-query';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { keptRunsQuery } from '../session-run/kept-runs.ts';
 import {
   emailSignInLink,
   PasskeyNotUsed,
@@ -30,12 +31,24 @@ function SignIn() {
   const { t } = useLingui();
   const { link } = Route.useSearch();
   const sending = useMutation({ mutationFn: emailSignInLink });
+  // Finished runs kept through sign-out or an ended session send once their Parent is back (ADR 0012).
+  const { data: kept = [] } = useQuery(keptRunsQuery);
+  const waiting = kept.filter((run) => run.status === 'waiting').length;
 
   return (
     <>
       <h1 className="text-4xl font-black">
         <Trans>Sign in</Trans>
       </h1>
+      {waiting > 0 && (
+        <p role="status" className="font-bold">
+          <Plural
+            value={waiting}
+            one="A Parent needs to sign in: # finished run is waiting to be sent."
+            other="A Parent needs to sign in: # finished runs are waiting to be sent."
+          />
+        </p>
+      )}
       {sending.isSuccess ? (
         <SentTo email={sending.variables} onAnotherEmail={() => sending.reset()} />
       ) : (

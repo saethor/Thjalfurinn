@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { type RunPlan, runFacts, type SessionRun, type SessionRunEvent, sessionRun, startRun } from './session-run.ts';
+import {
+  type RunPlan,
+  runFacts,
+  type SessionRun,
+  type SessionRunEvent,
+  sessionRun,
+  startRun,
+  stoppedOnLeaving,
+} from './session-run.ts';
 
 // Létt: 30 seconds of work, 20 of rest, after a 10-second lead-in.
 const plan: RunPlan = {
   id: '0193a5d0-0000-7000-8000-000000000001',
   playerId: 'player-sara',
+  parentId: 'parent-anna',
   sessionId: 'fyrsta-aefing',
   intensity: 'light',
   exerciseIds: ['rulla', 'sola', 'rulla'],
@@ -126,5 +135,13 @@ describe('the Session Run', () => {
     ] satisfies SessionRunEvent[];
 
     expect(doneSeconds(restored.reduce(sessionRun, saved))).toEqual([16, 0, 0]);
+  });
+
+  it('is stopped where it was last seen when the Parent leaves Player Mode', () => {
+    const saved = after({ type: 'ticked', at: at(10 + 30 + 20 + 25) });
+
+    const stopped = stoppedOnLeaving(saved, at(10 + 30 + 20 + 25 + 3600));
+
+    expect(doneSeconds(stopped)).toEqual([30, 25, 0]);
   });
 });

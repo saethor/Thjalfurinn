@@ -112,6 +112,7 @@ function Start({ session, intensity }: { session: { id: string; exercises: { id:
         {
           id: crypto.randomUUID(),
           playerId: device.player.id,
+          parentId: device.parentId,
           sessionId: session.id,
           intensity,
           exerciseIds: session.exercises.map((exercise) => exercise.id),
