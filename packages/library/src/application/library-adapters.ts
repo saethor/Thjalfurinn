@@ -1,4 +1,4 @@
-import type { BuiltInContent, BuiltInSession } from '../domain/built-in-content.ts';
+import type { BuiltInContent, BuiltInSession, SessionId } from '../domain/built-in-content.ts';
 import type { Exercise, ExerciseId } from '../domain/exercise.ts';
 
 /** Every port the Library context needs. main.ts passes the real adapters, tests the fakes from `./testing`. */
@@ -6,6 +6,7 @@ export type LibraryAdapters = {
   builtInContent: BuiltInContentStore;
   exercises: Exercises;
   sessions: Sessions;
+  animations: Animations;
 };
 
 /** Where the content sync writes (ADR 0015). */
@@ -27,4 +28,12 @@ export type Exercises = {
 export type Sessions = {
   /** The built-in Sessions in their display order. */
   inOrder(): Promise<BuiltInSession[]>;
+  /** The built-in Session with this id, or null. */
+  byId(id: SessionId): Promise<BuiltInSession | null>;
+};
+
+/** The public animations bucket (ADR 0013). Animations aren't personal data, so they're served publicly. */
+export type Animations = {
+  /** The absolute public URL of the `.riv` file at this R2 key. */
+  urlOf(key: string): string;
 };

@@ -8,6 +8,16 @@
   --color-album-cobalt: #1b2fa8;
   --color-print-ink: #0d0f1a;
   --color-sticker-white: #ffffff;
+  --color-album-cobalt-deep: #14238a;
+  --color-cobalt-ink-tint: #c9d2ff;
+
+  /* One hue per Skill, always a solid fill with Print Ink on top. */
+  --color-skill-boltastjorn: #ff7a1a;
+  --color-skill-rekjur: #19b36b;
+  --color-skill-gabb: #ff4f8b;
+  --color-skill-snerpa: #ffd21f;
+  --color-skill-spyrnur: #00b2d6;
+  --color-skill-vinstri: #8f5bff;
 
   --font-sans: Archivo, system-ui, sans-serif;
 }

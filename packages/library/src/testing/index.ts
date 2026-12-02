@@ -1,4 +1,5 @@
 // Test-only: in-memory fakes and behaviour suites for the Library context's ports.
+import { createAnimations } from '../adapters/storage/animations.ts';
 import type { LibraryAdapters } from '../application/library-adapters.ts';
 import type { BuiltInSession } from '../domain/built-in-content.ts';
 import type { Exercise } from '../domain/exercise.ts';
@@ -31,6 +32,11 @@ export function createLibraryFakes(): LibraryAdapters {
       async inOrder() {
         return structuredClone(sessions);
       },
+      async byId(id) {
+        const session = sessions.find((each) => each.id === id);
+        return session ? structuredClone(session) : null;
+      },
     },
+    animations: createAnimations({ publicBaseUrl: 'https://animations.example' }),
   };
 }

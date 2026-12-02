@@ -1,11 +1,22 @@
-import { asc, inArray, notInArray, sql } from 'drizzle-orm';
+import { asc, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import type { LibraryAdapters } from '../../application/library-adapters.ts';
+import type { BuiltInSession } from '../../domain/built-in-content.ts';
 import type { Exercise } from '../../domain/exercise.ts';
+import { createAnimations } from '../storage/animations.ts';
 import { builtInSessions, exercises } from './schema.ts';
 
-/** Library's real adapters, on the connection main.ts opens. */
-export function createLibraryAdapters({ db }: { db: NodePgDatabase }): LibraryAdapters {
+/**
+ * Library's real adapters, on the connection main.ts opens. `animationsBaseUrl` is the public
+ * animations bucket's origin (R2_PUBLIC_BASE_URL), which the `.riv` URLs are built on.
+ */
+export function createLibraryAdapters({
+  db,
+  animationsBaseUrl,
+}: {
+  db: NodePgDatabase;
+  animationsBaseUrl: string;
+}): LibraryAdapters {
   return {
     builtInContent: {
       async storedExerciseIds() {
@@ -44,10 +55,19 @@ export function createLibraryAdapters({ db }: { db: NodePgDatabase }): LibraryAd
     sessions: {
       async inOrder() {
         const rows = await db.select().from(builtInSessions).orderBy(asc(builtInSessions.position));
-        return rows.map(({ id, name, exerciseIds }) => ({ id, name, exerciseIds }));
+        return rows.map(toSession);
+      },
+      async byId(id) {
+        const [row] = await db.select().from(builtInSessions).where(eq(builtInSessions.id, id));
+        return row ? toSession(row) : null;
       },
     },
+    animations: createAnimations({ publicBaseUrl: animationsBaseUrl }),
   };
+}
+
+function toSession({ id, name, exerciseIds }: typeof builtInSessions.$inferSelect): BuiltInSession {
+  return { id, name, exerciseIds };
 }
 
 const excludedExerciseColumns = {

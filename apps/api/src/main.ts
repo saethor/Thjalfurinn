@@ -36,6 +36,8 @@ const env = {
     required('RESEND_API_KEY') === 'off'
       ? { outboxDir: required('EMAIL_OUTBOX_DIR') }
       : { resendApiKey: required('RESEND_API_KEY'), from: required('EMAIL_FROM') },
+  // The public animations bucket's origin, which Exercises' `.riv` URLs are built on.
+  animationsBaseUrl: required('R2_PUBLIC_BASE_URL'),
   // Railway sets this to the environment's name (`production`).
   environment: process.env.RAILWAY_ENVIRONMENT_NAME ?? 'development',
 };
@@ -58,7 +60,7 @@ const email =
 const app = createApp({
   shared: createSharedAdapters({ db }),
   family: createFamilyAdapters({ db }),
-  library: createLibraryAdapters({ db }),
+  library: createLibraryAdapters({ db, animationsBaseUrl: env.animationsBaseUrl }),
   training: createTrainingAdapters({ db }),
   progress: createProgressAdapters({ db }),
   auth: createBetterAuthAdapter({

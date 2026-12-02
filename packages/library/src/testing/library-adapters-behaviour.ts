@@ -69,5 +69,14 @@ export function describeLibraryAdapters(name: string, make: () => LibraryAdapter
 
       expect(ours(await adapters.sessions.inOrder())).toEqual([third, renamed]);
     });
+
+    it('reads one Session by id, and null for an unknown id', async () => {
+      const adapters = make();
+      const first = session('first', [tipp.id, rulla.id, tipp.id]);
+      await adapters.builtInContent.replace({ exercises: [tipp, rulla], sessions: [first] });
+
+      expect(await adapters.sessions.byId(first.id)).toEqual(first);
+      expect(await adapters.sessions.byId(id('nothing'))).toBeNull();
+    });
   });
 }

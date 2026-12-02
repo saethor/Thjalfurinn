@@ -10,8 +10,9 @@ import { Pool } from 'pg';
 import { required } from './env.ts';
 
 const pool = new Pool({ connectionString: required('DATABASE_URL') });
+const animationsBaseUrl = required('R2_PUBLIC_BASE_URL');
 try {
-  await syncBuiltInContent(createLibraryAdapters({ db: drizzle({ client: pool }) }), builtInContent);
+  await syncBuiltInContent(createLibraryAdapters({ db: drizzle({ client: pool }), animationsBaseUrl }), builtInContent);
   console.log(
     `synced ${builtInContent.exercises.length} Exercises and ${builtInContent.sessions.length} built-in Sessions`,
   );

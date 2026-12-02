@@ -6,6 +6,16 @@ export function formatDay(day: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
 }
 
+/**
+ * A duration in whole seconds as minutes and seconds, for example "6:45": a Session's length and the
+ * Session Run's countdown. The same in every language, so it reads the same from three metres.
+ */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `${minutes}:${String(rest).padStart(2, '0')}`;
+}
+
 /** An instant written out in `locale` and this device's time zone, for example "2. des. 2026, 18:40". */
 export function formatInstant(instant: Date, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(instant);
