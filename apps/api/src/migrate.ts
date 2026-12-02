@@ -9,12 +9,20 @@ import { trainingMigrations } from '@thjalfurinn/training/migrations';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { Pool } from 'pg';
+import { authMigrations } from './auth/migrations.ts';
 import { required } from './env.ts';
 
-// One entry per migrations folder: each context's (and auth's, once Better Auth's tables exist).
+// One entry per migrations folder: auth's (Better Auth's tables) and each context's.
 // Each folder gets its own table in the `drizzle` schema, because the migrator
 // skips every migration older than the newest one recorded in its table.
-const folders = [sharedMigrations, familyMigrations, libraryMigrations, trainingMigrations, progressMigrations];
+const folders = [
+  authMigrations,
+  sharedMigrations,
+  familyMigrations,
+  libraryMigrations,
+  trainingMigrations,
+  progressMigrations,
+];
 
 const pool = new Pool({ connectionString: required('DATABASE_URL') });
 try {

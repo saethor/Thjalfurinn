@@ -1,7 +1,7 @@
 import type { FamilyAdapters } from '@thjalfurinn/family';
 import type { LibraryAdapters } from '@thjalfurinn/library';
 import type { ProgressAdapters } from '@thjalfurinn/progress';
-import type { SharedAdapters } from '@thjalfurinn/shared';
+import type { SharedAdapters, SignedIn } from '@thjalfurinn/shared';
 import type { TrainingAdapters } from '@thjalfurinn/training';
 
 /** A file of the built web app, ready to send. */
@@ -13,6 +13,22 @@ export type WebApp = {
   file(path: string): Promise<WebFile | null>;
 };
 
+/** Signing in: who is behind a request, and the HTTP endpoints for signing in and out. */
+export type Auth = {
+  /** Who is signed in on the device a request comes from, or nobody (null). */
+  signedInFor(request: Request): Promise<SignedIn | null>;
+  /** Answers a request to the sign-in endpoints under /api/auth. */
+  handle(request: Request): Promise<Response>;
+};
+
+/** An email with a magic link: sign-in content only, never anything about a Player. */
+export type MagicLinkEmail = { to: string; link: string };
+
+/** Sending email. One method per email the app sends. */
+export type Email = {
+  sendMagicLink(email: MagicLinkEmail): Promise<void>;
+};
+
 /** Where an error nobody expected goes: Sentry in production, a list in tests. */
 export type ErrorReports = {
   report(error: unknown): void;
@@ -20,7 +36,8 @@ export type ErrorReports = {
 
 // Everything the application needs from the outside world. One group per context, typed by that
 // context's own ports, plus the cross-cutting adapters. The ports a context reads from another
-// context are not here: createRouter fills them with the readers that context publishes.
+// context are not here: createRouter fills them with the readers that context publishes. `email`
+// isn't either: only the auth adapter sends email, so it is built with one.
 // main.ts passes the real adapters, tests pass in-memory fakes.
 export type AppAdapters = {
   shared: SharedAdapters;
@@ -28,6 +45,7 @@ export type AppAdapters = {
   library: LibraryAdapters;
   training: TrainingAdapters;
   progress: ProgressAdapters;
+  auth: Auth;
   webApp: WebApp;
   errorReports: ErrorReports;
 };

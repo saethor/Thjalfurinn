@@ -9,7 +9,9 @@
     "db:content": "node --env-file-if-exists=../../.env src/sync-content.ts",
     "typecheck": "tsc",
     "test": "vitest run",
-    "test:adapters": "vitest run --config vitest.adapters.config.ts --passWithNoTests"
+    "test:adapters": "vitest run --config vitest.adapters.config.ts --passWithNoTests",
+    "auth:generate": "pnpm dlx auth@1.7.25 generate --config src/auth/cli-config.ts --output src/auth/schema.ts --yes",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@hono/node-server": "2.1.8",
@@ -22,6 +24,7 @@
     "@thjalfurinn/progress": "workspace:*",
     "@thjalfurinn/shared": "workspace:*",
     "@thjalfurinn/training": "workspace:*",
+    "better-auth": "1.7.25",
     "drizzle-orm": "0.45.4",
     "hono": "4.13.18",
     "pg": "8.23.1"
@@ -31,6 +34,7 @@
     "@orpc/contract": "1.16.2",
     "@thjalfurinn/config": "workspace:*",
     "@types/node": "24.19.2",
-    "@types/pg": "8.23.1"
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11"
   }
 }
