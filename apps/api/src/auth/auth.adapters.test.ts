@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
+import { required } from '../env.ts';
 import { createRealApp, realAppAdminEmail } from '../real-app.ts';
 
-const { app, adapters, emails } = createRealApp();
+const { app, adapters, emails } = createRealApp(required('DATABASE_URL'));
 
-// The rate limits are kept in the database, so each run asks from an address of its own.
+// The rate limits are kept in the database, which the adapter suite never empties, so each run
+// asks for and opens its links from an address of its own: a run never meets an earlier run's count.
 const ip = `10.${randomByte()}.${randomByte()}.${randomByte()}`;
 
 // The only test against Better Auth's tables in Postgres: an emailed link signs a Parent in, and
@@ -44,7 +46,7 @@ async function cookieFor(email: string): Promise<string> {
   });
   const link = emails.findLast((sent) => sent.to === email)?.link;
   if (link === undefined) throw new Error(`No link was emailed to ${email}.`);
-  const opened = await app.request(link);
+  const opened = await app.request(link, { headers: { 'x-real-ip': ip } });
   return opened.headers
     .getSetCookie()
     .map((set) => set.split(';')[0])

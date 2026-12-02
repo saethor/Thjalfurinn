@@ -1,5 +1,5 @@
 // Test-only: the real app for the adapter tests, built exactly as main.ts builds it, against a
-// migrated database (DATABASE_URL). The adapter suite's counterpart of createTestApp.
+// migrated database the test passes in. The adapter suite's counterpart of createTestApp.
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -35,9 +35,9 @@ export type RealApp = {
 /** The account created with this email is the Admin. */
 export const realAppAdminEmail = 'owner@example.com';
 
-/** Builds the real app. Its connection pool closes, and its empty web build is removed, after the file's tests. */
-export function createRealApp(): RealApp {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+/** Builds the real app on `databaseUrl`. Its connection pool closes, and its empty web build is removed, after the file's tests. */
+export function createRealApp(databaseUrl: string): RealApp {
+  const pool = new Pool({ connectionString: databaseUrl });
   afterAll(async () => await pool.end());
   const webDist = mkdtempSync(join(tmpdir(), 'thjalfurinn-web-'));
   afterAll(() => rmSync(webDist, { recursive: true, force: true }));
