@@ -33,7 +33,7 @@ export function createProgressRouter(adapters: ProgressAdapters) {
 
     scoreboard: os.scoreboard
       .use(playerAudience)
-      .handler(async ({ context }) => await scoreboard(adapters, context.player)),
+      .handler(async ({ context, input }) => await scoreboard(adapters, context.player, input.timeZone)),
 
     playerCard: os.playerCard
       .use(playerAudience)

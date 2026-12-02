@@ -41,6 +41,11 @@ export const UNLOCK_THRESHOLDS = [
   { difficulty: 'advanced', from: 10 },
 ] as const;
 
+/** The Weekly Goal: the Trained Days a Player should have in a week, every Player's until a Parent sets it. */
+export const DEFAULT_WEEKLY_GOAL = 3;
+/** The Weekly Goals a Parent can set. */
+export const WEEKLY_GOAL_RANGE = { min: 1, max: 7 } as const;
+
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
 export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
@@ -161,6 +166,37 @@ export function openedByTraining(days: number): { open: Difficulty; next: NextDi
     spanFrom = from;
   }
   return { open, next: null };
+}
+
+/**
+ * The Monday of the Monday–Sunday week a Day falls in. A Day is already local to its run's time zone,
+ * so its week needs no time zone of its own.
+ */
+export function mondayOf(day: Day): Day {
+  const date = new Date(`${day}T00:00:00Z`);
+  const sinceMonday = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - sinceMonday);
+  return date.toISOString().slice(0, 10);
+}
+
+/** A week's Trained Days, by its Monday. */
+export function trainedDaysByWeek(days: ReadonlySet<Day>): Map<Day, Day[]> {
+  const weeks = new Map<Day, Day[]>();
+  for (const day of [...days].sort()) {
+    const monday = mondayOf(day);
+    weeks.set(monday, [...(weeks.get(monday) ?? []), day]);
+  }
+  return weeks;
+}
+
+/** A week is met when its Trained Days reach its goal. */
+export function isWeekMet(trainedDaysInWeek: number, goal: number): boolean {
+  return trainedDaysInWeek >= goal;
+}
+
+/** The number of met weeks, all-time: derived from the Trained Days and each week's goal, never stored. */
+export function weeksMet(days: ReadonlySet<Day>, goalOf: (monday: Day) => number): number {
+  return [...trainedDaysByWeek(days)].filter(([monday, inWeek]) => isWeekMet(inWeek.length, goalOf(monday))).length;
 }
 
 /** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */

@@ -6,7 +6,7 @@ import type { RunAward } from '../domain/standing.ts';
  * The Progress ports' behaviour, held by the fakes and by the real adapters alike. The real
  * database keeps rows between runs, so every id here is new to the run.
  */
-export function describeProgressAdapters(name: string, make: () => OwnProgressAdapters): void {
+export function describeProgressAdapters(name: string, make: () => Pick<OwnProgressAdapters, 'awards'>): void {
   describe(name, () => {
     const prefix = Math.floor(Math.random() * 0xffff_ffff)
       .toString(16)

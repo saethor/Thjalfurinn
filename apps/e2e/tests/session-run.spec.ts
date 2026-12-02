@@ -33,6 +33,9 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
   await expect(scoreboard).toContainText('Next to open');
   await expect(scoreboard).toContainText('Intermediate');
   await expect(scoreboard).toContainText('3 more days');
+  // The week starts at 0 of the goal of 3, with no weeks reached yet.
+  await expect(scoreboard).toContainText('This week0/3');
+  await expect(scoreboard).toContainText('Goal reached0weeks');
   for (const { name, difficulty } of [
     { name: 'Yamal-tækni', difficulty: 'Intermediate' },
     { name: 'Rekja og snúa', difficulty: 'Intermediate' },
@@ -65,7 +68,7 @@ test('a Player enters Player Mode, runs Fyrsta æfing and sees the points', asyn
 
   // The start screen: the Exercises in order, and the length at the picked Intensity.
   await expect(page.getByRole('heading', { name: 'Fyrsta æfing' })).toBeVisible();
-  await expect(page.getByRole('listitem')).toHaveCount(6);
+  await expect(page.getByRole('list', { name: 'Exercises' }).getByRole('listitem')).toHaveCount(6);
   await expect(page.getByText('Total 5:45')).toBeVisible();
   await page.getByRole('link', { name: /Hard/ }).click();
   await expect(page.getByText('Total 7:15')).toBeVisible();

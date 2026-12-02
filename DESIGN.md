@@ -314,6 +314,8 @@ A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×4
 
 ### Scoreboard
 A Print Ink band with 14px corners, printed flat on the page (no lift), under the Player's name on the Player Mode home and under Back on the start screen. It is a row of cells split by 2px rules of white at 15%; each cell has a Cobalt Ink Tint label in expanded black uppercase, then its value in Sticker White. It shows only what the server last said for the Player, never a guess from runs still waiting to send.
+- **Vikan:** this week's Trained Days over the Weekly Goal as a big "N/goal" (the "/goal" in Cobalt Ink Tint), counting on past the goal ("5/3"). Beside it, once the week is met, a white "✓ Náð" tag in Album Cobalt. Under it the seven weekdays, M Þ M F F L S, as 36px discs: a Trained Day solid white with Print Ink letter, today outlined in a 3px white ring, other days white at 45%. Missed weeks never show: on Monday it reads "0/N" with nothing said about last week.
+- **Markmiði náð:** a pennant and the all-time total of weeks met in the big numeral, "vika"/"vikur" under it. It never goes down, and nothing like "weeks in a row" is ever shown.
 - **Næst opnast:** a lock and the label, the next locked Difficulty's name in expanded black, a 16px Deep Cobalt trough with a white fill over that Difficulty's own span (Framhald's 7 Days after Miðstig, so the bar starts empty again once Miðstig opens), and "N dagar í viðbót". With everything open it reads "Allt opið" over a large open lock.
 - **Nudge:** tapping a locked Session card pulses the cell twice (scale 1.04, 500ms on the expo-out curve). None under reduced motion.
 

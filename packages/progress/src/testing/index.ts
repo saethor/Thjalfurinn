@@ -1,5 +1,6 @@
 // Test-only: in-memory fakes and behaviour suites for the Progress context's ports.
 import type { PlayerId } from '@thjalfurinn/shared';
+import { type Clock, createFakeClock } from '@thjalfurinn/shared/testing';
 import type {
   Awards,
   ProgressAdapters,
@@ -17,10 +18,17 @@ export type ProgressFakes = ProgressAdapters & {
   sessionRuns: RecordedRuns & { record(player: PlayerId, run: Omit<RecordedRun, 'sequence'>): RecordedRun };
   /** `library`'s Exercises: a test says which the library has. */
   exercises: ScoredExercises & { add(...exercises: ScoredExercise[]): void };
+  /** The server's clock: a test sets what "today" is. */
+  clock: Clock & { set(at: Date): void };
 };
 
 export function createProgressFakes(): ProgressFakes {
-  return { awards: createFakeAwards(), sessionRuns: createFakeSessionRuns(), exercises: createFakeExercises() };
+  return {
+    awards: createFakeAwards(),
+    sessionRuns: createFakeSessionRuns(),
+    exercises: createFakeExercises(),
+    clock: createFakeClock(),
+  };
 }
 
 export function createFakeAwards(): Awards {

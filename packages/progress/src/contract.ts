@@ -50,6 +50,19 @@ export const progressContract = {
    */
   scoreboard: oc.input(z.object({ timeZone: z.string() })).output(
     z.object({
+      /** This week: the Monday–Sunday week of today in `timeZone`. */
+      week: z.object({
+        /** The week's Monday, `YYYY-MM-DD`. */
+        monday: z.iso.date(),
+        /** This week's Trained Days, earliest first. */
+        trainedDays: z.array(z.iso.date()),
+        /** The week's Weekly Goal. */
+        goal: z.int(),
+        /** This week's Trained Days have reached its goal. */
+        met: z.boolean(),
+      }),
+      /** The weeks met, all-time. It never goes down. */
+      weeksMet: z.int(),
       difficulties: z.object({
         /** The highest open Difficulty: every one up to it is open. */
         open: difficulty,
