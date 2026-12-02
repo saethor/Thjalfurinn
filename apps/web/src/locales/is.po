@@ -7,11 +7,24 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: is\n"
 
-#: src/routes/_signed-in/devices.tsx:91
+#. placeholder {0}: pad.attemptsLeft
+#: src/routes/_signed-in/pick-player/$playerId.tsx:157
+msgid "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
+msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilraunir eftir.}}"
+
+#: src/routes/_signed-in/_parent/devices.tsx:91
 msgid "{browser} on {system}"
 msgstr "{browser} á {system}"
 
-#: src/routes/_signed-in/passkey.tsx:36
+#: src/routes/_signed-in/pick-player/$playerId.tsx:113
+msgid "{count} of 4 digits typed"
+msgstr "{count} af 4 tölustöfum komnir"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:146
+msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
+msgstr "{seconds, plural, one {Of oft rangt PIN. Reyndu aftur eftir # sekúndu.} other {Of oft rangt PIN. Reyndu aftur eftir # sekúndur.}}"
+
+#: src/routes/_signed-in/_parent/passkey.tsx:36
 #: src/sign-in/passkey.tsx:57
 msgid "Add a passkey"
 msgstr "Bæta við aðgangslykli"
@@ -20,7 +33,7 @@ msgstr "Bæta við aðgangslykli"
 msgid "Add a passkey to sign in and leave Player Mode with this device's lock, without opening your email."
 msgstr "Bættu við aðgangslykli til að skrá þig inn og fara úr leikmannsham með lás tækisins, án þess að opna tölvupóstinn."
 
-#: src/routes/_signed-in/passkey.tsx:26
+#: src/routes/_signed-in/_parent/passkey.tsx:26
 msgid "Add a passkey?"
 msgstr "Bæta við aðgangslykli?"
 
@@ -32,15 +45,17 @@ msgstr "Ekki tókst að bæta við aðgangslykli. Reyndu aftur."
 msgid "Agility"
 msgstr "Snerpa"
 
-#: src/routes/_signed-in/players/$playerId.tsx:75
-#: src/routes/_signed-in/players/new.tsx:67
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:75
+#: src/routes/_signed-in/_parent/players/new.tsx:67
 msgid "Another of your Players already has that name."
 msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 
-#: src/routes/_signed-in/devices.tsx:37
-#: src/routes/_signed-in/players/$playerId.tsx:33
-#: src/routes/_signed-in/players/$playerId.tsx:45
-#: src/routes/_signed-in/players/new.tsx:78
+#: src/routes/_signed-in/_parent/devices.tsx:37
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:33
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:45
+#: src/routes/_signed-in/_parent/players/new.tsx:78
+#: src/routes/_signed-in/pick-player/$playerId.tsx:104
+#: src/routes/_signed-in/pick-player/index.tsx:43
 msgid "Back"
 msgstr "Til baka"
 
@@ -48,13 +63,13 @@ msgstr "Til baka"
 msgid "Ball control"
 msgstr "Boltastjórn"
 
-#: src/routes/_signed-in/index.tsx:62
-#: src/routes/_signed-in/players/new.tsx:35
-#: src/routes/_signed-in/players/new.tsx:74
+#: src/routes/_signed-in/_parent/index.tsx:70
+#: src/routes/_signed-in/_parent/players/new.tsx:35
+#: src/routes/_signed-in/_parent/players/new.tsx:74
 msgid "Create Player"
 msgstr "Búa til leikmann"
 
-#: src/routes/_signed-in/players/new.tsx:69
+#: src/routes/_signed-in/_parent/players/new.tsx:69
 msgid "Creating the Player failed. Try again."
 msgstr "Ekki tókst að búa til leikmanninn. Reyndu aftur."
 
@@ -70,9 +85,17 @@ msgstr "Netfang"
 msgid "Email me a sign-in link"
 msgstr "Senda mér innskráningarhlekk"
 
+#: src/routes/_signed-in/_parent/index.tsx:63
+msgid "Enter Player Mode"
+msgstr "Fara í leikmannsham"
+
 #: src/routes/sign-in.tsx:56
 msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 msgstr "Sláðu inn netfangið þitt og við sendum þér hlekk til að skrá þig inn. Í fyrsta sinn hér? Sami hlekkur stofnar aðganginn þinn."
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:127
+msgid "Erase"
+msgstr "Stroka út"
 
 #: src/i18n/skill-names.ts:9
 msgid "Feints"
@@ -82,7 +105,7 @@ msgstr "Gabb"
 msgid "How we look after your data"
 msgstr "Hvernig við förum með gögnin þín"
 
-#: src/routes/_signed-in/players/new.tsx:54
+#: src/routes/_signed-in/_parent/players/new.tsx:54
 msgid "I'm this child's parent or legal guardian, and I agree to Þjálfurinn keeping their name, shirt number and training progress as <0>described here</0>."
 msgstr "Ég er foreldri eða forráðamaður barnsins og samþykki að Þjálfurinn geymi nafn þess, treyjunúmer og framfarir í æfingum eins og <0>lýst er hér</0>."
 
@@ -98,7 +121,7 @@ msgstr "Tungumál"
 msgid "Last updated {lastUpdated}"
 msgstr "Síðast uppfært {lastUpdated}"
 
-#: src/routes/_signed-in/devices.tsx:60
+#: src/routes/_signed-in/_parent/devices.tsx:60
 msgid "Last used {lastUsed}, signed in {signedIn}"
 msgstr "Síðast notað {lastUsed}, skráð inn {signedIn}"
 
@@ -118,11 +141,11 @@ msgstr "Nýtt PIN (4 tölustafir)"
 msgid "No passkey was used. Try again, or use the email link."
 msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða notaðu hlekk í tölvupósti."
 
-#: src/routes/_signed-in/index.tsx:39
+#: src/routes/_signed-in/_parent/index.tsx:39
 msgid "No Players yet. Create one so they can start training."
 msgstr "Engir leikmenn enn. Búðu til leikmann svo hægt sé að byrja að æfa."
 
-#: src/routes/_signed-in/passkey.tsx:39
+#: src/routes/_signed-in/_parent/passkey.tsx:39
 #: src/sign-in/passkey.tsx:67
 msgid "Not now"
 msgstr "Ekki núna"
@@ -131,15 +154,15 @@ msgstr "Ekki núna"
 msgid "PIN (4 digits)"
 msgstr "PIN (4 tölustafir)"
 
-#: src/routes/_signed-in/players/$playerId.tsx:101
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:101
 msgid "Reset PIN"
 msgstr "Nýtt PIN"
 
-#: src/routes/_signed-in/players/$playerId.tsx:82
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:82
 msgid "Save"
 msgstr "Vista"
 
-#: src/routes/_signed-in/players/$playerId.tsx:77
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:77
 msgid "Saving failed. Try again."
 msgstr "Ekki tókst að vista. Reyndu aftur."
 
@@ -147,11 +170,11 @@ msgstr "Ekki tókst að vista. Reyndu aftur."
 msgid "Sending the link failed. Try again."
 msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
 
-#: src/routes/_signed-in/players/$playerId.tsx:115
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:115
 msgid "Set new PIN"
 msgstr "Vista nýtt PIN"
 
-#: src/routes/_signed-in/players/$playerId.tsx:111
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:111
 msgid "Setting the PIN failed. Try again."
 msgstr "Ekki tókst að vista PIN-ið. Reyndu aftur."
 
@@ -167,16 +190,16 @@ msgstr "Innskráning"
 msgid "Sign in with a passkey"
 msgstr "Skrá inn með aðgangslykli"
 
-#: src/routes/_signed-in/index.tsx:73
+#: src/routes/_signed-in/_parent/index.tsx:81
 msgid "Sign out"
 msgstr "Skrá út"
 
-#: src/routes/_signed-in/devices.tsx:75
+#: src/routes/_signed-in/_parent/devices.tsx:75
 msgid "Sign out this device"
 msgstr "Skrá þetta tæki út"
 
-#: src/routes/_signed-in/devices.tsx:24
-#: src/routes/_signed-in/index.tsx:65
+#: src/routes/_signed-in/_parent/devices.tsx:24
+#: src/routes/_signed-in/_parent/index.tsx:73
 msgid "Signed-in devices"
 msgstr "Innskráð tæki"
 
@@ -184,11 +207,11 @@ msgstr "Innskráð tæki"
 msgid "Signing in failed. Try again."
 msgstr "Ekki tókst að skrá inn. Reyndu aftur."
 
-#: src/routes/_signed-in/index.tsx:77
+#: src/routes/_signed-in/_parent/index.tsx:85
 msgid "Signing out failed. Try again."
 msgstr "Ekki tókst að skrá út. Reyndu aftur."
 
-#: src/routes/_signed-in/devices.tsx:80
+#: src/routes/_signed-in/_parent/devices.tsx:80
 msgid "Signing that device out failed. Try again."
 msgstr "Ekki tókst að skrá tækið út. Reyndu aftur."
 
@@ -196,15 +219,31 @@ msgstr "Ekki tókst að skrá tækið út. Reyndu aftur."
 msgid "Something went wrong."
 msgstr "Eitthvað fór úrskeiðis."
 
+#: src/routes/_signed-in/pick-player/$playerId.tsx:72
+msgid "Something went wrong. Try again."
+msgstr "Eitthvað fór úrskeiðis. Reyndu aftur."
+
+#: src/routes/_signed-in/_player/player.tsx:26
+msgid "Switch Player"
+msgstr "Skipta um leikmann"
+
+#: src/routes/_signed-in/pick-player/$playerId.tsx:77
+msgid "That Player isn't one of yours."
+msgstr "Þessi leikmaður er ekki einn af þínum."
+
 #: src/routes/sign-in.tsx:52
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið notaður. Biddu um nýjan."
 
-#: src/routes/_signed-in/players/$playerId.tsx:106
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:106
 msgid "The new PIN is set."
 msgstr "Nýja PIN-ið er komið."
 
-#: src/routes/_signed-in/devices.tsx:66
+#: src/routes/_signed-in/pick-player/index.tsx:22
+msgid "The Players couldn't be loaded. Try again."
+msgstr "Ekki tókst að sækja leikmennina. Reyndu aftur."
+
+#: src/routes/_signed-in/_parent/devices.tsx:66
 msgid "This device"
 msgstr "Þetta tæki"
 
@@ -216,7 +255,11 @@ msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar m�
 msgid "Try again"
 msgstr "Reyna aftur"
 
-#: src/routes/_signed-in/devices.tsx:97
+#: src/routes/_signed-in/pick-player/$playerId.tsx:66
+msgid "Type your PIN"
+msgstr "Sláðu inn PIN-númerið þitt"
+
+#: src/routes/_signed-in/_parent/devices.tsx:97
 msgid "Unknown device"
 msgstr "Óþekkt tæki"
 
@@ -228,11 +271,15 @@ msgstr "Nota annað netfang"
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "Við sendum innskráningarhlekk á <0>{email}</0>. Opnaðu hann í tækinu sem þú vilt skrá þig inn á."
 
-#: src/routes/_signed-in/passkey.tsx:29
+#: src/routes/_signed-in/pick-player/index.tsx:18
+msgid "Who's training?"
+msgstr "Hver ætlar að æfa?"
+
+#: src/routes/_signed-in/_parent/passkey.tsx:29
 msgid "With a passkey you sign in with this device's lock instead of opening your email. It's also the quickest way out of Player Mode."
 msgstr "Með aðgangslykli skráirðu þig inn með lás tækisins í stað þess að opna tölvupóstinn. Hann er líka fljótlegasta leiðin úr leikmannsham."
 
-#: src/routes/_signed-in/players/$playerId.tsx:30
+#: src/routes/_signed-in/_parent/players/$playerId.tsx:30
 msgid "You have no such Player."
 msgstr "Þú átt engan slíkan leikmann."
 
@@ -240,18 +287,18 @@ msgstr "Þú átt engan slíkan leikmann."
 msgid "you@example.com"
 msgstr "thu@daemi.is"
 
-#: src/routes/_signed-in/players/new.tsx:49
+#: src/routes/_signed-in/_parent/players/new.tsx:49
 msgid "Your child types this PIN to start training. You can set a new one later, but never see it."
 msgstr "Barnið slær inn þetta PIN til að byrja að æfa. Þú getur sett nýtt síðar en aldrei séð það."
 
-#: src/routes/_signed-in/devices.tsx:28
+#: src/routes/_signed-in/_parent/devices.tsx:28
 msgid "Your devices couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja tækin þín. Reyndu aftur."
 
-#: src/routes/_signed-in/index.tsx:30
+#: src/routes/_signed-in/_parent/index.tsx:30
 msgid "Your Players"
 msgstr "Leikmennirnir þínir"
 
-#: src/routes/_signed-in/index.tsx:34
+#: src/routes/_signed-in/_parent/index.tsx:34
 msgid "Your Players couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja leikmennina þína. Reyndu aftur."

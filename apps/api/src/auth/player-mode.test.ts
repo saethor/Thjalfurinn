@@ -5,7 +5,7 @@ import { RPCLink } from '@orpc/client/fetch';
 import type { ContractRouterClient } from '@orpc/contract';
 import type { Contract } from '@thjalfurinn/contract';
 import { describe, expect, it } from 'vitest';
-import { createTestApp, type TestApp } from './testing.ts';
+import { createTestApp, type TestApp } from '../testing.ts';
 
 const auth = 'http://localhost:4000/api/auth';
 

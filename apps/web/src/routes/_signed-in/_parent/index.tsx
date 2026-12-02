@@ -1,12 +1,12 @@
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { orpc } from '../../lib/orpc.ts';
-import { PasskeyReminder } from '../../sign-in/passkey.tsx';
-import { signOut } from '../../sign-in/sign-in.ts';
+import { orpc } from '../../../lib/orpc.ts';
+import { PasskeyReminder } from '../../../sign-in/passkey.tsx';
+import { signOut } from '../../../sign-in/sign-in.ts';
 
 // The Parent home: their Players by name and shirt number, and the way to create one.
-export const Route = createFileRoute('/_signed-in/')({
+export const Route = createFileRoute('/_signed-in/_parent/')({
   component: ParentHome,
 });
 
@@ -54,6 +54,14 @@ function ParentHome() {
             </li>
           ))}
         </ul>
+      )}
+      {players.data !== undefined && players.data.length > 0 && (
+        <Link
+          to="/pick-player"
+          className="self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
+        >
+          <Trans>Enter Player Mode</Trans>
+        </Link>
       )}
       <Link
         to="/players/new"

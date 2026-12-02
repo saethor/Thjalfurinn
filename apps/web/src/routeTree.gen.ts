@@ -13,11 +13,16 @@ import { Route as SignedInRouteImport } from './routes/_signed-in'
 import { Route as PersonuverndRouteImport } from './routes/personuvernd'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as SignedInIndexRouteImport } from './routes/_signed-in/index'
-import { Route as SignedInDevicesRouteImport } from './routes/_signed-in/devices'
-import { Route as SignedInPasskeyRouteImport } from './routes/_signed-in/passkey'
-import { Route as SignedInPlayersPlayerIdRouteImport } from './routes/_signed-in/players/$playerId'
-import { Route as SignedInPlayersNewRouteImport } from './routes/_signed-in/players/new'
+import { Route as SignedInParentRouteImport } from './routes/_signed-in/_parent'
+import { Route as SignedInPlayerRouteImport } from './routes/_signed-in/_player'
+import { Route as SignedInParentIndexRouteImport } from './routes/_signed-in/_parent/index'
+import { Route as SignedInParentDevicesRouteImport } from './routes/_signed-in/_parent/devices'
+import { Route as SignedInParentPasskeyRouteImport } from './routes/_signed-in/_parent/passkey'
+import { Route as SignedInPlayerPlayerRouteImport } from './routes/_signed-in/_player/player'
+import { Route as SignedInPickPlayerIndexRouteImport } from './routes/_signed-in/pick-player/index'
+import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed-in/pick-player/$playerId'
+import { Route as SignedInParentPlayersPlayerIdRouteImport } from './routes/_signed-in/_parent/players/$playerId'
+import { Route as SignedInParentPlayersNewRouteImport } from './routes/_signed-in/_parent/players/new'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -38,51 +43,83 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignedInIndexRoute = SignedInIndexRouteImport.update({
+const SignedInParentRoute = SignedInParentRouteImport.update({
+  id: '/_parent',
+  getParentRoute: () => SignedInRoute,
+} as any)
+const SignedInPlayerRoute = SignedInPlayerRouteImport.update({
+  id: '/_player',
+  getParentRoute: () => SignedInRoute,
+} as any)
+const SignedInParentIndexRoute = SignedInParentIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => SignedInRoute,
+  getParentRoute: () => SignedInParentRoute,
 } as any)
-const SignedInDevicesRoute = SignedInDevicesRouteImport.update({
+const SignedInParentDevicesRoute = SignedInParentDevicesRouteImport.update({
   id: '/devices',
   path: '/devices',
-  getParentRoute: () => SignedInRoute,
+  getParentRoute: () => SignedInParentRoute,
 } as any)
-const SignedInPasskeyRoute = SignedInPasskeyRouteImport.update({
+const SignedInParentPasskeyRoute = SignedInParentPasskeyRouteImport.update({
   id: '/passkey',
   path: '/passkey',
+  getParentRoute: () => SignedInParentRoute,
+} as any)
+const SignedInPlayerPlayerRoute = SignedInPlayerPlayerRouteImport.update({
+  id: '/player',
+  path: '/player',
+  getParentRoute: () => SignedInPlayerRoute,
+} as any)
+const SignedInPickPlayerIndexRoute = SignedInPickPlayerIndexRouteImport.update({
+  id: '/pick-player/',
+  path: '/pick-player/',
   getParentRoute: () => SignedInRoute,
 } as any)
-const SignedInPlayersPlayerIdRoute = SignedInPlayersPlayerIdRouteImport.update({
-  id: '/players/$playerId',
-  path: '/players/$playerId',
-  getParentRoute: () => SignedInRoute,
-} as any)
-const SignedInPlayersNewRoute = SignedInPlayersNewRouteImport.update({
-  id: '/players/new',
-  path: '/players/new',
-  getParentRoute: () => SignedInRoute,
-} as any)
+const SignedInPickPlayerPlayerIdRoute =
+  SignedInPickPlayerPlayerIdRouteImport.update({
+    id: '/pick-player/$playerId',
+    path: '/pick-player/$playerId',
+    getParentRoute: () => SignedInRoute,
+  } as any)
+const SignedInParentPlayersPlayerIdRoute =
+  SignedInParentPlayersPlayerIdRouteImport.update({
+    id: '/players/$playerId',
+    path: '/players/$playerId',
+    getParentRoute: () => SignedInParentRoute,
+  } as any)
+const SignedInParentPlayersNewRoute =
+  SignedInParentPlayersNewRouteImport.update({
+    id: '/players/new',
+    path: '/players/new',
+    getParentRoute: () => SignedInParentRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof SignedInIndexRoute
+  '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
-  '/devices': typeof SignedInDevicesRoute
-  '/passkey': typeof SignedInPasskeyRoute
-  '/players/$playerId': typeof SignedInPlayersPlayerIdRoute
-  '/players/new': typeof SignedInPlayersNewRoute
+  '/devices': typeof SignedInParentDevicesRoute
+  '/passkey': typeof SignedInParentPasskeyRoute
+  '/player': typeof SignedInPlayerPlayerRoute
+  '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
+  '/pick-player/': typeof SignedInPickPlayerIndexRoute
+  '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
+  '/players/new': typeof SignedInParentPlayersNewRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof SignedInParentIndexRoute
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
-  '/devices': typeof SignedInDevicesRoute
-  '/passkey': typeof SignedInPasskeyRoute
-  '/': typeof SignedInIndexRoute
-  '/players/$playerId': typeof SignedInPlayersPlayerIdRoute
-  '/players/new': typeof SignedInPlayersNewRoute
+  '/devices': typeof SignedInParentDevicesRoute
+  '/passkey': typeof SignedInParentPasskeyRoute
+  '/player': typeof SignedInPlayerPlayerRoute
+  '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
+  '/pick-player': typeof SignedInPickPlayerIndexRoute
+  '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
+  '/players/new': typeof SignedInParentPlayersNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -90,11 +127,16 @@ export interface FileRoutesById {
   '/personuvernd': typeof PersonuverndRoute
   '/privacy': typeof PrivacyRoute
   '/sign-in': typeof SignInRoute
-  '/_signed-in/devices': typeof SignedInDevicesRoute
-  '/_signed-in/passkey': typeof SignedInPasskeyRoute
-  '/_signed-in/': typeof SignedInIndexRoute
-  '/_signed-in/players/$playerId': typeof SignedInPlayersPlayerIdRoute
-  '/_signed-in/players/new': typeof SignedInPlayersNewRoute
+  '/_signed-in/_parent': typeof SignedInParentRouteWithChildren
+  '/_signed-in/_player': typeof SignedInPlayerRouteWithChildren
+  '/_signed-in/_parent/devices': typeof SignedInParentDevicesRoute
+  '/_signed-in/_parent/passkey': typeof SignedInParentPasskeyRoute
+  '/_signed-in/_player/player': typeof SignedInPlayerPlayerRoute
+  '/_signed-in/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
+  '/_signed-in/_parent/': typeof SignedInParentIndexRoute
+  '/_signed-in/pick-player/': typeof SignedInPickPlayerIndexRoute
+  '/_signed-in/_parent/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
+  '/_signed-in/_parent/players/new': typeof SignedInParentPlayersNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,16 +147,22 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/devices'
     | '/passkey'
+    | '/player'
+    | '/pick-player/$playerId'
+    | '/pick-player/'
     | '/players/$playerId'
     | '/players/new'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/personuvernd'
     | '/privacy'
     | '/sign-in'
     | '/devices'
     | '/passkey'
-    | '/'
+    | '/player'
+    | '/pick-player/$playerId'
+    | '/pick-player'
     | '/players/$playerId'
     | '/players/new'
   id:
@@ -123,11 +171,16 @@ export interface FileRouteTypes {
     | '/personuvernd'
     | '/privacy'
     | '/sign-in'
-    | '/_signed-in/devices'
-    | '/_signed-in/passkey'
-    | '/_signed-in/'
-    | '/_signed-in/players/$playerId'
-    | '/_signed-in/players/new'
+    | '/_signed-in/_parent'
+    | '/_signed-in/_player'
+    | '/_signed-in/_parent/devices'
+    | '/_signed-in/_parent/passkey'
+    | '/_signed-in/_player/player'
+    | '/_signed-in/pick-player/$playerId'
+    | '/_signed-in/_parent/'
+    | '/_signed-in/pick-player/'
+    | '/_signed-in/_parent/players/$playerId'
+    | '/_signed-in/_parent/players/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -167,58 +220,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_signed-in/': {
-      id: '/_signed-in/'
+    '/_signed-in/_parent': {
+      id: '/_signed-in/_parent'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SignedInParentRouteImport
+      parentRoute: typeof SignedInRoute
+    }
+    '/_signed-in/_player': {
+      id: '/_signed-in/_player'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SignedInPlayerRouteImport
+      parentRoute: typeof SignedInRoute
+    }
+    '/_signed-in/_parent/': {
+      id: '/_signed-in/_parent/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof SignedInIndexRouteImport
-      parentRoute: typeof SignedInRoute
+      preLoaderRoute: typeof SignedInParentIndexRouteImport
+      parentRoute: typeof SignedInParentRoute
     }
-    '/_signed-in/devices': {
-      id: '/_signed-in/devices'
+    '/_signed-in/_parent/devices': {
+      id: '/_signed-in/_parent/devices'
       path: '/devices'
       fullPath: '/devices'
-      preLoaderRoute: typeof SignedInDevicesRouteImport
-      parentRoute: typeof SignedInRoute
+      preLoaderRoute: typeof SignedInParentDevicesRouteImport
+      parentRoute: typeof SignedInParentRoute
     }
-    '/_signed-in/passkey': {
-      id: '/_signed-in/passkey'
+    '/_signed-in/_parent/passkey': {
+      id: '/_signed-in/_parent/passkey'
       path: '/passkey'
       fullPath: '/passkey'
-      preLoaderRoute: typeof SignedInPasskeyRouteImport
+      preLoaderRoute: typeof SignedInParentPasskeyRouteImport
+      parentRoute: typeof SignedInParentRoute
+    }
+    '/_signed-in/_player/player': {
+      id: '/_signed-in/_player/player'
+      path: '/player'
+      fullPath: '/player'
+      preLoaderRoute: typeof SignedInPlayerPlayerRouteImport
+      parentRoute: typeof SignedInPlayerRoute
+    }
+    '/_signed-in/pick-player/': {
+      id: '/_signed-in/pick-player/'
+      path: '/pick-player'
+      fullPath: '/pick-player/'
+      preLoaderRoute: typeof SignedInPickPlayerIndexRouteImport
       parentRoute: typeof SignedInRoute
     }
-    '/_signed-in/players/$playerId': {
-      id: '/_signed-in/players/$playerId'
+    '/_signed-in/pick-player/$playerId': {
+      id: '/_signed-in/pick-player/$playerId'
+      path: '/pick-player/$playerId'
+      fullPath: '/pick-player/$playerId'
+      preLoaderRoute: typeof SignedInPickPlayerPlayerIdRouteImport
+      parentRoute: typeof SignedInRoute
+    }
+    '/_signed-in/_parent/players/$playerId': {
+      id: '/_signed-in/_parent/players/$playerId'
       path: '/players/$playerId'
       fullPath: '/players/$playerId'
-      preLoaderRoute: typeof SignedInPlayersPlayerIdRouteImport
-      parentRoute: typeof SignedInRoute
+      preLoaderRoute: typeof SignedInParentPlayersPlayerIdRouteImport
+      parentRoute: typeof SignedInParentRoute
     }
-    '/_signed-in/players/new': {
-      id: '/_signed-in/players/new'
+    '/_signed-in/_parent/players/new': {
+      id: '/_signed-in/_parent/players/new'
       path: '/players/new'
       fullPath: '/players/new'
-      preLoaderRoute: typeof SignedInPlayersNewRouteImport
-      parentRoute: typeof SignedInRoute
+      preLoaderRoute: typeof SignedInParentPlayersNewRouteImport
+      parentRoute: typeof SignedInParentRoute
     }
   }
 }
 
+interface SignedInParentRouteChildren {
+  SignedInParentDevicesRoute: typeof SignedInParentDevicesRoute
+  SignedInParentPasskeyRoute: typeof SignedInParentPasskeyRoute
+  SignedInParentIndexRoute: typeof SignedInParentIndexRoute
+  SignedInParentPlayersPlayerIdRoute: typeof SignedInParentPlayersPlayerIdRoute
+  SignedInParentPlayersNewRoute: typeof SignedInParentPlayersNewRoute
+}
+
+const SignedInParentRouteChildren: SignedInParentRouteChildren = {
+  SignedInParentDevicesRoute: SignedInParentDevicesRoute,
+  SignedInParentPasskeyRoute: SignedInParentPasskeyRoute,
+  SignedInParentIndexRoute: SignedInParentIndexRoute,
+  SignedInParentPlayersPlayerIdRoute: SignedInParentPlayersPlayerIdRoute,
+  SignedInParentPlayersNewRoute: SignedInParentPlayersNewRoute,
+}
+
+const SignedInParentRouteWithChildren = SignedInParentRoute._addFileChildren(
+  SignedInParentRouteChildren,
+)
+
+interface SignedInPlayerRouteChildren {
+  SignedInPlayerPlayerRoute: typeof SignedInPlayerPlayerRoute
+}
+
+const SignedInPlayerRouteChildren: SignedInPlayerRouteChildren = {
+  SignedInPlayerPlayerRoute: SignedInPlayerPlayerRoute,
+}
+
+const SignedInPlayerRouteWithChildren = SignedInPlayerRoute._addFileChildren(
+  SignedInPlayerRouteChildren,
+)
+
 interface SignedInRouteChildren {
-  SignedInDevicesRoute: typeof SignedInDevicesRoute
-  SignedInPasskeyRoute: typeof SignedInPasskeyRoute
-  SignedInIndexRoute: typeof SignedInIndexRoute
-  SignedInPlayersPlayerIdRoute: typeof SignedInPlayersPlayerIdRoute
-  SignedInPlayersNewRoute: typeof SignedInPlayersNewRoute
+  SignedInParentRoute: typeof SignedInParentRouteWithChildren
+  SignedInPlayerRoute: typeof SignedInPlayerRouteWithChildren
+  SignedInPickPlayerPlayerIdRoute: typeof SignedInPickPlayerPlayerIdRoute
+  SignedInPickPlayerIndexRoute: typeof SignedInPickPlayerIndexRoute
 }
 
 const SignedInRouteChildren: SignedInRouteChildren = {
-  SignedInDevicesRoute: SignedInDevicesRoute,
-  SignedInPasskeyRoute: SignedInPasskeyRoute,
-  SignedInIndexRoute: SignedInIndexRoute,
-  SignedInPlayersPlayerIdRoute: SignedInPlayersPlayerIdRoute,
-  SignedInPlayersNewRoute: SignedInPlayersNewRoute,
+  SignedInParentRoute: SignedInParentRouteWithChildren,
+  SignedInPlayerRoute: SignedInPlayerRouteWithChildren,
+  SignedInPickPlayerPlayerIdRoute: SignedInPickPlayerPlayerIdRoute,
+  SignedInPickPlayerIndexRoute: SignedInPickPlayerIndexRoute,
 }
 
 const SignedInRouteWithChildren = SignedInRoute._addFileChildren(

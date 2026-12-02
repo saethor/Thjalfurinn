@@ -2,18 +2,18 @@ import { Trans } from '@lingui/react/macro';
 import { isDefinedError } from '@orpc/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { orpc } from '../../../lib/orpc.ts';
+import { orpc } from '../../../../lib/orpc.ts';
 import {
   buttonClassName,
   NameAndNumberFields,
   PinField,
   readNameAndNumber,
   readPin,
-} from '../../../players/player-fields.tsx';
+} from '../../../../players/player-fields.tsx';
 
 // Create Player. The Parent goes back home afterwards, not into Player Mode, so they can set up
 // every child first.
-export const Route = createFileRoute('/_signed-in/players/new')({
+export const Route = createFileRoute('/_signed-in/_parent/players/new')({
   component: CreatePlayer,
 });
 

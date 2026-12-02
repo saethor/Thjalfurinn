@@ -1,12 +1,12 @@
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
-import { AddingPasskeyFailed, useAddingPasskey } from '../../sign-in/passkey.tsx';
-import { passkeysWork } from '../../sign-in/sign-in.ts';
-import { hasPasskeyQuery } from '../../sign-in/signed-in.ts';
+import { AddingPasskeyFailed, useAddingPasskey } from '../../../sign-in/passkey.tsx';
+import { passkeysWork } from '../../../sign-in/sign-in.ts';
+import { hasPasskeyQuery } from '../../../sign-in/signed-in.ts';
 
 // The passkey offer, once, right after a Parent's first sign-in: their first magic link opens here
 // (ADR 0011). "Not now" goes home, where a quiet reminder stays until they add one.
-export const Route = createFileRoute('/_signed-in/passkey')({
+export const Route = createFileRoute('/_signed-in/_parent/passkey')({
   beforeLoad: async ({ context }) => {
     if (!passkeysWork() || (await context.queryClient.fetchQuery(hasPasskeyQuery))) throw redirect({ to: '/' });
   },
