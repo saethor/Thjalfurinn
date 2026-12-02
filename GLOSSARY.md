@@ -53,7 +53,7 @@ A football ability that an **Exercise** trains, one of a fixed six: Boltastjórn
 _Avoid_: Category, tag
 
 **Difficulty**:
-How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them, in order, by completing **Session Runs** on enough different **Days**. A **Session** with a locked **Exercise** in it is locked as a whole.
+How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them, in order, by completing **Session Runs** on enough different **Days**, or their **Parent** unlocks them. A **Session** with a locked **Exercise** in it is locked as a whole.
 _Avoid_: Level, tier, stage
 
 **Retired**:
