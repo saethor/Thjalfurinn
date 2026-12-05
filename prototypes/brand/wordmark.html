@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steini's hat on the Á</title>
+<style>
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+  src: url('../design/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --page: #1b2fa8; --page-deep: #14238a; --page-ink: #c9d2ff;
+  --ink: #0d0f1a; --paper: #ffffff; --peel: #c7ccd6; --stone-dot: #9aa1b2;
+  --lift: 0 6px 14px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.3);
+  --card-lift: 0 14px 30px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Archivo', system-ui, sans-serif; color: var(--paper);
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 1.8px); background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--paper); color: var(--page); }
+main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+section { margin-top: 64px; }
+h1 { font-weight: 900; font-stretch: 122%; text-transform: uppercase; line-height: .95; font-size: clamp(40px, 6vw, 76px); text-wrap: balance; }
+h2 { font-weight: 900; font-stretch: 120%; text-transform: uppercase; line-height: 1; font-size: clamp(26px, 3vw, 36px); display: flex; align-items: center; gap: 14px; }
+.lede { margin-top: 18px; max-width: 62ch; font-size: 19px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.lede b, .note b { color: var(--paper); }
+.note { margin-top: 12px; max-width: 64ch; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--page-ink); }
+.letter { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); color: var(--page); font-weight: 900; font-stretch: 120%; font-size: 20px; flex: none; }
+.row { margin-top: 22px; display: flex; align-items: flex-end; gap: 36px; flex-wrap: wrap; padding: 8px 0; }
+.cap { margin-top: 10px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--page-ink); }
+.ref { display: flex; align-items: center; gap: 28px; margin-top: 22px; }
+.ref .who { width: 150px; height: 170px; }
+
+/* ---------- Wordmark ---------- */
+.wm { display: inline-flex; align-items: center; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; white-space: nowrap;
+  background: var(--paper); color: var(--ink); border-radius: .2em; padding: .62em .42em .3em; box-shadow: var(--lift); }
+.wm.plain { padding-top: .32em; }
+.wm .thj { color: var(--page); }
+.wm .acc { position: relative; display: inline-block; }
+.wm .acc svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.xl { font-size: clamp(44px, 6vw, 84px); }
+.md { font-size: 40px; }
+.hd { font-size: 22px; }
+
+/* ---------- Steini drawing (shared) ---------- */
+.ct { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.ct .w { fill: var(--paper); }
+.ct .hat { fill: var(--page); }
+.ct .band { fill: var(--page-deep); }
+.ct .tint { fill: var(--page-ink); }
+.ct .stone { fill: var(--peel); }
+.ct .ink { fill: var(--ink); }
+.ct .none { fill: none; }
+.ct .thin { stroke-width: 4; }
+.ct .nostroke { stroke: none; }
+.ct.mono .hat, .ct.mono .band { fill: var(--ink); }
+.ct.mono .band { stroke: var(--paper); }
+.cut * { stroke: var(--paper) !important; fill: var(--paper) !important; stroke-width: 26 !important; }
+.cut { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.app-icon { display: block; border-radius: 22.5%; overflow: hidden; background-color: var(--page-deep); box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  background-image: radial-gradient(rgba(255,255,255,.08) 1.6px, transparent 1.8px); background-size: 12px 12px; }
+.app-icon svg { width: 100%; height: 100%; display: block; }
+.lockup { display: flex; align-items: center; gap: 18px; }
+.lockup .app-icon { width: 84px; height: 84px; flex: none; }
+.lockup .wm { font-size: clamp(28px, 3.2vw, 44px); }
+
+.verdict { margin-top: 80px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 36px 40px; box-shadow: var(--card-lift); max-width: 880px; }
+.verdict h2 { color: var(--page); }
+.verdict p { margin-top: 12px; font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 64ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steini's hat on the Á</h1>
+  <p class="lede">Steini keeps his floppy cobalt hat. The wordmark gets <b>that same hat</b> instead of the ink hook: the cobalt cone, the deep-cobalt band and the football on the tip. Nothing else of Steini goes in the word. Four ways to put it on the Á.</p>
+
+  <div class="ref">
+    <div class="who" id="who"></div>
+    <p class="note" style="margin:0">The hat it comes from. It leans right and flops right, the same way the accent on an Á leans, so <b>the hat can stand in for the accent</b>.</p>
+  </div>
+
+  <section>
+    <h2><span class="letter">1</span>The A wears it</h2>
+    <p class="note">The band hugs the A's peak, so the peak disappears inside the hat. Tilted a little to the right. <b>Worn, not placed.</b></p>
+    <div class="row" data-take="worn"></div>
+  </section>
+
+  <section>
+    <h2><span class="letter">2</span>The hat is the accent</h2>
+    <p class="note">Small, floating where the accent sits, at the accent's angle. The A stays whole. <b>The most readable</b>: it's still an Á, just with a hat for an accent.</p>
+    <div class="row" data-take="accent"></div>
+  </section>
+
+  <section>
+    <h2><span class="letter">3</span>Pulled down and tilted</h2>
+    <p class="note">Bigger and jauntier, pulled further down over the peak, with the tip falling over the L. <b>The most character</b>, and the most width.</p>
+    <div class="row" data-take="jaunty"></div>
+  </section>
+
+  <section>
+    <h2><span class="letter">4</span>One colour</h2>
+    <p class="note">Version 1 in ink only, with a white line for the band, for places with no colour: a stamp, a print-out, the PNG at the top of an email.</p>
+    <div class="row" data-take="mono"></div>
+  </section>
+
+  <section>
+    <h2>Next to the icon</h2>
+    <div class="row" id="lockups"></div>
+  </section>
+
+  <div class="verdict">
+    <h2>My pick</h2>
+    <p><b>1, the A wears it.</b> The hat belongs to the letter: it reads ÞJÁLFURINN, and the A has Steini's hat on. It still holds at 22px, where a small cobalt shape with a white dot still reads as the hat.</p>
+    <p><b>2</b> is the safe choice if readability matters most. It's an ordinary Á with a hat for an accent, but it does look more stuck on.</p>
+  </div>
+</main>
+
+<script src="steini-draw.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Real metrics of Archivo's A at 900 / 125%, in 1/100 em. */
+function glyph() {
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = '900 100px Archivo';
+  c.fontStretch = 'extra-expanded';
+  const m = c.measureText('A');
+  const f = c.measureText('Hg');
+  const top = (100 - (f.fontBoundingBoxAscent + f.fontBoundingBoxDescent)) / 2 + f.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+  return { adv: m.width, L: -m.actualBoundingBoxLeft, R: m.actualBoundingBoxRight, top, b: top + m.actualBoundingBoxAscent };
+}
+
+/* Steini's hat (steini-draw.js) is drawn with its band's bottom centre at about (120, 122) and the band 134 wide. */
+const TAKES = {
+  worn:   { depth: 0.27, angle: 12, band: 0.6,  dx: 0.01 },
+  accent: { depth: -0.1, angle: 22, band: 0.42, dx: 0.12, floating: true },
+  jaunty: { depth: 0.36, angle: 20, band: 0.78, dx: 0.03 },
+  mono:   { depth: 0.27, angle: 12, band: 0.6,  dx: 0.01, mono: true },
+};
+
+function hatOnA(take, g) {
+  const t = TAKES[take];
+  const W = g.R - g.L, cx = (g.L + g.R) / 2, ch = g.b - g.top;
+  const sc = (t.band * W) / 134;
+  const x = cx + t.dx * W, y = g.top + t.depth * ch;
+  const stroke = 3.1 / sc;
+  return `<g transform="translate(${x} ${y}) rotate(${t.angle}) scale(${sc}) translate(-120 -120)">` +
+    `<g class="ct${t.mono ? ' mono' : ''}" style="stroke-width:${stroke}">${hat({}).replace(/class="w"/g, 'class="w" style="stroke-width:' + stroke * 0.85 + '"')}</g></g>`;
+}
+
+const word = (take, size) => `<span class="wm ${size}" data-hat="${take}" aria-label="Þjálfurinn"><span class="thj">ÞJ</span><span class="acc">A</span>LFURINN</span>`;
+
+document.querySelectorAll('[data-take]').forEach((row) => {
+  row.innerHTML = [['xl', 'Sign-in, splash'], ['md', '40px'], ['hd', '22px, header']]
+    .map(([size, cap]) => `<div>${word(row.dataset.take, size)}<p class="cap">${cap}</p></div>`).join('');
+});
+$('lockups').innerHTML = ['worn', 'accent'].map((t) => `<div class="lockup"><span class="app-icon">${iconSvg(2)}</span>${word(t, '')}</div>`).join('');
+$('who').innerHTML = svg(STEINI[2].bust, STEINI[2].draw('idle', { anim: true }), 'Steini');
+
+function draw() {
+  const g = glyph();
+  document.querySelectorAll('.wm[data-hat]').forEach((el) => {
+    const acc = el.querySelector('.acc');
+    acc.querySelector('svg')?.remove();
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', `0 0 ${g.adv} 100`);
+    s.setAttribute('aria-hidden', 'true');
+    s.style.width = `${g.adv / 100}em`; s.style.height = '1em';
+    s.innerHTML = hatOnA(el.dataset.hat, g);
+    acc.appendChild(s);
+  });
+}
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

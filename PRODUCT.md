@@ -43,7 +43,7 @@ A football coach for the living room, built around one child's goal of playing l
 
 ## Brand Commitments
 
-- Name: **Þjálfurinn**, a pun on *þjálfari* (coach) and *álfur* (elf). An elf coach mascot is planned after the MVP.
+- Name: **Þjálfurinn**, a pun on *þjálfari* (coach) and *álfur* (elf). The elf coach is **Steini**, a small round stone in a floppy cobalt hat; the wordmark puts his hat on the Á (DESIGN.md). Steini as a speaking character in the app is planned after the MVP.
 - The **Player Card** is a football card: the Player's photo framed by their Tier, with shirt number and Skill Ratings. It is the Player's avatar; there is no character builder.
 - Real footballers (Heroes) appear only as text in Exercise explanations; no likenesses or club marks.
 
