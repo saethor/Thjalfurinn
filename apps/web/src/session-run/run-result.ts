@@ -30,3 +30,23 @@ export function scoringChanges({ points, before, after }: AwardedRun): ScoringCh
     newTier: after.tier === before.tier ? null : after.tier,
   };
 }
+
+/** Where the scoring screen's run is on its way to a result. */
+export type ResultSoFar = {
+  /** The run while it still waits in the Outbox. */
+  waiting: { status: 'waiting' | 'failed'; failures: number } | undefined;
+  result: RunResult | undefined;
+  /** Asking for the result failed. */
+  resultFailed: boolean;
+  online: boolean;
+};
+
+/**
+ * Whether the scoring screen holds back its album sheet for the run's result: online, until the run
+ * is awarded, so a run that opened a Difficulty shows that first (ADR 0020). Offline, or once
+ * sending or reading the result has failed, nothing waits: the sheet shows without the points.
+ */
+export function awaitsResult({ waiting, result, resultFailed, online }: ResultSoFar): boolean {
+  if (!online || resultFailed || result?.status === 'awarded') return false;
+  return waiting === undefined || (waiting.status === 'waiting' && waiting.failures === 0);
+}

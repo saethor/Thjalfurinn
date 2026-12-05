@@ -25,12 +25,16 @@ const rulla = exercise('rulla', {
   difficulty: 'intermediate',
   animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' },
 });
+const skaeri = exercise('skaeri', { difficulty: 'advanced' });
 
+// In file order, hardest first, so the list's order can only come from the Difficulties.
 const content: BuiltInContent = {
-  exercises: [tipp, rulla],
+  exercises: [tipp, rulla, skaeri],
   sessions: [
-    { id: 'fyrsta-aefing', name: { is: 'Fyrsta æfing' }, exerciseIds: ['tipp', 'rulla', 'tipp'] },
-    { id: 'framhald', name: { is: 'Framhald', en: 'Next steps' }, exerciseIds: ['rulla'] },
+    { id: 'framhald', name: { is: 'Framhald', en: 'Next steps' }, exerciseIds: ['tipp', 'skaeri', 'tipp'] },
+    { id: 'yamal-taekni', name: { is: 'Yamal-tækni' }, exerciseIds: ['tipp', 'rulla', 'tipp'] },
+    { id: 'rulla-ein', name: { is: 'Bara rúlla' }, exerciseIds: ['rulla'] },
+    { id: 'fyrsta-aefing', name: { is: 'Fyrsta æfing' }, exerciseIds: ['tipp'] },
   ],
 };
 
@@ -48,13 +52,35 @@ async function library() {
 }
 
 describe('the Session cards', () => {
-  it('lists the built-in Sessions in their display order, with their Exercise ids', async () => {
+  it("gives each Session its hardest Exercise's Difficulty, Byrjandi first, then file order", async () => {
     const { player } = await library();
 
-    expect(await player.sessions()).toEqual([
-      { id: 'fyrsta-aefing', name: { is: 'Fyrsta æfing' }, exerciseIds: ['tipp', 'rulla', 'tipp'] },
-      { id: 'framhald', name: { is: 'Framhald', en: 'Next steps' }, exerciseIds: ['rulla'] },
+    const cards = await player.sessions();
+
+    expect(cards.map(({ id, name, difficulty, exerciseIds }) => ({ id, name, difficulty, exerciseIds }))).toEqual([
+      { id: 'fyrsta-aefing', name: { is: 'Fyrsta æfing' }, difficulty: 'beginner', exerciseIds: ['tipp'] },
+      {
+        id: 'yamal-taekni',
+        name: { is: 'Yamal-tækni' },
+        difficulty: 'intermediate',
+        exerciseIds: ['tipp', 'rulla', 'tipp'],
+      },
+      { id: 'rulla-ein', name: { is: 'Bara rúlla' }, difficulty: 'intermediate', exerciseIds: ['rulla'] },
+      {
+        id: 'framhald',
+        name: { is: 'Framhald', en: 'Next steps' },
+        difficulty: 'advanced',
+        exerciseIds: ['tipp', 'skaeri', 'tipp'],
+      },
     ]);
+  });
+
+  it("gives each card its Exercises' Skills in the Session's order, a repeated one each time, for its minis", async () => {
+    const { player } = await library();
+
+    const yamal = (await player.sessions()).find((card) => card.id === 'yamal-taekni');
+
+    expect(yamal?.exerciseSkills).toEqual([['SNE', 'BOL'], ['BOL'], ['SNE', 'BOL']]);
   });
 });
 
@@ -62,16 +88,16 @@ describe('one Session, for the start screen and the Session Run', () => {
   it("embeds its Exercises in the Session's order, a repeated one each time", async () => {
     const { player } = await library();
 
-    const session = await player.session({ sessionId: 'fyrsta-aefing' });
+    const session = await player.session({ sessionId: 'yamal-taekni' });
 
-    expect(session.name).toEqual({ is: 'Fyrsta æfing' });
+    expect(session.name).toEqual({ is: 'Yamal-tækni' });
     expect(session.exercises.map((each) => each.id)).toEqual(['tipp', 'rulla', 'tipp']);
   });
 
   it('gives each Exercise what the run shows: its text, Difficulty, Skills and kind', async () => {
     const { player } = await library();
 
-    const [first] = (await player.session({ sessionId: 'fyrsta-aefing' })).exercises;
+    const [first] = (await player.session({ sessionId: 'yamal-taekni' })).exercises;
 
     expect(first).toEqual({
       id: 'tipp',
@@ -86,12 +112,18 @@ describe('one Session, for the start screen and the Session Run', () => {
   it('points an animated Exercise at its public .riv file and state machine', async () => {
     const { player } = await library();
 
-    const [rulla] = (await player.session({ sessionId: 'framhald' })).exercises;
+    const [rulla] = (await player.session({ sessionId: 'rulla-ein' })).exercises;
 
     expect(rulla?.animation).toEqual({
       url: 'https://animations.example/exercises/rulla.1.riv',
       stateMachine: 'Exercise',
     });
+  });
+
+  it("carries the Session's Difficulty, its hardest Exercise's, for the start screen", async () => {
+    const { player } = await library();
+
+    expect((await player.session({ sessionId: 'framhald' })).difficulty).toBe('advanced');
   });
 
   it("is SessionNotFound for a Session the library doesn't have", async () => {

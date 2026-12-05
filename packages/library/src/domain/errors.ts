@@ -42,6 +42,15 @@ export class SessionRepeatsExerciseBackToBack extends Error {
   }
 }
 
+/** No built-in Session works out to Byrjandi, so a new Player would have nothing to open (ADR 0015). */
+export class NoBeginnerSession extends Error {
+  override name = 'NoBeginnerSession';
+
+  constructor() {
+    super('No built-in Session is Byrjandi: a new Player would have nothing to open.');
+  }
+}
+
 /** An Exercise's animation key has no `.riv` in R2. The owner uploads it before merging the PR that points at it. */
 export class AnimationMissing extends Error {
   override name = 'AnimationMissing';

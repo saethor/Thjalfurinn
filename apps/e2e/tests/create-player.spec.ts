@@ -16,5 +16,8 @@ test('a Parent signs in by magic link and creates a Player', async ({ page }) =>
   await page.getByRole('button', { name: 'Create Player' }).click();
 
   await expect(page.getByRole('heading', { name: 'Your Players' })).toBeVisible();
-  await expect(page.getByRole('listitem')).toHaveText(['7Sara']);
+  // One column per Player: her shirt number and name, and her scoreboard as she sees it.
+  const sara = page.getByRole('region', { name: '7 Sara' });
+  await expect(sara.getByRole('region', { name: 'Scoreboard' })).toContainText('0/3');
+  await expect(sara.getByRole('link', { name: 'Name, number and PIN' })).toBeVisible();
 });

@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import type { QueryClient } from '@tanstack/react-query';
-import { createRootRouteWithContext, Outlet, useRouter } from '@tanstack/react-router';
+import { createRootRouteWithContext, Outlet, useMatches, useRouter } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { LanguagePicker } from '../i18n/language-picker.tsx';
 import { useSendingOutbox } from '../session-run/sending.ts';
@@ -22,6 +22,14 @@ function App() {
 }
 
 function Page({ children }: { children: ReactNode }) {
+  // A screen held to a phone's width unless its route says otherwise.
+  const page = useMatches({ select: (matches) => matches.findLast((match) => match.staticData.page)?.staticData.page });
+  if (page === 'album') {
+    return (
+      <main className="flex min-h-dvh flex-col gap-6 px-5 py-6 sm:gap-[3vh] sm:px-[3vw] sm:py-[4vh]">{children}</main>
+    );
+  }
+  const wide = page === 'wide';
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between gap-4 px-5 py-4">
@@ -29,7 +37,11 @@ function Page({ children }: { children: ReactNode }) {
         <span className="font-black tracking-tight">Þjálfurinn</span>
         <LanguagePicker />
       </header>
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-6">{children}</main>
+      <main
+        className={`mx-auto flex w-full flex-1 flex-col gap-6 px-5 py-6 ${wide ? 'max-w-[1360px] md:gap-8 md:px-8' : 'max-w-md'}`}
+      >
+        {children}
+      </main>
     </div>
   );
 }

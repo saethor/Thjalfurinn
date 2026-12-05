@@ -149,6 +149,25 @@ components:
   session-tray:
     backgroundColor: "{colors.print-ink}"
     padding: "12px 16px"
+  scoreboard:
+    backgroundColor: "{colors.print-ink}"
+    textColor: "{colors.sticker-white}"
+    rounded: "{rounded.sticker}"
+    padding: "20px 24px"
+  session-card:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.album-cobalt}"
+    rounded: "{rounded.sticker}"
+    padding: "16px"
+  session-card-taped:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.album-cobalt-deep}"
+    rounded: "{rounded.sticker}"
+    padding: "16px"
+  tape:
+    backgroundColor: "{colors.album-cobalt-deep}"
+    textColor: "{colors.sticker-white}"
+    typography: "{typography.label}"
 ---
 
 # Design System: Þjálfurinn

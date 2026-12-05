@@ -3,7 +3,7 @@ import type { Exercise } from '@thjalfurinn/library/content';
 export const io: Exercise = {
   id: 'io',
   kind: 'drill',
-  difficulty: 'intermediate',
+  difficulty: 'beginner',
   skills: ['REK', 'SNE'],
   text: {
     is: {

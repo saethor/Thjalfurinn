@@ -44,6 +44,14 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
   }
+  interface StaticDataRouteOption {
+    /**
+     * How the page holds the screen. Unsaid, it is held to a phone's width under the app's header.
+     * `wide` lays out side by side on a wide screen. `album` is a Player Mode screen read from across
+     * the room: the whole album page, edge to edge, with no header.
+     */
+    page?: 'wide' | 'album';
+  }
 }
 
 const root = document.getElementById('root');

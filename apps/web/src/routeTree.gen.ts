@@ -24,9 +24,11 @@ import { Route as SignedInPlayerPlayerRouteImport } from './routes/_signed-in/_p
 import { Route as SignedInPlayerRunRouteImport } from './routes/_signed-in/_player/run'
 import { Route as SignedInPickPlayerIndexRouteImport } from './routes/_signed-in/pick-player/index'
 import { Route as SignedInPickPlayerPlayerIdRouteImport } from './routes/_signed-in/pick-player/$playerId'
-import { Route as SignedInParentPlayersPlayerIdRouteImport } from './routes/_signed-in/_parent/players/$playerId'
 import { Route as SignedInParentPlayersNewRouteImport } from './routes/_signed-in/_parent/players/new'
 import { Route as SignedInPlayerSessionsSessionIdRouteImport } from './routes/_signed-in/_player/sessions/$sessionId'
+import { Route as SignedInParentPlayersPlayerIdIndexRouteImport } from './routes/_signed-in/_parent/players/$playerId/index'
+import { Route as SignedInParentPlayersPlayerIdDifficultyRouteImport } from './routes/_signed-in/_parent/players/$playerId/difficulty'
+import { Route as SignedInParentPlayersPlayerIdWeeklyGoalRouteImport } from './routes/_signed-in/_parent/players/$playerId/weekly-goal'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -102,12 +104,6 @@ const SignedInPickPlayerPlayerIdRoute =
     path: '/pick-player/$playerId',
     getParentRoute: () => SignedInRoute,
   } as any)
-const SignedInParentPlayersPlayerIdRoute =
-  SignedInParentPlayersPlayerIdRouteImport.update({
-    id: '/players/$playerId',
-    path: '/players/$playerId',
-    getParentRoute: () => SignedInParentRoute,
-  } as any)
 const SignedInParentPlayersNewRoute =
   SignedInParentPlayersNewRouteImport.update({
     id: '/players/new',
@@ -119,6 +115,24 @@ const SignedInPlayerSessionsSessionIdRoute =
     id: '/sessions/$sessionId',
     path: '/sessions/$sessionId',
     getParentRoute: () => SignedInPlayerRoute,
+  } as any)
+const SignedInParentPlayersPlayerIdIndexRoute =
+  SignedInParentPlayersPlayerIdIndexRouteImport.update({
+    id: '/players/$playerId/',
+    path: '/players/$playerId/',
+    getParentRoute: () => SignedInParentRoute,
+  } as any)
+const SignedInParentPlayersPlayerIdDifficultyRoute =
+  SignedInParentPlayersPlayerIdDifficultyRouteImport.update({
+    id: '/players/$playerId/difficulty',
+    path: '/players/$playerId/difficulty',
+    getParentRoute: () => SignedInParentRoute,
+  } as any)
+const SignedInParentPlayersPlayerIdWeeklyGoalRoute =
+  SignedInParentPlayersPlayerIdWeeklyGoalRouteImport.update({
+    id: '/players/$playerId/weekly-goal',
+    path: '/players/$playerId/weekly-goal',
+    getParentRoute: () => SignedInParentRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -134,9 +148,11 @@ export interface FileRoutesByFullPath {
   '/run': typeof SignedInPlayerRunRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player/': typeof SignedInPickPlayerIndexRoute
-  '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
   '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
+  '/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
+  '/players/$playerId/': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SignedInParentIndexRoute
@@ -151,9 +167,11 @@ export interface FileRoutesByTo {
   '/run': typeof SignedInPlayerRunRoute
   '/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/pick-player': typeof SignedInPickPlayerIndexRoute
-  '/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/players/new': typeof SignedInParentPlayersNewRoute
   '/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
+  '/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
+  '/players/$playerId': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -172,9 +190,11 @@ export interface FileRoutesById {
   '/_signed-in/pick-player/$playerId': typeof SignedInPickPlayerPlayerIdRoute
   '/_signed-in/_parent/': typeof SignedInParentIndexRoute
   '/_signed-in/pick-player/': typeof SignedInPickPlayerIndexRoute
-  '/_signed-in/_parent/players/$playerId': typeof SignedInParentPlayersPlayerIdRoute
   '/_signed-in/_parent/players/new': typeof SignedInParentPlayersNewRoute
   '/_signed-in/_player/sessions/$sessionId': typeof SignedInPlayerSessionsSessionIdRoute
+  '/_signed-in/_parent/players/$playerId/difficulty': typeof SignedInParentPlayersPlayerIdDifficultyRoute
+  '/_signed-in/_parent/players/$playerId/weekly-goal': typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
+  '/_signed-in/_parent/players/$playerId/': typeof SignedInParentPlayersPlayerIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -191,9 +211,11 @@ export interface FileRouteTypes {
     | '/run'
     | '/pick-player/$playerId'
     | '/pick-player/'
-    | '/players/$playerId'
     | '/players/new'
     | '/sessions/$sessionId'
+    | '/players/$playerId/difficulty'
+    | '/players/$playerId/weekly-goal'
+    | '/players/$playerId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -208,9 +230,11 @@ export interface FileRouteTypes {
     | '/run'
     | '/pick-player/$playerId'
     | '/pick-player'
-    | '/players/$playerId'
     | '/players/new'
     | '/sessions/$sessionId'
+    | '/players/$playerId/difficulty'
+    | '/players/$playerId/weekly-goal'
+    | '/players/$playerId'
   id:
     | '__root__'
     | '/_signed-in'
@@ -228,9 +252,11 @@ export interface FileRouteTypes {
     | '/_signed-in/pick-player/$playerId'
     | '/_signed-in/_parent/'
     | '/_signed-in/pick-player/'
-    | '/_signed-in/_parent/players/$playerId'
     | '/_signed-in/_parent/players/new'
     | '/_signed-in/_player/sessions/$sessionId'
+    | '/_signed-in/_parent/players/$playerId/difficulty'
+    | '/_signed-in/_parent/players/$playerId/weekly-goal'
+    | '/_signed-in/_parent/players/$playerId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -347,13 +373,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInPickPlayerPlayerIdRouteImport
       parentRoute: typeof SignedInRoute
     }
-    '/_signed-in/_parent/players/$playerId': {
-      id: '/_signed-in/_parent/players/$playerId'
-      path: '/players/$playerId'
-      fullPath: '/players/$playerId'
-      preLoaderRoute: typeof SignedInParentPlayersPlayerIdRouteImport
-      parentRoute: typeof SignedInParentRoute
-    }
     '/_signed-in/_parent/players/new': {
       id: '/_signed-in/_parent/players/new'
       path: '/players/new'
@@ -368,6 +387,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInPlayerSessionsSessionIdRouteImport
       parentRoute: typeof SignedInPlayerRoute
     }
+    '/_signed-in/_parent/players/$playerId/': {
+      id: '/_signed-in/_parent/players/$playerId/'
+      path: '/players/$playerId'
+      fullPath: '/players/$playerId/'
+      preLoaderRoute: typeof SignedInParentPlayersPlayerIdIndexRouteImport
+      parentRoute: typeof SignedInParentRoute
+    }
+    '/_signed-in/_parent/players/$playerId/difficulty': {
+      id: '/_signed-in/_parent/players/$playerId/difficulty'
+      path: '/players/$playerId/difficulty'
+      fullPath: '/players/$playerId/difficulty'
+      preLoaderRoute: typeof SignedInParentPlayersPlayerIdDifficultyRouteImport
+      parentRoute: typeof SignedInParentRoute
+    }
+    '/_signed-in/_parent/players/$playerId/weekly-goal': {
+      id: '/_signed-in/_parent/players/$playerId/weekly-goal'
+      path: '/players/$playerId/weekly-goal'
+      fullPath: '/players/$playerId/weekly-goal'
+      preLoaderRoute: typeof SignedInParentPlayersPlayerIdWeeklyGoalRouteImport
+      parentRoute: typeof SignedInParentRoute
+    }
   }
 }
 
@@ -375,16 +415,23 @@ interface SignedInParentRouteChildren {
   SignedInParentDevicesRoute: typeof SignedInParentDevicesRoute
   SignedInParentPasskeyRoute: typeof SignedInParentPasskeyRoute
   SignedInParentIndexRoute: typeof SignedInParentIndexRoute
-  SignedInParentPlayersPlayerIdRoute: typeof SignedInParentPlayersPlayerIdRoute
   SignedInParentPlayersNewRoute: typeof SignedInParentPlayersNewRoute
+  SignedInParentPlayersPlayerIdDifficultyRoute: typeof SignedInParentPlayersPlayerIdDifficultyRoute
+  SignedInParentPlayersPlayerIdWeeklyGoalRoute: typeof SignedInParentPlayersPlayerIdWeeklyGoalRoute
+  SignedInParentPlayersPlayerIdIndexRoute: typeof SignedInParentPlayersPlayerIdIndexRoute
 }
 
 const SignedInParentRouteChildren: SignedInParentRouteChildren = {
   SignedInParentDevicesRoute: SignedInParentDevicesRoute,
   SignedInParentPasskeyRoute: SignedInParentPasskeyRoute,
   SignedInParentIndexRoute: SignedInParentIndexRoute,
-  SignedInParentPlayersPlayerIdRoute: SignedInParentPlayersPlayerIdRoute,
   SignedInParentPlayersNewRoute: SignedInParentPlayersNewRoute,
+  SignedInParentPlayersPlayerIdDifficultyRoute:
+    SignedInParentPlayersPlayerIdDifficultyRoute,
+  SignedInParentPlayersPlayerIdWeeklyGoalRoute:
+    SignedInParentPlayersPlayerIdWeeklyGoalRoute,
+  SignedInParentPlayersPlayerIdIndexRoute:
+    SignedInParentPlayersPlayerIdIndexRoute,
 }
 
 const SignedInParentRouteWithChildren = SignedInParentRoute._addFileChildren(

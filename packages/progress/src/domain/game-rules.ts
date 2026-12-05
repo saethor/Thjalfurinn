@@ -32,9 +32,32 @@ export const TIER_THRESHOLDS = [
   { tier: 'legend', from: 15_000 },
 ] as const;
 
+/**
+ * The Difficulties above Byrjandi by the Trained Days that open them, in order (ADR 0018). Byrjandi is
+ * always open. Tune these only if no Player loses a Difficulty they already have open.
+ */
+export const UNLOCK_THRESHOLDS = [
+  { difficulty: 'intermediate', from: 3 },
+  { difficulty: 'advanced', from: 10 },
+] as const;
+
+/** The Weekly Goal: the Trained Days a Player should have in a week, every Player's until a Parent sets it. */
+export const DEFAULT_WEEKLY_GOAL = 3;
+/** The Weekly Goals a Parent can set: in its own file, so the contract can carry it to apps/web. */
+export { WEEKLY_GOAL_RANGE } from './weekly-goal-range.ts';
+
 export type Tier = (typeof TIER_THRESHOLDS)[number]['tier'];
 export type Difficulty = keyof typeof DIFFICULTY_FACTOR;
 export type Intensity = keyof typeof INTENSITY_MULTIPLIER;
+/**
+ * A Parent's "opened up to" setting (ADR 0019): nothing above Byrjandi, Miðstig, or Framhald (which
+ * opens Miðstig with it).
+ */
+export type OpenedUpTo = 'none' | 'intermediate' | 'advanced';
+
+/** The Difficulties, easiest first. */
+const DIFFICULTIES: readonly Difficulty[] = ['beginner', 'intermediate', 'advanced'];
+const rank = (difficulty: Difficulty) => DIFFICULTIES.indexOf(difficulty);
 
 export interface RunExercise {
   plannedSeconds: number;
@@ -124,6 +147,150 @@ export function skillRating(points: number): number {
 export function overallRating(pointsBySkill: ReadonlyMap<Skill, number>): number {
   const sum = [...pointsBySkill.values()].reduce((total, points) => total + skillRating(points), 0);
   return Math.floor(sum / SKILL_COUNT + 1 / 2);
+}
+
+/** What the Trained Days need of a run: when and where it started, and its Exercises. */
+export type TrainingRun = Pick<Run, 'startedAt' | 'timeZone'> & { exercises: readonly RunExercise[] };
+
+/**
+ * The Player's Trained Days: the Days with at least one completed run, each run on its own Day, in any
+ * order. The Daily Cap plays no part.
+ */
+export function trainedDays(runs: readonly TrainingRun[]): Set<Day> {
+  return new Set(runs.filter(isRunCompleted).map(dayOf));
+}
+
+/** The next Difficulty training hasn't opened: the Trained Days that open it, and those its span starts at. */
+export type NextDifficulty = { difficulty: Difficulty; threshold: number; spanFrom: number };
+
+/**
+ * What training has opened with this many Trained Days: the highest open Difficulty, and the next one
+ * with its span (`null` once Framhald is open). Framhald's span starts at Miðstig's threshold.
+ */
+export function openedByTraining(days: number): { open: Difficulty; next: NextDifficulty | null } {
+  let open: Difficulty = 'beginner';
+  let spanFrom = 0;
+  for (const { difficulty, from } of UNLOCK_THRESHOLDS) {
+    if (days < from) return { open, next: { difficulty, threshold: from, spanFrom } };
+    open = difficulty;
+    spanFrom = from;
+  }
+  return { open, next: null };
+}
+
+/** The Trained Days that open each Difficulty above Byrjandi. */
+export function unlockThresholds(): { intermediate: number; advanced: number } {
+  const [intermediate, advanced] = UNLOCK_THRESHOLDS;
+  return { intermediate: intermediate.from, advanced: advanced.from };
+}
+
+/** The highest Difficulty a Parent's setting opens: Byrjandi is always open. */
+function openedBy(openedUpTo: OpenedUpTo): Difficulty {
+  return openedUpTo === 'none' ? 'beginner' : openedUpTo;
+}
+
+/**
+ * The open Difficulties (ADR 0019): the higher of what training opened with this many Trained Days and
+ * the Parent's setting. The next is the next locked one, with its span as training counts it.
+ */
+export function openDifficulties(
+  days: number,
+  openedUpTo: OpenedUpTo,
+): { open: Difficulty; next: NextDifficulty | null } {
+  const earned = openedByTraining(days).open;
+  const open = rank(earned) >= rank(openedBy(openedUpTo)) ? earned : openedBy(openedUpTo);
+  let spanFrom = 0;
+  for (const { difficulty, from } of UNLOCK_THRESHOLDS) {
+    if (rank(difficulty) > rank(open)) return { open, next: { difficulty, threshold: from, spanFrom } };
+    spanFrom = from;
+  }
+  return { open, next: null };
+}
+
+/**
+ * The Monday of the Monday–Sunday week a Day falls in. A Day is already local to its run's time zone,
+ * so its week needs no time zone of its own.
+ */
+export function mondayOf(day: Day): Day {
+  const date = new Date(`${day}T00:00:00Z`);
+  const sinceMonday = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - sinceMonday);
+  return date.toISOString().slice(0, 10);
+}
+
+/** A week's Trained Days, by its Monday. */
+export function trainedDaysByWeek(days: ReadonlySet<Day>): Map<Day, Day[]> {
+  const weeks = new Map<Day, Day[]>();
+  for (const day of [...days].sort()) {
+    const monday = mondayOf(day);
+    weeks.set(monday, [...(weeks.get(monday) ?? []), day]);
+  }
+  return weeks;
+}
+
+/** A week is met when its Trained Days reach its goal. */
+export function isWeekMet(trainedDaysInWeek: number, goal: number): boolean {
+  return trainedDaysInWeek >= goal;
+}
+
+/** The number of met weeks, all-time: derived from the Trained Days and each week's goal, never stored. */
+export function weeksMet(days: ReadonlySet<Day>, goalOf: (monday: Day) => number): number {
+  return [...trainedDaysByWeek(days)].filter(([monday, inWeek]) => isWeekMet(inWeek.length, goalOf(monday))).length;
+}
+
+/** A Parent's change of a Player's Weekly Goal: the goal, when, and the Day it was made on in their device's time zone. */
+export type WeeklyGoalChange = { goal: number; at: Date; day: Day };
+
+/** The Player's Weekly Goal now: the latest change, or the default with none. */
+export function currentWeeklyGoal(changes: readonly WeeklyGoalChange[]): number {
+  return changes.at(-1)?.goal ?? DEFAULT_WEEKLY_GOAL;
+}
+
+/**
+ * The goal of the week starting `monday`, from the Player's changes in the order they were made: the
+ * lowest of the goal in effect at its Monday and every goal set during it. So lowering counts this
+ * week, raising counts from next Monday, and a week keeps its goal whatever is set after it.
+ */
+export function weeklyGoalOf(changes: readonly WeeklyGoalChange[], monday: Day): number {
+  const atMonday = currentWeeklyGoal(changes.filter(({ day }) => day < monday));
+  const during = changes.filter(({ day }) => mondayOf(day) === monday).map(({ goal }) => goal);
+  return Math.min(atMonday, ...during);
+}
+
+/**
+ * The Difficulty training opened with a run, worked out like a Tier change (ADR 0020): open with the
+ * runs recorded before it and with it, compared. `null` when it opened nothing, or when the Parent's
+ * setting already opens it: a Parent's unlock is never a run's (ADR 0019).
+ */
+export function openedWith(
+  before: readonly TrainingRun[],
+  run: TrainingRun,
+  openedUpTo: OpenedUpTo,
+): Difficulty | null {
+  const was = openedByTraining(trainedDays(before).size).open;
+  const is = openedByTraining(trainedDays([...before, run]).size).open;
+  return is === was || rank(is) <= rank(openedBy(openedUpTo)) ? null : is;
+}
+
+/**
+ * The week a run met, by its Monday, worked out like `openedWith`: the run's Day is a new Trained Day,
+ * and with it the week's Trained Days first reach `goalOf` its Monday. `null` otherwise, so a second
+ * run that Day, or any run after the week was met, meets nothing. A late run can meet a week that has
+ * ended. Meeting the week earns no Skill Points.
+ */
+export function weekMetWith(
+  before: readonly TrainingRun[],
+  run: TrainingRun,
+  goalOf: (monday: Day) => number,
+): Day | null {
+  if (!isRunCompleted(run)) return null;
+  const day = dayOf(run);
+  const days = trainedDays(before);
+  if (days.has(day)) return null;
+  const monday = mondayOf(day);
+  const inWeek = trainedDaysByWeek(days).get(monday)?.length ?? 0;
+  const goal = goalOf(monday);
+  return !isWeekMet(inWeek, goal) && isWeekMet(inWeek + 1, goal) ? monday : null;
 }
 
 /** The Tier a total of Skill Points reaches, and the total that reaches the next one (`null` at Goðsögn). */

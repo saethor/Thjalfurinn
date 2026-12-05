@@ -1,26 +1,55 @@
 // Test-only: in-memory fakes and behaviour suites for the Progress context's ports.
-import type { PlayerId } from '@thjalfurinn/shared';
+import type { ParentId, PlayerId } from '@thjalfurinn/shared';
+import { type Clock, createFakeClock } from '@thjalfurinn/shared/testing';
 import type {
   Awards,
+  OpenedUpToChanges,
+  ParentsPlayers,
   ProgressAdapters,
   RecordedRun,
   RecordedRuns,
   ScoredExercise,
   ScoredExercises,
+  WeeklyGoals,
 } from '../application/progress-adapters.ts';
+import type { OpenedUpTo, WeeklyGoalChange } from '../domain/game-rules.ts';
 import type { RunAward } from '../domain/standing.ts';
 
-export { describeProgressAdapters } from './progress-adapters-behaviour.ts';
+export { describeParentsPlayers, describeProgressAdapters } from './progress-adapters-behaviour.ts';
 
 export type ProgressFakes = ProgressAdapters & {
+  /** `family`'s Players of a Parent: a test says whose Players there are. */
+  players: ParentsPlayers & { add(parent: ParentId, ...players: PlayerId[]): void };
   /** `training`'s Session Runs: a test records them, and each gets the next recorded sequence. */
   sessionRuns: RecordedRuns & { record(player: PlayerId, run: Omit<RecordedRun, 'sequence'>): RecordedRun };
   /** `library`'s Exercises: a test says which the library has. */
   exercises: ScoredExercises & { add(...exercises: ScoredExercise[]): void };
+  /** The server's clock: a test sets what "today" is. */
+  clock: Clock & { set(at: Date): void };
 };
 
 export function createProgressFakes(): ProgressFakes {
-  return { awards: createFakeAwards(), sessionRuns: createFakeSessionRuns(), exercises: createFakeExercises() };
+  return {
+    awards: createFakeAwards(),
+    weeklyGoals: createFakeWeeklyGoals(),
+    openedUpTo: createFakeOpenedUpTo(),
+    players: createFakePlayers(),
+    sessionRuns: createFakeSessionRuns(),
+    exercises: createFakeExercises(),
+    clock: createFakeClock(),
+  };
+}
+
+export function createFakeOpenedUpTo(): OpenedUpToChanges {
+  const changes = new Map<PlayerId, { openedUpTo: OpenedUpTo; at: Date }[]>();
+  return {
+    async latest(player) {
+      return changes.get(player)?.at(-1)?.openedUpTo ?? 'none';
+    },
+    async add(player, openedUpTo, at) {
+      changes.set(player, [...(changes.get(player) ?? []), { openedUpTo, at }]);
+    },
+  };
 }
 
 export function createFakeAwards(): Awards {
@@ -40,6 +69,30 @@ export function createFakeAwards(): Awards {
       awards.set(player, [...(awards.get(player) ?? []), ...structuredClone(added)]);
       lastAwarded.set(player, last.sequence);
       return true;
+    },
+  };
+}
+
+export function createFakeWeeklyGoals(): WeeklyGoals {
+  const changes = new Map<PlayerId, WeeklyGoalChange[]>();
+  return {
+    async changesOf(player) {
+      return structuredClone(changes.get(player) ?? []);
+    },
+    async add(player, change) {
+      changes.set(player, [...(changes.get(player) ?? []), structuredClone(change)]);
+    },
+  };
+}
+
+export function createFakePlayers(): ProgressFakes['players'] {
+  const players = new Map<ParentId, PlayerId[]>();
+  return {
+    async ofParent(parent) {
+      return [...(players.get(parent) ?? [])];
+    },
+    add(parent, ...added) {
+      players.set(parent, [...(players.get(parent) ?? []), ...added]);
     },
   };
 }

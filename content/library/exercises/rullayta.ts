@@ -3,7 +3,7 @@ import type { Exercise } from '@thjalfurinn/library/content';
 export const rullayta: Exercise = {
   id: 'rullayta',
   kind: 'drill',
-  difficulty: 'intermediate',
+  difficulty: 'beginner',
   skills: ['BOL', 'REK'],
   text: {
     is: {

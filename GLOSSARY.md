@@ -68,6 +68,10 @@ _Avoid_: Category, tag
 How hard an **Exercise** is: Beginner, Intermediate or Advanced (Byrjandi, Miðstig, Framhald). Harder Difficulties are locked until the **Player** unlocks them, in order, by reaching enough **Trained Days**, or their **Parent** unlocks them. A **Session**'s Difficulty is that of its hardest **Exercise**, so a **Session** with a locked **Exercise** in it is locked as a whole.
 _Avoid_: Level, tier, stage
 
+**Opened up to**:
+A **Parent's** setting, one per **Player**, for how far up the **Difficulties** they have opened by hand: nothing, Intermediate or Advanced (Miðstig or Framhald). Opening Advanced opens Intermediate with it. The **Player's** open **Difficulties** are the higher of this setting and what their **Trained Days** have earned, so lowering it never closes what training opened, and it adds no **Trained Days**.
+_Avoid_: Manual unlock, override, unlock level
+
 **Retired**:
 An **Exercise** taken out of the library for good: it can't be added to a **Session** any more, but past **Session Runs** still refer to it. **Exercises** are retired, never deleted.
 _Avoid_: Deleted, archived, hidden

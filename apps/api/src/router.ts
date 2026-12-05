@@ -3,7 +3,7 @@ import { contract } from '@thjalfurinn/contract';
 import { createFamilyRouter, playersOfParent } from '@thjalfurinn/family';
 import { createLibraryRouter, exercisesByIds } from '@thjalfurinn/library';
 import { awardPendingRuns, createProgressRouter, type ProgressAdapters } from '@thjalfurinn/progress';
-import { createSharedRouter, type SharedContext } from '@thjalfurinn/shared';
+import { createSharedRouter, type ParentId, type SharedContext } from '@thjalfurinn/shared';
 import { createTrainingRouter, sessionRunsRecordedAfter, type TrainingAdapters } from '@thjalfurinn/training';
 import type { AppAdapters } from './adapters.ts';
 
@@ -18,18 +18,24 @@ const signedInOnly = os.middleware(async ({ context, next }) => {
   return await next();
 });
 
+/** `family`'s published reader of a Parent's Players, as `training` and `progress` read it. */
+export function parentsPlayers(family: AppAdapters['family']) {
+  return { ofParent: async (parent: ParentId) => await playersOfParent(family, parent) };
+}
+
 // Combines each context's part of the contract and wires in its adapters, and the readers one
 // context publishes into the ports another reads them through (ADR 0003).
 export function createRouter(adapters: AppAdapters) {
   const training: TrainingAdapters = {
     ...adapters.training,
-    players: { ofParent: async (parent) => await playersOfParent(adapters.family, parent) },
+    players: parentsPlayers(adapters.family),
     exercises: {
       existing: async (ids) => (await exercisesByIds(adapters.library, ids)).map((exercise) => exercise.id),
     },
   };
   const progress: ProgressAdapters = {
     ...adapters.progress,
+    players: parentsPlayers(adapters.family),
     sessionRuns: {
       recordedAfter: async (player, sequence) => await sessionRunsRecordedAfter(adapters.training, player, sequence),
     },

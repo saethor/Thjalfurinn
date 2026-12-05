@@ -1,16 +1,60 @@
-import type { Skill } from '@thjalfurinn/shared';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { type Skill, systemClock } from '@thjalfurinn/shared';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import type { Awards, OwnProgressAdapters } from '../../application/progress-adapters.ts';
+import type {
+  Awards,
+  OpenedUpToChanges,
+  OwnProgressAdapters,
+  WeeklyGoals,
+} from '../../application/progress-adapters.ts';
 import type { RunAward } from '../../domain/standing.ts';
-import { players, runAwards, skillAwards } from './schema.ts';
+import { openedUpToChanges, players, runAwards, skillAwards, weeklyGoalChanges } from './schema.ts';
 
 /**
  * Progress's real adapters, on the connection main.ts opens. `sessionRuns` and `exercises` are other
  * contexts' published readers, which apps/api wires in.
  */
 export function createProgressAdapters({ db }: { db: NodePgDatabase }): OwnProgressAdapters {
-  return { awards: createAwards(db) };
+  return {
+    awards: createAwards(db),
+    weeklyGoals: createWeeklyGoals(db),
+    openedUpTo: createOpenedUpTo(db),
+    clock: systemClock,
+  };
+}
+
+function createWeeklyGoals(db: NodePgDatabase): WeeklyGoals {
+  return {
+    async changesOf(player) {
+      return await db
+        .select({ goal: weeklyGoalChanges.goal, at: weeklyGoalChanges.at, day: weeklyGoalChanges.day })
+        .from(weeklyGoalChanges)
+        .where(eq(weeklyGoalChanges.playerId, player))
+        .orderBy(asc(weeklyGoalChanges.at), asc(weeklyGoalChanges.id));
+    },
+
+    async add(player, { goal, at, day }) {
+      await db.insert(weeklyGoalChanges).values({ playerId: player, goal, at, day });
+    },
+  };
+}
+
+function createOpenedUpTo(db: NodePgDatabase): OpenedUpToChanges {
+  return {
+    async latest(player) {
+      const [row] = await db
+        .select({ openedUpTo: openedUpToChanges.openedUpTo })
+        .from(openedUpToChanges)
+        .where(eq(openedUpToChanges.playerId, player))
+        .orderBy(desc(openedUpToChanges.id))
+        .limit(1);
+      return row?.openedUpTo ?? 'none';
+    },
+
+    async add(player, openedUpTo, at) {
+      await db.insert(openedUpToChanges).values({ playerId: player, openedUpTo, at });
+    },
+  };
 }
 
 function createAwards(db: NodePgDatabase): Awards {

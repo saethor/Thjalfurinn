@@ -5,8 +5,8 @@ import type { ContractRouterClient } from '@orpc/contract';
 import type { Contract } from '@thjalfurinn/contract';
 import { createFamilyFakes } from '@thjalfurinn/family/testing';
 import { createLibraryFakes } from '@thjalfurinn/library/testing';
-import { createFakeAwards } from '@thjalfurinn/progress/testing';
-import { createSharedFakes } from '@thjalfurinn/shared/testing';
+import { createFakeAwards, createFakeOpenedUpTo, createFakeWeeklyGoals } from '@thjalfurinn/progress/testing';
+import { createFakeClock, createSharedFakes } from '@thjalfurinn/shared/testing';
 import { createFakeSessionRuns } from '@thjalfurinn/training/testing';
 import type { AppAdapters, Auth, Email, ErrorReports, MagicLinkEmail, WebApp } from './adapters.ts';
 import { createApp } from './app.ts';
@@ -45,7 +45,12 @@ export function createTestApp({
     family: createFamilyFakes(),
     library: createLibraryFakes(),
     training: { sessionRuns: createFakeSessionRuns() },
-    progress: { awards: createFakeAwards() },
+    progress: {
+      awards: createFakeAwards(),
+      weeklyGoals: createFakeWeeklyGoals(),
+      openedUpTo: createFakeOpenedUpTo(),
+      clock: createFakeClock(),
+    },
     auth: createInMemoryAuth({ adminEmail, email: createListedEmail(emails) }),
     webApp: createInMemoryWebApp(webFiles),
     errorReports: createListedErrorReports(reported),

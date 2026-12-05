@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type AwardedRun, scoringChanges } from './run-result.ts';
+import { type AwardedRun, awaitsResult, scoringChanges } from './run-result.ts';
 
 const ratings = (BOL: number, REK: number, GAB: number) =>
   [
@@ -18,6 +18,8 @@ function awarded(change: Partial<AwardedRun>): AwardedRun {
     dailyCapReached: false,
     before: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
     after: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'bronze' },
+    opened: null,
+    weekMet: null,
     ...change,
   };
 }
@@ -48,5 +50,36 @@ describe('what the scoring screen shows changed', () => {
     const crossed = awarded({ after: { skillRatings: [...ratings(10, 20, 0)], overallRating: 5, tier: 'silver' } });
 
     expect([scoringChanges(crossed).newTier, scoringChanges(awarded({})).newTier]).toEqual(['silver', null]);
+  });
+});
+
+describe('holding the album sheet back for the run’s result, so an opened Difficulty comes first', () => {
+  const sending = { status: 'waiting', failures: 0 } as const;
+
+  it('holds it online while the run is sent and awarded, and lets it show once awarded', () => {
+    expect([
+      awaitsResult({ waiting: sending, result: undefined, resultFailed: false, online: true }),
+      awaitsResult({ waiting: undefined, result: { status: 'pending' }, resultFailed: false, online: true }),
+      awaitsResult({ waiting: undefined, result: awarded({}), resultFailed: false, online: true }),
+    ]).toEqual([true, true, false]);
+  });
+
+  it('never holds it offline, after a failed send or a failed read', () => {
+    expect([
+      awaitsResult({ waiting: sending, result: undefined, resultFailed: false, online: false }),
+      awaitsResult({
+        waiting: { status: 'waiting', failures: 1 },
+        result: undefined,
+        resultFailed: false,
+        online: true,
+      }),
+      awaitsResult({
+        waiting: { status: 'failed', failures: 0 },
+        result: undefined,
+        resultFailed: false,
+        online: true,
+      }),
+      awaitsResult({ waiting: undefined, result: undefined, resultFailed: true, online: true }),
+    ]).toEqual([false, false, false, false]);
   });
 });

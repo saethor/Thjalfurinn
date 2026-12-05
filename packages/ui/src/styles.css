@@ -3,6 +3,30 @@
 /* Apps import this file, so Tailwind must also scan the components here. */
 @source "./components";
 
+/* Archivo, variable in weight and width (DESIGN.md): the expanded black cut for names and numbers. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("./fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("./fonts/archivo-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* The base of DESIGN.md's palette; the rest of its tokens arrive with the screens that use them. */
 @theme {
   --color-album-cobalt: #1b2fa8;
@@ -10,6 +34,7 @@
   --color-sticker-white: #ffffff;
   --color-album-cobalt-deep: #14238a;
   --color-cobalt-ink-tint: #c9d2ff;
+  --color-peel-grey: #c7ccd6;
 
   /* One hue per Skill, always a solid fill with Print Ink on top. */
   --color-skill-boltastjorn: #ff7a1a;
@@ -34,7 +59,102 @@
     }
   }
 
+  /* A tapped locked card wiggles, and the Næst opnast cell pulses to show the way to open it. */
+  --animate-wiggle: wiggle 300ms ease-in-out 2;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-2deg);
+    }
+    75% {
+      transform: rotate(2deg);
+    }
+  }
+  --animate-nudge: nudge 500ms cubic-bezier(0.16, 1, 0.3, 1) 2;
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: none;
+    }
+    50% {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Something just opened lands like a sticker slapped onto the page: a Nýtt card, the unlock's lock. */
+  --animate-slap: slap 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes slap {
+    from {
+      transform: scale(1.25) rotate(-6deg);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* A run's stamp lands after the scoring screen settles: the "✓ Náð" tag on the run that met the week. */
+  --animate-slap-late: slap 360ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+
+  /* The unlock takeover's heading and cards rise into place after its lock slaps in. */
+  --animate-rise: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
   --font-sans: Archivo, system-ui, sans-serif;
+}
+
+/* DESIGN.md's two Archivo voices for names and numbers. `wide` is the label and name voice
+   (expanded black uppercase); `num` is the numeral voice (widest black, tabular). */
+@utility wide {
+  font-stretch: 122%;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+@utility num {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* DESIGN.md's album sheet: a recessed Deep Cobalt panel with its own dot screen. */
+@utility sheet {
+  background-color: var(--color-album-cobalt-deep);
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1.4px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+
+/* DESIGN.md's peel corner: a Peel Grey triangle at a sticker's bottom right, 13% of its width. */
+@utility peel {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 13%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, transparent 50%, var(--color-peel-grey) 50%);
+    border-top-left-radius: 4px;
+  }
+}
+
+/* DESIGN.md's tape over a locked card: Deep Cobalt with faint 45° stripes. */
+@utility tape {
+  background-color: var(--color-album-cobalt-deep);
+  background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 6px, transparent 6px 14px);
 }
 
 /* DESIGN.md's foil: only ever the Player Card's Tier frame. Rests at the sweep's end. */
@@ -57,8 +177,11 @@
 }
 
 @layer base {
+  /* The album page: cobalt overprinted with a dot screen of white at 7% on a 20px grid. */
   body {
     background-color: var(--color-album-cobalt);
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1.6px, transparent 1.8px);
+    background-size: 20px 20px;
     color: var(--color-sticker-white);
   }
 }

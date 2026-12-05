@@ -149,6 +149,25 @@ components:
   session-tray:
     backgroundColor: "{colors.print-ink}"
     padding: "12px 16px"
+  scoreboard:
+    backgroundColor: "{colors.print-ink}"
+    textColor: "{colors.sticker-white}"
+    rounded: "{rounded.sticker}"
+    padding: "20px 24px"
+  session-card:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.album-cobalt}"
+    rounded: "{rounded.sticker}"
+    padding: "16px"
+  session-card-taped:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.album-cobalt-deep}"
+    rounded: "{rounded.sticker}"
+    padding: "16px"
+  tape:
+    backgroundColor: "{colors.album-cobalt-deep}"
+    textColor: "{colors.sticker-white}"
+    typography: "{typography.label}"
 ---
 
 # Design System: Þjálfurinn
@@ -204,13 +223,15 @@ A cobalt album page, white sticker stock and near-black print ink, with six full
 
 ## Typography
 
-**Display Font:** Archivo (variable, width 62–125%, weight 100–900), with system-ui fallback
+**Display Font:** Archivo (variable, width 62–125%, weight 100–900), with system-ui fallback. The app ships the variable font itself (latin and latin-ext woff2 in `packages/ui`), so the width axis is there on every device.
 **Body Font:** Archivo at normal width
+
+Two utilities carry the expanded voice: `wide` (width 122%, 900, uppercase) for labels, names, tags, tape and big actions, and `num` (width 125%, 900, tabular) for numerals, weekday letters and the takeover's Difficulty name.
 
 **Character:** One family doing two jobs by width. Expanded black Archivo is the printed-sticker voice for names and numbers; normal-width semibold is the plain voice for the two short steps. All numerals are tabular.
 
 ### Hierarchy
-- **Display** (900, width 125%, clamp(110px, 25vh, 210px), line-height 0.86, tracking -0.03em): the Session Run countdown only. Nothing is stacked above it; on rest the phase line sits below it.
+- **Display** (900, width 125%, clamp(110px, 25vh, 210px), line-height 0.86, tracking -0.03em): the Session Run countdown. Nothing is stacked above it; on rest the phase line sits below it. The unlock takeover sets the opened Difficulty's name in the same cut, a little smaller (clamp(48px, min(20vh, 14vw), 190px)) so it fits a phone.
 - **Phase** (900, width 115%, clamp(22px, 3.6vh, 34px), uppercase): the rest line under the countdown, "Hvíld · næst [Exercise]". Hidden during work.
 - **Headline** (900, width 120–122%, clamp(44px, 9vh, 92px) on scoring, clamp(40px, 7vh, 72px) on the Player Card, clamp(30px, 6vw, 52px) in the builder, line-height 0.95, uppercase): one screen title.
 - **Title** (900, width 115–118%, uppercase, line-height 1): Exercise names on sticker name plates and the "next" Exercise name. Scales with the sticker: clamp(30px, 5.6vh, 54px) on the Run sticker, 15–17px on small stickers.
@@ -227,7 +248,11 @@ A cobalt album page, white sticker stock and near-black print ink, with six full
 
 **Session Run (landscape tablet, read from 3 m).** A full-viewport grid of two columns (47fr / 53fr) and three rows. The top row spans both columns: page title, Intensity tag, and the round pause and skip buttons pushed right. Left column: the current Exercise as one big sticker, tilted -2°, up to 55vh wide. Right column: countdown, the phase line below it on rest only, two steps, Skill chips, progress bar. Bottom row spans both columns: the numbered slot strip with the next Exercise's name right-aligned. Spacing uses viewport units (padding 3.2vh 3.4vw, gaps 2.4vh 3.4vw) so the composition holds at any tablet size.
 
-**Scoring.** Title, then the album sheet: a recessed Deep Cobalt panel with its own dot screen (white at 6%) and 20px corners. Inside, a seven-column grid of stickers (four columns under 760px), each with its printed slot number beneath in Cobalt Ink Tint, alternate stickers tilted -1.8° and +1.4°; a 2px dashed rule at 25% white; then the Skill tallies and one total line. The big action sits below the sheet, aligned right.
+**Player Mode (landscape tablet, read from across the room).** The home, the start screen and the scoring screen are the whole album page, edge to edge, with no app header and no phone-width column: padding 4vh 3vw, gaps 3vh. The home is the Player's number and name (the Player Card pill beside them), the scoreboard band across the full width, the Session cards in a three-column grid (two from 640px, one on a phone), and Switch Player and Leave Player Mode at the foot. On a phone the same screens keep 20px padding, the band stacks its three cells as rows, and the cards run in one column.
+
+**Start screen.** A Back pill (expanded black, chevron, 2px white outline at 40%), the scoreboard band, the Session's name as a headline (clamp(32px, min(7vh, 9vw), 72px)), its Exercises as small tilted stickers in a six-column row (three on a phone), then at the foot the Intensity control with the total under it and the Go button.
+
+**Scoring.** Title ("Settið er klárað!", a headline at clamp(32px, min(8vh, 10vw), 80px)), the scoreboard band, then the album sheet: a recessed Deep Cobalt panel with its own dot screen (white at 6%) and 20px corners. Inside, a six-column grid of stickers (three on a phone), each with its printed slot number beneath in Cobalt Ink Tint, alternate stickers tilted -1.8° and +1.4°; a 2px dashed rule at 25% white; then the Skill tallies and one total line. The big action sits below the sheet, aligned right.
 
 **Player Card.** Centred, max 1180px, two columns: the card (300–420px) and a side column with name, Tier progress, and a two-column Skill Rating grid. Stacks to one column under 760px.
 
@@ -283,7 +308,7 @@ The atom of the whole system: anything that represents an Exercise.
 A white tag with cobalt 900 text, 8px corners, in the Run header next to the page title. Step bullets beside it on the same screen are white dots.
 
 ### Album sheet (scoring)
-The full page as a recessed Deep Cobalt sheet holding the seven stickers, their printed slot numbers, a dashed rule, the Skill tallies and one total line. On arrival each slot is dealt in: its wrapper slaps in (360ms on the expo-out curve, staggered 90ms from 120ms) while the sticker inside keeps its tilt. No deal under reduced motion.
+The full page as a recessed Deep Cobalt sheet holding the stickers, their printed slot numbers, a dashed rule, the Skill tallies and one total line. On arrival each slot is dealt in: its wrapper slaps in (360ms on the expo-out curve, staggered 90ms from 120ms) while the sticker inside keeps its tilt. No deal under reduced motion.
 
 ### Segmented control (Intensity)
 A Deep Cobalt track with 4px padding; options are bold labels with the work and rest times beneath in Cobalt Ink Tint. The selected option is a white block with cobalt text. Changing Intensity re-times every block in the Session timeline at once (400ms on the expo-out curve).
@@ -320,6 +345,26 @@ A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×4
 
 ### App icon
 Steini's head and hat, die-cut with a thick white border and the Sticker lift, on the Album Cobalt page with its dot screen, with 22.5% corners. It must still read at 16px in a browser tab, where only the outline of the hat and ears survives.
+
+### Scoreboard
+A Print Ink band with 14px corners, printed flat on the page (no lift), under the Player's name on the Player Mode home and under Back on the start screen. It is a row of cells (1.25 : 0.75 : 1.2, from 768px; stacked rows on a phone) split by 2px rules of white at 15%; each cell has a Cobalt Ink Tint label in expanded black uppercase, then its value in Sticker White. It shows only what the server last said for the Player, never a guess from runs still waiting to send.
+- **Vikan:** this week's Trained Days over the Weekly Goal as a big "N/goal" (the "/goal" in Cobalt Ink Tint), counting on past the goal ("5/3"). Beside it, once the week is met, a white "✓ Náð" tag in Album Cobalt. Under it the seven weekdays as 36px discs spread across the cell, their letters fixed per language ("M Þ M F F L S"; browsers carry no Icelandic weekday names, so they never come from `Intl`): a Trained Day solid white with Print Ink letter (today too, once trained), an untrained today outlined in a 3px white ring, other days white at 45%. Missed weeks never show: on Monday it reads "0/N" with nothing said about last week.
+- **Markmiði náð:** a pennant and the all-time total of weeks met in the big numeral, "vika"/"vikur" under it. It never goes down, and nothing like "weeks in a row" is ever shown.
+- **Næst opnast:** a lock and the label, the next locked Difficulty's name in expanded black (clamp(28px, min(5vh, 9vw), 46px)), a 16px Deep Cobalt trough with a white fill over that Difficulty's own span (Framhald's 7 Days after Miðstig, so the bar starts empty again once Miðstig opens), and "N dagar í viðbót". With everything open it reads "Allt opið" over a large open lock.
+- **On the scoring screen:** above the album sheet, once the run's result is in (never for a run scored offline). On the run that met this week the "✓ Náð" tag slaps in late, once the screen has settled (360ms on the expo-out curve after 700ms); a late run that met a week that has ended celebrates nothing. No slap under reduced motion.
+- **Nudge:** tapping a locked Session card pulses the cell twice (scale 1.04, 500ms on the expo-out curve). None under reduced motion.
+- **Stack:** in each Player's column on the Parent home, the same cells in portrait: Vikan across the top (a 48px numeral, 32px discs spread across the column), then Markmiði náð and Næst opnast side by side under a 2px rule of white at 10% (0.8 : 1.2), in smaller type (14px labels, 16px padding). It shows exactly what the Player sees.
+
+### Player column
+On the Parent home, one per Player under "Leikmennirnir þínir" (with its one-line explainer, and Fara í leikmannsham and Búa til leikmann beside it): the shirt number (`num`, 30px) and name (`wide`, 24px), the scoreboard stacked, then a white settings list with 14px corners and 2px Print Ink rules at 10%: Vikumarkmið ("3 dagar"), Erfiðleikastig ("Bara Byrjandi", "Upp í Miðstig" or "Allt opið") and Nafn, númer og PIN, each value in Album Cobalt. The columns stack on a phone and sit in an auto-fit grid (296px minimum) from 1000px wide.
+
+### Session card
+A white card with 14px corners, 16px padding and Sticker lift, rising 2px on hover: the Session's name in expanded black (24px), a row of Skill-hue minis (20×24px, 4px corners, one per Exercise in its first Skill's hue, like the builder tray's), then "Difficulty · N æfingar · length" in 14px bold Print Ink at 70%. The list runs Byrjandi, Miðstig, Framhald.
+- **Taped (locked):** the same card dimmed to white at 35% with Deep Cobalt text and no lift, its meta "N æfingar · length", taped over by a band of striped Deep Cobalt (the locked sticker back's stripes) with 4px white edges, tilted -3° and running past both sides. The tape sits across the card's lower third, over the minis and the meta, so the name stays readable above it. The tape names the Difficulty it waits for beside a lock, in expanded black. It isn't a link: a tap wiggles the card twice (±2°, 300ms) and nudges the Næst opnast cell. No wiggle under reduced motion.
+- **Nýtt:** a card whose Difficulty opened since the Player last looked on this device carries a small Print Ink tag with an open lock and "Nýtt", tilted -3° over its top-left corner, and slaps in once (from 125% and -6°, 240ms on the expo-out curve). No slap under reduced motion.
+
+### Unlock takeover
+When a run opens a Difficulty, it takes the whole screen before the scoring screen, with no header: a white disc with an open lock that slaps in, the Difficulty's name at display size in the widest black cut, "er opið!" under it in expanded black, its Sessions as lifted white cards (name and minis), and the big action "Áfram" on to the scoring screen. The heading rises into place (24px up and fading in, 500ms on the expo-out curve) 200ms in, the cards 450ms in. No slap or rise under reduced motion.
 
 ## Do's and Don'ts
 

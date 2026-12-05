@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { type BuiltInContent, checkSessions } from '../domain/built-in-content.ts';
+import { type BuiltInContent, checkABeginnerSession, checkSessions } from '../domain/built-in-content.ts';
 import { builtInContentSchema } from '../domain/content-schema.ts';
 import { AnimationMissing, BuiltInContentMalformed, ExerciseRemovedFromContent } from '../domain/errors.ts';
 import type { LibraryAdapters } from './library-adapters.ts';
@@ -22,6 +22,8 @@ export async function syncBuiltInContent(adapters: LibraryAdapters, content: Bui
       throw new AnimationMissing(exercise.id, exercise.animation.key);
     }
   }
+
+  checkABeginnerSession(content);
 
   await adapters.builtInContent.replace(content);
 }
