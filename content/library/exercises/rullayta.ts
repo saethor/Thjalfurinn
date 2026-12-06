@@ -12,6 +12,6 @@ export const rullayta: Exercise = {
       why: 'Færa boltann frá varnarmanni. Ilin dregur boltann til hliðar og hinn fóturinn ýtir honum í nýja átt – eins og Yamal þegar hann leitar að plássi.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/rullayta.233795bf.riv', stateMachine: 'Exercise' },
   retired: false,
 };
