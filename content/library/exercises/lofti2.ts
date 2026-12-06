@@ -12,6 +12,6 @@ export const lofti2: Exercise = {
       why: 'Báðir fætur sterkir. Yamal notar mest vinstri, en því betri sem hægri er, því erfiðara er að lesa þig.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/lofti2.4e91e778.riv', stateMachine: 'Exercise' },
   retired: false,
 };

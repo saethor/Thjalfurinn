@@ -12,6 +12,6 @@ export const vinstri: Exercise = {
       why: 'Vinstri fóturinn er galdrafóturinn hans Yamal. Hér snertirðu boltann bara með vinstri – utanfótar og innanfótar.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/vinstri.34a11e12.riv', stateMachine: 'Exercise' },
   retired: false,
 };

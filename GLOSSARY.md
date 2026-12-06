@@ -70,6 +70,10 @@ _Avoid_: Stance, rest position
 How the ball in the **Rig** looks, such as the classic ball or a World Cup ball. The **Rig** holds several, and one is current for every **Exercise Animation**.
 _Avoid_: Ball skin, ball variant
 
+**View**:
+Where an **Exercise Animation** is seen from, the front or the side. Each **Exercise Animation** is seen from one **View**, and the **Rig** draws a **Part** once for each **View** where it looks different.
+_Avoid_: Angle, camera, perspective
+
 **Contact Sheet**:
 One image of every **Exercise Animation** built from the **Rig**, each **Pose** beside frames through its loop, for approving a **Rig** or **Move** change at one look.
 _Avoid_: Preview, storyboard

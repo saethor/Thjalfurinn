@@ -11,6 +11,7 @@ import {
   UnknownBallDesign,
   UnknownMove,
   UnknownPart,
+  UnknownView,
 } from './assemble.ts';
 
 const rig = `
@@ -278,6 +279,60 @@ describe("the Rig's ball designs", () => {
     expect(() => assembleExercise({ moves: [], rig: missing, exercise: ballTaps })).toThrow(
       new UnknownBallDesign('World Cup'),
     );
+  });
+});
+
+/** A Rig whose right shoe is drawn once per View, keeping its id, and whose ball is the same in both. */
+const rigWithViews = `
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Node name="Foot R" id="1:200" view="Front">
+            <Shape name="Shoe"><Ellipse width="36" height="18" name="Path"/></Shape>
+        </Node>
+        <Node name="Body" id="1:100"/>
+        <Node name="Foot R" id="1:200" view="Side">
+            <Shape name="Shoe"><Rectangle width="40" height="14" name="Path"/></Shape>
+        </Node>
+    </Artboard>
+</Rive>`;
+
+describe("the Rig's Views", () => {
+  it('assembles the Front View for an Exercise that names no View', () => {
+    const front = '<Exercise><Pose objectId="1:200" x="154"/></Exercise>';
+
+    expect(squash(assembleExercise({ moves: [], rig: rigWithViews, exercise: front }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Node name="Foot R" id="1:200" x="154">
+            <Shape name="Shoe"><Ellipse width="36" height="18" name="Path"/></Shape>
+        </Node>
+        <Node name="Body" id="1:100"/>
+    </Artboard>
+</Rive>`),
+    );
+  });
+
+  it("assembles the View the Exercise names, posing that View's drawing of each part", () => {
+    const side = '<Exercise><View name="Side"/><Pose objectId="1:200" x="154"/></Exercise>';
+
+    expect(squash(assembleExercise({ moves: [], rig: rigWithViews, exercise: side }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Node name="Body" id="1:100"/>
+        <Node name="Foot R" id="1:200" x="154">
+            <Shape name="Shoe"><Rectangle width="40" height="14" name="Path"/></Shape>
+        </Node>
+    </Artboard>
+</Rive>`),
+    );
+  });
+
+  it('fails, naming the View, when the Exercise names a View the Rig does not draw', () => {
+    const top = '<Exercise><View name="Top"/></Exercise>';
+
+    expect(() => assembleExercise({ moves: [], rig: rigWithViews, exercise: top })).toThrow(new UnknownView('Top'));
   });
 });
 

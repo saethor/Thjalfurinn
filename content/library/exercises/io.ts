@@ -12,6 +12,6 @@ export const io: Exercise = {
       why: 'Boltinn límdur við fótinn. Þannig rekur Yamal boltann í gegnum þröng svæði.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/io.a2fe529f.riv', stateMachine: 'Exercise' },
   retired: false,
 };
