@@ -17,6 +17,6 @@ export const vmove: Exercise = {
       why: 'Fljót stefnubreyting. Yamal breytir um átt á augabragði og skilur varnarmanninn eftir.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/vmove.a157585e.riv', stateMachine: 'Exercise' },
   retired: false,
 };
