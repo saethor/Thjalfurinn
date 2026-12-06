@@ -12,6 +12,6 @@ export const teygja: Exercise = {
       why: 'Hraðar fætur og gabb. Boltinn fer í aðra áttina og strax í hina – þetta þjálfar sömu snöggu fætur og Yamal notar á kantinum.',
     },
   },
-  animation: { key: 'exercises/teygja.63e7ee3d.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/teygja.c54ee161.riv', stateMachine: 'Exercise' },
   retired: false,
 };

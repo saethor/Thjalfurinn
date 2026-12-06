@@ -12,6 +12,6 @@ export const kroketta: Exercise = {
       why: 'Hraðar snertingar á litlu svæði. Yamal kemst í gegnum þröng svæði með því að færa boltann hratt frá fæti til fótar.',
     },
   },
-  animation: { key: 'exercises/kroketta.70ec1605.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/kroketta.eb75cea6.riv', stateMachine: 'Exercise' },
   retired: false,
 };
