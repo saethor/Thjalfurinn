@@ -10,7 +10,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeContactSheet } from './contact-sheet.ts';
-import { animationKey, assemble, exercisesBuiltFromTheRig, riveContent } from './sources.ts';
+import { animationKey, anyAnimationKeyOf } from '../assembler/animation-key.ts';
+import { assemble, exercisesBuiltFromTheRig, riveContent } from './sources.ts';
 
 const output = join(riveContent, 'build');
 const requested = process.argv.slice(2);
@@ -45,7 +46,7 @@ console.log(`Contact sheet: ${contactSheet}`);
 function pointContentAt(exerciseId: string, key: string): void {
   const entry = join(riveContent, '..', 'library', 'exercises', `${exerciseId}.ts`);
   const source = readFileSync(entry, 'utf8');
-  const current = new RegExp(`exercises/${exerciseId}\\.[0-9a-z]+\\.riv`);
+  const current = anyAnimationKeyOf(exerciseId);
   if (!current.test(source)) throw new Error(`${entry} has no animation key for ${exerciseId} to update`);
   writeFileSync(entry, source.replace(current, key));
 }

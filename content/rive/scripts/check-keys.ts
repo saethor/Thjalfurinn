@@ -4,7 +4,8 @@
 // `pnpm build:animations`, then uploading the new file (ADR 0022).
 
 import { builtInContent } from '@thjalfurinn/library-content';
-import { animationKey, assemble, exercisesBuiltFromTheRig } from './sources.ts';
+import { animationKey } from '../assembler/animation-key.ts';
+import { assemble, exercisesBuiltFromTheRig } from './sources.ts';
 
 const stale = exercisesBuiltFromTheRig().flatMap((exerciseId) => {
   const expected = animationKey(exerciseId, assemble(exerciseId).hash);

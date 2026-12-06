@@ -31,8 +31,3 @@ function rigMoves(): string[] {
     .sort()
     .map((file) => readFileSync(join(moves, file), 'utf8'));
 }
-
-/** The R2 key of an Exercise's animation, versioned by the hash of its assembled source. */
-export function animationKey(exerciseId: string, hash: string): string {
-  return `exercises/${exerciseId}.${hash}.riv`;
-}

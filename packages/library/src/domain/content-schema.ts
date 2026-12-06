@@ -21,7 +21,8 @@ const exercise = z.strictObject({
     .max(3)
     .refine((list) => new Set(list).size === list.length, 'a Skill is listed once'),
   text: localized(exerciseText),
-  // `exercises/<id>.<hash>.riv`, the hash of its assembled source (ADR 0022).
+  // `exercises/<id>.<hash>.riv`, the hash of its assembled source (ADR 0022), as
+  // content/rive/assembler/animation-key.ts makes it.
   animation: z
     .strictObject({ key: z.string().regex(/^exercises\/[a-z0-9-]+\.[0-9a-f]{8}\.riv$/), stateMachine: text })
     .nullable(),

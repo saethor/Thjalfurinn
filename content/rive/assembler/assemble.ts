@@ -1,7 +1,7 @@
 // The assembler: one Exercise animation's RML, put together from the Rig and the Exercise (ADR 0022).
 // A pure function over text, used by the local build and by `pnpm check`'s staleness step.
 
-import { createHash } from 'node:crypto';
+import { versionOf } from './animation-key.ts';
 import { movesByName, placeMoves } from './moves.ts';
 import { parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
 
@@ -148,7 +148,7 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   placeMoves(exercise, moves, (objectId, property) => posedValue(keyed(objectId), objectId, property));
 
   const rml = printRml(rig);
-  return { rml, hash: createHash('sha256').update(rml).digest('hex').slice(0, 8) };
+  return { rml, hash: versionOf(rml) };
 }
 
 /** Fails on the first `Feather` in any of `elements`, naming the fill that holds it. */
