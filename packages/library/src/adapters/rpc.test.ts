@@ -23,7 +23,7 @@ function exercise(id: string, changes: Partial<Exercise> = {}): Exercise {
 const tipp = exercise('tipp', { skills: ['SNE', 'BOL'] });
 const rulla = exercise('rulla', {
   difficulty: 'intermediate',
-  animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/rulla.0a1b2c3d.riv', stateMachine: 'Exercise' },
 });
 const skaeri = exercise('skaeri', { difficulty: 'advanced' });
 
@@ -40,7 +40,7 @@ const content: BuiltInContent = {
 
 /** The library holding `content`, and its contract as a device in Player Mode, or in the Parent's mode, calls it. */
 async function library() {
-  const fakes = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
+  const fakes = createLibraryFakes({ animationKeys: ['exercises/rulla.0a1b2c3d.riv'] });
   await syncBuiltInContent(fakes, content);
   const router = createLibraryRouter(fakes);
   const signedIn = { parent: 'parent-anna', device: 'device-tablet', isAdmin: false };
@@ -115,7 +115,7 @@ describe('one Session, for the start screen and the Session Run', () => {
     const [rulla] = (await player.session({ sessionId: 'rulla-ein' })).exercises;
 
     expect(rulla?.animation).toEqual({
-      url: 'https://animations.example/exercises/rulla.1.riv',
+      url: 'https://animations.example/exercises/rulla.0a1b2c3d.riv',
       stateMachine: 'Exercise',
     });
   });

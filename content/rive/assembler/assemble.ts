@@ -9,7 +9,10 @@ export { RmlSyntaxError } from './rml.ts';
 export type ExerciseSources = {
   /** The Rig's RML: one `<Artboard>` holding Steini, with the ids every Exercise keys. */
   rig: string;
-  /** One Exercise's RML: an `<Exercise>` of `<Pose>`s and the drill (state machine and animations). */
+  /**
+   * One Exercise's RML: an `<Exercise>` of `<Pose>`s and the drill: its `<StateMachineLayer>`s, which join the
+   * Rig's `Exercise` state machine, and their animations.
+   */
   exercise: string;
 };
 
@@ -26,6 +29,10 @@ export class RigWithoutArtboard extends Error {
 
 export class NotAnExercise extends Error {
   override name = 'NotAnExercise';
+}
+
+export class RigWithoutStateMachine extends Error {
+  override name = 'RigWithoutStateMachine';
 }
 
 export class PoseOfMissingPart extends Error {
@@ -47,10 +54,13 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
     throw new NotAnExercise(`An Exercise's RML is an <Exercise>, not <${exercise.name}>`);
 
   const parts = partsById(artboard);
+  const drillLayers: RmlElement[] = [];
   for (const element of exercise.children) {
     if (element.name === 'Pose') pose(parts, element);
+    else if (element.name === 'StateMachineLayer') drillLayers.push(element);
     else artboard.children.push(element);
   }
+  if (drillLayers.length > 0) stateMachineOf(artboard).children.unshift(...drillLayers);
 
   const rml = printRml(rig);
   return { rml, hash: createHash('sha256').update(rml).digest('hex').slice(0, 8) };
@@ -62,6 +72,18 @@ function artboardOf(rig: RmlElement): RmlElement {
     throw new RigWithoutArtboard("The Rig's RML is a <Rive> holding one <Artboard>");
   }
   return artboard;
+}
+
+/** The Rig's `Exercise` state machine, the artboard's default; its own layers (the blink) play under every drill. */
+function stateMachineOf(artboard: RmlElement): RmlElement {
+  const id = artboard.attributes.get('defaultStateMachineId');
+  const stateMachine = artboard.children.find(
+    (child) => child.name === 'StateMachine' && child.attributes.get('id') === id,
+  );
+  if (stateMachine === undefined) {
+    throw new RigWithoutStateMachine("The Rig's artboard holds the state machine its defaultStateMachineId names");
+  }
+  return stateMachine;
 }
 
 function partsById(element: RmlElement, parts = new Map<string, RmlElement>()): Map<string, RmlElement> {

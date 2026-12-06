@@ -63,6 +63,39 @@ describe('assembling an Exercise from the Rig', () => {
     );
   });
 
+  it("plays the Exercise's drill layers in the Rig's Exercise state machine, before the Rig's own blink", () => {
+    const blinkingRig = `
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="1:900" name="Steini" id="1:1">
+        <Node name="Eyes" id="1:121"/>
+        <StateMachine name="Exercise" id="1:900">
+            <StateMachineLayer name="Blink"><AnimationState animationId="1:810" id="1:902"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="170" name="Blink" id="1:810"/>
+    </Artboard>
+</Rive>`;
+    const drill = `
+<Exercise>
+    <StateMachineLayer name="Roll"><AnimationState animationId="1:800" id="1:901"/></StateMachineLayer>
+    <LinearAnimation duration="150" name="Roll" id="1:800"/>
+</Exercise>`;
+
+    expect(squash(assembleExercise({ rig: blinkingRig, exercise: drill }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="1:900" name="Steini" id="1:1">
+        <Node name="Eyes" id="1:121"/>
+        <StateMachine name="Exercise" id="1:900">
+            <StateMachineLayer name="Roll"><AnimationState animationId="1:800" id="1:901"/></StateMachineLayer>
+            <StateMachineLayer name="Blink"><AnimationState animationId="1:810" id="1:902"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="170" name="Blink" id="1:810"/>
+        <LinearAnimation duration="150" name="Roll" id="1:800"/>
+    </Artboard>
+</Rive>`),
+    );
+  });
+
   it('fails, naming the part, when the Exercise poses a part the Rig does not have', () => {
     const posingAHat = exercise.replace('<Pose objectId="1:301"', '<Pose objectId="1:130"');
 
