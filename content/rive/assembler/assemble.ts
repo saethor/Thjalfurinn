@@ -3,10 +3,10 @@
 
 import { createHash } from 'node:crypto';
 import { movesByName, placeMoves } from './moves.ts';
-import { parseRml, printRml, type RmlElement } from './rml.ts';
+import { parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
 
 export { MoveOverlapsDrill, MovesOverlap, UnknownMove } from './moves.ts';
-export { RmlSyntaxError } from './rml.ts';
+export { MissingAttribute, RmlSyntaxError } from './rml.ts';
 
 export type ExerciseSources = {
   /**
@@ -213,7 +213,7 @@ function stateMachineOf(artboard: RmlElement): RmlElement {
 }
 
 function partName(part: RmlElement): string {
-  return part.attributes.get('name') ?? '';
+  return requiredAttribute(part, 'name');
 }
 
 /**
@@ -268,8 +268,8 @@ function pose(keyed: (objectId: string) => RmlElement, element: RmlElement): voi
 }
 
 function poseOf(element: RmlElement): { objectId: string; attributes: Map<string, string> } {
+  const objectId = requiredAttribute(element, 'objectId');
   const attributes = new Map(element.attributes);
-  const objectId = attributes.get('objectId') ?? '';
   attributes.delete('objectId');
   return { objectId, attributes };
 }

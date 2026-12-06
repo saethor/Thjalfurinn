@@ -2,7 +2,7 @@
 // with `<Move name="…" frame="…"/>` in its `<LinearAnimation>`, and the assembler keys it there,
 // adding each offset to the Exercise's pose of that property, so a hop works in any stance.
 
-import { parseRml, type RmlElement } from './rml.ts';
+import { parseRml, type RmlElement, requiredAttribute } from './rml.ts';
 
 export class UnknownMove extends Error {
   override name = 'UnknownMove';
@@ -78,13 +78,13 @@ export function placeMoves(exercise: RmlElement, moves: Map<string, RmlElement>,
 function placeMovesIn(animation: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
   const placements = animation.children.filter((element) => element.name === 'Move');
   animation.children = animation.children.filter((element) => element.name !== 'Move');
-  const drill = animation.attributes.get('name') ?? '';
+  const drill = requiredAttribute(animation, 'name');
   const placedOn = new Map<RmlElement, Span[]>();
   for (const placement of placements) {
-    const name = placement.attributes.get('name') ?? '';
+    const name = requiredAttribute(placement, 'name');
     const move = moves.get(name);
     if (move === undefined) throw new UnknownMove(name);
-    const frame = Number(placement.attributes.get('frame') ?? '0');
+    const frame = Number(requiredAttribute(placement, 'frame'));
     for (const { objectId, property, keyFrames } of tracksOf(move)) {
       const pose = posed(objectId, property);
       const moved = keyFrames.map((keyFrame) => placed(keyFrame, frame, pose));
@@ -113,8 +113,8 @@ function spanOf(move: string, keyFrames: RmlElement[]): Span {
 function tracksOf(move: RmlElement): { objectId: string; property: string; keyFrames: RmlElement[] }[] {
   return move.children.flatMap((keyedObject) =>
     keyedObject.children.map((keyedProperty) => ({
-      objectId: keyedObject.attributes.get('objectId') ?? '',
-      property: keyedProperty.attributes.get('property') ?? '',
+      objectId: requiredAttribute(keyedObject, 'objectId'),
+      property: requiredAttribute(keyedProperty, 'property'),
       keyFrames: keyedProperty.children,
     })),
   );

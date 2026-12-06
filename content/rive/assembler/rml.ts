@@ -13,6 +13,26 @@ export class RmlSyntaxError extends Error {
   override name = 'RmlSyntaxError';
 }
 
+export class MissingAttribute extends Error {
+  override name = 'MissingAttribute';
+
+  readonly element: string;
+  readonly attribute: string;
+
+  constructor(element: string, attribute: string) {
+    super(`A <${element}> needs ${attribute}="…"`);
+    this.element = element;
+    this.attribute = attribute;
+  }
+}
+
+/** The value of an attribute the element can't do without. */
+export function requiredAttribute(element: RmlElement, attribute: string): string {
+  const value = element.attributes.get(attribute);
+  if (value === undefined) throw new MissingAttribute(element.name, attribute);
+  return value;
+}
+
 const token = /<!--[\s\S]*?-->|<\/([\w:.-]+)\s*>|<([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*"[^"]*")*)\s*(\/?)>|([^<]+)|(<)/gy;
 const attribute = /([\w:.-]+)\s*=\s*"([^"]*)"/g;
 

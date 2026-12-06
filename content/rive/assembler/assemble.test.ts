@@ -4,6 +4,7 @@ import {
   FeatheredFill,
   KeyOfMissingPart,
   KeyOfUnchosenPart,
+  MissingAttribute,
   MoveOverlapsDrill,
   MovesOverlap,
   RmlSyntaxError,
@@ -163,6 +164,16 @@ describe('assembling an Exercise from the Rig', () => {
 
     expect(() => assembleExercise({ moves: [], rig, exercise: posingAHat })).toThrow(new KeyOfMissingPart('1:130'));
     expect(() => assembleExercise({ moves: [], rig, exercise: tippingAHat })).toThrow(new KeyOfMissingPart('1:130'));
+  });
+
+  it('fails, naming the element and the attribute, when the Exercise leaves out one it needs', () => {
+    const unnamedPart = exercise.replace('<Part name="Ball"/>', '<Part/>');
+    const poseOfNothing = exercise.replace('<Pose objectId="1:301"', '<Pose');
+
+    expect(() => assembleExercise({ moves: [], rig, exercise: unnamedPart })).toThrow(new MissingAttribute('Part', 'name'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: poseOfNothing })).toThrow(
+      new MissingAttribute('Pose', 'objectId'),
+    );
   });
 
   it('fails, naming the part, when the Exercise chooses a part the Rig does not have', () => {
@@ -352,6 +363,21 @@ describe('Moves placed in a drill', () => {
 
     expect(() => assembleExercise({ rig, moves: [hop, squat], exercise: hopIntoASquat })).toThrow(
       new MovesOverlap('Hop', 'Squat', '1:200', 'y'),
+    );
+  });
+
+  it('fails, naming the element and the attribute, when a placement or a Move leaves out one it needs', () => {
+    const assembling = (exercise: string, move = hop) => () => assembleExercise({ rig, moves: [move], exercise });
+
+    expect(assembling(hoppingAt(230).replace(' frame="4"', ''))).toThrow(new MissingAttribute('Move', 'frame'));
+    expect(assembling(hoppingAt(230).replace('<Move name="Hop" ', '<Move '))).toThrow(
+      new MissingAttribute('Move', 'name'),
+    );
+    expect(assembling(hoppingAt(230), hop.replace(' property="y"', ''))).toThrow(
+      new MissingAttribute('KeyedProperty', 'property'),
+    );
+    expect(assembling(hoppingAt(230), hop.replace(' objectId="1:200"', ''))).toThrow(
+      new MissingAttribute('KeyedObject', 'objectId'),
     );
   });
 
