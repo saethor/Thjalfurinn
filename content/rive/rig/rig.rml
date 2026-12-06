@@ -16,7 +16,13 @@
         and fails if the Exercise keys one. They are:
           Ball    the ball (1:400) and its shadow (1:520)
           Cones   four cones for Svig, each posed on its own: 1:700, 1:701,
-                  1:702, 1:703 (34 wide, 40 high, each with its own shadow)
+                  1:702, 1:703 (34 wide, 40 high, each with its own shadow).
+                  Each has a Stacking rule (1:740, 1:744, 1:748, 1:752)
+                  whose drawTargetId an Exercise keys with hold keys: to
+                  1:742 / 1:746 / 1:750 / 1:754 the cone stands in front of
+                  the ball (with the Ball), to 1:743 / 1:747 / 1:751 / 1:755
+                  in front of everything, back to 1:741 / 1:745 / 1:749 /
+                  1:753, behind (the default)
           Wall    a brick panel for Veggurinn, 30 wide, 190 high: 1:710
           Target  ink rings on a white disc, 40 across: 1:720
           Box     a cardboard box, a target for Snúningsskot: 1:730
@@ -104,6 +110,8 @@
     -->
     <Artboard defaultStateMachineId="1:900" width="320" height="320" x="0" y="0" name="Steini" id="1:1">
         <!-- ============ Feet (in front of everything) ============ -->
+        <!-- Only with <Part name="Cones"/>: an empty mark at the top of the stacking, so a cone's Stacking rule can put the cone in front of everything (1:7x3). -->
+        <Shape name="Cones front mark" id="1:739" part="Cones"/>
         <!--
             Each shoe is drawn per View. Origin at the shoe's centre, 9 above
             its sole, in both: the front oval is 36x18 round it, the profile
@@ -1008,6 +1016,12 @@
         <!-- Svig's cones: four, each posed on its own. Origin on the ground under its middle. -->
         <Node name="Cones" part="Cones">
             <Node y="296" name="Cone 1" id="1:700">
+                <!-- Stacking: behind Steini and the ball unless keyed to 1:742, in front of the ball, or 1:743, in front of everything. -->
+                <DrawRules drawTargetId="1:741" name="Stacking" id="1:740">
+                    <DrawTarget drawableId="1:500" placementValue="before" name="Behind" id="1:741"/>
+                    <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:742" part="Ball"/>
+                    <DrawTarget drawableId="1:739" placementValue="after" name="In front of everything" id="1:743"/>
+                </DrawRules>
                 <Shape name="Cone outline">
                     <PointsPath isClosed="true" name="Path">
                         <StraightVertex x="-4" y="-40" radius="2"/>
@@ -1092,6 +1106,12 @@
                 </Shape>
             </Node>
             <Node y="296" name="Cone 2" id="1:701">
+                <!-- Stacking: behind Steini and the ball unless keyed to 1:746, in front of the ball, or 1:747, in front of everything. -->
+                <DrawRules drawTargetId="1:745" name="Stacking" id="1:744">
+                    <DrawTarget drawableId="1:500" placementValue="before" name="Behind" id="1:745"/>
+                    <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:746" part="Ball"/>
+                    <DrawTarget drawableId="1:739" placementValue="after" name="In front of everything" id="1:747"/>
+                </DrawRules>
                 <Shape name="Cone outline">
                     <PointsPath isClosed="true" name="Path">
                         <StraightVertex x="-4" y="-40" radius="2"/>
@@ -1176,6 +1196,12 @@
                 </Shape>
             </Node>
             <Node y="296" name="Cone 3" id="1:702">
+                <!-- Stacking: behind Steini and the ball unless keyed to 1:750, in front of the ball, or 1:751, in front of everything. -->
+                <DrawRules drawTargetId="1:749" name="Stacking" id="1:748">
+                    <DrawTarget drawableId="1:500" placementValue="before" name="Behind" id="1:749"/>
+                    <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:750" part="Ball"/>
+                    <DrawTarget drawableId="1:739" placementValue="after" name="In front of everything" id="1:751"/>
+                </DrawRules>
                 <Shape name="Cone outline">
                     <PointsPath isClosed="true" name="Path">
                         <StraightVertex x="-4" y="-40" radius="2"/>
@@ -1260,6 +1286,12 @@
                 </Shape>
             </Node>
             <Node y="296" name="Cone 4" id="1:703">
+                <!-- Stacking: behind Steini and the ball unless keyed to 1:754, in front of the ball, or 1:755, in front of everything. -->
+                <DrawRules drawTargetId="1:753" name="Stacking" id="1:752">
+                    <DrawTarget drawableId="1:500" placementValue="before" name="Behind" id="1:753"/>
+                    <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:754" part="Ball"/>
+                    <DrawTarget drawableId="1:739" placementValue="after" name="In front of everything" id="1:755"/>
+                </DrawRules>
                 <Shape name="Cone outline">
                     <PointsPath isClosed="true" name="Path">
                         <StraightVertex x="-4" y="-40" radius="2"/>

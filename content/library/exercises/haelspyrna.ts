@@ -12,6 +12,6 @@ export const haelspyrna: Exercise = {
       why: 'Óvænt sending. Yamal sendir oft þangað sem varnarmenn búast ekki við – hælspyrna er ein leiðin.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/haelspyrna.2af9b7b9.riv', stateMachine: 'Exercise' },
   retired: false,
 };
