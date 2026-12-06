@@ -12,6 +12,6 @@ export const svig: Exercise = {
       why: 'Rekja fram hjá mörgum. Yamal fer fram hjá mörgum varnarmönnum með litlum snertingum.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/svig.d1b5b59f.riv', stateMachine: 'Exercise' },
   retired: false,
 };
