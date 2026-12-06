@@ -112,8 +112,10 @@ describe('syncBuiltInContent', () => {
   });
 
   it('refuses an Exercise whose animation isn’t in storage', async () => {
-    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
-    const animated = exercise('rulla', { animation: { key: 'exercises/rulla.2.riv', stateMachine: 'Exercise' } });
+    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.0a1b2c3d.riv'] });
+    const animated = exercise('rulla', {
+      animation: { key: 'exercises/rulla.4e5f6a7b.riv', stateMachine: 'Exercise' },
+    });
 
     await expect(syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [] })).rejects.toThrow(
       AnimationMissing,
@@ -121,8 +123,10 @@ describe('syncBuiltInContent', () => {
   });
 
   it('accepts an Exercise whose animation is in storage', async () => {
-    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] });
-    const animated = exercise('rulla', { animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' } });
+    const adapters = createLibraryFakes({ animationKeys: ['exercises/rulla.0a1b2c3d.riv'] });
+    const animated = exercise('rulla', {
+      animation: { key: 'exercises/rulla.0a1b2c3d.riv', stateMachine: 'Exercise' },
+    });
 
     await syncBuiltInContent(adapters, { exercises: [tipp, animated], sessions: [session('byrjun', ['tipp'])] });
 

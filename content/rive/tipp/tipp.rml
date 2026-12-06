@@ -28,24 +28,15 @@
     <Pose objectId="1:510" x="206"/>
     <Pose objectId="1:520" x="160"/>
 
-    <StateMachine name="Exercise" id="1:900">
-        <StateMachineLayer name="Tap">
-            <AnyState x="200" y="-120"/>
-            <ExitState x="400" y="-120"/>
-            <EntryState x="0" y="0">
-                <StateTransition stateToId="1:901"/>
-            </EntryState>
-            <AnimationState x="200" y="0" animationId="1:800" id="1:901"/>
-        </StateMachineLayer>
-        <StateMachineLayer name="Blink">
-            <AnyState x="200" y="-120"/>
-            <ExitState x="400" y="-120"/>
-            <EntryState x="0" y="0">
-                <StateTransition stateToId="1:902"/>
-            </EntryState>
-            <AnimationState x="200" y="0" animationId="1:810" id="1:902"/>
-        </StateMachineLayer>
-    </StateMachine>
+    <!-- The drill's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
+    <StateMachineLayer name="Tap">
+        <AnyState x="200" y="-120"/>
+        <ExitState x="400" y="-120"/>
+        <EntryState x="0" y="0">
+            <StateTransition stateToId="1:901"/>
+        </EntryState>
+        <AnimationState x="200" y="0" animationId="1:800" id="1:901"/>
+    </StateMachineLayer>
 
     <!--
         Two taps, 0.8 s. The weight sits over the standing leg; the tapping shoe
@@ -357,20 +348,6 @@
                 <KeyFrameDouble value="-0.05" frame="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="0.02" frame="46" interpolationType="hold"/>
                 <KeyFrameDouble value="0.02" frame="48"/>
-            </KeyedProperty>
-        </KeyedObject>
-    </LinearAnimation>
-
-
-    <!-- A blink every 2.5 s, on its own layer so it doesn't lock to the tap rhythm. -->
-    <LinearAnimation loopValue="loop" fps="60" duration="150" name="Blink" id="1:810">
-        <KeyedObject objectId="1:121">
-            <KeyedProperty property="scaleY">
-                <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
-                <KeyFrameDouble value="1" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                <KeyFrameDouble value="0.1" frame="123" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                <KeyFrameDouble value="1" frame="127" interpolationType="hold"/>
-                <KeyFrameDouble value="1" frame="150"/>
             </KeyedProperty>
         </KeyedObject>
     </LinearAnimation>

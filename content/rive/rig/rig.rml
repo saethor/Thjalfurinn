@@ -1,10 +1,11 @@
 <Rive version="1" kind="fragment" currentBall="Classic">
     <!--
         The Rig (ADR 0022): Steini with his legs, shoes, mittens and ball, drawn
-        once for every Exercise animation. Not a Rive project of its own: the
-        build assembles it with one Exercise (content/rive/<exercise-id>/), whose
-        <Pose>s give the parts their frame-0 pose and whose drill adds the
-        `Exercise` state machine (1:900) and its animations.
+        once for every Exercise animation, and his blink. Not a Rive project of
+        its own: the build assembles it with one Exercise
+        (content/rive/<exercise-id>/), whose <Pose>s give the parts their
+        frame-0 pose and whose drill adds its layers to the `Exercise` state
+        machine (1:900), ahead of the Rig's Blink layer, and its animations.
 
         Keep the ids: every Exercise keys them. Parts an Exercise poses carry no
         position here (feet, body, ball, hips and ankles, contact shadows); the
@@ -381,7 +382,8 @@
                 </Fill>
             </Shape>
 
-            <Node x="0" y="-26" name="Panels">
+            <!-- Panels turn as the ball rolls (rotation = distance / radius); the light stays put. -->
+            <Node x="0" y="-26" name="Panels" id="1:430">
                 <ClippingShape sourceId="1:420" name="Inside the ball"/>
                 <Shape name="Seams">
                     <PointsPath name="S1"><StraightVertex x="0" y="-11"/><StraightVertex x="0" y="-17.5"/></PointsPath>
@@ -502,5 +504,34 @@
                 <Feather strength="4" name="Soft"/>
             </Fill>
         </Shape>
+
+        <!-- ============ The Exercise state machine: every drill's layers go in ahead of the blink ============ -->
+        <StateMachine name="Exercise" id="1:900">
+            <StateMachineLayer name="Blink">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState x="0" y="0">
+                    <StateTransition stateToId="1:902"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="1:810" id="1:902"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!--
+            A blink every 170 frames (2.8 s), on its own layer so it doesn't lock
+            to a drill: 170 shares no rhythm with Tipp-tapp's 48-frame tap or
+            Rúlla's 150-frame roll, so the blink lands somewhere new each loop.
+        -->
+        <LinearAnimation loopValue="loop" fps="60" duration="170" name="Blink" id="1:810">
+            <KeyedObject objectId="1:121">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1" frame="123" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="127" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="170"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
     </Artboard>
 </Rive>

@@ -30,7 +30,7 @@ export function describeLibraryAdapters(name: string, make: () => LibraryAdapter
       difficulty: 'intermediate',
       skills: ['BOL'],
       text: { is: { name: 'Rúlla', steps: ['Ilin ofan á boltann'], why: 'Ilin stjórnar boltanum.' } },
-      animation: { key: 'exercises/rulla.1.riv', stateMachine: 'Exercise' },
+      animation: { key: 'exercises/rulla.0a1b2c3d.riv', stateMachine: 'Exercise' },
       retired: true,
     };
     const session = (slug: string, exerciseIds: string[]): BuiltInSession => ({
