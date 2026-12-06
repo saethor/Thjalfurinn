@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
+import { Lockup } from '../brand/wordmark.tsx';
 import { intensityNames } from '../i18n/intensity-names.ts';
 import { localized } from '../i18n/localized.ts';
 import { skillNames } from '../i18n/skill-names.ts';
@@ -31,6 +32,8 @@ export function RunningScreen({ run, dispatch, name, exercises }: RunningProps) 
   return (
     <div className="fixed inset-0 z-10 grid grid-cols-[47fr_53fr] grid-rows-[auto_1fr_auto] gap-x-[3.4vw] gap-y-[2.4vh] overflow-hidden bg-album-cobalt px-[3.4vw] py-[3.2vh]">
       <header className="col-span-2 flex items-center gap-[1.2vw] text-[clamp(16px,2.2vh,22px)]">
+        {/* Not a link: leaving goes through Pause, so a stray tap never ends the run. */}
+        <Lockup className="mr-[1.2vw] text-[clamp(17px,2.4vh,22px)]" wordmarkClassName="max-lg:hidden" />
         <span className="font-extrabold tracking-[0.08em] uppercase">{localized(name, i18n.locale)}</span>
         <span className="rounded-lg bg-sticker-white px-[0.8em] py-[0.35em] font-black tracking-[0.06em] text-album-cobalt">
           {i18n._(intensityNames[run.plan.intensity])}

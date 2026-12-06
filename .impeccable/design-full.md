@@ -341,7 +341,9 @@ A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×4
 - **The A wears Steini's hat** instead of an accent. It is the same hat, not a redrawing: its band hugs the A's peak, so the peak disappears inside it, with the band's bottom about 27% of the cap height below the peak and the band 60% of the A's width. It is tilted 12° to the right, so the tip flops where the acute would lean. Outlines are about 3% of the type size.
 - **One colour:** where only ink is possible, the hat and band turn Print Ink, with a white line separating the band.
 - **Sizes:** the wordmark keeps the hat down to 22px (the app header). In email, where web fonts and SVG don't load, it is a PNG.
-- **Lockup:** the app icon to the left of the wordmark.
+- **Lockup:** the app icon to the left of the wordmark, in the top-left corner of every screen (the way home, except on Session Run, where it isn't a link). On a portrait Session Run, Steini's icon stands alone.
+- **Sign-in:** the only screen without the corner lockup: Steini big, his hat tip swaying, over the wordmark, centred above the form.
+- **Travel:** moving between screens, Steini and the wordmark travel from their place on one to their place on the next (view transitions named `steini` and `wordmark`, 620ms on the expo-out curve, the wordmark 50ms behind and passing under him; back to sign-in is a 440ms return). A sign-in link opens a fresh page, so there the header lockup flies in from the sign-in screen's centre and the content fades in after it. Screens cross-fade (out 140ms, in 320ms), and every page load fades in. Under reduced motion nothing travels; the fades stay.
 
 ### App icon
 Steini's head and hat, die-cut with a thick white border and the Sticker lift, on the Album Cobalt page with its dot screen, with 22.5% corners. It must still read at 16px in a browser tab, where only the outline of the hat and ears survives.
@@ -364,7 +366,7 @@ A white card with 14px corners, 16px padding and Sticker lift, rising 2px on hov
 - **Nýtt:** a card whose Difficulty opened since the Player last looked on this device carries a small Print Ink tag with an open lock and "Nýtt", tilted -3° over its top-left corner, and slaps in once (from 125% and -6°, 240ms on the expo-out curve). No slap under reduced motion.
 
 ### Unlock takeover
-When a run opens a Difficulty, it takes the whole screen before the scoring screen, with no header: a white disc with an open lock that slaps in, the Difficulty's name at display size in the widest black cut, "er opið!" under it in expanded black, its Sessions as lifted white cards (name and minis), and the big action "Áfram" on to the scoring screen. The heading rises into place (24px up and fading in, 500ms on the expo-out curve) 200ms in, the cards 450ms in. No slap or rise under reduced motion.
+When a run opens a Difficulty, it takes the whole screen before the scoring screen, under only the corner lockup: a white disc with an open lock that slaps in, the Difficulty's name at display size in the widest black cut, "er opið!" under it in expanded black, its Sessions as lifted white cards (name and minis), and the big action "Áfram" on to the scoring screen. The heading rises into place (24px up and fading in, 500ms on the expo-out curve) 200ms in, the cards 450ms in. No slap or rise under reduced motion.
 
 ## Do's and Don'ts
 
