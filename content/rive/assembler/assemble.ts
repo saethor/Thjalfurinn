@@ -2,8 +2,10 @@
 // A pure function over text, used by the local build and by `pnpm check`'s staleness step.
 
 import { createHash } from 'node:crypto';
+import { movesByName, placeMoves } from './moves.ts';
 import { parseRml, printRml, type RmlElement } from './rml.ts';
 
+export { MoveOverlapsDrill, MovesOverlap, UnknownMove } from './moves.ts';
 export { RmlSyntaxError } from './rml.ts';
 
 export type ExerciseSources = {
@@ -18,6 +20,11 @@ export type ExerciseSources = {
    * their animations.
    */
   exercise: string;
+  /**
+   * The Rig's Moves, each one `<Move name="…">` of keyframes from frame 0, written as offsets from the
+   * pose. A drill's `<LinearAnimation>` places one with `<Move name="…" frame="…"/>`.
+   */
+  moves: string[];
 };
 
 export type AssembledExercise = {
@@ -85,6 +92,19 @@ export class UnknownBallDesign extends Error {
   }
 }
 
+export class MoveOfUnposedProperty extends Error {
+  override name = 'MoveOfUnposedProperty';
+
+  readonly objectId: string;
+  readonly property: string;
+
+  constructor(objectId: string, property: string) {
+    super(`A Move keys ${property} of ${objectId}, which neither the Exercise nor the Rig sets`);
+    this.objectId = objectId;
+    this.property = property;
+  }
+}
+
 export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const rig = parseRml(sources.rig);
   const artboard = artboardOf(rig);
@@ -110,6 +130,9 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
     else if (element.name !== 'Part') artboard.children.push(element);
   }
   if (drillLayers.length > 0) stateMachineOf(artboard).children.unshift(...drillLayers);
+  placeMoves(exercise, movesByName(sources.moves), (objectId, property) =>
+    posedValue(parts, leftOut, objectId, property),
+  );
 
   const rml = printRml(rig);
   return { rml, hash: createHash('sha256').update(rml).digest('hex').slice(0, 8) };
@@ -219,3 +242,29 @@ function poseOf(element: RmlElement): { objectId: string; attributes: Map<string
   attributes.delete('objectId');
   return { objectId, attributes };
 }
+
+/** What a Move adds its offsets to: the Exercise's pose of a Rig part's property, or the Rig's own. */
+function posedValue(
+  parts: Map<string, RmlElement>,
+  leftOut: Map<string, string>,
+  objectId: string,
+  property: string,
+): number {
+  const leftOutOf = leftOut.get(objectId);
+  if (leftOutOf !== undefined) throw new KeyOfUnchosenPart(leftOutOf, objectId);
+  const part = parts.get(objectId);
+  if (part === undefined) throw new PoseOfMissingPart(objectId);
+  const value = part.attributes.get(property) ?? unsetValues.get(property);
+  if (value === undefined) throw new MoveOfUnposedProperty(objectId, property);
+  return Number(value);
+}
+
+/** What Rive takes a property to be when the RML leaves it out. */
+const unsetValues = new Map([
+  ['x', '0'],
+  ['y', '0'],
+  ['rotation', '0'],
+  ['scaleX', '1'],
+  ['scaleY', '1'],
+  ['opacity', '1'],
+]);

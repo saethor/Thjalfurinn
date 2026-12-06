@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleExercise,
   KeyOfUnchosenPart,
+  MoveOverlapsDrill,
+  MovesOverlap,
   PoseOfMissingPart,
   RmlSyntaxError,
   UnknownBallDesign,
+  UnknownMove,
   UnknownPart,
 } from './assemble.ts';
 
@@ -55,7 +58,7 @@ const kneeUps = `
 
 describe('assembling an Exercise from the Rig', () => {
   it("poses the Rig's parts, includes the ones the Exercise chooses and adds its drill to the Rig's artboard", () => {
-    expect(squash(assembleExercise({ rig, exercise }).rml)).toBe(
+    expect(squash(assembleExercise({ moves: [], rig, exercise }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="1:900" width="320" height="320" name="Steini" id="1:1">
@@ -84,7 +87,7 @@ describe('assembling an Exercise from the Rig', () => {
   });
 
   it('leaves out an optional part the Exercise does not choose', () => {
-    expect(squash(assembleExercise({ rig, exercise: kneeUps }).rml)).toBe(
+    expect(squash(assembleExercise({ moves: [], rig, exercise: kneeUps }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="1:900" width="320" height="320" name="Steini" id="1:1">
@@ -112,8 +115,12 @@ describe('assembling an Exercise from the Rig', () => {
       </LinearAnimation></Exercise>`,
     );
 
-    expect(() => assembleExercise({ rig, exercise: posingTheBall })).toThrow(new KeyOfUnchosenPart('Ball', '1:400'));
-    expect(() => assembleExercise({ rig, exercise: squashingTheBall })).toThrow(new KeyOfUnchosenPart('Ball', '1:400'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: posingTheBall })).toThrow(
+      new KeyOfUnchosenPart('Ball', '1:400'),
+    );
+    expect(() => assembleExercise({ moves: [], rig, exercise: squashingTheBall })).toThrow(
+      new KeyOfUnchosenPart('Ball', '1:400'),
+    );
   });
 
   it("plays the Exercise's drill layers in the Rig's Exercise state machine, before the Rig's own blink", () => {
@@ -133,7 +140,7 @@ describe('assembling an Exercise from the Rig', () => {
     <LinearAnimation duration="150" name="Roll" id="1:800"/>
 </Exercise>`;
 
-    expect(squash(assembleExercise({ rig: blinkingRig, exercise: drill }).rml)).toBe(
+    expect(squash(assembleExercise({ moves: [], rig: blinkingRig, exercise: drill }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="1:900" name="Steini" id="1:1">
@@ -152,17 +159,17 @@ describe('assembling an Exercise from the Rig', () => {
   it('fails, naming the part, when the Exercise poses a part the Rig does not have', () => {
     const posingAHat = exercise.replace('<Pose objectId="1:301"', '<Pose objectId="1:130"');
 
-    expect(() => assembleExercise({ rig, exercise: posingAHat })).toThrow(new PoseOfMissingPart('1:130'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: posingAHat })).toThrow(new PoseOfMissingPart('1:130'));
   });
 
   it('fails, naming the part, when the Exercise chooses a part the Rig does not have', () => {
     const choosingAHat = exercise.replace('<Part name="Ball"/>', '<Part name="Ball"/><Part name="Hat"/>');
 
-    expect(() => assembleExercise({ rig, exercise: choosingAHat })).toThrow(new UnknownPart('Hat'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: choosingAHat })).toThrow(new UnknownPart('Hat'));
   });
 
   it('keeps the hash for unchanged sources and changes it when the Rig or the Exercise changes', () => {
-    const hashOf = (sources: { rig: string; exercise: string }) => assembleExercise(sources).hash;
+    const hashOf = (sources: { rig: string; exercise: string }) => assembleExercise({ ...sources, moves: [] }).hash;
     const before = hashOf({ rig, exercise });
 
     expect([
@@ -177,7 +184,9 @@ describe('assembling an Exercise from the Rig', () => {
       .replace('right sole on the ball', 'the right sole rests on the ball')
       .replace(/ {4}/g, '  ');
 
-    expect(assembleExercise({ rig, exercise: reworded }).hash).toBe(assembleExercise({ rig, exercise }).hash);
+    expect(assembleExercise({ moves: [], rig, exercise: reworded }).hash).toBe(
+      assembleExercise({ moves: [], rig, exercise }).hash,
+    );
   });
 
   it('fails on an Exercise whose elements are not closed', () => {
@@ -186,7 +195,7 @@ describe('assembling an Exercise from the Rig', () => {
       '<KeyFrameDouble value="118" frame="8">',
     );
 
-    expect(() => assembleExercise({ rig, exercise: unclosed })).toThrow(RmlSyntaxError);
+    expect(() => assembleExercise({ moves: [], rig, exercise: unclosed })).toThrow(RmlSyntaxError);
   });
 });
 
@@ -213,7 +222,7 @@ const ballTaps = `
 
 describe("the Rig's ball designs", () => {
   it('assembles only the current ball design, posed', () => {
-    expect(squash(assembleExercise({ rig: rigWithBallDesigns, exercise: ballTaps }).rml)).toBe(
+    expect(squash(assembleExercise({ moves: [], rig: rigWithBallDesigns, exercise: ballTaps }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
     <Artboard width="320" height="320" name="Steini" id="1:1">
@@ -229,7 +238,8 @@ describe("the Rig's ball designs", () => {
 
   it('changes the hash of an Exercise with the ball when the current ball changes, and not of one without it', () => {
     const goldBall = rigWithBallDesigns.replace('currentBall="Classic"', 'currentBall="Gold"');
-    const hashes = (rig: string) => [ballTaps, kneeUps].map((exercise) => assembleExercise({ rig, exercise }).hash);
+    const hashes = (rig: string) =>
+      [ballTaps, kneeUps].map((exercise) => assembleExercise({ moves: [], rig, exercise }).hash);
     const [withBall, withoutBall] = hashes(rigWithBallDesigns);
 
     expect(hashes(goldBall)).toEqual([expect.not.stringMatching(withBall ?? ''), withoutBall]);
@@ -238,6 +248,109 @@ describe("the Rig's ball designs", () => {
   it("fails, naming the design, when the current ball is not one of the Rig's designs", () => {
     const missing = rigWithBallDesigns.replace('currentBall="Classic"', 'currentBall="World Cup"');
 
-    expect(() => assembleExercise({ rig: missing, exercise: ballTaps })).toThrow(new UnknownBallDesign('World Cup'));
+    expect(() => assembleExercise({ moves: [], rig: missing, exercise: ballTaps })).toThrow(
+      new UnknownBallDesign('World Cup'),
+    );
+  });
+});
+
+/** A hop: Steini's foot rises 7 and lands again, as offsets from wherever it stands. */
+const hop = `
+<Move name="Hop">
+    <KeyedObject objectId="1:200">
+        <KeyedProperty property="y">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"/>
+            <KeyFrameDouble value="-7" frame="6" interpolationType="cubic"/>
+            <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
+        </KeyedProperty>
+    </KeyedObject>
+</Move>`;
+
+/** A drill that stands at `y` and hops at frame 4. */
+function hoppingAt(y: number): string {
+  return `
+<Exercise>
+    <Pose objectId="1:200" y="${y}"/>
+    <LinearAnimation duration="48" name="Hop" id="1:800">
+        <Move name="Hop" frame="4"/>
+    </LinearAnimation>
+</Exercise>`;
+}
+
+describe('Moves placed in a drill', () => {
+  it("keys the Move at the frame it is placed, as offsets from the Exercise's pose", () => {
+    expect(squash(assembleExercise({ rig, moves: [hop], exercise: hoppingAt(230) }).rml)).toContain(
+      squash(`
+<LinearAnimation duration="48" name="Hop" id="1:800">
+    <KeyedObject objectId="1:200">
+        <KeyedProperty property="y">
+            <KeyFrameDouble value="230" frame="4" interpolationType="cubic"/>
+            <KeyFrameDouble value="223" frame="10" interpolationType="cubic"/>
+            <KeyFrameDouble value="230" frame="16" interpolationType="hold"/>
+        </KeyedProperty>
+    </KeyedObject>
+</LinearAnimation>`),
+    );
+  });
+
+  it('moves relative to each stance it is placed in', () => {
+    const peakOf = (y: number) =>
+      /<KeyFrameDouble value="([\d.-]+)" frame="10"/.exec(
+        assembleExercise({ rig, moves: [hop], exercise: hoppingAt(y) }).rml,
+      )?.[1];
+
+    expect([peakOf(230), peakOf(287)]).toEqual(['223', '280']);
+  });
+
+  it('fails, naming the Move and the drill, when both key one property at overlapping frames', () => {
+    const drillKeyingY = (frames: number[]) =>
+      hoppingAt(230).replace(
+        '<Move name="Hop" frame="4"/>',
+        `<KeyedObject objectId="1:200">
+            <KeyedProperty property="y">
+                ${frames.map((frame) => `<KeyFrameDouble value="230" frame="${frame}"/>`).join('')}
+            </KeyedProperty>
+        </KeyedObject>
+        <Move name="Hop" frame="4"/>`,
+      );
+
+    expect(() => assembleExercise({ rig, moves: [hop], exercise: drillKeyingY([0, 8]) })).toThrow(
+      new MoveOverlapsDrill('Hop', 'Hop', '1:200', 'y'),
+    );
+    expect(squash(assembleExercise({ rig, moves: [hop], exercise: drillKeyingY([0, 48]) }).rml)).toContain(
+      squash(`
+<KeyedProperty property="y">
+    <KeyFrameDouble value="230" frame="0"/>
+    <KeyFrameDouble value="230" frame="4" interpolationType="cubic"/>
+    <KeyFrameDouble value="223" frame="10" interpolationType="cubic"/>
+    <KeyFrameDouble value="230" frame="16" interpolationType="hold"/>
+    <KeyFrameDouble value="230" frame="48"/>
+</KeyedProperty>`),
+    );
+  });
+
+  it('fails, naming both, when two Moves key one property at overlapping frames', () => {
+    const squat = hop.replace('name="Hop"', 'name="Squat"').replace('value="-7"', 'value="5"');
+    const hopIntoASquat = hoppingAt(230).replace(
+      '<Move name="Hop" frame="4"/>',
+      '<Move name="Hop" frame="4"/><Move name="Squat" frame="12"/>',
+    );
+
+    expect(() => assembleExercise({ rig, moves: [hop, squat], exercise: hopIntoASquat })).toThrow(
+      new MovesOverlap('Hop', 'Squat', '1:200', 'y'),
+    );
+  });
+
+  it('changes the hash of an Exercise that places a changed Move, and not of one that does not', () => {
+    const higherHop = hop.replace('value="-7"', 'value="-9"');
+    const hashes = (moves: string[]) =>
+      [hoppingAt(230), exercise].map((source) => assembleExercise({ rig, moves, exercise: source }).hash);
+    const [hopping, tapping] = hashes([hop]);
+
+    expect(hashes([higherHop])).toEqual([expect.not.stringMatching(hopping ?? ''), tapping]);
+  });
+
+  it('fails, naming the Move, when the Exercise places a Move the Rig does not have', () => {
+    expect(() => assembleExercise({ rig, moves: [], exercise: hoppingAt(230) })).toThrow(new UnknownMove('Hop'));
   });
 });

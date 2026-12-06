@@ -1,0 +1,152 @@
+// Moves (ADR 0022): shared motion, keyed once from frame 0 as offsets from the pose. A drill places one
+// with `<Move name="…" frame="…"/>` in its `<LinearAnimation>`, and the assembler keys it there,
+// adding each offset to the Exercise's pose of that property, so a hop works in any stance.
+
+import { parseRml, type RmlElement } from './rml.ts';
+
+export class UnknownMove extends Error {
+  override name = 'UnknownMove';
+
+  readonly move: string;
+
+  constructor(move: string) {
+    super(`The Exercise places the ${move} Move, but the Rig has no <Move name="${move}">`);
+    this.move = move;
+  }
+}
+
+export class MoveOverlapsDrill extends Error {
+  override name = 'MoveOverlapsDrill';
+
+  readonly move: string;
+  readonly drill: string;
+  readonly objectId: string;
+  readonly property: string;
+
+  constructor(move: string, drill: string, objectId: string, property: string) {
+    super(`The ${move} Move and the ${drill} drill both key ${property} of ${objectId} at overlapping frames`);
+    this.move = move;
+    this.drill = drill;
+    this.objectId = objectId;
+    this.property = property;
+  }
+}
+
+export class MovesOverlap extends Error {
+  override name = 'MovesOverlap';
+
+  readonly first: string;
+  readonly second: string;
+  readonly objectId: string;
+  readonly property: string;
+
+  constructor(first: string, second: string, objectId: string, property: string) {
+    super(`The ${first} and ${second} Moves both key ${property} of ${objectId} at overlapping frames`);
+    this.first = first;
+    this.second = second;
+    this.objectId = objectId;
+    this.property = property;
+  }
+}
+
+export class NotAMove extends Error {
+  override name = 'NotAMove';
+}
+
+/** The Rig's Moves by name, read from their RML. */
+export function movesByName(sources: string[]): Map<string, RmlElement> {
+  const moves = new Map<string, RmlElement>();
+  for (const source of sources) {
+    const move = parseRml(source);
+    const name = move.attributes.get('name');
+    if (move.name !== 'Move' || name === undefined) throw new NotAMove('A Move\'s RML is a <Move name="…">');
+    moves.set(name, move);
+  }
+  return moves;
+}
+
+/** What a Move's offsets of one property of one Rig part are added to. */
+export type PosedValue = (objectId: string, property: string) => number;
+
+/** Replaces each `<Move>` placed in the Exercise's drill animations with its keyframes, added to the pose. */
+export function placeMoves(exercise: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
+  for (const animation of exercise.children) {
+    if (animation.name === 'LinearAnimation') placeMovesIn(animation, moves, posed);
+  }
+}
+
+function placeMovesIn(animation: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
+  const placements = animation.children.filter((element) => element.name === 'Move');
+  animation.children = animation.children.filter((element) => element.name !== 'Move');
+  const drill = animation.attributes.get('name') ?? '';
+  const placedOn = new Map<RmlElement, Span[]>();
+  for (const placement of placements) {
+    const name = placement.attributes.get('name') ?? '';
+    const move = moves.get(name);
+    if (move === undefined) throw new UnknownMove(name);
+    const frame = Number(placement.attributes.get('frame') ?? '0');
+    for (const { objectId, property, keyFrames } of tracksOf(move)) {
+      const pose = posed(objectId, property);
+      const moved = keyFrames.map((keyFrame) => placed(keyFrame, frame, pose));
+      const span = spanOf(name, moved);
+      const track = keyedPropertyOf(animation, objectId, property);
+      const spans = placedOn.get(track) ?? [];
+      const other = spans.find(({ first, last }) => first <= span.last && span.first <= last);
+      if (other !== undefined) throw new MovesOverlap(other.move, name, objectId, property);
+      // Any key already within the span is the drill's: another Move's would have overlapped above.
+      const drillKeys = track.children.map(frameOf).filter((key) => key >= span.first && key <= span.last);
+      if (drillKeys.length > 0) throw new MoveOverlapsDrill(name, drill, objectId, property);
+      track.children = [...track.children, ...moved].sort((a, b) => frameOf(a) - frameOf(b));
+      placedOn.set(track, [...spans, span]);
+    }
+  }
+}
+
+/** The frames one placed Move keys on one property, its ends included. */
+type Span = { move: string; first: number; last: number };
+
+function spanOf(move: string, keyFrames: RmlElement[]): Span {
+  const frames = keyFrames.map(frameOf);
+  return { move, first: Math.min(...frames), last: Math.max(...frames) };
+}
+
+function tracksOf(move: RmlElement): { objectId: string; property: string; keyFrames: RmlElement[] }[] {
+  return move.children.flatMap((keyedObject) =>
+    keyedObject.children.map((keyedProperty) => ({
+      objectId: keyedObject.attributes.get('objectId') ?? '',
+      property: keyedProperty.attributes.get('property') ?? '',
+      keyFrames: keyedProperty.children,
+    })),
+  );
+}
+
+function frameOf(keyFrame: RmlElement): number {
+  return Number(keyFrame.attributes.get('frame') ?? '0');
+}
+
+/** A copy of a Move's keyframe, moved to `frame` and added to `pose`. */
+function placed(keyFrame: RmlElement, frame: number, pose: number): RmlElement {
+  const attributes = new Map(keyFrame.attributes);
+  attributes.set('value', String(round(pose + Number(attributes.get('value') ?? '0'))));
+  attributes.set('frame', String(frame + Number(attributes.get('frame') ?? '0')));
+  return { name: keyFrame.name, attributes, children: keyFrame.children };
+}
+
+/** Rounds away the float error of adding an offset, so 1 + 0.03 prints as 1.03. */
+function round(value: number): number {
+  return Number(value.toFixed(6));
+}
+
+function keyedPropertyOf(animation: RmlElement, objectId: string, property: string): RmlElement {
+  const keyedObject = childWith(animation, 'KeyedObject', 'objectId', objectId);
+  return childWith(keyedObject, 'KeyedProperty', 'property', property);
+}
+
+/** The child `<name key="value">`, added if there is none. */
+function childWith(parent: RmlElement, name: string, key: string, value: string): RmlElement {
+  const found = parent.children.find((child) => child.name === name && child.attributes.get(key) === value);
+  if (found !== undefined) return found;
+  const added: RmlElement = { name, attributes: new Map([[key, value]]), children: [] };
+  parent.children.push(added);
+  return added;
+}
