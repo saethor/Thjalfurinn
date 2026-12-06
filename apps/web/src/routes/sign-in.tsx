@@ -1,6 +1,7 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { CentredLogo } from '../brand/wordmark.tsx';
 import { outboxQuery } from '../session-run/outbox-store.ts';
 import {
   emailSignInLink,
@@ -23,6 +24,7 @@ export const Route = createFileRoute('/sign-in')({
     search.link === 'expired' ? { link: 'expired' } : {},
   beforeLoad: sendSignedInHome,
   component: SignIn,
+  staticData: { logo: 'centred' },
 });
 
 const buttonClassName = 'self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink';
@@ -36,8 +38,10 @@ function SignIn() {
   const waiting = outbox.filter((run) => run.status === 'waiting').length;
 
   return (
-    <>
-      <h1 className="text-4xl font-black">
+    // The whole sign-in sits in the middle of the page, under the app's name.
+    <div className="my-auto flex flex-col gap-6 pb-[6vh]">
+      <CentredLogo />
+      <h1 className="mt-4 text-4xl font-black">
         <Trans>Sign in</Trans>
       </h1>
       {waiting > 0 && (
@@ -104,7 +108,7 @@ function SignIn() {
           <Trans>How we look after your data</Trans>
         </Link>
       </p>
-    </>
+    </div>
   );
 }
 

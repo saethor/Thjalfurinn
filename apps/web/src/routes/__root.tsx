@@ -1,7 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import type { QueryClient } from '@tanstack/react-query';
-import { createRootRouteWithContext, Outlet, useMatches, useRouter } from '@tanstack/react-router';
+import { createRootRouteWithContext, Link, Outlet, useMatches, useRouter } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { Lockup } from '../brand/wordmark.tsx';
 import { LanguagePicker } from '../i18n/language-picker.tsx';
 import { useSendingOutbox } from '../session-run/sending.ts';
 
@@ -24,17 +25,20 @@ function App() {
 function Page({ children }: { children: ReactNode }) {
   // A screen held to a phone's width unless its route says otherwise.
   const page = useMatches({ select: (matches) => matches.findLast((match) => match.staticData.page)?.staticData.page });
+  const centredLogo = useMatches({ select: (matches) => matches.some((match) => match.staticData.logo === 'centred') });
   if (page === 'album') {
     return (
-      <main className="flex min-h-dvh flex-col gap-6 px-5 py-6 sm:gap-[3vh] sm:px-[3vw] sm:py-[4vh]">{children}</main>
+      <main className="flex min-h-dvh flex-col gap-6 px-5 py-6 sm:gap-[3vh] sm:px-[3vw] sm:py-[4vh]">
+        <HomeLockup />
+        {children}
+      </main>
     );
   }
   const wide = page === 'wide';
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between gap-4 px-5 py-4">
-        {/* The brand is a name, the same in every language. */}
-        <span className="font-black tracking-tight">Þjálfurinn</span>
+      <header className="flex items-center justify-between gap-4 px-5 pt-5 pb-2">
+        {centredLogo ? <span /> : <HomeLockup />}
         <LanguagePicker />
       </header>
       <main
@@ -43,6 +47,16 @@ function Page({ children }: { children: ReactNode }) {
         {children}
       </main>
     </div>
+  );
+}
+
+/** The app's name in the top-left corner, the way home. */
+function HomeLockup() {
+  return (
+    // Above the page, so Steini flying in from the sign-in screen passes over it.
+    <Link to="/" className="relative z-10 self-start rounded-[6px] text-[clamp(17px,4.6vw,22px)]">
+      <Lockup travels />
+    </Link>
   );
 }
 

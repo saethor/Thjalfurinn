@@ -10,7 +10,8 @@ export function LanguagePicker() {
   const { i18n, t } = useLingui();
 
   return (
-    <label className="flex items-center gap-2 text-sm">
+    // Named so it slides to its place when a screen's header is a little taller or shorter.
+    <label className="flex items-center gap-2 text-sm motion-safe:[view-transition-name:language]">
       <span className="sr-only">{t`Language`}</span>
       <select
         value={i18n.locale}

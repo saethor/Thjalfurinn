@@ -4,6 +4,7 @@
 import { passkeyClient } from '@better-auth/passkey/client';
 import { createAuthClient } from 'better-auth/client';
 import { magicLinkClient } from 'better-auth/client/plugins';
+import { signInArrivalSearch } from '../brand/arrival.ts';
 import { fetchOrCouldNotReach } from '../offline/could-not-reach.ts';
 
 // Better Auth is served on the web app's own origin (the API serves the app in production, and
@@ -65,13 +66,13 @@ function passkeyFailure(error: BetterAuthError): Error {
  * Emails a sign-in link. Signing up and signing in are the same: opening the link creates the
  * Parent the first time (ADR 0010). The link opens home on whichever device it is opened on, and
  * the passkey offer the first time (ADR 0011); a link that has expired or was used opens the
- * sign-in screen, which says so.
+ * sign-in screen, which says so. Where it lands is marked, so Steini flies in from the sign-in screen.
  */
 export async function emailSignInLink(email: string): Promise<void> {
   const { error } = await betterAuth.signIn.magicLink({
     email,
-    callbackURL: '/',
-    newUserCallbackURL: '/passkey',
+    callbackURL: `/${signInArrivalSearch}`,
+    newUserCallbackURL: `/passkey${signInArrivalSearch}`,
     errorCallbackURL: '/sign-in?link=expired',
   });
   if (error) throw failure(error);

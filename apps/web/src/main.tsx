@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { noteSignInArrival } from './brand/arrival.ts';
 import { startErrorReports } from './error-reports.ts';
 import { activateRememberedLanguage } from './i18n/i18n.ts';
 import { couldNotReach } from './offline/could-not-reach.ts';
@@ -32,10 +33,22 @@ const queryClient = new QueryClient({
   },
 });
 
+// Before the router reads the address, which may carry a sign-in link's mark.
+noteSignInArrival();
+
 const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPreload: 'intent',
+  // Moving to another screen cross-fades it and carries Steini to his place there. Changing only the
+  // search (the Intensity picked on the start screen) isn't a new screen, so it doesn't fade.
+  // Going back to the sign-in screen is a return, quicker than the way in.
+  defaultViewTransition: {
+    types: ({ pathChanged, toLocation }) => {
+      if (!pathChanged) return false;
+      return toLocation.pathname === '/sign-in' ? ['screen', 'return'] : ['screen'];
+    },
+  },
 });
 
 startServiceWorker(router);
@@ -48,9 +61,11 @@ declare module '@tanstack/react-router' {
     /**
      * How the page holds the screen. Unsaid, it is held to a phone's width under the app's header.
      * `wide` lays out side by side on a wide screen. `album` is a Player Mode screen read from across
-     * the room: the whole album page, edge to edge, with no header.
+     * the room: the whole album page, edge to edge, with only the app's name above it.
      */
     page?: 'wide' | 'album';
+    /** `centred`: the screen shows the app's name itself, big in the middle, so the header doesn't. */
+    logo?: 'centred';
   }
 }
 
