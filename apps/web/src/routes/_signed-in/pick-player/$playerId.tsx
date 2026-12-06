@@ -2,9 +2,11 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { isDefinedError } from '@orpc/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, useReducer, useState } from 'react';
+import { type MouseEvent, useEffect, useReducer, useRef, useState } from 'react';
+import { reportError } from '../../../error-reports.ts';
 import { orpc } from '../../../lib/orpc.ts';
 import { forgetAllButSignIn } from '../../../player-mode/device.ts';
+import { kickTo, type Spot } from '../../../player-mode/kick.ts';
 import { type PinPad, type PinPadEvent, pinPad, secondsLocked, startingPinPad } from '../../../player-mode/pin-pad.ts';
 
 // The PIN pad: the picked Player types their PIN to enter Player Mode, or to switch to them. The
@@ -24,13 +26,17 @@ function EnterPin() {
   const players = useQuery(orpc.family.players.queryOptions());
   const player = players.data?.find((each) => each.id === playerId);
   const [pad, dispatch] = useReducer(pinPad, startingPinPad);
+  // Where the last digit was typed: the right PIN kicks a football through the screen to land there.
+  const lastKey = useRef<Spot>({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
   const entering = useMutation(
     orpc.family.enterPlayerMode.mutationOptions({
-      onSuccess: async () => {
-        forgetAllButSignIn(queryClient);
-        await navigate({ to: '/player' });
-      },
+      // The Player Mode home is put up behind the ball; without the ball, it fades in as any screen does.
+      onSuccess: () =>
+        kickTo(lastKey.current, async (covered) => {
+          forgetAllButSignIn(queryClient);
+          await navigate({ to: '/player', ...(covered && { viewTransition: false }) });
+        }).catch(reportError),
       onError: (error) => {
         if (isDefinedError(error) && error.code === 'WrongPin') {
           dispatch({ type: 'wrong', attemptsLeft: error.data.attemptsLeft });
@@ -50,7 +56,15 @@ function EnterPin() {
     // Sent as soon as the fourth digit is typed.
     if (next.complete && !pad.complete) entering.mutate({ playerId, pin: next.digits });
   };
-  const press = (digit: string) => typed({ type: 'pressed', digit });
+  const press = (digit: string, event: MouseEvent<HTMLButtonElement>) => {
+    // A key pressed from the keyboard has no spot: the ball lands on the key's middle.
+    const key = event.currentTarget.getBoundingClientRect();
+    lastKey.current =
+      event.detail === 0
+        ? { x: key.left + key.width / 2, y: key.top + key.height / 2 }
+        : { x: event.clientX, y: event.clientY };
+    typed({ type: 'pressed', digit });
+  };
 
   return (
     <>
@@ -84,7 +98,7 @@ function EnterPin() {
             type="button"
             className={keyClassName}
             disabled={locked || entering.isPending}
-            onClick={() => press(digit)}
+            onClick={(event) => press(digit, event)}
           >
             {digit}
           </button>
@@ -94,7 +108,7 @@ function EnterPin() {
           type="button"
           className={keyClassName}
           disabled={locked || entering.isPending}
-          onClick={() => press('0')}
+          onClick={(event) => press('0', event)}
         >
           0
         </button>

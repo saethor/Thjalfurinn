@@ -28,7 +28,7 @@ msgid "{0, plural, one {# run hasn't been sent} other {# runs haven't been sent}
 msgstr "{0, plural, one {# æfing hefur ekki verið send} other {# æfingar hafa ekki verið sendar}}"
 
 #. placeholder {0}: pad.attemptsLeft
-#: src/routes/_signed-in/pick-player/$playerId.tsx:157
+#: src/routes/_signed-in/pick-player/$playerId.tsx:174
 msgid "{0, plural, one {Wrong PIN. # try left.} other {Wrong PIN. # tries left.}}"
 msgstr "{0, plural, one {Rangt PIN. # tilraun eftir.} other {Rangt PIN. # tilraunir eftir.}}"
 
@@ -41,7 +41,7 @@ msgstr "{browser} á {system}"
 msgid "{count, plural, one {# Exercise} other {# Exercises}}"
 msgstr "{count, plural, one {# æfing} other {# æfingar}}"
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:113
+#: src/routes/_signed-in/pick-player/$playerId.tsx:130
 msgid "{count} of 4 digits typed"
 msgstr "{count} af 4 tölustöfum komnir"
 
@@ -69,23 +69,23 @@ msgstr "{name}, læst þar til {difficulty} opnast"
 msgid "{of, plural, one {Opened by training after # day} other {Opened by training after # days}}"
 msgstr "{of, plural, one {Opnaðist með æfingu eftir # dag} other {Opnaðist með æfingu eftir # daga}}"
 
-#: src/routes/_signed-in/_player/card.tsx:139
+#: src/routes/_signed-in/_player/card.tsx:147
 msgid "{points} Skill Points"
 msgstr "{points} stig"
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:146
+#: src/routes/_signed-in/pick-player/$playerId.tsx:163
 msgid "{seconds, plural, one {Too many wrong PINs. Try again in # second.} other {Too many wrong PINs. Try again in # seconds.}}"
 msgstr "{seconds, plural, one {Of oft rangt PIN. Reyndu aftur eftir # sekúndu.} other {Of oft rangt PIN. Reyndu aftur eftir # sekúndur.}}"
 
-#: src/routes/_signed-in/_player/card.tsx:128
+#: src/routes/_signed-in/_player/card.tsx:136
 msgid "{tierName} · {total} of {threshold} Skill Points to {nextTierName}"
 msgstr "{tierName} · {total} af {threshold} stigum í {nextTierName}"
 
-#: src/routes/_signed-in/_player/card.tsx:81
+#: src/routes/_signed-in/_player/card.tsx:86
 msgid "{tierName} · {total} Skill Points"
 msgstr "{tierName} · {total} stig"
 
-#: src/routes/sign-in.tsx:45
+#: src/routes/sign-in.tsx:49
 msgid "{waiting, plural, one {A Parent needs to sign in: # finished run is waiting to be sent.} other {A Parent needs to sign in: # finished runs are waiting to be sent.}}"
 msgstr "{waiting, plural, one {Foreldri þarf að skrá sig inn: # æfing bíður þess að verða send.} other {Foreldri þarf að skrá sig inn: # æfingar bíða þess að verða sendar.}}"
 
@@ -167,10 +167,10 @@ msgstr "Annar af leikmönnunum þínum heitir þegar þessu nafni."
 #: src/routes/_signed-in/_parent/players/$playerId/index.tsx:45
 #: src/routes/_signed-in/_parent/players/$playerId/weekly-goal.tsx:30
 #: src/routes/_signed-in/_parent/players/new.tsx:78
-#: src/routes/_signed-in/_player/card.tsx:28
+#: src/routes/_signed-in/_player/card.tsx:29
 #: src/routes/_signed-in/_player/sessions/$sessionId.tsx:73
-#: src/routes/_signed-in/pick-player/$playerId.tsx:104
-#: src/routes/_signed-in/pick-player/index.tsx:43
+#: src/routes/_signed-in/pick-player/$playerId.tsx:121
+#: src/routes/_signed-in/pick-player/index.tsx:48
 msgid "Back"
 msgstr "Til baka"
 
@@ -186,7 +186,7 @@ msgstr "Byrjandi"
 msgid "Bronze"
 msgstr "Brons"
 
-#: src/session-run/running-screen.tsx:208
+#: src/session-run/running-screen.tsx:217
 msgid "Continue"
 msgstr "Halda áfram"
 
@@ -235,11 +235,11 @@ msgstr "Rekjur"
 msgid "Each column shows how things stand, as the Player sees it."
 msgstr "Hvert spjald sýnir stöðuna eins og leikmaðurinn sér hana."
 
-#: src/routes/sign-in.tsx:75
+#: src/routes/sign-in.tsx:79
 msgid "Email"
 msgstr "Netfang"
 
-#: src/routes/sign-in.tsx:96
+#: src/routes/sign-in.tsx:100
 msgid "Email me a sign-in link"
 msgstr "Senda mér innskráningarhlekk"
 
@@ -247,15 +247,15 @@ msgstr "Senda mér innskráningarhlekk"
 msgid "Enter Player Mode"
 msgstr "Fara í leikmannsham"
 
-#: src/routes/sign-in.tsx:69
+#: src/routes/sign-in.tsx:73
 msgid "Enter your email and we'll send you a link to sign in. New here? The same link creates your account."
 msgstr "Sláðu inn netfangið þitt og við sendum þér hlekk til að skrá þig inn. Í fyrsta sinn hér? Sami hlekkur stofnar aðganginn þinn."
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:127
+#: src/routes/_signed-in/pick-player/$playerId.tsx:144
 msgid "Erase"
 msgstr "Stroka út"
 
-#: src/session-run/running-screen.tsx:159
+#: src/session-run/running-screen.tsx:168
 msgid "Exercise {current} of {planned}"
 msgstr "Æfing {current} af {planned}"
 
@@ -284,7 +284,7 @@ msgstr "Föstudagur"
 msgid "From Monday"
 msgstr "Frá mánudegi"
 
-#: src/session-run/running-screen.tsx:114
+#: src/session-run/running-screen.tsx:123
 msgid "Get ready · first {name}"
 msgstr "Gerðu þig klár · fyrst {name}"
 
@@ -304,7 +304,7 @@ msgstr "Erfitt"
 msgid "How many days a week {name} should train. A missed day resets nothing."
 msgstr "Hversu marga daga í viku {name} ætti að æfa. Dagur sem fellur úr núllstillir ekkert."
 
-#: src/routes/sign-in.tsx:104
+#: src/routes/sign-in.tsx:108
 msgid "How we look after your data"
 msgstr "Hvernig við förum með gögnin þín"
 
@@ -328,7 +328,7 @@ msgstr "er opið!"
 msgid "Kicking"
 msgstr "Spyrnur"
 
-#: src/i18n/language-picker.tsx:14
+#: src/i18n/language-picker.tsx:15
 msgid "Language"
 msgstr "Tungumál"
 
@@ -411,7 +411,7 @@ msgstr "Nýtt PIN (4 tölustafir)"
 msgid "New Tier: {tier}"
 msgstr "Upp í {tier}!"
 
-#: src/session-run/running-screen.tsx:152
+#: src/session-run/running-screen.tsx:161
 msgid "Next"
 msgstr "Næst"
 
@@ -427,7 +427,7 @@ msgstr "Engin æfing var kláruð, svo þessu setti var ekki haldið."
 msgid "No passkey was used. Try again, or send yourself a link."
 msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða sendu þér hlekk."
 
-#: src/routes/sign-in.tsx:147
+#: src/routes/sign-in.tsx:151
 msgid "No passkey was used. Try again, or use the email link."
 msgstr "Enginn aðgangslykill var notaður. Reyndu aftur eða notaðu hlekk í tölvupósti."
 
@@ -453,7 +453,7 @@ msgstr "Áfram"
 msgid "Open up to"
 msgstr "Opið upp í"
 
-#: src/routes/_signed-in/_player/card.tsx:62
+#: src/routes/_signed-in/_player/card.tsx:65
 msgid "Overall"
 msgstr "Heild"
 
@@ -461,11 +461,11 @@ msgstr "Heild"
 msgid "Overall Rating {rating}"
 msgstr "Heildareinkunn {rating}"
 
-#: src/session-run/running-screen.tsx:44
+#: src/session-run/running-screen.tsx:52
 msgid "Pause"
 msgstr "Gera hlé"
 
-#: src/session-run/running-screen.tsx:200
+#: src/session-run/running-screen.tsx:209
 msgid "Paused"
 msgstr "Hlé"
 
@@ -489,7 +489,7 @@ msgstr "Leikmannaspjald"
 msgid "Points"
 msgstr "Stig"
 
-#: src/routes/_signed-in/_player/card.tsx:90
+#: src/routes/_signed-in/_player/card.tsx:95
 msgid "Points to the next Tier"
 msgstr "Stig upp í næsta þrep"
 
@@ -505,7 +505,7 @@ msgstr "Náð"
 msgid "Reset PIN"
 msgstr "Nýtt PIN"
 
-#: src/session-run/running-screen.tsx:120
+#: src/session-run/running-screen.tsx:129
 msgid "Rest · next {name}"
 msgstr "Hvíld · næst {name}"
 
@@ -543,7 +543,7 @@ msgid "Send me a link"
 msgstr "Senda mér hlekk"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:96
-#: src/routes/sign-in.tsx:91
+#: src/routes/sign-in.tsx:95
 msgid "Sending the link failed. Try again."
 msgstr "Ekki tókst að senda hlekkinn. Reyndu aftur."
 
@@ -568,11 +568,11 @@ msgid "Shirt number"
 msgstr "Treyjunúmer"
 
 #: src/routes/_signed-in/_player/player.tsx:75
-#: src/routes/sign-in.tsx:41
+#: src/routes/sign-in.tsx:45
 msgid "Sign in"
 msgstr "Innskráning"
 
-#: src/routes/sign-in.tsx:142
+#: src/routes/sign-in.tsx:146
 msgid "Sign in with a passkey"
 msgstr "Skrá inn með aðgangslykli"
 
@@ -593,7 +593,7 @@ msgstr "Skrá þetta tæki út"
 msgid "Signed-in devices"
 msgstr "Innskráð tæki"
 
-#: src/routes/sign-in.tsx:149
+#: src/routes/sign-in.tsx:153
 msgid "Signing in failed. Try again."
 msgstr "Ekki tókst að skrá inn. Reyndu aftur."
 
@@ -609,7 +609,7 @@ msgstr "Ekki tókst að skrá tækið út. Reyndu aftur."
 msgid "Silver"
 msgstr "Silfur"
 
-#: src/routes/_signed-in/_player/card.tsx:101
+#: src/routes/_signed-in/_player/card.tsx:107
 msgid "Skill Ratings"
 msgstr "Einkunnir"
 
@@ -617,15 +617,15 @@ msgstr "Einkunnir"
 msgid "Skill Ratings that went up"
 msgstr "Einkunnir sem hækkuðu"
 
-#: src/session-run/running-screen.tsx:47
+#: src/session-run/running-screen.tsx:55
 msgid "Skip"
 msgstr "Sleppa æfingu"
 
-#: src/routes/__root.tsx:55
+#: src/routes/__root.tsx:69
 msgid "Something went wrong."
 msgstr "Eitthvað fór úrskeiðis."
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:72
+#: src/routes/_signed-in/pick-player/$playerId.tsx:86
 msgid "Something went wrong. Try again."
 msgstr "Eitthvað fór úrskeiðis. Reyndu aftur."
 
@@ -637,7 +637,7 @@ msgstr "Byrja"
 msgid "Stay in Player Mode"
 msgstr "Vera áfram í leikmannsham"
 
-#: src/session-run/running-screen.tsx:215
+#: src/session-run/running-screen.tsx:224
 msgid "Stop"
 msgstr "Hætta"
 
@@ -663,11 +663,11 @@ msgstr "Þ"
 msgid "That passkey isn't the Parent's who started Player Mode."
 msgstr "Þessi aðgangslykill er ekki frá foreldrinu sem setti leikmannsham í gang."
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:77
+#: src/routes/_signed-in/pick-player/$playerId.tsx:91
 msgid "That Player isn't one of yours."
 msgstr "Þessi leikmaður er ekki einn af þínum."
 
-#: src/routes/sign-in.tsx:65
+#: src/routes/sign-in.tsx:69
 msgid "That sign-in link has expired or was already used. Ask for a new one."
 msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið notaður. Biddu um nýjan."
 
@@ -675,7 +675,7 @@ msgstr "Þessi innskráningarhlekkur er útrunninn eða hefur þegar verið nota
 msgid "The new PIN is set."
 msgstr "Nýja PIN-ið er komið."
 
-#: src/routes/_signed-in/_player/card.tsx:36
+#: src/routes/_signed-in/_player/card.tsx:37
 msgid "The Player Card couldn't be loaded. Try again."
 msgstr "Ekki tókst að sækja leikmannaspjaldið. Reyndu aftur."
 
@@ -699,7 +699,7 @@ msgstr "Settið taldi."
 msgid "The run didn't count: fewer than half the Exercises were completed."
 msgstr "Settið taldi ekki: færri en helmingur æfinganna var kláraður."
 
-#: src/session-run/running-screen.tsx:40
+#: src/session-run/running-screen.tsx:48
 msgid "The screen may go to sleep"
 msgstr "Skjárinn gæti sofnað"
 
@@ -739,7 +739,7 @@ msgid "Thursday"
 msgstr "Fimmtudagur"
 
 #: src/routes/_signed-in/_player/leave-player-mode.tsx:94
-#: src/routes/sign-in.tsx:89
+#: src/routes/sign-in.tsx:93
 msgid "Too many sign-in links were asked for. Try again in a few minutes."
 msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar mínútur."
 
@@ -747,7 +747,7 @@ msgstr "Of oft var beðið um innskráningarhlekk. Reyndu aftur eftir nokkrar m�
 msgid "Total {length}"
 msgstr "Samtals {length}"
 
-#: src/routes/__root.tsx:58
+#: src/routes/__root.tsx:72
 msgid "Try again"
 msgstr "Reyna aftur"
 
@@ -755,7 +755,7 @@ msgstr "Reyna aftur"
 msgid "Tuesday"
 msgstr "Þriðjudagur"
 
-#: src/routes/_signed-in/pick-player/$playerId.tsx:66
+#: src/routes/_signed-in/pick-player/$playerId.tsx:80
 msgid "Type your PIN"
 msgstr "Sláðu inn PIN-númerið þitt"
 
@@ -772,7 +772,7 @@ msgstr "Upp í Framhald"
 msgid "Up to Intermediate"
 msgstr "Upp í Miðstig"
 
-#: src/routes/sign-in.tsx:120
+#: src/routes/sign-in.tsx:124
 msgid "Use another email"
 msgstr "Nota annað netfang"
 
@@ -789,7 +789,7 @@ msgstr "M"
 msgid "Wait"
 msgstr "Bíða"
 
-#: src/routes/sign-in.tsx:115
+#: src/routes/sign-in.tsx:119
 msgid "We sent a sign-in link to <0>{email}</0>. Open it on the device you want to sign in on."
 msgstr "Við sendum innskráningarhlekk á <0>{email}</0>. Opnaðu hann í tækinu sem þú vilt skrá þig inn á."
 
@@ -820,7 +820,7 @@ msgstr "Með aðgangslykli skráirðu þig inn með lás tækisins í stað þes
 msgid "You have no such Player."
 msgstr "Þú átt engan slíkan leikmann."
 
-#: src/routes/sign-in.tsx:82
+#: src/routes/sign-in.tsx:86
 msgid "you@example.com"
 msgstr "thu@daemi.is"
 
