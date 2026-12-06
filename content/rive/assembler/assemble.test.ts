@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleExercise,
   FeatheredFill,
+  KeyOfMissingPart,
   KeyOfUnchosenPart,
   MoveOverlapsDrill,
   MovesOverlap,
-  PoseOfMissingPart,
   RmlSyntaxError,
   UnknownBallDesign,
   UnknownMove,
@@ -157,10 +157,12 @@ describe('assembling an Exercise from the Rig', () => {
     );
   });
 
-  it('fails, naming the part, when the Exercise poses a part the Rig does not have', () => {
+  it('fails, naming the part, when the Exercise poses or animates a part the Rig does not have', () => {
     const posingAHat = exercise.replace('<Pose objectId="1:301"', '<Pose objectId="1:130"');
+    const tippingAHat = exercise.replace('<KeyedObject objectId="1:200">', '<KeyedObject objectId="1:130">');
 
-    expect(() => assembleExercise({ moves: [], rig, exercise: posingAHat })).toThrow(new PoseOfMissingPart('1:130'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: posingAHat })).toThrow(new KeyOfMissingPart('1:130'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: tippingAHat })).toThrow(new KeyOfMissingPart('1:130'));
   });
 
   it('fails, naming the part, when the Exercise chooses a part the Rig does not have', () => {

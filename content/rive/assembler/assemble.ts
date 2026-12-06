@@ -46,13 +46,13 @@ export class RigWithoutStateMachine extends Error {
   override name = 'RigWithoutStateMachine';
 }
 
-export class PoseOfMissingPart extends Error {
-  override name = 'PoseOfMissingPart';
+export class KeyOfMissingPart extends Error {
+  override name = 'KeyOfMissingPart';
 
   readonly objectId: string;
 
   constructor(objectId: string) {
-    super(`The Exercise poses ${objectId}, but the Rig has no part with that id`);
+    super(`The Exercise keys ${objectId}, but the Rig has no part with that id`);
     this.objectId = objectId;
   }
 }
@@ -134,20 +134,18 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const optional = optionalParts(artboard);
   for (const part of chosen) if (!optional.has(part)) throw new UnknownPart(part);
   const leftOut = includeChosenParts(artboard, chosen);
-  for (const objectId of objectIdsKeyedBy(exercise)) {
-    const part = leftOut.get(objectId);
-    if (part !== undefined) throw new KeyOfUnchosenPart(part, objectId);
-  }
 
   const parts = partsById(artboard);
+  const keyed = (objectId: string) => partKeyed(parts, leftOut, objectId);
+  for (const objectId of objectIdsKeyedBy(exercise)) keyed(objectId);
   const drillLayers: RmlElement[] = [];
   for (const element of exercise.children) {
-    if (element.name === 'Pose') pose(parts, element);
+    if (element.name === 'Pose') pose(keyed, element);
     else if (element.name === 'StateMachineLayer') drillLayers.push(element);
     else if (element.name !== 'Part') artboard.children.push(element);
   }
   if (drillLayers.length > 0) stateMachineOf(artboard).children.unshift(...drillLayers);
-  placeMoves(exercise, moves, (objectId, property) => posedValue(parts, leftOut, objectId, property));
+  placeMoves(exercise, moves, (objectId, property) => posedValue(keyed(objectId), objectId, property));
 
   const rml = printRml(rig);
   return { rml, hash: createHash('sha256').update(rml).digest('hex').slice(0, 8) };
@@ -253,11 +251,19 @@ function partsById(element: RmlElement, parts = new Map<string, RmlElement>()): 
   return parts;
 }
 
-/** Sets a Rig part's attributes to the Exercise's frame-0 pose. */
-function pose(parts: Map<string, RmlElement>, element: RmlElement): void {
-  const { objectId, attributes } = poseOf(element);
+/** The Rig part the Exercise keys with `objectId`, which the assembled Rig must have. */
+function partKeyed(parts: Map<string, RmlElement>, leftOut: Map<string, string>, objectId: string): RmlElement {
+  const leftOutOf = leftOut.get(objectId);
+  if (leftOutOf !== undefined) throw new KeyOfUnchosenPart(leftOutOf, objectId);
   const part = parts.get(objectId);
-  if (part === undefined) throw new PoseOfMissingPart(objectId);
+  if (part === undefined) throw new KeyOfMissingPart(objectId);
+  return part;
+}
+
+/** Sets a Rig part's attributes to the Exercise's frame-0 pose. */
+function pose(keyed: (objectId: string) => RmlElement, element: RmlElement): void {
+  const { objectId, attributes } = poseOf(element);
+  const part = keyed(objectId);
   for (const [name, value] of attributes) part.attributes.set(name, value);
 }
 
@@ -269,16 +275,7 @@ function poseOf(element: RmlElement): { objectId: string; attributes: Map<string
 }
 
 /** What a Move adds its offsets to: the Exercise's pose of a Rig part's property, or the Rig's own. */
-function posedValue(
-  parts: Map<string, RmlElement>,
-  leftOut: Map<string, string>,
-  objectId: string,
-  property: string,
-): number {
-  const leftOutOf = leftOut.get(objectId);
-  if (leftOutOf !== undefined) throw new KeyOfUnchosenPart(leftOutOf, objectId);
-  const part = parts.get(objectId);
-  if (part === undefined) throw new PoseOfMissingPart(objectId);
+function posedValue(part: RmlElement, objectId: string, property: string): number {
   const value = part.attributes.get(property) ?? unsetValues.get(property);
   if (value === undefined) throw new MoveOfUnposedProperty(objectId, property);
   return Number(value);
