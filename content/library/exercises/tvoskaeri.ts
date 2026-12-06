@@ -12,6 +12,6 @@ export const tvoskaeri: Exercise = {
       why: 'Tvöfalt gabb ruglar varnarmanninn enn meira – svona gabb hjálpa Yamal að komast fram hjá einn á móti einum.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/tvoskaeri.591ca769.riv', stateMachine: 'Exercise' },
   retired: false,
 };

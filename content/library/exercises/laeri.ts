@@ -12,6 +12,6 @@ export const laeri: Exercise = {
       why: 'Stjórn með öllum líkamanum. Yamal tekur á móti boltanum með fæti, læri eða brjósti – og missir hann ekki.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/laeri.8cecdf96.riv', stateMachine: 'Exercise' },
   retired: false,
 };

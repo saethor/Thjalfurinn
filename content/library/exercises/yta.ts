@@ -12,6 +12,6 @@ export const yta: Exercise = {
       why: 'Ilin er stýrið. Yamal stjórnar boltanum með ilinni þegar hann bíður eftir réttu augnabliki.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/yta.3cbbfb98.riv', stateMachine: 'Exercise' },
   retired: false,
 };

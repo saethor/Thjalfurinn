@@ -54,6 +54,29 @@
         to 1:332 / 1:342 (in front of the ball, only with the Ball) and back
         to 1:331 / 1:341 (behind Steini, the default).
 
+        In the Side View the near leg (Leg R) is in front of Steini and the
+        ball, under the near shoe; an Exercise keys drawTargetId of its
+        Stacking rule (1:335) to 1:337 to put it behind the ball (a ball
+        resting on the near foot), and back to 1:336.
+
+        Shoes round the ball (Front View): an Exercise that chooses
+        <Part name="Shoes behind the ball"/> (with the Ball) gets a Stacking
+        rule on each front shoe (Foot R 1:205, Foot L 1:215): keyed to 1:207 /
+        1:217 the shoe passes behind the ball, back to 1:206 / 1:216 in front.
+
+        Inside of the foot (Side View): the near shoe has a Turned out drawing
+        (1:202, opacity 0) beside its Side on profile (1:203); key both
+        opacities to swap them for a pass with the inside of the foot.
+
+        Turning (Side View): the face and near ear are in one Turn (1:170).
+        Keying its scaleX from 1 to -1 turns him to face screen left; key
+        the shoes' scaleX (1:200, 1:210) with it.
+
+        Knees: an Exercise that chooses <Part name="Knees"/> gets legs with a
+        knee vertex between hip and ankle (Leg R 1:303, Leg L 1:313) and
+        must pose and key it with the hip and ankle. Every other Exercise
+        gets the straight two-vertex hose (marked part="!Knees").
+
         The ball comes in designs, each a whole Ball (1:400) marked
         ballDesign="…" and keeping the ball's ids. currentBall="…" on <Rive>
         above names the one every Exercise with the ball gets; the build leaves
@@ -100,38 +123,87 @@
                     <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                 </Fill>
             </Shape>
+            <!-- Only with <Part name="Shoes behind the ball"/> (and the Ball): in front of the ball unless keyed to 1:207, behind it. -->
+            <DrawRules drawTargetId="1:206" name="Stacking" id="1:205" part="Shoes behind the ball">
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:206"/>
+                <DrawTarget drawableId="1:420" placementValue="after" name="Behind the ball" id="1:207"/>
+            </DrawRules>
         </Node>
         <!-- Side View: the near (right) shoe in profile, toe to screen right, and the near leg, in front of Steini. -->
         <Node name="Foot R" id="1:200" view="Side">
-            <Shape x="-5" y="-3" rotation="0.18" name="Shoe gloss">
-                <Ellipse width="13" height="4" originX="0.5" originY="0.5" name="Path"/>
-                <Fill name="Spec">
-                    <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
-                </Fill>
-            </Shape>
-            <Shape x="0" y="6" name="Sole line">
-                <Rectangle width="34" height="1.5" originX="0.5" originY="0.5" name="Path"/>
-                <Fill name="Sheen">
-                    <SolidColor colorValue="4DFFFFFF" name="Sticker White"/>
-                </Fill>
-            </Shape>
-            <Shape name="Shoe">
-                <PointsPath isClosed="true" name="Path">
-                    <StraightVertex x="-17" y="-7" radius="4"/>
-                    <StraightVertex x="-5" y="-6" radius="2"/>
-                    <StraightVertex x="7" y="-3" radius="6"/>
-                    <StraightVertex x="16" y="0" radius="5"/>
-                    <StraightVertex x="22" y="5" radius="4"/>
-                    <StraightVertex x="20" y="9" radius="2"/>
-                    <StraightVertex x="-19" y="9" radius="2"/>
-                    <StraightVertex x="-21" y="-1" radius="6"/>
-                </PointsPath>
-                <Fill name="Ink">
-                    <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                </Fill>
-            </Shape>
+            <!--
+                Turned out, for a pass with the inside of the foot: the toe points
+                at the viewer, so the shoe is seen from its toe end, the inside of
+                the foot facing forward (+x). Hidden (opacity 0) until an Exercise
+                swaps it with Side on (1:203) by keying both opacities. Same origin,
+                9 above the sole.
+            -->
+            <Node name="Turned out" id="1:202" opacity="0">
+                <Shape x="-6" y="-6" rotation="0.4" name="Toe gloss">
+                    <Ellipse width="7" height="4" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Spec">
+                        <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape name="Laces">
+                    <PointsPath name="A"><StraightVertex x="-4" y="-7"/><StraightVertex x="4" y="-7"/></PointsPath>
+                    <PointsPath name="B"><StraightVertex x="-4" y="-3"/><StraightVertex x="4" y="-3"/></PointsPath>
+                    <Stroke thickness="1.5" cap="round" join="round" name="Sheen">
+                        <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
+                    </Stroke>
+                </Shape>
+                <Shape x="0" y="6" name="Sole line">
+                    <Rectangle width="24" height="1.5" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Sheen">
+                        <SolidColor colorValue="4DFFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape name="Shoe">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="-14" y="9" radius="3"/>
+                        <StraightVertex x="-15" y="0" radius="8"/>
+                        <StraightVertex x="-8" y="-12" radius="7"/>
+                        <StraightVertex x="8" y="-12" radius="7"/>
+                        <StraightVertex x="15" y="0" radius="8"/>
+                        <StraightVertex x="14" y="9" radius="3"/>
+                    </PointsPath>
+                    <Fill name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Fill>
+                </Shape>
+            </Node>
+            <!-- Side on, the profile shoe: shown unless an Exercise turns the foot out. -->
+            <Node name="Side on" id="1:203">
+                <Shape x="-5" y="-3" rotation="0.18" name="Shoe gloss">
+                    <Ellipse width="13" height="4" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Spec">
+                        <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape x="0" y="6" name="Sole line">
+                    <Rectangle width="34" height="1.5" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Sheen">
+                        <SolidColor colorValue="4DFFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape name="Shoe" id="1:201">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="-17" y="-7" radius="4"/>
+                        <StraightVertex x="-5" y="-6" radius="2"/>
+                        <StraightVertex x="7" y="-3" radius="6"/>
+                        <StraightVertex x="16" y="0" radius="5"/>
+                        <StraightVertex x="22" y="5" radius="4"/>
+                        <StraightVertex x="20" y="9" radius="2"/>
+                        <StraightVertex x="-19" y="9" radius="2"/>
+                        <StraightVertex x="-21" y="-1" radius="6"/>
+                    </PointsPath>
+                    <Fill name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Fill>
+                </Shape>
+            </Node>
         </Node>
-        <Shape name="Leg R" view="Side">
+        <Shape name="Leg R" view="Side" part="!Knees">
             <PointsPath name="Path">
                 <CubicDetachedVertex id="1:301"/>
                 <CubicDetachedVertex id="1:302"/>
@@ -139,6 +211,26 @@
             <Stroke thickness="8" cap="round" join="round" name="Ink">
                 <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
             </Stroke>
+            <!-- In front of Steini and the ball, under the near shoe, unless an Exercise keys drawTargetId to 1:337, behind the ball. -->
+            <DrawRules drawTargetId="1:336" name="Stacking" id="1:335">
+                <DrawTarget drawableId="1:201" placementValue="after" name="In front of the ball" id="1:336"/>
+                <DrawTarget drawableId="1:420" placementValue="after" name="Behind the ball" id="1:337" part="Ball"/>
+            </DrawRules>
+        </Shape>
+        <Shape name="Leg R" view="Side" part="Knees">
+            <PointsPath name="Path">
+                <CubicDetachedVertex id="1:301"/>
+                <CubicDetachedVertex id="1:303"/>
+                <CubicDetachedVertex id="1:302"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" join="round" name="Ink">
+                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+            </Stroke>
+            <!-- In front of Steini and the ball, under the near shoe, unless an Exercise keys drawTargetId to 1:337, behind the ball. -->
+            <DrawRules drawTargetId="1:336" name="Stacking" id="1:335">
+                <DrawTarget drawableId="1:201" placementValue="after" name="In front of the ball" id="1:336"/>
+                <DrawTarget drawableId="1:420" placementValue="after" name="Behind the ball" id="1:337" part="Ball"/>
+            </DrawRules>
         </Shape>
         <Node name="Foot L" id="1:210" view="Front">
             <Shape name="Shoe gloss">
@@ -153,6 +245,11 @@
                     <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                 </Fill>
             </Shape>
+            <!-- Only with <Part name="Shoes behind the ball"/> (and the Ball): in front of the ball unless keyed to 1:217, behind it. -->
+            <DrawRules drawTargetId="1:216" name="Stacking" id="1:215" part="Shoes behind the ball">
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:216"/>
+                <DrawTarget drawableId="1:420" placementValue="after" name="Behind the ball" id="1:217"/>
+            </DrawRules>
         </Node>
 
         <!-- ============ The ball. Origin on the ground under it. ============ -->
@@ -356,88 +453,98 @@
                 </Node>
 
                 <!--
-                    Side View: the same face, turned to screen right: moved
-                    well toward the stone's right side and narrowed, as a face
-                    turning away foreshortens, with the nose and mouth leading
-                    toward screen right. It stays on the stone. The far ear
-                    (Ear R) is hidden behind the turned head in this View, and
-                    the near one (Ear L) moves onto the side of the head.
+                    Side View: his face and near ear turned to screen right, in one
+                    Turn (1:170) pivoting on the stone's middle (x 121). An Exercise
+                    that turns him round keys the Turn's scaleX from 1 to -1: the
+                    face slides across the stone and faces screen left, and the ear
+                    moves to the other side of his head. Key the shoes' scaleX
+                    (1:200, 1:210) with it. The stone, hat and gloss don't turn, so
+                    the light stays top left.
                 -->
-                <Node x="166" y="146" scaleX="0.7" scaleY="0.92" name="Face" view="Side">
-                    <Node name="Gaze" id="1:120">
-                        <Node name="Eyes" id="1:121">
-                            <Shape name="Shines">
-                                <Ellipse x="-15" y="-5" width="7" height="7" originX="0.5" originY="0.5" name="L"/>
-                                <Ellipse x="21" y="-5" width="7" height="7" originX="0.5" originY="0.5" name="R"/>
-                                <Ellipse x="-21" y="5" width="3" height="3" originX="0.5" originY="0.5" name="L2"/>
-                                <Ellipse x="15" y="5" width="3" height="3" originX="0.5" originY="0.5" name="R2"/>
-                                <Fill name="White">
-                                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
-                                </Fill>
-                            </Shape>
-                            <Shape name="Pupils">
-                                <Ellipse x="-18" y="0" width="18" height="24" originX="0.5" originY="0.5" name="L"/>
-                                <Ellipse x="18" y="0" width="18" height="24" originX="0.5" originY="0.5" name="R"/>
-                                <Fill name="Ink">
-                                    <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                                </Fill>
-                            </Shape>
+                <Node x="121" name="Turn" id="1:170" view="Side">
+                    <!--
+                        Side View: the same face, turned to screen right: moved
+                        well toward the stone's right side and narrowed, as a face
+                        turning away foreshortens, with the nose and mouth leading
+                        toward screen right. It stays on the stone. The far ear
+                        (Ear R) is hidden behind the turned head in this View, and
+                        the near one (Ear L) moves onto the side of the head.
+                    -->
+                    <Node x="45" y="146" scaleX="0.7" scaleY="0.92" name="Face">
+                        <Node name="Gaze" id="1:120">
+                            <Node name="Eyes" id="1:121">
+                                <Shape name="Shines">
+                                    <Ellipse x="-15" y="-5" width="7" height="7" originX="0.5" originY="0.5" name="L"/>
+                                    <Ellipse x="21" y="-5" width="7" height="7" originX="0.5" originY="0.5" name="R"/>
+                                    <Ellipse x="-21" y="5" width="3" height="3" originX="0.5" originY="0.5" name="L2"/>
+                                    <Ellipse x="15" y="5" width="3" height="3" originX="0.5" originY="0.5" name="R2"/>
+                                    <Fill name="White">
+                                        <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape name="Pupils">
+                                    <Ellipse x="-18" y="0" width="18" height="24" originX="0.5" originY="0.5" name="L"/>
+                                    <Ellipse x="18" y="0" width="18" height="24" originX="0.5" originY="0.5" name="R"/>
+                                    <Fill name="Ink">
+                                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
                         </Node>
+                        <Shape x="0" y="-21.75" name="Brows">
+                            <PointsPath name="Path">
+                                <CubicDetachedVertex x="-32" y="1.75" outRotation="-0.493941" outDistance="9.84321"/>
+                                <CubicDetachedVertex x="-7" y="1.75" inRotation="-2.61352" inDistance="9.26163"/>
+                            </PointsPath>
+                            <PointsPath name="Path">
+                                <CubicDetachedVertex x="7" y="1.75" outRotation="-0.528074" outDistance="9.26163"/>
+                                <CubicDetachedVertex x="32" y="1.75" inRotation="-2.64765" inDistance="9.84321"/>
+                            </PointsPath>
+                            <Stroke thickness="6" cap="round" join="round" name="Ink">
+                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                            </Stroke>
+                        </Shape>
+                        <Shape x="10" y="13" name="Nose">
+                            <Ellipse width="12" height="10" originX="0.5" originY="0.5" name="Path"/>
+                            <Fill name="Tint">
+                                <SolidColor colorValue="FFC9D2FF" name="Cobalt Ink Tint"/>
+                            </Fill>
+                            <Stroke thickness="4" cap="round" join="round" name="Ink">
+                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                            </Stroke>
+                        </Shape>
+                        <Shape x="5" y="27.5" name="Mouth">
+                            <PointsPath name="Path">
+                                <CubicDetachedVertex x="-18" y="-3.5" outRotation="0.661043" outDistance="15.2023"/>
+                                <CubicDetachedVertex x="18" y="-3.5" inRotation="2.48055" inDistance="15.2023"/>
+                            </PointsPath>
+                            <Stroke thickness="6" cap="round" join="round" name="Ink">
+                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                            </Stroke>
+                        </Shape>
                     </Node>
-                    <Shape x="0" y="-21.75" name="Brows">
-                        <PointsPath name="Path">
-                            <CubicDetachedVertex x="-32" y="1.75" outRotation="-0.493941" outDistance="9.84321"/>
-                            <CubicDetachedVertex x="-7" y="1.75" inRotation="-2.61352" inDistance="9.26163"/>
+                    <!--
+                        Side View: the near ear, on the side of his head behind the
+                        turned face, level with the ears from the front and drawn over
+                        the hat band, pointing back and up.
+                    -->
+                    <Shape x="-41" y="126" rotation="0.12" name="Ear L">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
+                            <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
+                            <CubicDetachedVertex x="22" y="26" inRotation="-2.60117" inDistance="23.3238"/>
                         </PointsPath>
-                        <PointsPath name="Path">
-                            <CubicDetachedVertex x="7" y="1.75" outRotation="-0.528074" outDistance="9.26163"/>
-                            <CubicDetachedVertex x="32" y="1.75" inRotation="-2.64765" inDistance="9.84321"/>
-                        </PointsPath>
-                        <Stroke thickness="6" cap="round" join="round" name="Ink">
-                            <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                        </Stroke>
-                    </Shape>
-                    <Shape x="10" y="13" name="Nose">
-                        <Ellipse width="12" height="10" originX="0.5" originY="0.5" name="Path"/>
-                        <Fill name="Tint">
-                            <SolidColor colorValue="FFC9D2FF" name="Cobalt Ink Tint"/>
+                        <Fill name="Peel Grey">
+                            <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
                         </Fill>
-                        <Stroke thickness="4" cap="round" join="round" name="Ink">
-                            <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                        </Stroke>
-                    </Shape>
-                    <Shape x="5" y="27.5" name="Mouth">
-                        <PointsPath name="Path">
-                            <CubicDetachedVertex x="-18" y="-3.5" outRotation="0.661043" outDistance="15.2023"/>
-                            <CubicDetachedVertex x="18" y="-3.5" inRotation="2.48055" inDistance="15.2023"/>
-                        </PointsPath>
+                        <Fill name="Shade">
+                            <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
+                        </Fill>
                         <Stroke thickness="6" cap="round" join="round" name="Ink">
                             <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                         </Stroke>
                     </Shape>
                 </Node>
-
-                <!--
-                    Side View: the near ear, on the side of his head behind the
-                    turned face, level with the ears from the front and drawn over
-                    the hat band, pointing back and up.
-                -->
-                <Shape x="80" y="126" rotation="0.12" name="Ear L" view="Side">
-                    <PointsPath isClosed="true" name="Path">
-                        <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
-                        <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
-                        <CubicDetachedVertex x="22" y="26" inRotation="-2.60117" inDistance="23.3238"/>
-                    </PointsPath>
-                    <Fill name="Peel Grey">
-                        <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
-                    </Fill>
-                    <Fill name="Shade">
-                        <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                    </Fill>
-                    <Stroke thickness="6" cap="round" join="round" name="Ink">
-                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                    </Stroke>
-                </Shape>
 
                 <!-- The hat. Only the cone and its football sway, from the band. -->
                 <Node x="6" y="-8" name="Hat">
@@ -810,7 +917,7 @@
 
         <!-- ============ Legs: rubber-hose ink, hip and ankle keyed. ============ -->
         <!-- In the Side View the near leg is drawn with the near shoe, above. -->
-        <Shape name="Leg R" view="Front">
+        <Shape name="Leg R" view="Front" part="!Knees">
             <PointsPath name="Path">
                 <CubicDetachedVertex id="1:301"/>
                 <CubicDetachedVertex id="1:302"/>
@@ -824,7 +931,22 @@
                 <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:332" part="Ball"/>
             </DrawRules>
         </Shape>
-        <Shape name="Leg L" view="Front">
+        <Shape name="Leg R" view="Front" part="Knees">
+            <PointsPath name="Path">
+                <CubicDetachedVertex id="1:301"/>
+                <CubicDetachedVertex id="1:303"/>
+                <CubicDetachedVertex id="1:302"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" join="round" name="Ink">
+                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+            </Stroke>
+            <!-- Behind Steini unless an Exercise keys drawTargetId to 1:332, in front of the ball. -->
+            <DrawRules drawTargetId="1:331" name="Stacking" id="1:330">
+                <DrawTarget drawableId="1:161" placementValue="after" name="Behind Steini" id="1:331"/>
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:332" part="Ball"/>
+            </DrawRules>
+        </Shape>
+        <Shape name="Leg L" view="Front" part="!Knees">
             <PointsPath name="Path">
                 <CubicDetachedVertex id="1:311"/>
                 <CubicDetachedVertex id="1:312"/>
@@ -838,10 +960,35 @@
                 <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:342" part="Ball"/>
             </DrawRules>
         </Shape>
-        <!-- Side View: the far leg, behind its shoe. -->
-        <Shape name="Leg L" view="Side">
+        <Shape name="Leg L" view="Front" part="Knees">
             <PointsPath name="Path">
                 <CubicDetachedVertex id="1:311"/>
+                <CubicDetachedVertex id="1:313"/>
+                <CubicDetachedVertex id="1:312"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" join="round" name="Ink">
+                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+            </Stroke>
+            <!-- Behind Steini unless an Exercise keys drawTargetId to 1:342, in front of the ball. -->
+            <DrawRules drawTargetId="1:341" name="Stacking" id="1:340">
+                <DrawTarget drawableId="1:161" placementValue="after" name="Behind Steini" id="1:341"/>
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:342" part="Ball"/>
+            </DrawRules>
+        </Shape>
+        <!-- Side View: the far leg, behind its shoe. -->
+        <Shape name="Leg L" view="Side" part="!Knees">
+            <PointsPath name="Path">
+                <CubicDetachedVertex id="1:311"/>
+                <CubicDetachedVertex id="1:312"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" join="round" name="Ink">
+                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+            </Stroke>
+        </Shape>
+        <Shape name="Leg L" view="Side" part="Knees">
+            <PointsPath name="Path">
+                <CubicDetachedVertex id="1:311"/>
+                <CubicDetachedVertex id="1:313"/>
                 <CubicDetachedVertex id="1:312"/>
             </PointsPath>
             <Stroke thickness="8" cap="round" join="round" name="Ink">

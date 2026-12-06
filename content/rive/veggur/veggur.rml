@@ -1,0 +1,299 @@
+<Exercise>
+    <!--
+        Veggurinn, played by Steini from the Rig (content/rive/rig, ADR 0022).
+        This holds only what is Veggurinn's: the View, the parts it chooses,
+        the frame-0 pose and its animation.
+
+        Seen from the side (ADR 0023): Steini faces screen right, the right
+        foot is the near one, and the wall stands at the right edge. The
+        right foot passes the ball along the ground to the wall; it rolls,
+        slowing a little, gives against the wall and rolls back, slower and
+        slowing more, and the right sole comes down on top of it to stop it
+        where it was kicked from. He lifts the foot straight off, takes it
+        back over the top of the ball and passes again. The ball moves only
+        off the foot or off the wall, and turns by distance / radius 26 as it
+        rolls. "Skipta um fót" is the mirror.
+
+        Rolling friction is a constant 0.05 a frame²: the pass leaves at 5.6
+        a frame and meets the wall at 4.7; it comes back at three quarters of
+        that, 3.5, and is down to 1.85 when the sole stops it. Each roll is a
+        quadratic, written as a cubic with its handles a third of the way
+        along.
+
+        The pass is with the inside of the foot. The right foot turns out on
+        the backswing: the Rig's Turned out shoe (1:202), seen from the toe
+        end with the inside of the foot facing the ball, takes the place of
+        the Side on profile (1:203). It stays turned through the pass and the
+        follow-through, and turns back to the profile as it rises for the
+        sole stop. While it is turned the ankle sits at the shoe's top.
+
+        Frame 0 is the key pose: the pass, the inside of the turned-out right
+        shoe against the back of the ball (it gives), the shin upright above
+        it, the far foot planted behind, the eyes on the wall. With the wall
+        ahead it can only be a pass against the wall; a still of the sole
+        stop, a sole on a ball, would read as Rúlla or a stop drill.
+    -->
+
+    <View name="Side"/>
+
+    <!-- The Rig's optional parts it uses. -->
+    <Part name="Ball"/>
+    <Part name="Wall"/>
+
+    <!-- ============ Frame 0: the key pose ============ -->
+    <!-- The wall's face at x 286 (it runs to 316), so the ball meets it at 261 and travels 91 each way. -->
+    <Pose objectId="1:710" x="286"/>
+    <!-- The inside of the turned-out right foot on the back of the ball; the left foot planted behind, under him. -->
+    <Pose objectId="1:100" x="104" y="212"/>
+    <Pose objectId="1:200" x="132" y="283" rotation="-0.1"/>
+    <Pose objectId="1:202" opacity="1"/>
+    <Pose objectId="1:203" opacity="0"/>
+    <Pose objectId="1:210" x="82" y="287"/>
+    <Pose objectId="1:400" x="170" scaleX="0.94"/>
+    <Pose objectId="1:430" rotation="0"/>
+    <Pose objectId="1:120" x="8" y="3"/>
+    <Pose objectId="1:150" rotation="-0.1"/>
+    <Pose objectId="1:160" rotation="0.1"/>
+    <!-- Hips and ankles: the near leg swung forward to the ball, the far leg standing back. -->
+    <Pose objectId="1:301" x="110" y="206" outRotation="1.3" outDistance="22"/>
+    <Pose objectId="1:302" x="132" y="273" inRotation="-1.7" inDistance="16"/>
+    <Pose objectId="1:311" x="98" y="206" outRotation="1.75" outDistance="20"/>
+    <Pose objectId="1:312" x="82" y="287" inRotation="-1.4" inDistance="14"/>
+    <!-- Contact shadows under the left shoe and the ball; the right shoe is off the ground. -->
+    <Pose objectId="1:500" x="142" opacity="0"/>
+    <Pose objectId="1:510" x="82"/>
+    <Pose objectId="1:520" x="170"/>
+
+    <!-- Veggurinn's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
+    <StateMachineLayer name="Wall pass">
+        <AnyState x="200" y="-120"/>
+        <ExitState x="400" y="-120"/>
+        <EntryState x="0" y="0">
+            <StateTransition stateToId="1:901"/>
+        </EntryState>
+        <AnimationState x="200" y="0" animationId="1:800" id="1:901"/>
+    </StateMachineLayer>
+
+    <!--
+        One pass and stop, 2 s. Kick at 0, the wall at 18, the sole on the
+        ball at 52; he holds it until 78, lifts the foot off, takes it back
+        over the top and kicks again at 120.
+    -->
+    <LinearAnimation loopValue="loop" fps="60" duration="120" name="Wall pass" id="1:800">
+        <!-- The ball rolls to the wall and back, giving at the kick, the wall and the sole. -->
+        <KeyedObject objectId="1:400">
+            <KeyedProperty property="x">
+                <KeyFrameDouble value="170" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.369" x2="0.667" y2="0.689"/></KeyFrameDouble>
+                <KeyFrameDouble value="261" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.441" x2="0.667" y2="0.77"/></KeyFrameDouble>
+                <KeyFrameDouble value="170" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="170" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="scaleX">
+                <KeyFrameDouble value="0.94" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1" frame="4" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="17" interpolationType="hold"/>
+                <KeyFrameDouble value="0.94" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1" frame="22" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="119" interpolationType="hold"/>
+                <KeyFrameDouble value="0.94" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="scaleY">
+                <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="51" interpolationType="hold"/>
+                <KeyFrameDouble value="0.94" frame="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.97" frame="56" interpolationType="hold"/>
+                <KeyFrameDouble value="0.97" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1" frame="81" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <!-- The panels turn by distance / radius: 91 / 26 = 3.5, and back. -->
+        <KeyedObject objectId="1:430">
+            <KeyedProperty property="rotation">
+                <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.369" x2="0.667" y2="0.689"/></KeyFrameDouble>
+                <KeyFrameDouble value="3.5" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.441" x2="0.667" y2="0.77"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <KeyedObject objectId="1:520">
+            <KeyedProperty property="x">
+                <KeyFrameDouble value="170" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.369" x2="0.667" y2="0.689"/></KeyFrameDouble>
+                <KeyFrameDouble value="261" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.441" x2="0.667" y2="0.77"/></KeyFrameDouble>
+                <KeyFrameDouble value="170" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="170" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+
+        <!--
+            Right shoe: follows through and puts down (16); rises while the
+            ball is still near the wall and waits above its path, toe up (38);
+            the sole comes down on top of the ball as it arrives (52) and
+            holds it; lifts straight off (84), back over the top (92) to the
+            backswing, toe down (102); swings through into the ball (120).
+        -->
+        <KeyedObject objectId="1:200">
+            <KeyedProperty property="x">
+                <KeyFrameDouble value="132" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="150" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="142" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="142" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="166" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="166" frame="48" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.9" y2="0.5"/></KeyFrameDouble>
+                <KeyFrameDouble value="168" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="168" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="166" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="132" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.3" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="88" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="132" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="y">
+                <KeyFrameDouble value="283" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="279" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="287" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="287" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.4" x2="0.5" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="228" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="228" frame="48" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.9" y2="0.5"/></KeyFrameDouble>
+                <KeyFrameDouble value="239" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="239" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="226" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="230" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="266" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="283" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="rotation">
+                <KeyFrameDouble value="-0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.12" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.15" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="-0.15" frame="48" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.9" y2="0.5"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.08" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.05" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.15" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.1" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <!-- The foot turns out on the backswing (94) and back to the profile as it rises for the sole stop (30). -->
+        <KeyedObject objectId="1:202">
+            <KeyedProperty property="opacity">
+                <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="30" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="94" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <KeyedObject objectId="1:203">
+            <KeyedProperty property="opacity">
+                <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="30" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="94" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <!-- The ankle follows the shoe; while the foot is turned out it sits at the turned shoe's top, 10 above its origin. -->
+        <KeyedObject objectId="1:302">
+            <KeyedProperty property="x">
+                <KeyFrameDouble value="132" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="150" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="142" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="142" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="166" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="166" frame="48" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.9" y2="0.5"/></KeyFrameDouble>
+                <KeyFrameDouble value="168" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="168" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="166" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="132" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.3" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="88" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="132" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="y">
+                <KeyFrameDouble value="273" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="269" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="277" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="277" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.4" x2="0.5" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="228" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="228" frame="48" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.9" y2="0.5"/></KeyFrameDouble>
+                <KeyFrameDouble value="239" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="239" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="226" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="230" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="256" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="273" frame="120"/>
+            </KeyedProperty>
+            <!-- The knee bends forward as the foot comes up over the ball. -->
+            <KeyedProperty property="inRotation">
+                <KeyFrameDouble value="-1.7" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="-1.9" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-2.6" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="-2.6" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-1.2" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-1.7" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <KeyedObject objectId="1:301">
+            <KeyedProperty property="outRotation">
+                <KeyFrameDouble value="1.3" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="1.3" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.5" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="0.5" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1.9" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1.3" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+
+        <!-- Shadow under the right shoe only while it is down. -->
+        <KeyedObject objectId="1:500">
+            <KeyedProperty property="opacity">
+                <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1" frame="16" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="29" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+
+        <!-- Arms swing against the kicking leg. -->
+        <KeyedObject objectId="1:150">
+            <KeyedProperty property="rotation">
+                <KeyFrameDouble value="-0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="18" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.08" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.1" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+        <KeyedObject objectId="1:160">
+            <KeyedProperty property="rotation">
+                <KeyFrameDouble value="0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0" frame="18" interpolationType="hold"/>
+                <KeyFrameDouble value="0" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.08" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.1" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+
+        <!-- He watches the ball out to the wall and back under his foot, then looks up at the wall to pass. -->
+        <KeyedObject objectId="1:120">
+            <KeyedProperty property="x">
+                <KeyFrameDouble value="8" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="8" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.441" x2="0.667" y2="0.77"/></KeyFrameDouble>
+                <KeyFrameDouble value="3" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="3" frame="94" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="8" frame="114" interpolationType="hold"/>
+                <KeyFrameDouble value="8" frame="120"/>
+            </KeyedProperty>
+            <KeyedProperty property="y">
+                <KeyFrameDouble value="3" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="3" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333" y1="0.441" x2="0.667" y2="0.77"/></KeyFrameDouble>
+                <KeyFrameDouble value="6" frame="52" interpolationType="hold"/>
+                <KeyFrameDouble value="6" frame="94" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="3" frame="114" interpolationType="hold"/>
+                <KeyFrameDouble value="3" frame="120"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+</Exercise>
