@@ -13,10 +13,12 @@ export type ExerciseSources = {
   /**
    * The Rig's RML: one `<Artboard>` holding Steini, with the ids every Exercise keys. Its ball designs
    * are marked `ballDesign="…"`, and `currentBall="…"` on its `<Rive>` names the one every Exercise gets.
+   * A part drawn once per View is marked `view="…"`, keeping its ids in each.
    */
   rig: string;
   /**
-   * One Exercise's RML: an `<Exercise>` of the optional parts it chooses (`<Part name="Ball"/>`), its
+   * One Exercise's RML: an `<Exercise>` of the View it is seen in (`<View name="Side"/>`, or the Front
+   * View if none), the optional parts it chooses (`<Part name="Ball"/>`), its
    * `<Pose>`s and its animation: its `<StateMachineLayer>`s, which join the Rig's `Exercise` state machine, and
    * their animations.
    */
@@ -108,6 +110,17 @@ export class FeatheredFill extends Error {
   }
 }
 
+export class UnknownView extends Error {
+  override name = 'UnknownView';
+
+  readonly view: string;
+
+  constructor(view: string) {
+    super(`The Exercise is seen in the ${view} View, but no part in the Rig has view="${view}"`);
+    this.view = view;
+  }
+}
+
 export class MoveOfUnposedProperty extends Error {
   override name = 'MoveOfUnposedProperty';
 
@@ -131,6 +144,7 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   refuseFeathers([rig, ...moves.values(), exercise]);
 
   includeCurrentBall(rig, artboard);
+  includeView(artboard, exercise);
   const leftOut = chooseParts(artboard, exercise);
   const parts = partsById(artboard);
   const keyed = (objectId: string) => partKeyed(parts, leftOut, objectId);
@@ -139,7 +153,7 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   for (const element of exercise.children) {
     if (element.name === 'Pose') pose(keyed, element);
     else if (element.name === 'StateMachineLayer') exerciseLayers.push(element);
-    else if (element.name !== 'Part') artboard.children.push(element);
+    else if (element.name !== 'Part' && element.name !== 'View') artboard.children.push(element);
   }
   if (exerciseLayers.length > 0) stateMachineOf(artboard).children.unshift(...exerciseLayers);
   placeMoves(exercise, moves, (track) => posedValue(keyed(track.objectId), track));
@@ -173,20 +187,35 @@ function artboardOf(rig: RmlElement): RmlElement {
 function includeCurrentBall(rig: RmlElement, artboard: RmlElement): void {
   const current = rig.attributes.get('currentBall');
   rig.attributes.delete('currentBall');
-  const kept = keepOnlyDesign(artboard, current);
+  const kept = keepOnlyMarked(artboard, 'ballDesign', current);
   if (current !== undefined && kept === 0) throw new UnknownBallDesign(current);
 }
 
-/** Leaves out every ball design but `current`, and returns how many it kept. */
-function keepOnlyDesign(element: RmlElement, current: string | undefined): number {
+/** The View an Exercise is seen in when it names none. */
+const defaultView = 'Front';
+
+/**
+ * Keeps only the Rig's drawings for the View the Exercise names (`<View name="Side"/>`), or the Front
+ * View if it names none, without their marks. A part drawn per View keeps its ids in each, so an
+ * Exercise keys it the same way in any View, and each View can stack the parts in its own order.
+ */
+function includeView(artboard: RmlElement, exercise: RmlElement): void {
+  const named = exercise.children.find((element) => element.name === 'View');
+  const view = named === undefined ? defaultView : requiredAttribute(named, 'name');
+  const kept = keepOnlyMarked(artboard, 'view', view);
+  if (named !== undefined && kept === 0) throw new UnknownView(view);
+}
+
+/** Leaves out every element marked `mark="…"` with another value than `value`, and returns how many it kept. */
+function keepOnlyMarked(element: RmlElement, mark: string, value: string | undefined): number {
   let kept = 0;
   element.children = element.children.filter((child) => {
-    const design = child.attributes.get('ballDesign');
-    child.attributes.delete('ballDesign');
-    if (design !== undefined && design === current) kept += 1;
-    return design === undefined || design === current;
+    const marked = child.attributes.get(mark);
+    child.attributes.delete(mark);
+    if (marked !== undefined && marked === value) kept += 1;
+    return marked === undefined || marked === value;
   });
-  for (const child of element.children) kept += keepOnlyDesign(child, current);
+  for (const child of element.children) kept += keepOnlyMarked(child, mark, value);
   return kept;
 }
 
