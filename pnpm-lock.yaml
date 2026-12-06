@@ -219,6 +219,18 @@ importers:
         specifier: workspace:*
         version: link:../../packages/config
 
+  content/rive:
+    devDependencies:
+      '@thjalfurinn/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@thjalfurinn/library-content':
+        specifier: workspace:*
+        version: link:../library
+      '@types/node':
+        specifier: 24.19.2
+        version: 24.19.2
+
   packages/config: {}
 
   packages/contract:
