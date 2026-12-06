@@ -1,2 +1,6 @@
 name: exercises
 main: Rulla
+
+# Tipp-tapp is its own project (one .riv per Exercise, ADR 0021).
+exclude:
+  - tipp

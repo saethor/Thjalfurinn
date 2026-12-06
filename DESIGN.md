@@ -206,5 +206,5 @@ Don't:
 - Don't ship an Exercise animation exported with the Rive splash screen.
 Map: prototypes/brand/steini.html
 Map: prototypes/brand/wordmark.html
-Map: prototypes/rive/tipp-steini (the Exercise animation: glossy Steini playing Tipp-tapp)
+Map: content/rive/tipp (the Exercise animation: glossy Steini playing Tipp-tapp)
 Full: .impeccable/design-full.md (read a section when you need its detail)
