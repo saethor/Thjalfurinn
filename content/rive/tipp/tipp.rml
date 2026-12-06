@@ -2,7 +2,7 @@
     <!--
         Tipp-tapp, played by Steini from the Rig (content/rive/rig, ADR 0022).
         This holds only what is Tipp-tapp's: the parts it chooses, the frame-0
-        pose and the drill.
+        pose and its animation.
 
         Seen from the front: the Player's right foot is on screen left. The
         ball stays still; the feet take turns tapping its top with a small
@@ -28,7 +28,7 @@
     <Pose objectId="1:510" x="206"/>
     <Pose objectId="1:520" x="160"/>
 
-    <!-- The drill's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
+    <!-- Tipp-tapp's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
     <StateMachineLayer name="Tap">
         <AnyState x="200" y="-120"/>
         <ExitState x="400" y="-120"/>

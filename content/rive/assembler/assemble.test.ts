@@ -5,7 +5,7 @@ import {
   KeyOfMissingPart,
   KeyOfUnchosenPart,
   MissingAttribute,
-  MoveOverlapsDrill,
+  MoveOverlapsExerciseKeys,
   MovesOverlap,
   RmlSyntaxError,
   UnknownBallDesign,
@@ -59,7 +59,7 @@ const kneeUps = `
 </Exercise>`;
 
 describe('assembling an Exercise from the Rig', () => {
-  it("poses the Rig's parts, includes the ones the Exercise chooses and adds its drill to the Rig's artboard", () => {
+  it("poses the Rig's parts, includes the ones the Exercise chooses and adds its animation to the Rig's artboard", () => {
     expect(squash(assembleExercise({ moves: [], rig, exercise }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
@@ -125,7 +125,7 @@ describe('assembling an Exercise from the Rig', () => {
     );
   });
 
-  it("plays the Exercise's drill layers in the Rig's Exercise state machine, before the Rig's own blink", () => {
+  it("plays the Exercise's layers in the Rig's Exercise state machine, before the Rig's own blink", () => {
     const blinkingRig = `
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="1:900" name="Steini" id="1:1">
@@ -136,13 +136,13 @@ describe('assembling an Exercise from the Rig', () => {
         <LinearAnimation duration="170" name="Blink" id="1:810"/>
     </Artboard>
 </Rive>`;
-    const drill = `
+    const rolling = `
 <Exercise>
     <StateMachineLayer name="Roll"><AnimationState animationId="1:800" id="1:901"/></StateMachineLayer>
     <LinearAnimation duration="150" name="Roll" id="1:800"/>
 </Exercise>`;
 
-    expect(squash(assembleExercise({ moves: [], rig: blinkingRig, exercise: drill }).rml)).toBe(
+    expect(squash(assembleExercise({ moves: [], rig: blinkingRig, exercise: rolling }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="1:900" name="Steini" id="1:1">
@@ -170,7 +170,9 @@ describe('assembling an Exercise from the Rig', () => {
     const unnamedPart = exercise.replace('<Part name="Ball"/>', '<Part/>');
     const poseOfNothing = exercise.replace('<Pose objectId="1:301"', '<Pose');
 
-    expect(() => assembleExercise({ moves: [], rig, exercise: unnamedPart })).toThrow(new MissingAttribute('Part', 'name'));
+    expect(() => assembleExercise({ moves: [], rig, exercise: unnamedPart })).toThrow(
+      new MissingAttribute('Part', 'name'),
+    );
     expect(() => assembleExercise({ moves: [], rig, exercise: poseOfNothing })).toThrow(
       new MissingAttribute('Pose', 'objectId'),
     );
@@ -291,7 +293,7 @@ const hop = `
     </KeyedObject>
 </Move>`;
 
-/** A drill that stands at `y` and hops at frame 4. */
+/** An Exercise that stands at `y` and hops at frame 4. */
 function hoppingAt(y: number): string {
   return `
 <Exercise>
@@ -302,7 +304,7 @@ function hoppingAt(y: number): string {
 </Exercise>`;
 }
 
-describe('Moves placed in a drill', () => {
+describe("Moves placed in an Exercise's animation", () => {
   it("keys the Move at the frame it is placed, as offsets from the Exercise's pose", () => {
     expect(squash(assembleExercise({ rig, moves: [hop], exercise: hoppingAt(230) }).rml)).toContain(
       squash(`
@@ -327,8 +329,8 @@ describe('Moves placed in a drill', () => {
     expect([peakOf(230), peakOf(287)]).toEqual(['223', '280']);
   });
 
-  it('fails, naming the Move and the drill, when both key one property at overlapping frames', () => {
-    const drillKeyingY = (frames: number[]) =>
+  it("fails, naming the Move and the Exercise's animation, when both key one property at overlapping frames", () => {
+    const keyingY = (frames: number[]) =>
       hoppingAt(230).replace(
         '<Move name="Hop" frame="4"/>',
         `<KeyedObject objectId="1:200">
@@ -339,10 +341,10 @@ describe('Moves placed in a drill', () => {
         <Move name="Hop" frame="4"/>`,
       );
 
-    expect(() => assembleExercise({ rig, moves: [hop], exercise: drillKeyingY([0, 8]) })).toThrow(
-      new MoveOverlapsDrill('Hop', 'Hop', '1:200', 'y'),
+    expect(() => assembleExercise({ rig, moves: [hop], exercise: keyingY([0, 8]) })).toThrow(
+      new MoveOverlapsExerciseKeys('Hop', 'Hop', '1:200', 'y'),
     );
-    expect(squash(assembleExercise({ rig, moves: [hop], exercise: drillKeyingY([0, 48]) }).rml)).toContain(
+    expect(squash(assembleExercise({ rig, moves: [hop], exercise: keyingY([0, 48]) }).rml)).toContain(
       squash(`
 <KeyedProperty property="y">
     <KeyFrameDouble value="230" frame="0"/>
@@ -367,7 +369,10 @@ describe('Moves placed in a drill', () => {
   });
 
   it('fails, naming the element and the attribute, when a placement or a Move leaves out one it needs', () => {
-    const assembling = (exercise: string, move = hop) => () => assembleExercise({ rig, moves: [move], exercise });
+    const assembling =
+      (exercise: string, move = hop) =>
+      () =>
+        assembleExercise({ rig, moves: [move], exercise });
 
     expect(assembling(hoppingAt(230).replace(' frame="4"', ''))).toThrow(new MissingAttribute('Move', 'frame'));
     expect(assembling(hoppingAt(230).replace('<Move name="Hop" ', '<Move '))).toThrow(

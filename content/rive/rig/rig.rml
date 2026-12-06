@@ -4,8 +4,8 @@
         once for every Exercise animation, and his blink. Not a Rive project of
         its own: the build assembles it with one Exercise
         (content/rive/<exercise-id>/), whose <Pose>s give the parts their
-        frame-0 pose and whose drill adds its layers to the `Exercise` state
-        machine (1:900), ahead of the Rig's Blink layer, and its animations.
+        frame-0 pose and whose own layers join the `Exercise` state machine
+        (1:900), ahead of the Rig's Blink layer, with its animations.
 
         Keep the ids: every Exercise keys them. Parts an Exercise poses carry no
         position here (feet, body, ball, hips and ankles, contact shadows); the
@@ -641,7 +641,7 @@
             </Fill>
         </Shape>
 
-        <!-- ============ The Exercise state machine: every drill's layers go in ahead of the blink ============ -->
+        <!-- ============ The Exercise state machine: every Exercise's layers go in ahead of the blink ============ -->
         <StateMachine name="Exercise" id="1:900">
             <StateMachineLayer name="Blink">
                 <AnyState x="200" y="-120"/>
@@ -655,7 +655,7 @@
 
         <!--
             A blink every 170 frames (2.8 s), on its own layer so it doesn't lock
-            to a drill: 170 shares no rhythm with Tipp-tapp's 48-frame tap or
+            to an Exercise's loop: 170 shares no rhythm with Tipp-tapp's 48-frame tap or
             Rúlla's 150-frame roll, so the blink lands somewhere new each loop.
         -->
         <LinearAnimation loopValue="loop" fps="60" duration="170" name="Blink" id="1:810">

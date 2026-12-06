@@ -47,12 +47,32 @@ The elf who coaches every **Player** in the app: he shows each **Exercise** in i
 _Avoid_: Elf, mascot, coach, Þjálfurinn (the app's name)
 
 **Rig**:
-**Steini** with his legs, shoes, mittens and ball, drawn once and shared by every **Exercise** animation, which poses him and uses only the parts it needs. A change to the **Rig** shows up in every **Exercise** animation.
+**Steini** with his legs, shoes, mittens and ball, drawn once and shared by every **Exercise Animation**, which poses him and uses only the **Parts** it needs. A change to the **Rig** shows up in every **Exercise Animation**.
 _Avoid_: Figure, component, puppet, character
 
 **Move**:
-A named piece of the **Rig's** motion, such as a hop, a squash or a blink, defined once and used by every **Exercise** animation that needs it. The **Move** decides how the motion looks; the **Exercise** decides when it happens.
+A named piece of the **Rig's** motion, such as a hop, a squash or a blink, defined once and used by every **Exercise Animation** that needs it. The **Move** decides how the motion looks; the **Exercise** decides when it happens.
 _Avoid_: Clip, tween, animation
+
+**Exercise Animation**:
+**Steini** showing one **Exercise**, built from the **Rig**: its **Pose**, its own motion and the **Moves** it places.
+_Avoid_: Drill (a **Drill** is an **Exercise** done with a ball)
+
+**Part**:
+A piece of the **Rig**, such as a shoe, the hat or the ball. Some are optional: an **Exercise Animation** chooses the optional **Parts** it uses and has none of the others.
+_Avoid_: Prop, layer, component
+
+**Pose**:
+Where an **Exercise Animation** puts the **Rig's** **Parts** at its first frame, the still shown at rest, on pause and with reduced motion. **Moves** are offsets from it.
+_Avoid_: Stance, rest position
+
+**Ball Design**:
+How the ball in the **Rig** looks, such as the classic ball or a World Cup ball. The **Rig** holds several, and one is current for every **Exercise Animation**.
+_Avoid_: Ball skin, ball variant
+
+**Contact Sheet**:
+One image of every **Exercise Animation** built from the **Rig**, each **Pose** beside frames through its loop, for approving a **Rig** or **Move** change at one look.
+_Avoid_: Preview, storyboard
 
 ### Training
 

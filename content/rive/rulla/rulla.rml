@@ -1,7 +1,7 @@
 <Exercise>
     <!--
         Rúlla, played by Steini from the Rig (content/rive/rig, ADR 0022).
-        This holds only what is Rúlla's: the frame-0 pose and the drill.
+        This holds only what is Rúlla's: the frame-0 pose and its animation.
 
         Seen from the front: the Player's right foot is on screen left. The
         right sole rolls the ball in from wide to the middle; a small hop,
@@ -34,7 +34,7 @@
     <Pose objectId="1:510" x="208"/>
     <Pose objectId="1:520" x="94"/>
 
-    <!-- The drill's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
+    <!-- Rúlla's layer of the Rig's Exercise state machine; the Rig blinks on its own layer. -->
     <StateMachineLayer name="Roll">
         <AnyState x="200" y="-120"/>
         <ExitState x="400" y="-120"/>

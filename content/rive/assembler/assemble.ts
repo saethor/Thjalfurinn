@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { movesByName, placeMoves } from './moves.ts';
 import { parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
 
-export { MoveOverlapsDrill, MovesOverlap, UnknownMove } from './moves.ts';
+export { MoveOverlapsExerciseKeys, MovesOverlap, NotAMove, UnknownMove } from './moves.ts';
 export { MissingAttribute, RmlSyntaxError } from './rml.ts';
 
 export type ExerciseSources = {
@@ -16,13 +16,13 @@ export type ExerciseSources = {
   rig: string;
   /**
    * One Exercise's RML: an `<Exercise>` of the optional parts it chooses (`<Part name="Ball"/>`), its
-   * `<Pose>`s and the drill: its `<StateMachineLayer>`s, which join the Rig's `Exercise` state machine, and
+   * `<Pose>`s and its animation: its `<StateMachineLayer>`s, which join the Rig's `Exercise` state machine, and
    * their animations.
    */
   exercise: string;
   /**
    * The Rig's Moves, each one `<Move name="…">` of keyframes from frame 0, written as offsets from the
-   * pose. A drill's `<LinearAnimation>` places one with `<Move name="…" frame="…"/>`.
+   * pose. An Exercise's `<LinearAnimation>` places one with `<Move name="…" frame="…"/>`.
    */
   moves: string[];
 };
@@ -138,13 +138,13 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const parts = partsById(artboard);
   const keyed = (objectId: string) => partKeyed(parts, leftOut, objectId);
   for (const objectId of objectIdsKeyedBy(exercise)) keyed(objectId);
-  const drillLayers: RmlElement[] = [];
+  const exerciseLayers: RmlElement[] = [];
   for (const element of exercise.children) {
     if (element.name === 'Pose') pose(keyed, element);
-    else if (element.name === 'StateMachineLayer') drillLayers.push(element);
+    else if (element.name === 'StateMachineLayer') exerciseLayers.push(element);
     else if (element.name !== 'Part') artboard.children.push(element);
   }
-  if (drillLayers.length > 0) stateMachineOf(artboard).children.unshift(...drillLayers);
+  if (exerciseLayers.length > 0) stateMachineOf(artboard).children.unshift(...exerciseLayers);
   placeMoves(exercise, moves, (objectId, property) => posedValue(keyed(objectId), objectId, property));
 
   const rml = printRml(rig);
@@ -200,7 +200,7 @@ function optionalParts(element: RmlElement, parts = new Set<string>()): Set<stri
   return parts;
 }
 
-/** The Rig's `Exercise` state machine, the artboard's default; its own layers (the blink) play under every drill. */
+/** The Rig's `Exercise` state machine, the artboard's default; its own layers (the blink) play under every Exercise's. */
 function stateMachineOf(artboard: RmlElement): RmlElement {
   const id = artboard.attributes.get('defaultStateMachineId');
   const stateMachine = artboard.children.find(

@@ -1,5 +1,5 @@
-// Moves (ADR 0022): shared motion, keyed once from frame 0 as offsets from the pose. A drill places one
-// with `<Move name="…" frame="…"/>` in its `<LinearAnimation>`, and the assembler keys it there,
+// Moves (ADR 0022): shared motion, keyed once from frame 0 as offsets from the pose. An Exercise
+// animation places one with `<Move name="…" frame="…"/>` in its `<LinearAnimation>`, and the assembler keys it there,
 // adding each offset to the Exercise's pose of that property, so a hop works in any stance.
 
 import { parseRml, type RmlElement, requiredAttribute } from './rml.ts';
@@ -15,18 +15,20 @@ export class UnknownMove extends Error {
   }
 }
 
-export class MoveOverlapsDrill extends Error {
-  override name = 'MoveOverlapsDrill';
+export class MoveOverlapsExerciseKeys extends Error {
+  override name = 'MoveOverlapsExerciseKeys';
 
   readonly move: string;
-  readonly drill: string;
+  readonly animation: string;
   readonly objectId: string;
   readonly property: string;
 
-  constructor(move: string, drill: string, objectId: string, property: string) {
-    super(`The ${move} Move and the ${drill} drill both key ${property} of ${objectId} at overlapping frames`);
+  constructor(move: string, animation: string, objectId: string, property: string) {
+    super(
+      `The ${move} Move and the Exercise's ${animation} animation both key ${property} of ${objectId} at overlapping frames`,
+    );
     this.move = move;
-    this.drill = drill;
+    this.animation = animation;
     this.objectId = objectId;
     this.property = property;
   }
@@ -68,7 +70,7 @@ export function movesByName(sources: string[]): Map<string, RmlElement> {
 /** What a Move's offsets of one property of one Rig part are added to. */
 export type PosedValue = (objectId: string, property: string) => number;
 
-/** Replaces each `<Move>` placed in the Exercise's drill animations with its keyframes, added to the pose. */
+/** Replaces each `<Move>` placed in the Exercise's animations with its keyframes, added to the pose. */
 export function placeMoves(exercise: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
   for (const animation of exercise.children) {
     if (animation.name === 'LinearAnimation') placeMovesIn(animation, moves, posed);
@@ -78,7 +80,6 @@ export function placeMoves(exercise: RmlElement, moves: Map<string, RmlElement>,
 function placeMovesIn(animation: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
   const placements = animation.children.filter((element) => element.name === 'Move');
   animation.children = animation.children.filter((element) => element.name !== 'Move');
-  const drill = requiredAttribute(animation, 'name');
   const placedOn = new Map<RmlElement, Span[]>();
   for (const placement of placements) {
     const name = requiredAttribute(placement, 'name');
@@ -93,9 +94,10 @@ function placeMovesIn(animation: RmlElement, moves: Map<string, RmlElement>, pos
       const spans = placedOn.get(track) ?? [];
       const other = spans.find(({ first, last }) => first <= span.last && span.first <= last);
       if (other !== undefined) throw new MovesOverlap(other.move, name, objectId, property);
-      // Any key already within the span is the drill's: another Move's would have overlapped above.
-      const drillKeys = track.children.map(frameOf).filter((key) => key >= span.first && key <= span.last);
-      if (drillKeys.length > 0) throw new MoveOverlapsDrill(name, drill, objectId, property);
+      // Any key already within the span is the Exercise's own: another Move's would have overlapped above.
+      if (track.children.some((key) => frameOf(key) >= span.first && frameOf(key) <= span.last)) {
+        throw new MoveOverlapsExerciseKeys(name, requiredAttribute(animation, 'name'), objectId, property);
+      }
       track.children = [...track.children, ...moved].sort((a, b) => frameOf(a) - frameOf(b));
       placedOn.set(track, [...spans, span]);
     }

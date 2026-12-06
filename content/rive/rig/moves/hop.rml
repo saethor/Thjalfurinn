@@ -49,7 +49,7 @@
         </KeyedProperty>
     </KeyedObject>
 
-    <!-- Hat tip: lags the hop, then settles, easing on into the drill's next key. -->
+    <!-- Hat tip: lags the hop, then settles, easing on into the Exercise's next key. -->
     <KeyedObject objectId="1:130">
         <KeyedProperty property="rotation">
             <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
