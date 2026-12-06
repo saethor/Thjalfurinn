@@ -7,7 +7,7 @@ The sync fails the deploy, and so leaves the running version in place, when:
 - an **Exercise** id in the database is missing from the files. **Exercises** are only ever marked `retired: true` (ADR 0009).
 - a **Session** uses a **Retired** or unknown **Exercise**, has fewer than 1 or more than 12 **Exercises**, or has the same **Exercise** twice in a row.
 - no built-in **Session** has the Byrjandi **Difficulty**, which would leave a new **Player** nothing to open.
-- an **Exercise**'s animation key (`exercises/<id>.<n>.riv`, ADR 0013) is missing from R2. The owner uploads the `.riv` before merging the PR that points at it, and old keys stay for tablets that cached them.
+- an **Exercise**'s animation key (`exercises/<id>.<hash>.riv`, ADR 0022) is missing from R2. The owner uploads the `.riv` before merging the PR that points at it, and old keys stay for tablets that cached them.
 
 Removing a built-in **Session**'s file deletes the **Session**. Runs keep its id and read "no longer exists" (ADR 0009).
 

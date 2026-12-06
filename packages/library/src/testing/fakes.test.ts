@@ -5,6 +5,6 @@ describeLibraryAdapters('Library fakes', createLibraryFakes);
 
 describeAnimationFiles(
   'Animation files fake',
-  () => createLibraryFakes({ animationKeys: ['exercises/rulla.1.riv'] }).animationFiles,
-  { storedKey: 'exercises/rulla.1.riv' },
+  () => createLibraryFakes({ animationKeys: ['exercises/rulla.0a1b2c3d.riv'] }).animationFiles,
+  { storedKey: 'exercises/rulla.0a1b2c3d.riv' },
 );

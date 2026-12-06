@@ -1,0 +1,62 @@
+<Move name="Hop">
+    <!--
+        The small hop at a foot switch (ADR 0022). Values are offsets, added to
+        the Exercise's value at each frame, so it hops from any stance and
+        rides on the Exercise's own motion; frames count from where the
+        Exercise places it with <Move name="Hop" frame="…"/>.
+
+        Steini rises 7 over 6 frames and lands at 12, stretching on the way up
+        and squashing a frame after landing, when the incoming foot lands; the
+        hat tip lags behind. Place it so frame 13 falls on that foot's landing.
+    -->
+
+    <!-- Body: up and down. -->
+    <KeyedObject objectId="1:100">
+        <KeyedProperty property="y">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.35" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-7" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.85" y2="0.45"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
+        </KeyedProperty>
+        <!-- Stretch on take-off, squash on landing. -->
+        <KeyedProperty property="scaleY">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0.03" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-0.05" frame="13" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="19" interpolationType="hold"/>
+        </KeyedProperty>
+        <KeyedProperty property="scaleX">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-0.02" frame="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0.04" frame="13" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="19" interpolationType="hold"/>
+        </KeyedProperty>
+    </KeyedObject>
+
+    <!-- Hips ride with the body. -->
+    <KeyedObject objectId="1:301">
+        <KeyedProperty property="y">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.35" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-7" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.85" y2="0.45"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
+        </KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:311">
+        <KeyedProperty property="y">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.35" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-7" frame="6" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0" x2="0.85" y2="0.45"/></KeyFrameDouble>
+            <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
+        </KeyedProperty>
+    </KeyedObject>
+
+    <!-- Hat tip: lags the hop, then settles; after frame 18 the Exercise's own motion takes it on, or this ease where it holds still. -->
+    <KeyedObject objectId="1:130">
+        <KeyedProperty property="rotation">
+            <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0.07" frame="4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="-0.05" frame="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+            <KeyFrameDouble value="0.02" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+        </KeyedProperty>
+    </KeyedObject>
+</Move>

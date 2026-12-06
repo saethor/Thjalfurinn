@@ -13,7 +13,7 @@ export function describeAnimationFiles(
   describe(name, () => {
     it('says a stored file exists, and one never uploaded doesn’t', async () => {
       const files = make();
-      const neverUploaded = `exercises/never-uploaded-${Math.random().toString(36).slice(2, 10)}.1.riv`;
+      const neverUploaded = `exercises/never-uploaded.${Math.random().toString(16).slice(2, 10).padEnd(8, '0')}.riv`;
 
       expect(await files.exists(storedKey)).toBe(true);
       expect(await files.exists(neverUploaded)).toBe(false);
