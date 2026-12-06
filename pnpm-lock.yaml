@@ -221,6 +221,9 @@ importers:
 
   content/rive:
     devDependencies:
+      '@rive-app/canvas-lite':
+        specifier: 2.54.0
+        version: 2.54.0
       '@thjalfurinn/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -230,6 +233,9 @@ importers:
       '@types/node':
         specifier: 24.19.2
         version: 24.19.2
+      playwright:
+        specifier: 1.65.2
+        version: 1.65.2
 
   packages/config: {}
 

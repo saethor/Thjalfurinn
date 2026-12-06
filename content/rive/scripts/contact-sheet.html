@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  The contact sheet's page (ADR 0022). scripts/contact-sheet.ts serves it with rive.js, rive.wasm and
+  every Exercise's .riv from @rive-app/canvas-lite, the player the app uses, so a Feather draws hard
+  here as it does in the app. Each row is one Exercise: frame 0 (the key pose), then frames through
+  its drill's loop (the .riv keeps no animation names, so the build says how long the loop is), played by the "Exercise" state machine.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { margin: 0; background: #fff; font: 14px system-ui, sans-serif; color: #222; }
+      #sheet { display: inline-block; padding: 16px; }
+      .row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; }
+      .name { width: 96px; padding-top: 8px; font-weight: 600; }
+      figure { margin: 0; text-align: center; }
+      canvas { display: block; width: 200px; height: 200px; background: #f4f1ea; }
+      figcaption { padding-top: 4px; font-size: 12px; color: #666; }
+    </style>
+    <script src="/rive.js"></script>
+  </head>
+  <body>
+    <div id="sheet"></div>
+    <script>
+      const framesThroughTheLoop = 6;
+      const size = 400;
+
+      window.contactSheet = (async () => {
+        rive.RuntimeLoader.setWasmUrl('/rive.wasm');
+        const runtime = await rive.RuntimeLoader.awaitInstance();
+        const exercises = await (await fetch('/exercises.json')).json();
+        for (const exercise of exercises) {
+          const bytes = new Uint8Array(await (await fetch(`/riv/${exercise.file}`)).arrayBuffer());
+          await addRow(runtime, exercise, await runtime.load(bytes));
+        }
+      })();
+
+      async function addRow(runtime, { id, loopSeconds }, file) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = id;
+        row.append(name);
+        document.getElementById('sheet').append(row);
+
+        const artboard = file.defaultArtboard();
+        const machine = new runtime.StateMachineInstance(artboard.stateMachineByName('Exercise'), artboard);
+        let played = 0;
+        for (let frame = 0; frame < framesThroughTheLoop; frame += 1) {
+          const at = (loopSeconds * frame) / framesThroughTheLoop;
+          machine.advance(at - played);
+          artboard.advance(at - played);
+          played = at;
+          row.append(draw(runtime, artboard, frame === 0 ? 'frame 0' : `${at.toFixed(2)} s`));
+        }
+      }
+
+      function draw(runtime, artboard, caption) {
+        const figure = document.createElement('figure');
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const renderer = runtime.makeRenderer(canvas);
+        renderer.beginFrame();
+        renderer.save();
+        renderer.align(
+          runtime.Fit.contain,
+          runtime.Alignment.center,
+          { minX: 0, minY: 0, maxX: size, maxY: size },
+          artboard.bounds,
+        );
+        artboard.draw(renderer);
+        renderer.restore();
+        renderer.flush();
+        runtime.resolveAnimationFrame();
+        const label = document.createElement('figcaption');
+        label.textContent = caption;
+        figure.append(canvas, label);
+        return figure;
+      }
+    </script>
+  </body>
+</html>

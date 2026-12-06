@@ -9,8 +9,10 @@
     "check:animations": "node scripts/check-keys.ts"
   },
   "devDependencies": {
+    "@rive-app/canvas-lite": "2.54.0",
     "@thjalfurinn/config": "workspace:*",
     "@thjalfurinn/library-content": "workspace:*",
-    "@types/node": "24.19.2"
+    "@types/node": "24.19.2",
+    "playwright": "1.65.2"
   }
 }
