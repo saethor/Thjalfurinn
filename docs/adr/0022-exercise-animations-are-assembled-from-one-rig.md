@@ -22,6 +22,7 @@ The rest of ADR 0013's and ADR 0021's contract stays as it is.
 
 ## Consequences
 
-- The Rig's gloss uses `Feather`, which ADR 0013 lists as unsupported by `@rive-app/react-canvas-lite`, even though Tipp-tapp and Rúlla already use it. Before the **Rig** is built, a check in the browser decides whether Feather stays (and the contract is amended) or the highlights become hard-edged.
+- **No Feather.** `@rive-app/react-canvas-lite` keeps a feathered fill's offset but drops its blur. In a browser check, Tipp-tapp's soft shading came out as hard grey crescents. That cel-shaded look is what shipped and was approved, so the **Rig** draws its shading as deliberate hard shapes with no `Feather`. This settles ADR 0013's ban, which Tipp-tapp and Rúlla had broken. Switching to `@rive-app/react-webgl2` to get soft shading was not chosen: it means a bigger download and one WebGL canvas per animation, and the start screen shows many at once.
+- **The contact sheet is rendered by `@rive-app/canvas-lite` in a browser, never by the Rive CLI.** The CLI's renderer draws features the app's player doesn't, so its screenshots can't be trusted for review.
 - Tipp-tapp and Rúlla move onto the **Rig**. Rebuilt, they must match their current screenshots, apart from the blink length, before their single-file RML is deleted.
 - Shared poses, a side view and a second **Rig** wait until an **Exercise** needs them.
