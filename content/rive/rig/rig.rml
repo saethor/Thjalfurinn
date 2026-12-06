@@ -45,6 +45,15 @@
                                          rest of Steini is his front drawing
                                          (ADR 0021).
 
+        Stacking, front to back (earlier siblings draw on top): the shoes,
+        the ball, Steini, then the legs, so a sole stays on the ball and a
+        ball played up in front of him stays seen. In the Front View a leg
+        that hooks round the ball can come in front of it for a while: an
+        Exercise keys drawTargetId of the leg's Stacking rule (Leg R 1:330,
+        Leg L 1:340) with <KeyFrameId value="…" interpolationType="hold"/>,
+        to 1:332 / 1:342 (in front of the ball, only with the Ball) and back
+        to 1:331 / 1:341 (behind Steini, the default).
+
         The ball comes in designs, each a whole Ball (1:400) marked
         ballDesign="…" and keeping the ball's ids. currentBall="…" on <Rive>
         above names the one every Exercise with the ball gets; the build leaves
@@ -143,6 +152,146 @@
                 <Fill name="Ink">
                     <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                 </Fill>
+            </Shape>
+        </Node>
+
+        <!-- ============ The ball. Origin on the ground under it. ============ -->
+        <!--
+            In front of Steini, so a ball played up in front of him stays seen,
+            and behind the shoes, so a sole or a toe stays on top of it. Its top
+            drawing, Spec (1:401), is what a leg is drawn in front of when an
+            Exercise brings it in front of the ball: every ball design keeps it.
+        -->
+        <!--
+            A classic football: a black pentagon in the middle, five more
+            turning away round the rim (clipped by the ball), and the seams
+            between the white hexagons. Shading sits over the panels so they
+            curve with the ball.
+        -->
+        <Node y="296" name="Ball" id="1:400" part="Ball" ballDesign="Classic">
+            <!-- Gloss, lit from top left like Steini: a spec, a pip, a translucent sheen, a shade and a rim. -->
+            <Shape x="-4" y="-31" rotation="0.65" name="Spec" id="1:401">
+                <Ellipse width="5" height="9" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="White">
+                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
+                </Fill>
+            </Shape>
+            <Shape x="-20" y="-34" rotation="0.3" name="Spec pip">
+                <Ellipse width="3.5" height="6" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="White">
+                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-26" name="Outline">
+                <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                <Stroke thickness="5" cap="round" join="round" name="Ink">
+                    <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                </Stroke>
+            </Shape>
+            <Node x="0" y="-26" name="Sheen clip">
+                <ClippingShape sourceId="1:420" name="Inside the ball"/>
+                <Shape x="-12" y="-6" rotation="0.35" name="Sheen">
+                    <Ellipse width="13" height="32" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="White">
+                        <SolidColor colorValue="73FFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+            </Node>
+            <Node x="0" y="-26" name="Shading">
+                <ClippingShape sourceId="1:605" name="Inside the leather"/>
+                <Shape name="Rim">
+                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                    <Ellipse x="-4" y="-4" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
+                    <Fill fillRule="evenOdd" name="Rim">
+                        <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape name="Shade">
+                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                    <Ellipse x="-8" y="-9" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
+                    <Fill fillRule="evenOdd" name="Shade">
+                        <SolidColor colorValue="7A0D0F1A" name="Print Ink"/>
+                    </Fill>
+                </Shape>
+            </Node>
+
+            <!-- Panels turn as the ball rolls (rotation = distance / radius); the light stays put. -->
+            <Node x="0" y="-26" name="Panels" id="1:430">
+                <ClippingShape sourceId="1:420" name="Inside the ball"/>
+                <Shape name="Seams">
+                    <PointsPath name="S1"><StraightVertex x="0" y="-11"/><StraightVertex x="0" y="-17.5"/></PointsPath>
+                    <PointsPath name="S2"><StraightVertex x="10.46" y="-3.4"/><StraightVertex x="16.64" y="-5.41"/></PointsPath>
+                    <PointsPath name="S3"><StraightVertex x="6.47" y="8.9"/><StraightVertex x="10.29" y="14.16"/></PointsPath>
+                    <PointsPath name="S4"><StraightVertex x="-6.47" y="8.9"/><StraightVertex x="-10.29" y="14.16"/></PointsPath>
+                    <PointsPath name="S5"><StraightVertex x="-10.46" y="-3.4"/><StraightVertex x="-16.64" y="-5.41"/></PointsPath>
+                    <PointsPath name="R1"><StraightVertex x="9.04" y="-24.06"/><StraightVertex x="13.25" y="-35.3"/></PointsPath>
+                    <PointsPath name="R2"><StraightVertex x="-9.04" y="-24.06"/><StraightVertex x="-13.25" y="-35.3"/></PointsPath>
+                    <PointsPath name="R3"><StraightVertex x="25.68" y="1.16"/><StraightVertex x="37.67" y="1.7"/></PointsPath>
+                    <PointsPath name="R4"><StraightVertex x="20.09" y="-16.03"/><StraightVertex x="29.48" y="-23.51"/></PointsPath>
+                    <PointsPath name="R5"><StraightVertex x="6.84" y="24.78"/><StraightVertex x="10.03" y="36.35"/></PointsPath>
+                    <PointsPath name="R6"><StraightVertex x="21.45" y="14.16"/><StraightVertex x="31.47" y="20.77"/></PointsPath>
+                    <PointsPath name="R7"><StraightVertex x="-21.45" y="14.16"/><StraightVertex x="-31.47" y="20.77"/></PointsPath>
+                    <PointsPath name="R8"><StraightVertex x="-6.84" y="24.78"/><StraightVertex x="-10.03" y="36.35"/></PointsPath>
+                    <PointsPath name="R9"><StraightVertex x="-20.09" y="-16.03"/><StraightVertex x="-29.48" y="-23.51"/></PointsPath>
+                    <PointsPath name="R10"><StraightVertex x="-25.68" y="1.16"/><StraightVertex x="-37.67" y="1.7"/></PointsPath>
+                    <Stroke thickness="2.5" cap="round" join="round" name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Stroke>
+                </Shape>
+                <Shape name="Pentagons">
+                    <PointsPath isClosed="true" name="Centre">
+                        <StraightVertex x="0" y="-11" radius="1.5"/>
+                        <StraightVertex x="10.46" y="-3.4" radius="1.5"/>
+                        <StraightVertex x="6.47" y="8.9" radius="1.5"/>
+                        <StraightVertex x="-6.47" y="8.9" radius="1.5"/>
+                        <StraightVertex x="-10.46" y="-3.4" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Fill>
+                </Shape>
+                <!-- The rim pentagons: one shape each, a vertex pointing back at the centre. -->
+                <Shape x="0" y="-27" rotation="-3.1416" name="Rim 1">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
+                </Shape>
+                <Shape x="25.68" y="-8.34" rotation="-1.885" name="Rim 2">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
+                </Shape>
+                <Shape x="15.87" y="21.84" rotation="-0.6283" name="Rim 3">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
+                </Shape>
+                <Shape x="-15.87" y="21.84" rotation="0.6283" name="Rim 4">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
+                </Shape>
+                <Shape x="-25.68" y="-8.34" rotation="1.885" name="Rim 5">
+                    <PointsPath isClosed="true" name="Path">
+                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
+                    </PointsPath>
+                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
+                </Shape>
+            </Node>
+
+            <Shape x="0" y="-26" name="Leather" id="1:605">
+                <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                <Fill name="White">
+                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
+                </Fill>
+            </Shape>
+            <!-- Clip for the panels: geometry only, never drawn. -->
+            <Shape x="0" y="-26" name="Ball clip" id="1:420">
+                <Ellipse width="50" height="50" originX="0.5" originY="0.5" name="Path"/>
             </Shape>
         </Node>
 
@@ -589,7 +738,7 @@
                             <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                         </Fill>
                     </Shape>
-                    <Shape name="Arm">
+                    <Shape name="Arm" id="1:161">
                         <PointsPath name="Path">
                             <CubicDetachedVertex x="0" y="0" outRotation="0.346" outDistance="15.6"/>
                             <CubicDetachedVertex x="40" y="32" inRotation="-2.214" inDistance="20"/>
@@ -600,140 +749,6 @@
                     </Shape>
                 </Node>
             </Node>
-        </Node>
-
-        <!-- ============ The ball. Origin on the ground under it. ============ -->
-        <!--
-            A classic football: a black pentagon in the middle, five more
-            turning away round the rim (clipped by the ball), and the seams
-            between the white hexagons. Shading sits over the panels so they
-            curve with the ball.
-        -->
-        <Node y="296" name="Ball" id="1:400" part="Ball" ballDesign="Classic">
-            <!-- Gloss, lit from top left like Steini: a spec, a pip, a translucent sheen, a shade and a rim. -->
-            <Shape x="-4" y="-31" rotation="0.65" name="Spec">
-                <Ellipse width="5" height="9" originX="0.5" originY="0.5" name="Path"/>
-                <Fill name="White">
-                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
-                </Fill>
-            </Shape>
-            <Shape x="-20" y="-34" rotation="0.3" name="Spec pip">
-                <Ellipse width="3.5" height="6" originX="0.5" originY="0.5" name="Path"/>
-                <Fill name="White">
-                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
-                </Fill>
-            </Shape>
-            <Shape x="0" y="-26" name="Outline">
-                <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
-                <Stroke thickness="5" cap="round" join="round" name="Ink">
-                    <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                </Stroke>
-            </Shape>
-            <Node x="0" y="-26" name="Sheen clip">
-                <ClippingShape sourceId="1:420" name="Inside the ball"/>
-                <Shape x="-12" y="-6" rotation="0.35" name="Sheen">
-                    <Ellipse width="13" height="32" originX="0.5" originY="0.5" name="Path"/>
-                    <Fill name="White">
-                        <SolidColor colorValue="73FFFFFF" name="Sticker White"/>
-                    </Fill>
-                </Shape>
-            </Node>
-            <Node x="0" y="-26" name="Shading">
-                <ClippingShape sourceId="1:605" name="Inside the leather"/>
-                <Shape name="Rim">
-                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
-                    <Ellipse x="-4" y="-4" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
-                    <Fill fillRule="evenOdd" name="Rim">
-                        <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
-                    </Fill>
-                </Shape>
-                <Shape name="Shade">
-                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
-                    <Ellipse x="-8" y="-9" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
-                    <Fill fillRule="evenOdd" name="Shade">
-                        <SolidColor colorValue="7A0D0F1A" name="Print Ink"/>
-                    </Fill>
-                </Shape>
-            </Node>
-
-            <!-- Panels turn as the ball rolls (rotation = distance / radius); the light stays put. -->
-            <Node x="0" y="-26" name="Panels" id="1:430">
-                <ClippingShape sourceId="1:420" name="Inside the ball"/>
-                <Shape name="Seams">
-                    <PointsPath name="S1"><StraightVertex x="0" y="-11"/><StraightVertex x="0" y="-17.5"/></PointsPath>
-                    <PointsPath name="S2"><StraightVertex x="10.46" y="-3.4"/><StraightVertex x="16.64" y="-5.41"/></PointsPath>
-                    <PointsPath name="S3"><StraightVertex x="6.47" y="8.9"/><StraightVertex x="10.29" y="14.16"/></PointsPath>
-                    <PointsPath name="S4"><StraightVertex x="-6.47" y="8.9"/><StraightVertex x="-10.29" y="14.16"/></PointsPath>
-                    <PointsPath name="S5"><StraightVertex x="-10.46" y="-3.4"/><StraightVertex x="-16.64" y="-5.41"/></PointsPath>
-                    <PointsPath name="R1"><StraightVertex x="9.04" y="-24.06"/><StraightVertex x="13.25" y="-35.3"/></PointsPath>
-                    <PointsPath name="R2"><StraightVertex x="-9.04" y="-24.06"/><StraightVertex x="-13.25" y="-35.3"/></PointsPath>
-                    <PointsPath name="R3"><StraightVertex x="25.68" y="1.16"/><StraightVertex x="37.67" y="1.7"/></PointsPath>
-                    <PointsPath name="R4"><StraightVertex x="20.09" y="-16.03"/><StraightVertex x="29.48" y="-23.51"/></PointsPath>
-                    <PointsPath name="R5"><StraightVertex x="6.84" y="24.78"/><StraightVertex x="10.03" y="36.35"/></PointsPath>
-                    <PointsPath name="R6"><StraightVertex x="21.45" y="14.16"/><StraightVertex x="31.47" y="20.77"/></PointsPath>
-                    <PointsPath name="R7"><StraightVertex x="-21.45" y="14.16"/><StraightVertex x="-31.47" y="20.77"/></PointsPath>
-                    <PointsPath name="R8"><StraightVertex x="-6.84" y="24.78"/><StraightVertex x="-10.03" y="36.35"/></PointsPath>
-                    <PointsPath name="R9"><StraightVertex x="-20.09" y="-16.03"/><StraightVertex x="-29.48" y="-23.51"/></PointsPath>
-                    <PointsPath name="R10"><StraightVertex x="-25.68" y="1.16"/><StraightVertex x="-37.67" y="1.7"/></PointsPath>
-                    <Stroke thickness="2.5" cap="round" join="round" name="Ink">
-                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                    </Stroke>
-                </Shape>
-                <Shape name="Pentagons">
-                    <PointsPath isClosed="true" name="Centre">
-                        <StraightVertex x="0" y="-11" radius="1.5"/>
-                        <StraightVertex x="10.46" y="-3.4" radius="1.5"/>
-                        <StraightVertex x="6.47" y="8.9" radius="1.5"/>
-                        <StraightVertex x="-6.47" y="8.9" radius="1.5"/>
-                        <StraightVertex x="-10.46" y="-3.4" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink">
-                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                    </Fill>
-                </Shape>
-                <!-- The rim pentagons: one shape each, a vertex pointing back at the centre. -->
-                <Shape x="0" y="-27" rotation="-3.1416" name="Rim 1">
-                    <PointsPath isClosed="true" name="Path">
-                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
-                </Shape>
-                <Shape x="25.68" y="-8.34" rotation="-1.885" name="Rim 2">
-                    <PointsPath isClosed="true" name="Path">
-                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
-                </Shape>
-                <Shape x="15.87" y="21.84" rotation="-0.6283" name="Rim 3">
-                    <PointsPath isClosed="true" name="Path">
-                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
-                </Shape>
-                <Shape x="-15.87" y="21.84" rotation="0.6283" name="Rim 4">
-                    <PointsPath isClosed="true" name="Path">
-                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
-                </Shape>
-                <Shape x="-25.68" y="-8.34" rotation="1.885" name="Rim 5">
-                    <PointsPath isClosed="true" name="Path">
-                        <StraightVertex x="0" y="-9.5" radius="1.5"/><StraightVertex x="9.04" y="-2.94" radius="1.5"/><StraightVertex x="5.58" y="7.69" radius="1.5"/><StraightVertex x="-5.58" y="7.69" radius="1.5"/><StraightVertex x="-9.04" y="-2.94" radius="1.5"/>
-                    </PointsPath>
-                    <Fill name="Ink"><SolidColor colorValue="FF0D0F1A" name="Print Ink"/></Fill>
-                </Shape>
-            </Node>
-
-            <Shape x="0" y="-26" name="Leather" id="1:605">
-                <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
-                <Fill name="White">
-                    <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
-                </Fill>
-            </Shape>
-            <!-- Clip for the panels: geometry only, never drawn. -->
-            <Shape x="0" y="-26" name="Ball clip" id="1:420">
-                <Ellipse width="50" height="50" originX="0.5" originY="0.5" name="Path"/>
-            </Shape>
         </Node>
 
         <!-- Side View: the far (left) shoe in profile, behind Steini and the ball; Leg L follows it. -->
@@ -777,8 +792,28 @@
             <Stroke thickness="8" cap="round" join="round" name="Ink">
                 <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
             </Stroke>
+            <!-- Behind Steini unless an Exercise keys drawTargetId to 1:332, in front of the ball. -->
+            <DrawRules drawTargetId="1:331" name="Stacking" id="1:330">
+                <DrawTarget drawableId="1:161" placementValue="after" name="Behind Steini" id="1:331"/>
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:332" part="Ball"/>
+            </DrawRules>
         </Shape>
-        <Shape name="Leg L">
+        <Shape name="Leg L" view="Front">
+            <PointsPath name="Path">
+                <CubicDetachedVertex id="1:311"/>
+                <CubicDetachedVertex id="1:312"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" join="round" name="Ink">
+                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+            </Stroke>
+            <!-- Behind Steini unless an Exercise keys drawTargetId to 1:342, in front of the ball. -->
+            <DrawRules drawTargetId="1:341" name="Stacking" id="1:340">
+                <DrawTarget drawableId="1:161" placementValue="after" name="Behind Steini" id="1:341"/>
+                <DrawTarget drawableId="1:401" placementValue="before" name="In front of the ball" id="1:342" part="Ball"/>
+            </DrawRules>
+        </Shape>
+        <!-- Side View: the far leg, behind its shoe. -->
+        <Shape name="Leg L" view="Side">
             <PointsPath name="Path">
                 <CubicDetachedVertex id="1:311"/>
                 <CubicDetachedVertex id="1:312"/>
