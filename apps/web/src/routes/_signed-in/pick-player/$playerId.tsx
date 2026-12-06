@@ -100,7 +100,10 @@ function EnterPin() {
         </button>
         <EraseKey disabled={locked || entering.isPending} onErase={() => typed({ type: 'erased' })} />
       </div>
-      <Link to="/pick-player" className="self-start underline">
+      <Link
+        to="/pick-player"
+        className="self-start rounded-full bg-sticker-white px-6 py-3 font-extrabold text-print-ink"
+      >
         <Trans>Back</Trans>
       </Link>
     </>
