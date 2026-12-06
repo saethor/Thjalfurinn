@@ -17,6 +17,6 @@ export const skaeri: Exercise = {
       why: 'Gabb! Varnarmaðurinn fer í ranga átt og þú kemst fram hjá – eins og Yamal á kantinum.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/skaeri.27f3e59e.riv', stateMachine: 'Exercise' },
   retired: false,
 };
