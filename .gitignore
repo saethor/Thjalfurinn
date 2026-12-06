@@ -37,3 +37,6 @@ dev-dist/
 
 # Logs
 *.log
+
+# TanStack Router scratch files from route generation
+.tanstack/
