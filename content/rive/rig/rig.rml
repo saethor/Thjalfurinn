@@ -29,6 +29,14 @@
         at low alpha, highlights and rims are Sticker White. No coloured
         shadows, no glows.
 
+        Every edge is hard (The Vinyl Gloss Rule): no Feather, and the build
+        fails on one (ADR 0022). A shade, rim or band sheen is a crescent: a
+        "<part> shading" node clipped to the part, under its "<part> outline",
+        holding the part's path and a Cut, the same path moved, filled
+        even-odd, so what shows is the part less the Cut. The moves are what
+        the app drew from the old feathered fills, so they are in artboard
+        units: under the Art's 0.82 scale the stone's cut is 20, 22 there.
+
         Seen from the front: the Player's right foot is on screen left.
     -->
     <Artboard defaultStateMachineId="1:900" width="320" height="320" x="0" y="0" name="Steini" id="1:1">
@@ -36,9 +44,8 @@
         <Node name="Foot R" id="1:200">
             <Shape name="Shoe gloss">
                 <Ellipse x="-5" y="-4" width="15" height="5" originX="0.5" originY="0.5" name="Path"/>
-                <Fill fillRule="clockwise" name="Spec">
+                <Fill name="Spec">
                     <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
-                    <Feather strength="1.5" name="Soft"/>
                 </Fill>
             </Shape>
             <Shape name="Shoe">
@@ -51,9 +58,8 @@
         <Node name="Foot L" id="1:210">
             <Shape name="Shoe gloss">
                 <Ellipse x="-5" y="-4" width="15" height="5" originX="0.5" originY="0.5" name="Path"/>
-                <Fill fillRule="clockwise" name="Spec">
+                <Fill name="Spec">
                     <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
-                    <Feather strength="1.5" name="Soft"/>
                 </Fill>
             </Shape>
             <Shape name="Shoe">
@@ -126,7 +132,38 @@
 
                 <!-- The hat. Only the cone and its football sway, from the band. -->
                 <Node x="6" y="-8" name="Hat">
-                    <Shape x="120" y="113" name="Band">
+                    <Shape x="120" y="113" name="Band outline">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-66" y="-5" outRotation="-0.237836" outDistance="45.2745"/>
+                            <CubicDetachedVertex x="66" y="-5" inRotation="-2.90376" inDistance="45.2745"/>
+                            <CubicDetachedVertex x="68" y="13" outRotation="-2.93855" outDistance="46.2841"/>
+                            <CubicDetachedVertex x="-68" y="13" inRotation="-0.203045" inDistance="46.2841"/>
+                        </PointsPath>
+                        <Stroke thickness="6" cap="round" join="round" name="Ink">
+                            <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                        </Stroke>
+                    </Shape>
+                    <Node x="120" y="113" name="Band shading">
+                        <ClippingShape sourceId="1:600" name="Inside the band"/>
+                        <Shape name="Sheen">
+                            <PointsPath isClosed="true" name="Path">
+                                <CubicDetachedVertex x="-66" y="-5" outRotation="-0.237836" outDistance="45.2745"/>
+                                <CubicDetachedVertex x="66" y="-5" inRotation="-2.90376" inDistance="45.2745"/>
+                                <CubicDetachedVertex x="68" y="13" outRotation="-2.93855" outDistance="46.2841"/>
+                                <CubicDetachedVertex x="-68" y="13" inRotation="-0.203045" inDistance="46.2841"/>
+                            </PointsPath>
+                            <PointsPath y="6.1" isClosed="true" name="Cut">
+                                <CubicDetachedVertex x="-66" y="-5" outRotation="-0.237836" outDistance="45.2745"/>
+                                <CubicDetachedVertex x="66" y="-5" inRotation="-2.90376" inDistance="45.2745"/>
+                                <CubicDetachedVertex x="68" y="13" outRotation="-2.93855" outDistance="46.2841"/>
+                                <CubicDetachedVertex x="-68" y="13" inRotation="-0.203045" inDistance="46.2841"/>
+                            </PointsPath>
+                            <Fill fillRule="evenOdd" name="Sheen">
+                                <SolidColor colorValue="40FFFFFF" name="Sticker White"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+                    <Shape x="120" y="113" name="Band" id="1:600">
                         <PointsPath isClosed="true" name="Path">
                             <CubicDetachedVertex x="-66" y="-5" outRotation="-0.237836" outDistance="45.2745"/>
                             <CubicDetachedVertex x="66" y="-5" inRotation="-2.90376" inDistance="45.2745"/>
@@ -136,13 +173,6 @@
                         <Fill name="Deep Cobalt">
                             <SolidColor colorValue="FF14238A" name="Deep Cobalt"/>
                         </Fill>
-                        <Fill fillRule="clockwise" name="Sheen">
-                            <SolidColor colorValue="40FFFFFF" name="Sticker White"/>
-                            <Feather strength="4" inner="true" offsetX="0" offsetY="5" name="Top edge"/>
-                        </Fill>
-                        <Stroke thickness="6" cap="round" join="round" name="Ink">
-                            <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                        </Stroke>
                     </Shape>
 
                     <!-- Pivot at the cone's bottom-left corner, on the band. -->
@@ -159,18 +189,27 @@
                                 <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                             </Fill>
                         </Shape>
-                        <Shape x="146" y="-56" name="Football">
+                        <Shape x="146" y="-56" name="Football outline">
+                            <Ellipse width="26" height="26" originX="0.5" originY="0.5" name="Path"/>
+                            <Stroke thickness="6" cap="round" join="round" name="Ink">
+                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                            </Stroke>
+                        </Shape>
+                        <Node x="146" y="-56" name="Football shading">
+                            <ClippingShape sourceId="1:601" name="Inside the football"/>
+                            <Shape name="Shade">
+                                <Ellipse width="26" height="26" originX="0.5" originY="0.5" name="Path"/>
+                                <Ellipse x="-4.88" y="-6.1" width="26" height="26" originX="0.5" originY="0.5" name="Cut"/>
+                                <Fill fillRule="evenOdd" name="Shade">
+                                    <SolidColor colorValue="400D0F1A" name="Print Ink"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Shape x="146" y="-56" name="Football" id="1:601">
                             <Ellipse width="26" height="26" originX="0.5" originY="0.5" name="Path"/>
                             <Fill name="White">
                                 <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
                             </Fill>
-                            <Fill fillRule="clockwise" name="Shade">
-                                <SolidColor colorValue="400D0F1A" name="Print Ink"/>
-                                <Feather strength="6" inner="true" offsetX="-4" offsetY="-5" name="Core"/>
-                            </Fill>
-                            <Stroke thickness="6" cap="round" join="round" name="Ink">
-                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                            </Stroke>
                         </Shape>
                         <!-- A wet streak down the cone's lit side. -->
                         <Shape name="Cone gloss">
@@ -182,7 +221,44 @@
                                 <SolidColor colorValue="99FFFFFF" name="Sticker White"/>
                             </Stroke>
                         </Shape>
-                        <Shape x="71.95" y="-50.0909" name="Cone">
+                        <Shape x="71.95" y="-50.0909" name="Cone outline">
+                            <PointsPath isClosed="true" name="Path">
+                                <CubicDetachedVertex x="-71.95" y="50.0909" outRotation="-1.60782" outDistance="36.0247"/>
+                                <CubicDetachedVertex x="-35.95" y="-31.9091" inRotation="2.50657" inDistance="31.4678" outRotation="-0.655696" outDistance="21.8683"/>
+                                <CubicDetachedVertex x="20.05" y="-49.9091" inRotation="-3.07502" inDistance="20.0444" outRotation="0.104877" outDistance="25.4733"/>
+                                <CubicDetachedVertex x="72.05" y="-13.9091" inRotation="-1.98321" inDistance="23.2857" outRotation="-2.67794" outDistance="14.9071"/>
+                                <CubicDetachedVertex x="26.05" y="-17.9091" inRotation="-0.226799" inDistance="17.7889" outRotation="1.35213" outDistance="24.5855"/>
+                                <CubicDetachedVertex x="48.05" y="50.0909" inRotation="-1.98321" inDistance="23.2857"/>
+                            </PointsPath>
+                            <Stroke thickness="6" cap="round" join="round" name="Ink">
+                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                            </Stroke>
+                        </Shape>
+                        <Node x="71.95" y="-50.0909" name="Cone shading">
+                            <ClippingShape sourceId="1:602" name="Inside the cone"/>
+                            <Shape name="Shade">
+                                <PointsPath isClosed="true" name="Path">
+                                    <CubicDetachedVertex x="-71.95" y="50.0909" outRotation="-1.60782" outDistance="36.0247"/>
+                                    <CubicDetachedVertex x="-35.95" y="-31.9091" inRotation="2.50657" inDistance="31.4678" outRotation="-0.655696" outDistance="21.8683"/>
+                                    <CubicDetachedVertex x="20.05" y="-49.9091" inRotation="-3.07502" inDistance="20.0444" outRotation="0.104877" outDistance="25.4733"/>
+                                    <CubicDetachedVertex x="72.05" y="-13.9091" inRotation="-1.98321" inDistance="23.2857" outRotation="-2.67794" outDistance="14.9071"/>
+                                    <CubicDetachedVertex x="26.05" y="-17.9091" inRotation="-0.226799" inDistance="17.7889" outRotation="1.35213" outDistance="24.5855"/>
+                                    <CubicDetachedVertex x="48.05" y="50.0909" inRotation="-1.98321" inDistance="23.2857"/>
+                                </PointsPath>
+                                <PointsPath x="-14.63" y="-12.2" isClosed="true" name="Cut">
+                                    <CubicDetachedVertex x="-71.95" y="50.0909" outRotation="-1.60782" outDistance="36.0247"/>
+                                    <CubicDetachedVertex x="-35.95" y="-31.9091" inRotation="2.50657" inDistance="31.4678" outRotation="-0.655696" outDistance="21.8683"/>
+                                    <CubicDetachedVertex x="20.05" y="-49.9091" inRotation="-3.07502" inDistance="20.0444" outRotation="0.104877" outDistance="25.4733"/>
+                                    <CubicDetachedVertex x="72.05" y="-13.9091" inRotation="-1.98321" inDistance="23.2857" outRotation="-2.67794" outDistance="14.9071"/>
+                                    <CubicDetachedVertex x="26.05" y="-17.9091" inRotation="-0.226799" inDistance="17.7889" outRotation="1.35213" outDistance="24.5855"/>
+                                    <CubicDetachedVertex x="48.05" y="50.0909" inRotation="-1.98321" inDistance="23.2857"/>
+                                </PointsPath>
+                                <Fill fillRule="evenOdd" name="Shade">
+                                    <SolidColor colorValue="800D0F1A" name="Print Ink"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Shape x="71.95" y="-50.0909" name="Cone" id="1:602">
                             <PointsPath isClosed="true" name="Path">
                                 <CubicDetachedVertex x="-71.95" y="50.0909" outRotation="-1.60782" outDistance="36.0247"/>
                                 <CubicDetachedVertex x="-35.95" y="-31.9091" inRotation="2.50657" inDistance="31.4678" outRotation="-0.655696" outDistance="21.8683"/>
@@ -194,18 +270,11 @@
                             <Fill name="Cobalt">
                                 <SolidColor colorValue="FF1B2FA8" name="Album Cobalt"/>
                             </Fill>
-                            <Fill fillRule="clockwise" name="Shade">
-                                <SolidColor colorValue="800D0F1A" name="Print Ink"/>
-                                <Feather strength="16" inner="true" offsetX="-12" offsetY="-10" name="Core"/>
-                            </Fill>
-                            <Stroke thickness="6" cap="round" join="round" name="Ink">
-                                <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                            </Stroke>
                         </Shape>
                     </Node>
                 </Node>
 
-                <!-- Gloss on the stone: a soft sheen and two hard specular dots, lit from top left. -->
+                <!-- Gloss on the stone: a translucent sheen and two specular dots, lit from top left. -->
                 <Shape x="64" y="142" rotation="0.5" name="Spec dot">
                     <Ellipse width="10" height="15" originX="0.5" originY="0.5" name="Path"/>
                     <Fill name="White">
@@ -220,9 +289,8 @@
                 </Shape>
                 <Shape x="72" y="160" rotation="0.42" name="Sheen">
                     <Ellipse width="22" height="58" originX="0.5" originY="0.5" name="Path"/>
-                    <Fill fillRule="clockwise" name="White">
+                    <Fill name="White">
                         <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
-                        <Feather strength="10" name="Soft"/>
                     </Fill>
                 </Shape>
 
@@ -236,7 +304,60 @@
                     </Fill>
                 </Shape>
 
-                <Shape x="121.041" y="161.263" name="Stone">
+                <Shape x="121.041" y="161.263" name="Stone outline">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
+                        <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
+                        <CubicDetachedVertex x="4.95863" y="-81.2632" inRotation="3.14159" inDistance="28" outRotation="0.0356992" outDistance="37.3571"/>
+                        <CubicDetachedVertex x="72.9586" y="-21.2632" inRotation="-1.77481" inDistance="39.4856" outRotation="1.39094" outDistance="44.7214"/>
+                        <CubicDetachedVertex x="56.9586" y="70.7368" inRotation="-0.748378" inDistance="25.4733" outRotation="2.79857" outDistance="39.6428"/>
+                    </PointsPath>
+                    <Stroke thickness="6" cap="round" join="round" name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Stroke>
+                </Shape>
+                <Node x="121.041" y="161.263" name="Stone shading">
+                    <ClippingShape sourceId="1:603" name="Inside the stone"/>
+                    <Shape name="Rim">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
+                            <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
+                            <CubicDetachedVertex x="4.95863" y="-81.2632" inRotation="3.14159" inDistance="28" outRotation="0.0356992" outDistance="37.3571"/>
+                            <CubicDetachedVertex x="72.9586" y="-21.2632" inRotation="-1.77481" inDistance="39.4856" outRotation="1.39094" outDistance="44.7214"/>
+                            <CubicDetachedVertex x="56.9586" y="70.7368" inRotation="-0.748378" inDistance="25.4733" outRotation="2.79857" outDistance="39.6428"/>
+                        </PointsPath>
+                        <PointsPath x="-6.1" y="-6.1" isClosed="true" name="Cut">
+                            <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
+                            <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
+                            <CubicDetachedVertex x="4.95863" y="-81.2632" inRotation="3.14159" inDistance="28" outRotation="0.0356992" outDistance="37.3571"/>
+                            <CubicDetachedVertex x="72.9586" y="-21.2632" inRotation="-1.77481" inDistance="39.4856" outRotation="1.39094" outDistance="44.7214"/>
+                            <CubicDetachedVertex x="56.9586" y="70.7368" inRotation="-0.748378" inDistance="25.4733" outRotation="2.79857" outDistance="39.6428"/>
+                        </PointsPath>
+                        <Fill fillRule="evenOdd" name="Rim">
+                            <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
+                        </Fill>
+                    </Shape>
+                    <Shape name="Shade">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
+                            <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
+                            <CubicDetachedVertex x="4.95863" y="-81.2632" inRotation="3.14159" inDistance="28" outRotation="0.0356992" outDistance="37.3571"/>
+                            <CubicDetachedVertex x="72.9586" y="-21.2632" inRotation="-1.77481" inDistance="39.4856" outRotation="1.39094" outDistance="44.7214"/>
+                            <CubicDetachedVertex x="56.9586" y="70.7368" inRotation="-0.748378" inDistance="25.4733" outRotation="2.79857" outDistance="39.6428"/>
+                        </PointsPath>
+                        <PointsPath x="-24.39" y="-26.83" isClosed="true" name="Cut">
+                            <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
+                            <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
+                            <CubicDetachedVertex x="4.95863" y="-81.2632" inRotation="3.14159" inDistance="28" outRotation="0.0356992" outDistance="37.3571"/>
+                            <CubicDetachedVertex x="72.9586" y="-21.2632" inRotation="-1.77481" inDistance="39.4856" outRotation="1.39094" outDistance="44.7214"/>
+                            <CubicDetachedVertex x="56.9586" y="70.7368" inRotation="-0.748378" inDistance="25.4733" outRotation="2.79857" outDistance="39.6428"/>
+                        </PointsPath>
+                        <Fill fillRule="evenOdd" name="Shade">
+                            <SolidColor colorValue="6B0D0F1A" name="Print Ink"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+                <Shape x="121.041" y="161.263" name="Stone" id="1:603">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="-61.0414" y="72.7368" inRotation="0.282555" inDistance="43.04" outRotation="-2.00913" outDistance="47.1216"/>
                         <CubicDetachedVertex x="-63.0414" y="-41.2632" inRotation="2.08128" inDistance="38.2041" outRotation="-0.994421" outDistance="31.805"/>
@@ -247,20 +368,37 @@
                     <Fill name="Peel Grey">
                         <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
                     </Fill>
-                    <Fill fillRule="clockwise" name="Shade">
-                        <SolidColor colorValue="6B0D0F1A" name="Print Ink"/>
-                        <Feather strength="26" inner="true" offsetX="-20" offsetY="-22" name="Core"/>
-                    </Fill>
-                    <Fill fillRule="clockwise" name="Rim">
-                        <SolidColor colorValue="A6FFFFFF" name="Sticker White"/>
-                        <Feather strength="3" inner="true" offsetX="-5" offsetY="-5" name="Bounce"/>
-                    </Fill>
+                </Shape>
+
+                <Shape x="204" y="126" name="Ear R outline">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
+                        <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
+                        <CubicDetachedVertex x="-22" y="26" inRotation="-0.54042" inDistance="23.3238"/>
+                    </PointsPath>
                     <Stroke thickness="6" cap="round" join="round" name="Ink">
                         <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                     </Stroke>
                 </Shape>
-
-                <Shape x="204" y="126" name="Ear R">
+                <Node x="204" y="126" name="Ear R shading">
+                    <ClippingShape sourceId="1:604" name="Inside the ear"/>
+                    <Shape name="Shade">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
+                            <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
+                            <CubicDetachedVertex x="-22" y="26" inRotation="-0.54042" inDistance="23.3238"/>
+                        </PointsPath>
+                        <PointsPath x="-7.32" y="-7.32" isClosed="true" name="Cut">
+                            <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
+                            <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
+                            <CubicDetachedVertex x="-22" y="26" inRotation="-0.54042" inDistance="23.3238"/>
+                        </PointsPath>
+                        <Fill fillRule="evenOdd" name="Shade">
+                            <SolidColor colorValue="660D0F1A" name="Print Ink"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+                <Shape x="204" y="126" name="Ear R" id="1:604">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
                         <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
@@ -269,14 +407,11 @@
                     <Fill name="Peel Grey">
                         <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
                     </Fill>
-                    <Fill fillRule="clockwise" name="Shade">
-                        <SolidColor colorValue="660D0F1A" name="Print Ink"/>
-                        <Feather strength="8" inner="true" offsetX="-6" offsetY="-6" name="Core"/>
-                    </Fill>
-                    <Stroke thickness="6" cap="round" join="round" name="Ink">
-                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                    </Stroke>
                 </Shape>
+                <!--
+                    The far ear is shaded all over: its feathered shade wound the
+                    other way, and the app drew it whole, with no crescent.
+                -->
                 <Shape x="44" y="126" name="Ear L">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
@@ -286,9 +421,8 @@
                     <Fill name="Peel Grey">
                         <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
                     </Fill>
-                    <Fill fillRule="clockwise" name="Shade">
+                    <Fill name="Shade">
                         <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                        <Feather strength="8" inner="true" offsetX="-6" offsetY="-6" name="Core"/>
                     </Fill>
                     <Stroke thickness="6" cap="round" join="round" name="Ink">
                         <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
@@ -341,7 +475,7 @@
             curve with the ball.
         -->
         <Node y="296" name="Ball" id="1:400" part="Ball" ballDesign="Classic">
-            <!-- Gloss, lit from top left like Steini: a hard spec, a pip, a soft sheen and a rim. -->
+            <!-- Gloss, lit from top left like Steini: a spec, a pip, a translucent sheen, a shade and a rim. -->
             <Shape x="-4" y="-31" rotation="0.65" name="Spec">
                 <Ellipse width="5" height="9" originX="0.5" originY="0.5" name="Path"/>
                 <Fill name="White">
@@ -364,23 +498,28 @@
                 <ClippingShape sourceId="1:420" name="Inside the ball"/>
                 <Shape x="-12" y="-6" rotation="0.35" name="Sheen">
                     <Ellipse width="13" height="32" originX="0.5" originY="0.5" name="Path"/>
-                    <Fill fillRule="clockwise" name="White">
+                    <Fill name="White">
                         <SolidColor colorValue="73FFFFFF" name="Sticker White"/>
-                        <Feather strength="6" name="Soft"/>
                     </Fill>
                 </Shape>
             </Node>
-            <Shape x="0" y="-26" name="Shade">
-                <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
-                <Fill fillRule="clockwise" name="Core">
-                    <SolidColor colorValue="7A0D0F1A" name="Print Ink"/>
-                    <Feather strength="12" inner="true" offsetX="-8" offsetY="-9" name="Core"/>
-                </Fill>
-                <Fill fillRule="clockwise" name="Rim">
-                    <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
-                    <Feather strength="3" inner="true" offsetX="-4" offsetY="-4" name="Bounce"/>
-                </Fill>
-            </Shape>
+            <Node x="0" y="-26" name="Shading">
+                <ClippingShape sourceId="1:605" name="Inside the leather"/>
+                <Shape name="Rim">
+                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                    <Ellipse x="-4" y="-4" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
+                    <Fill fillRule="evenOdd" name="Rim">
+                        <SolidColor colorValue="8CFFFFFF" name="Sticker White"/>
+                    </Fill>
+                </Shape>
+                <Shape name="Shade">
+                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                    <Ellipse x="-8" y="-9" width="52" height="52" originX="0.5" originY="0.5" name="Cut"/>
+                    <Fill fillRule="evenOdd" name="Shade">
+                        <SolidColor colorValue="7A0D0F1A" name="Print Ink"/>
+                    </Fill>
+                </Shape>
+            </Node>
 
             <!-- Panels turn as the ball rolls (rotation = distance / radius); the light stays put. -->
             <Node x="0" y="-26" name="Panels" id="1:430">
@@ -450,7 +589,7 @@
                 </Shape>
             </Node>
 
-            <Shape x="0" y="-26" name="Leather">
+            <Shape x="0" y="-26" name="Leather" id="1:605">
                 <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
                 <Fill name="White">
                     <SolidColor colorValue="FFFFFFFF" name="Sticker White"/>
@@ -485,23 +624,20 @@
         <!-- ============ Contact shadows, ink on the face ============ -->
         <Shape y="296" name="Shadow R" id="1:500">
             <Ellipse width="38" height="7" originX="0.5" originY="0.5" name="Path"/>
-            <Fill fillRule="clockwise" name="Ink">
+            <Fill name="Ink">
                 <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                <Feather strength="4" name="Soft"/>
             </Fill>
         </Shape>
         <Shape y="296" name="Shadow L" id="1:510">
             <Ellipse width="38" height="7" originX="0.5" originY="0.5" name="Path"/>
-            <Fill fillRule="clockwise" name="Ink">
+            <Fill name="Ink">
                 <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                <Feather strength="4" name="Soft"/>
             </Fill>
         </Shape>
         <Shape y="296" name="Shadow Ball" id="1:520" part="Ball">
             <Ellipse width="58" height="8" originX="0.5" originY="0.5" name="Path"/>
-            <Fill fillRule="clockwise" name="Ink">
+            <Fill name="Ink">
                 <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                <Feather strength="4" name="Soft"/>
             </Fill>
         </Shape>
 

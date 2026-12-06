@@ -12,6 +12,6 @@ export const rulla: Exercise = {
       why: 'Ilin stjórnar boltanum. Yamal færir boltann til hliðar til að komast fram hjá varnarmanni.',
     },
   },
-  animation: { key: 'exercises/rulla.d1cb750f.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/rulla.ea7b8b42.riv', stateMachine: 'Exercise' },
   retired: false,
 };

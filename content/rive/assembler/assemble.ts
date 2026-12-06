@@ -85,12 +85,29 @@ export class UnknownBallDesign extends Error {
   }
 }
 
+/**
+ * A fill with a `Feather`. The app's player keeps a feather's offset and drops its blur (ADR 0022), so
+ * the Rig's shading is drawn as hard shapes and the source says what the app shows.
+ */
+export class FeatheredFill extends Error {
+  override name = 'FeatheredFill';
+
+  readonly fill: string;
+
+  constructor(fill: string) {
+    super(`The fill ${fill} has a Feather, which the app's player draws hard: draw the shading as a hard shape`);
+    this.fill = fill;
+  }
+}
+
 export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const rig = parseRml(sources.rig);
   const artboard = artboardOf(rig);
   const exercise = parseRml(sources.exercise);
   if (exercise.name !== 'Exercise')
     throw new NotAnExercise(`An Exercise's RML is an <Exercise>, not <${exercise.name}>`);
+  refuseFeathers(rig);
+  refuseFeathers(exercise);
 
   includeCurrentBall(rig, artboard);
   const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
@@ -113,6 +130,13 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
 
   const rml = printRml(rig);
   return { rml, hash: createHash('sha256').update(rml).digest('hex').slice(0, 8) };
+}
+
+function refuseFeathers(element: RmlElement): void {
+  for (const child of element.children) {
+    if (child.name === 'Feather') throw new FeatheredFill(element.attributes.get('name') ?? `<${element.name}>`);
+    refuseFeathers(child);
+  }
 }
 
 function artboardOf(rig: RmlElement): RmlElement {

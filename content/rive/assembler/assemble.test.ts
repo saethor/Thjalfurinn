@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   assembleExercise,
+  FeatheredFill,
   KeyOfUnchosenPart,
   PoseOfMissingPart,
   RmlSyntaxError,
@@ -178,6 +179,15 @@ describe('assembling an Exercise from the Rig', () => {
       .replace(/ {4}/g, '  ');
 
     expect(assembleExercise({ rig, exercise: reworded }).hash).toBe(assembleExercise({ rig, exercise }).hash);
+  });
+
+  it('fails, naming the fill, when the Rig or the Exercise feathers a fill, which the app player draws hard', () => {
+    const feather = '<Fill name="Shade"><SolidColor colorValue="660D0F1A"/><Feather strength="8" name="Core"/></Fill>';
+    const featheredRig = rig.replace('<Ellipse width="36" height="18" name="Path"/>', `$&${feather}`);
+    const featheredExercise = exercise.replace('</Exercise>', `<Shape name="Dust">${feather}</Shape></Exercise>`);
+
+    expect(() => assembleExercise({ rig: featheredRig, exercise })).toThrow(new FeatheredFill('Shade'));
+    expect(() => assembleExercise({ rig, exercise: featheredExercise })).toThrow(new FeatheredFill('Shade'));
   });
 
   it('fails on an Exercise whose elements are not closed', () => {
