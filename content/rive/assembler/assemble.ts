@@ -5,6 +5,7 @@ import { versionOf } from './animation-key.ts';
 import { movesByName, placeMoves, type Track } from './moves.ts';
 import { elementsIn, parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
 
+export { UnsupportedInterpolator } from './motion.ts';
 export { MoveOverlapsExerciseKeys, MovesOverlap, NotAMove, UnknownMove } from './moves.ts';
 export { MissingAttribute, RmlSyntaxError } from './rml.ts';
 
@@ -275,7 +276,7 @@ function poseOf(element: RmlElement): { objectId: string; attributes: Map<string
   return { objectId, attributes };
 }
 
-/** What a Move adds its offsets to: the Exercise's pose of a Rig part's property, or the Rig's own. */
+/** What a Move adds its offsets to where the Exercise doesn't key the property: its pose of the Rig part, or the Rig's own. */
 function posedValue(part: RmlElement, { objectId, property }: Track): number {
   const value = part.attributes.get(property) ?? unsetValues.get(property);
   if (value === undefined) throw new MoveOfUnposedProperty(objectId, property);

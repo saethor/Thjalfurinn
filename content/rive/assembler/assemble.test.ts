@@ -304,6 +304,26 @@ function hoppingAt(y: number): string {
 </Exercise>`;
 }
 
+/** An Exercise whose foot eases by smoothstep from 200 at frame 0 to 224 at frame 24, hopping at frame 6. */
+const smoothstepUnderAHopAt6 = hoppingAt(200).replace(
+  '<Move name="Hop" frame="4"/>',
+  `<KeyedObject objectId="1:200">
+      <KeyedProperty property="y">
+          <KeyFrameDouble value="200" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3333333333333333" y1="0" x2="0.6666666666666666" y2="1"/></KeyFrameDouble>
+          <KeyFrameDouble value="224" frame="24"/>
+      </KeyedProperty>
+  </KeyedObject>
+  <Move name="Hop" frame="6"/>`,
+);
+
+/** Each keyframe's frame and value, in the order the RML has them. */
+function keysOf(rml: string): number[][] {
+  return Array.from(rml.matchAll(/<KeyFrameDouble value="([\d.-]+)" frame="(\d+)"/g), ([, value, frame]) => [
+    Number(frame),
+    Number(value),
+  ]);
+}
+
 describe("Moves placed in an Exercise's animation", () => {
   it("keys the Move at the frame it is placed, as offsets from the Exercise's pose", () => {
     expect(squash(assembleExercise({ rig, moves: [hop], exercise: hoppingAt(230) }).rml)).toContain(
@@ -318,6 +338,56 @@ describe("Moves placed in an Exercise's animation", () => {
     </KeyedObject>
 </LinearAnimation>`),
     );
+  });
+
+  it("adds its offsets to the Exercise's own motion at each of its keyframes, eased as the Exercise eases", () => {
+    // Smoothstep from 200 at frame 0 to 224 at frame 24: the hop's keys at 6, 12 and 18 fall a quarter,
+    // a half and three quarters of the way, where smoothstep is 0.15625, 0.5 and 0.84375.
+    const keys = keysOf(assembleExercise({ rig, moves: [hop], exercise: smoothstepUnderAHopAt6 }).rml);
+
+    expect(keys).toEqual([
+      [0, 200],
+      [6, 203.75],
+      [12, 205],
+      [18, 220.25],
+      [24, 224],
+    ]);
+  });
+
+  it("keeps the Exercise's own motion before and after the Move, cutting its ease at the Move's ends", () => {
+    // Smoothstep's first quarter, scaled to fill its own segment, has handles (1/3, 0) and (2/3, 0.4);
+    // its last quarter (1/3, 0.6) and (2/3, 1).
+    expect(squash(assembleExercise({ rig, moves: [hop], exercise: smoothstepUnderAHopAt6 }).rml)).toContain(
+      squash(`
+<KeyedProperty property="y">
+    <KeyFrameDouble value="200" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.333333" y1="0" x2="0.666667" y2="0.4"/></KeyFrameDouble>
+    <KeyFrameDouble value="203.75" frame="6" interpolationType="cubic"/>
+    <KeyFrameDouble value="205" frame="12" interpolationType="cubic"/>
+    <KeyFrameDouble value="220.25" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.333333" y1="0.6" x2="0.666667" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble value="224" frame="24"/>
+</KeyedProperty>`),
+    );
+  });
+
+  it("adds its offsets to the value an Exercise's held key holds", () => {
+    const holdingUnderTheHop = hoppingAt(230).replace(
+      '<Move name="Hop" frame="4"/>',
+      `<KeyedObject objectId="1:200">
+          <KeyedProperty property="y">
+              <KeyFrameDouble value="230" frame="0" interpolationType="hold"/>
+              <KeyFrameDouble value="260" frame="24"/>
+          </KeyedProperty>
+      </KeyedObject>
+      <Move name="Hop" frame="4"/>`,
+    );
+
+    expect(keysOf(assembleExercise({ rig, moves: [hop], exercise: holdingUnderTheHop }).rml)).toEqual([
+      [0, 230],
+      [4, 230],
+      [10, 223],
+      [16, 230],
+      [24, 260],
+    ]);
   });
 
   it('moves relative to each stance it is placed in', () => {

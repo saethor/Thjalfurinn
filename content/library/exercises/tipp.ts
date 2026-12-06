@@ -12,6 +12,6 @@ export const tipp: Exercise = {
       why: 'Hraðir fætur. Yamal snertir boltann oft og hratt – þannig heldur hann honum alltaf nálægt sér.',
     },
   },
-  animation: { key: 'exercises/tipp.0a787c29.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/tipp.337279f3.riv', stateMachine: 'Exercise' },
   retired: false,
 };

@@ -1,7 +1,8 @@
 <Move name="Hop">
     <!--
-        The small hop at a foot switch (ADR 0022). Values are offsets from the
-        Exercise's pose, so it hops from any stance; frames count from where the
+        The small hop at a foot switch (ADR 0022). Values are offsets, added to
+        the Exercise's value at each frame, so it hops from any stance and
+        rides on the Exercise's own motion; frames count from where the
         Exercise places it with <Move name="Hop" frame="…"/>.
 
         Steini rises 7 over 6 frames and lands at 12, stretching on the way up
@@ -49,7 +50,7 @@
         </KeyedProperty>
     </KeyedObject>
 
-    <!-- Hat tip: lags the hop, then settles, easing on into the Exercise's next key. -->
+    <!-- Hat tip: lags the hop, then settles; after frame 18 the Exercise's own motion takes it on, or this ease where it holds still. -->
     <KeyedObject objectId="1:130">
         <KeyedProperty property="rotation">
             <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>

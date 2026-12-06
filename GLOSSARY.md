@@ -51,7 +51,7 @@ _Avoid_: Elf, mascot, coach, Þjálfurinn (the app's name)
 _Avoid_: Figure, component, puppet, character
 
 **Move**:
-A named piece of the **Rig's** motion, such as a hop, a squash or a blink, defined once and used by every **Exercise Animation** that needs it. The **Move** decides how the motion looks; the **Exercise** decides when it happens.
+A named piece of the **Rig's** motion, such as a hop, a squash or a blink, defined once and used by every **Exercise Animation** that needs it. The **Move** decides how the motion looks; the **Exercise** decides when it happens. Its keys are offsets, added to where the **Exercise Animation** has that **Part** at each of the **Move's** frames, so it rides on the **Exercise's** own motion, or on its **Pose** where it doesn't key that **Part**.
 _Avoid_: Clip, tween, animation
 
 **Exercise Animation**:
@@ -63,7 +63,7 @@ A piece of the **Rig**, such as a shoe, the hat or the ball. Some are optional: 
 _Avoid_: Prop, layer, component
 
 **Pose**:
-Where an **Exercise Animation** puts the **Rig's** **Parts** at its first frame, the still shown at rest, on pause and with reduced motion. **Moves** are offsets from it.
+Where an **Exercise Animation** puts the **Rig's** **Parts** at its first frame, the still shown at rest, on pause and with reduced motion.
 _Avoid_: Stance, rest position
 
 **Ball Design**:
