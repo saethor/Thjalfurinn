@@ -186,7 +186,7 @@ Rules:
 - The Rest Is Yellow Rule. During rest, the countdown and the progress bar switch from white to the Snerpa yellow; work is white.
 - The Wide For Names Rule. Names and numbers are set expanded and black; instructions are set at normal width.
 - The Two Steps Rule. Session Run shows at most two short steps per Exercise, each under 26ch; the animation teaches, the steps confirm.
-- (+1 more)
+- (+4 more, including The Vinyl Gloss Rule and The Key Pose Rule for the Exercise animations)
 Elevation:
 - Sticker lift: 0 6px 14px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)
 - Card lift: 0 14px 30px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3)
@@ -201,6 +201,10 @@ Don't:
 - Don't give "now", "selected" or "start" its own hue; any hue reads as a Skill.
 - Don't add a third elevation; things are printed on the page or stuck onto it.
 - Don't tilt stickers more than 2° at rest.
+- Don't shade Steini outside the Exercise animations, or shade anything in the animations with a hue.
+- Don't redraw Steini for an animation; pose his logo geometry and add only legs, shoes and hands.
+- Don't ship an Exercise animation exported with the Rive splash screen.
 Map: prototypes/brand/steini.html
 Map: prototypes/brand/wordmark.html
+Map: prototypes/rive/tipp-steini (the Exercise animation: glossy Steini playing Tipp-tapp)
 Full: .impeccable/design-full.md (read a section when you need its detail)
