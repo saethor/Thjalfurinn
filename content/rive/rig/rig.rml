@@ -565,7 +565,7 @@
                     Side View: the near ear, on the side of his head behind the
                     turned face, pointing back and a little up.
                 -->
-                <Shape x="112" y="162" rotation="0.12" name="Ear L" view="Side">
+                <Shape x="96" y="146" rotation="0.12" scaleX="0.75" scaleY="0.75" name="Ear L" view="Side">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
                         <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
