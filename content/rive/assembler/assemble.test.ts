@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assembleExercise, PoseOfMissingPart, RmlSyntaxError } from './assemble.ts';
+import { assembleExercise, KeyOfUnchosenPart, PoseOfMissingPart, RmlSyntaxError } from './assemble.ts';
 
 const rig = `
 <Rive version="1" kind="fragment">
@@ -13,11 +13,16 @@ const rig = `
                 <CubicDetachedVertex outDistance="18" id="1:301"/>
             </PointsPath>
         </Shape>
+        <!-- An optional part: only an Exercise that chooses the ball has one. -->
+        <Node y="296" name="Ball" id="1:400" part="Ball">
+            <Shape name="Leather"><Ellipse width="52" height="52" name="Path"/></Shape>
+        </Node>
     </Artboard>
 </Rive>`;
 
 const exercise = `
 <Exercise>
+    <Part name="Ball"/>
     <!-- Frame 0: right sole on the ball. -->
     <Pose objectId="1:200" x="154" y="230" rotation="0.2"/>
     <Pose objectId="1:301" x="158" y="206"/>
@@ -36,8 +41,13 @@ function squash(rml: string): string {
   return rml.replace(/>\s+</g, '><').trim();
 }
 
+const kneeUps = `
+<Exercise>
+    <Pose objectId="1:200" x="154" y="230"/>
+</Exercise>`;
+
 describe('assembling an Exercise from the Rig', () => {
-  it("poses the Rig's parts and adds the Exercise's drill to the Rig's artboard", () => {
+  it("poses the Rig's parts, includes the ones the Exercise chooses and adds its drill to the Rig's artboard", () => {
     expect(squash(assembleExercise({ rig, exercise }).rml)).toBe(
       squash(`
 <Rive version="1" kind="fragment">
@@ -50,6 +60,9 @@ describe('assembling an Exercise from the Rig', () => {
                 <CubicDetachedVertex outDistance="18" id="1:301" x="158" y="206"/>
             </PointsPath>
         </Shape>
+        <Node y="296" name="Ball" id="1:400">
+            <Shape name="Leather"><Ellipse width="52" height="52" name="Path"/></Shape>
+        </Node>
         <LinearAnimation loopValue="loop" fps="60" duration="48" name="Tap" id="1:800">
             <KeyedObject objectId="1:200">
                 <KeyedProperty property="x">
@@ -61,6 +74,39 @@ describe('assembling an Exercise from the Rig', () => {
     </Artboard>
 </Rive>`),
     );
+  });
+
+  it('leaves out an optional part the Exercise does not choose', () => {
+    expect(squash(assembleExercise({ rig, exercise: kneeUps }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="1:900" width="320" height="320" name="Steini" id="1:1">
+        <Node y="230" name="Foot R" id="1:200" x="154">
+            <Shape name="Shoe"><Ellipse width="36" height="18" name="Path"/></Shape>
+        </Node>
+        <Shape name="Leg R">
+            <PointsPath name="Path">
+                <CubicDetachedVertex outDistance="18" id="1:301"/>
+            </PointsPath>
+        </Shape>
+    </Artboard>
+</Rive>`),
+    );
+  });
+
+  it('fails, naming the part, when the Exercise poses or animates a part it did not choose', () => {
+    const posingTheBall = kneeUps.replace('</Exercise>', '<Pose objectId="1:400" x="160"/></Exercise>');
+    const squashingTheBall = kneeUps.replace(
+      '</Exercise>',
+      `<LinearAnimation name="Knee-ups" id="1:800">
+          <KeyedObject objectId="1:400">
+              <KeyedProperty property="scaleY"><KeyFrameDouble value="0.9" frame="0"/></KeyedProperty>
+          </KeyedObject>
+      </LinearAnimation></Exercise>`,
+    );
+
+    expect(() => assembleExercise({ rig, exercise: posingTheBall })).toThrow(new KeyOfUnchosenPart('Ball', '1:400'));
+    expect(() => assembleExercise({ rig, exercise: squashingTheBall })).toThrow(new KeyOfUnchosenPart('Ball', '1:400'));
   });
 
   it('fails, naming the part, when the Exercise poses a part the Rig does not have', () => {

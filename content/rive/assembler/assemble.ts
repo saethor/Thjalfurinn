@@ -9,7 +9,10 @@ export { RmlSyntaxError } from './rml.ts';
 export type ExerciseSources = {
   /** The Rig's RML: one `<Artboard>` holding Steini, with the ids every Exercise keys. */
   rig: string;
-  /** One Exercise's RML: an `<Exercise>` of `<Pose>`s and the drill (state machine and animations). */
+  /**
+   * One Exercise's RML: an `<Exercise>` of the optional parts it chooses (`<Part name="Ball"/>`), its
+   * `<Pose>`s and the drill (state machine and animations).
+   */
   exercise: string;
 };
 
@@ -39,6 +42,19 @@ export class PoseOfMissingPart extends Error {
   }
 }
 
+export class KeyOfUnchosenPart extends Error {
+  override name = 'KeyOfUnchosenPart';
+
+  readonly part: string;
+  readonly objectId: string;
+
+  constructor(part: string, objectId: string) {
+    super(`The Exercise keys ${objectId}, in the Rig's ${part}, but does not choose the ${part}`);
+    this.part = part;
+    this.objectId = objectId;
+  }
+}
+
 export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const rig = parseRml(sources.rig);
   const artboard = artboardOf(rig);
@@ -46,10 +62,17 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   if (exercise.name !== 'Exercise')
     throw new NotAnExercise(`An Exercise's RML is an <Exercise>, not <${exercise.name}>`);
 
+  const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
+  const leftOut = includeChosenParts(artboard, chosen);
+  for (const objectId of objectIdsKeyedBy(exercise)) {
+    const part = leftOut.get(objectId);
+    if (part !== undefined) throw new KeyOfUnchosenPart(part, objectId);
+  }
+
   const parts = partsById(artboard);
   for (const element of exercise.children) {
     if (element.name === 'Pose') pose(parts, element);
-    else artboard.children.push(element);
+    else if (element.name !== 'Part') artboard.children.push(element);
   }
 
   const rml = printRml(rig);
@@ -62,6 +85,38 @@ function artboardOf(rig: RmlElement): RmlElement {
     throw new RigWithoutArtboard("The Rig's RML is a <Rive> holding one <Artboard>");
   }
   return artboard;
+}
+
+function partName(part: RmlElement): string {
+  return part.attributes.get('name') ?? '';
+}
+
+/**
+ * Keeps each of the Rig's optional parts (an element marked `part="Ball"`) if the Exercise chose it,
+ * without the mark, and leaves it out if not, so an unchosen part is not in the `.riv` at all.
+ * Returns the ids left out, each with the name of its part.
+ */
+function includeChosenParts(
+  element: RmlElement,
+  chosen: Set<string>,
+  leftOut = new Map<string, string>(),
+): Map<string, string> {
+  element.children = element.children.filter((child) => {
+    const part = child.attributes.get('part');
+    if (part === undefined) return true;
+    child.attributes.delete('part');
+    if (chosen.has(part)) return true;
+    for (const objectId of partsById(child).keys()) leftOut.set(objectId, part);
+    return false;
+  });
+  for (const child of element.children) includeChosenParts(child, chosen, leftOut);
+  return leftOut;
+}
+
+/** Every id the Exercise poses or animates. */
+function objectIdsKeyedBy(element: RmlElement): string[] {
+  const objectId = element.attributes.get('objectId');
+  return [...(objectId === undefined ? [] : [objectId]), ...element.children.flatMap(objectIdsKeyedBy)];
 }
 
 function partsById(element: RmlElement, parts = new Map<string, RmlElement>()): Map<string, RmlElement> {
