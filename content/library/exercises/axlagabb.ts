@@ -12,6 +12,6 @@ export const axlagabb: Exercise = {
       why: 'Gabba með líkamanum. Yamal lætur varnarmanninn halda að hann fari í eina átt – og fer svo í hina.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/axlagabb.e67f0df4.riv', stateMachine: 'Exercise' },
   retired: false,
 };
