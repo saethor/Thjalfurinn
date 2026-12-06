@@ -12,6 +12,6 @@ export const cruyff: Exercise = {
       why: 'Snúa undan pressu. Þegar varnarmaður kemur nálægt snýrðu þér frá honum – eins og Yamal þegar hann er umkringdur.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/cruyff.b8492cb9.riv', stateMachine: 'Exercise' },
   retired: false,
 };

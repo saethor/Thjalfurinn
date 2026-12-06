@@ -14,4 +14,5 @@ In the Side **View**, **Steini** faces screen right, so forward is screen right 
 
 - An **Exercise** that never names a **View** keeps the Front **View**, so Tipp-tapp, Rúlla and the other front-view drills build exactly as before.
 - Læri og fótur is tried in the Side **View** with the knee-less rubber-hose leg. Whether the thigh touch reads, or the **Rig** needs a knee, is decided from that attempt.
+- V-hreyfing turned out to be seen from the front after all. Its ball goes back and then across behind the standing foot, and no **View** shows both legs of the V. The Side **View** would show the drag back, but the push behind the standing foot goes straight into the picture, so the drill would read as Draga. The Front **View** shows the push behind the standing foot, which is what sets the drill apart, and shows the drag back only as the sole pressing the ball.
 - The props some drills need (cones for Svig, a wall for Veggurinn, a target or a box for Snúningsskot and Trivela) are new optional **Parts** of the **Rig**, chosen like the ball. ADR 0022's "today the ball is the only optional part" no longer holds.

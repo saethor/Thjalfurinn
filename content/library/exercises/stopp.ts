@@ -12,6 +12,6 @@ export const stopp: Exercise = {
       why: 'Breyttu um hraða. Yamal stoppar, bíður – og þýtur svo af stað áður en varnarmaðurinn bregst við.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/stopp.18ed3412.riv', stateMachine: 'Exercise' },
   retired: false,
 };
