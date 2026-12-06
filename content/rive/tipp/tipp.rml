@@ -1,12 +1,16 @@
 <Exercise>
     <!--
         Tipp-tapp, played by Steini from the Rig (content/rive/rig, ADR 0022).
-        This holds only what is Tipp-tapp's: the frame-0 pose and the drill.
+        This holds only what is Tipp-tapp's: the parts it chooses, the frame-0
+        pose and the drill.
 
         Seen from the front: the Player's right foot is on screen left. The
         ball stays still; the feet take turns tapping its top with a small
         hop at each switch. Frame 0 is the key pose: right sole on the ball.
     -->
+
+    <!-- The Rig's optional parts it uses. -->
+    <Part name="Ball"/>
 
     <!-- ============ Frame 0: the key pose ============ -->
     <!-- Weight over the left leg; the right shoe tilts so only its edge is on the ball. -->

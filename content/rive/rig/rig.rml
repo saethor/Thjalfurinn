@@ -11,6 +11,11 @@
         position here (feet, body, ball, hips and ankles, contact shadows); the
         ground line (y 296) and the framing are the Rig's.
 
+        Optional parts carry a part="…" mark (today only the ball and its
+        shadow, part="Ball"). An Exercise chooses one with <Part name="Ball"/>;
+        the build leaves out every part it doesn't choose, and fails if the
+        Exercise keys one.
+
         Steini's geometry is verbatim from apps/web/src/brand/steini.tsx (the
         240-unit grid), converted with `rive svg`; it is placed at 0.9 scale.
 
@@ -329,7 +334,7 @@
             between the white hexagons. Shading sits over the panels so they
             curve with the ball.
         -->
-        <Node y="296" name="Ball" id="1:400">
+        <Node y="296" name="Ball" id="1:400" part="Ball">
             <!-- Gloss, lit from top left like Steini: a hard spec, a pip, a soft sheen and a rim. -->
             <Shape x="-4" y="-31" rotation="0.65" name="Spec">
                 <Ellipse width="5" height="9" originX="0.5" originY="0.5" name="Path"/>
@@ -486,7 +491,7 @@
                 <Feather strength="4" name="Soft"/>
             </Fill>
         </Shape>
-        <Shape y="296" name="Shadow Ball" id="1:520">
+        <Shape y="296" name="Shadow Ball" id="1:520" part="Ball">
             <Ellipse width="58" height="8" originX="0.5" originY="0.5" name="Path"/>
             <Fill fillRule="clockwise" name="Ink">
                 <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>

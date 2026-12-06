@@ -1,13 +1,15 @@
 // `pnpm build:animations [exercise-id …]`: the local build (ADR 0022). Needs the Rive CLI and a Rive
 // login (ADR 0013), so it never runs in CI. For each Exercise built from the Rig (all of them, or the
 // ids given) it assembles the Rig and the Exercise into a temporary Rive project, builds a signed
-// `build/<exercise-id>.<hash>.riv`, and points the Exercise's content entry at that key.
+// `build/<exercise-id>.<hash>.riv`, and points the Exercise's content entry at that key. Then it
+// renders `build/contact-sheet.png` of every Exercise built from the Rig, for the owner to approve.
 // Uploading the file to R2 is a separate, deliberate step after review.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { writeContactSheet } from './contact-sheet.ts';
 import { animationKey, assemble, exercisesBuiltFromTheRig, riveContent } from './sources.ts';
 
 const output = join(riveContent, 'build');
@@ -29,6 +31,16 @@ for (const exerciseId of exerciseIds) {
   pointContentAt(exerciseId, animationKey(exerciseId, hash));
   console.log(`${exerciseId}: built build/${name}.riv, upload it to R2 as ${animationKey(exerciseId, hash)}`);
 }
+
+const contactSheet = join(output, 'contact-sheet.png');
+await writeContactSheet(
+  exercisesBuiltFromTheRig().map((exerciseId) => {
+    const { rml, hash } = assemble(exerciseId);
+    return { exerciseId, riv: join(output, `${exerciseId}.${hash}.riv`), rml };
+  }),
+  contactSheet,
+);
+console.log(`Contact sheet: ${contactSheet}`);
 
 function pointContentAt(exerciseId: string, key: string): void {
   const entry = join(riveContent, '..', 'library', 'exercises', `${exerciseId}.ts`);

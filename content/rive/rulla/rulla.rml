@@ -13,6 +13,9 @@
         flat on top of it, the body leaning over the standing leg.
     -->
 
+    <!-- The Rig's optional parts it uses. -->
+    <Part name="Ball"/>
+
     <!-- ============ Frame 0: the key pose ============ -->
     <!-- The right sole flat on the ball, rolled out wide; the body leans over the left leg. -->
     <Pose objectId="1:200" x="94" y="239"/>
