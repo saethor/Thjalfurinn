@@ -12,6 +12,6 @@ export const krokur: Exercise = {
       why: 'Skyndileg stefnubreyting. Yamal fer á fullri ferð og breytir svo snöggt um átt – varnarmaðurinn rennur fram hjá.',
     },
   },
-  animation: null,
+  animation: { key: 'exercises/krokur.bd102472.riv', stateMachine: 'Exercise' },
   retired: false,
 };
