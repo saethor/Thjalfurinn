@@ -206,8 +206,8 @@ A cobalt album page, white sticker stock and near-black print ink, with six full
 - **Foil**: a metallic 115° gradient that frames the Player Card: dark silver stops (#7f889b, #707a8f, #848da0) against pale silvers, a faint lilac and ice-blue cast, one narrow white specular, and a single gold band (#e6d79a). The dark stops are what make it read as metal rather than pastel. Carried in the sidecar; it is not a flat token.
 
 ### Neutral
-- **Print Ink** (print-ink): text on every coloured or white fill, sticker name plates, the Tier pill, the builder's bottom tray, and the line work of the Exercise figure.
-- **Sticker White** (sticker-white): sticker borders, filled slots, the countdown and headlines on cobalt, primary action fills, and every "now" or "selected" mark (current slot, selected sticker, Intensity tag, step bullets).
+- **Print Ink** (print-ink): text on every coloured or white fill, sticker name plates, the Tier pill, the builder's bottom tray, the outlines, legs and shoes of Steini in the Exercise animations, and their shading (at 30–50%).
+- **Sticker White** (sticker-white): sticker borders, filled slots, the countdown and headlines on cobalt, primary action fills, and every "now" or "selected" mark (current slot, selected sticker, Intensity tag, step bullets). Also the only light in the Exercise animations: their highlights, sheens and rims.
 - **Cobalt Ink Tint** (cobalt-ink-tint): secondary text on cobalt (totals, meta lines, "Næst" label, helper lines).
 - **Peel Grey** (peel-grey): the underside of a sticker's peeled corner, and Steini's stone body and ears. Nothing else.
 - **Stone Speckle** (stone-speckle): the few darker dots on Steini's stone. Nothing else.
@@ -262,7 +262,7 @@ Fixed spacing steps are 4, 8, 12, 16 and 28px; everything on the Run screen is f
 
 ## Elevation & Depth
 
-Depth is physical: stickers sit on a page. Everything printed on the page (slots, bars, text, chips, the scoring sheet) is flat; everything stuck onto it (stickers, the big action, the Tier pill, the Player Card) is lifted by a soft, short shadow. There are no glows and no coloured shadows.
+Depth is physical: stickers sit on a page. Everything printed on the page (slots, bars, text, chips, the scoring sheet) is flat; everything stuck onto it (stickers, the big action, the Tier pill, the Player Card) is lifted by a soft, short shadow. There are no glows and no coloured shadows. The Exercise animation's shading is light on a drawn object, not elevation: it stays inside the animation, in Print Ink and Sticker White only (The Vinyl Gloss Rule).
 
 ### Shadow Vocabulary
 - **Sticker lift** (`box-shadow: 0 6px 14px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)`): every sticker, locked sticker back, the big action, the Tier pill.
@@ -280,11 +280,29 @@ Stickers are white rounded rectangles (14px corners, 10–12px on smaller sticke
 
 ### Sticker (signature)
 The atom of the whole system: anything that represents an Exercise.
-- **Structure:** white border (sticker padding), Skill-hue face, sticker number top right in expanded black ink (the Exercise's fixed library number, the same on every screen, never its order in the Session), Exercise animation in the middle, ink name plate across the bottom in expanded black uppercase.
-- **Animation face:** the Exercise animation is an ink line figure (round caps and joins, no fill) with a white ball outlined in ink, drawn directly on the Skill-hue face. The current figure is a placeholder for the Rive animations (ADR 0002); the treatment (ink line on a solid Skill face) is the rule, not the drawing.
+- **Structure:** white border (sticker padding), a face, sticker number top right in expanded black ink (the Exercise's fixed library number, the same on every screen, never its order in the Session), Exercise animation in the middle, ink name plate across the bottom in expanded black uppercase.
+- **Face:** the stills on the start and scoring screens take the Exercise's first Skill hue. The big Run sticker's face is Deep Cobalt, as built since the first Session Run. The animation is drawn to stand on either, so neither decides the drawing.
+- **Animation face:** Steini plays the Exercise (see Exercise animation below), on a transparent background straight onto the face.
 - **Hover (builder):** tilts -1.5° and rises 2px.
 - **Selected (builder):** 4px Sticker White outline with 3px offset, plus a round ink badge at top left with the order number.
 - **Locked:** a sticker back instead of a face: Deep Cobalt with faint 45° stripes, a 6px white border, a lock icon and the sticker number.
+
+### Exercise animation (signature)
+Steini plays every Exercise, as a glossy vinyl toy of himself: the same drawing as the logo, given light and weight so it reads as an object a child could pick up. The animation teaches; everything in it serves seeing the technique from 3 m. Reference: `content/rive/tipp` (Tipp-tapp), built as Rive markup (ADR 0013, ADR 0021).
+- **Steini:** his geometry is the logo's, converted from `steini.tsx`, never redrawn: stone, ears, hat, face, ink arms. He stands at 0.82 of the 240-unit drawing on a 320-unit square artboard, centred, with his hat clear of the top edge. His Print Ink outlines stay; the idle face (open eyes, closed smile) is his face while he plays.
+- **Legs and feet:** rubber-hose legs, one smooth Print Ink stroke each (7–8 units, round caps) from the hip to the ankle, with no knee joint, so a leg can reach anywhere without folding the wrong way in a front view. Feet are ink shoe ovals (36×18) with a small white shine. Hands are ink mittens at the arm ends.
+- **Ball:** a classic football, 52 units across: Sticker White leather, a Print Ink pentagon in the middle, five more turning away round the rim (clipped by the ball), thin ink seams (2.5 units) between the white hexagons, and a 5-unit ink outline. The football on Steini's hat tip keeps its simple brand drawing; only the ball he plays with is the classic one.
+- **Staging:** seen from the front, so the Player's right foot is on screen left. A fixed ground line near the bottom of the artboard (y 296 of 320); the ball sits on it in front of Steini. The ball stays still unless the Exercise moves it.
+- **Key pose:** frame 0 is the clearest moment of the technique, because it is also the still for rest, pause and reduced motion. It must not read as a different drill: weight over the standing leg, the working foot placed exactly as the technique wants it (for a toe tap, only the shoe's inner tip on the ball).
+- **Motion:** the teaching move first, at a teaching tempo (Tipp-tapp: two taps in 0.8 s). No ambiguous frame: a foot in the air is never beside the ball where it reads as squeezing it, so the leaving foot steps out over the edge and the incoming foot rises outside and comes over the top. Landings line up on one frame: the foot presses 2–4 units in, the ball gives (scale 0.94), the body squashes (0.95 high, 1.04 wide), then they all settle. A small hop (7 units) carries each switch.
+- **Secondary motion:** quiet, and never competing with the feet: the arms swing against the feet, the hat tip lags each hop by about 4°, the eyes follow the working foot, contact shadows show only under what touches the ground. A blink every 2.5 s runs on its own layer so it never locks to the rhythm.
+- **Gloss:** see The Vinyl Gloss Rule.
+
+**The Vinyl Gloss Rule.** The light comes from the top left, and only two colours paint it. Every edge is hard, like a cel-shaded toy: the app's Rive player draws no feathering, so nothing is blurred. Shade is Print Ink at 30–50% opacity, as a crescent on the far side (right and bottom). Light is Sticker White: one specular spot (with a smaller pip beside it) on the lit side, a translucent sheen shape across it, and a thin white rim just inside the shadowed edge. On white surfaces, like the ball, the highlights go on the black panels, where they can be seen. Contact shadows are Print Ink at 30%, flat ovals on the ground line. No hue ever shades or lights the figure, and nothing glows.
+
+**The Key Pose Rule.** Frame 0 alone must teach the drill. If the still could be mistaken for another technique, the pose is wrong, whatever the motion does.
+
+**The Splash-Free Rule.** Exercise animations are exported from a Rive plan without the splash screen. A watermarked file plays, but its still (rest, pause, reduced motion) renders as a black square.
 
 ### Slots
 - **Empty:** dashed white outline, white number.
@@ -334,7 +352,7 @@ A fixed Print Ink bar at the bottom of the builder: small Skill-hue tiles (38×4
 - **Face:** ink oval eyes with a small white shine, ink brows, a Cobalt Ink Tint nose outlined in ink, an ink mouth.
 - **Hat:** a tall cone in Album Cobalt with a Deep Cobalt band. Its right side slopes up to a fold, and the tip flops over to the right, ending in a white football with an ink pentagon. On the Run sticker and the sign-in screen the tip sways gently; it stays still under reduced motion.
 - **Moods:** he speaks, so the face carries the line. *Explaining*: raised brows, a small round open mouth. *Pushing*: brows angled down, a wide open mouth. *Praising*: eyes closed in happy arcs, a big open smile. *Idle*: open eyes, a closed smile.
-- The Exercise animations still use the plain ink stick figure (ADR 0013). Bringing Steini into them is an open decision.
+- **In the Exercise animations** he plays the drill himself, shaded as a glossy vinyl toy (ADR 0021; see Components, Exercise animation). That is the only place he is shaded; the logo, the app icon and the wordmark's hat stay flat.
 
 ### Wordmark
 - **ÞJÁLFURINN** in Archivo 900 at 125% width, uppercase, tracking -0.01em. **ÞJ** in Album Cobalt and **ÁLFURINN** in Print Ink, so the *álfur* reads on a second look. It sits on a white sticker plate with 0.2em corners and the Sticker lift.
@@ -371,7 +389,9 @@ When a run opens a Difficulty, it takes the whole screen before the scoring scre
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every Exercise on a sticker: white border, Skill-hue face, ink line animation, ink name plate, peel corner.
+- **Do** put every Exercise on a sticker: white border, its face, Steini playing the animation, ink name plate, peel corner.
+- **Do** make frame 0 of every Exercise animation its clearest key pose; it is also the still.
+- **Do** shade the animation's figure and ball in Print Ink at 30–50% and light them in Sticker White, from the top left.
 - **Do** colour every Skill by its own hue as a solid fill with ink text, wherever the Skill appears.
 - **Do** show "empty" as a dashed white outline and "done" as solid white; the page filling up is the progress.
 - **Do** mark the current or selected item in Sticker White (heavier border, lift, or outline).
@@ -389,3 +409,6 @@ When a run opens a Difficulty, it takes the whole screen before the scoring scre
 - **Don't** give "now", "selected" or "start" its own hue; any hue reads as a Skill.
 - **Don't** add a third elevation; things are printed on the page or stuck onto it.
 - **Don't** tilt stickers more than 2° at rest.
+- **Don't** shade Steini outside the Exercise animations, or shade anything in the animations with a hue.
+- **Don't** redraw Steini for an animation; pose his logo geometry and add only legs, shoes and hands.
+- **Don't** ship an Exercise animation exported with the Rive splash screen.

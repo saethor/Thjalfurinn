@@ -1,5 +1,7 @@
 # Agents author Exercise animations as RML in the repo, and a human approves the technique
 
+> The ink line figure, the single looping state and the note about shipping on the Free plan are replaced by [ADR 0021](./0021-steini-plays-the-exercise-animations-drawn-glossy.md). The hand-bumped `<n>` in the R2 key is replaced by a content hash in [ADR 0022](./0022-exercise-animations-are-assembled-from-one-rig.md).
+
 The **Exercise** animations (ADR 0002) are written by a coding agent with the Rive CLI, not drawn by hand in the Rive Editor. Nobody on the project can animate. The CLI lets an agent describe a Rive scene as text (RML), compile it, inspect it and render screenshots. The RML is the source and lives in the repo under `content/rive/`: one shared figure (body, legs, feet, ball) and one folder per **Exercise** that uses it. The `.riv` built from it is output. It never goes in git, and it is uploaded to R2 under a versioned key, `exercises/<exercise-id>.<n>.riv`, so a new export reaches tablets that cached the old one. An agent can't judge football technique, and correct technique is the whole point of the animation, so the owner approves each animation from screenshots and the live preview before it is uploaded.
 
 Every file follows one contract so any **Exercise** can be swapped into the Run sticker:

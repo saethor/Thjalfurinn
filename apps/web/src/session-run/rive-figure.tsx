@@ -19,13 +19,24 @@ export function RiveFigure({
   playing: boolean;
   className: string;
 }) {
-  const { rive, RiveComponent } = useRive({
+  const { rive, canvas, RiveComponent } = useRive({
     riveFile: file,
     stateMachine,
     layout: contain,
     autoplay: playing,
   });
   const shown = useRef({ file, stateMachine, playing });
+
+  // The wrapper redraws a resized canvas before it moves the layout to the new size, and only a
+  // playing animation draws again after that. A held key pose would stay laid out for the canvas's
+  // first size (the browser's 300×150): small and off centre. Resizing through the runtime moves the
+  // layout first, then draws.
+  useEffect(() => {
+    if (rive === null || canvas === null) return;
+    const observer = new ResizeObserver(() => rive.resizeDrawingSurfaceToCanvas());
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [rive, canvas]);
 
   useEffect(() => {
     if (rive === null) return;

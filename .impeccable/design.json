@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T21:53:43+00:00",
+  "generatedAt": "2026-12-06T14:16:35+00:00",
   "title": "Design System: Þjálfurinn",
   "extensions": {
     "colorMeta": {
@@ -342,7 +342,7 @@
       "name": "Exercise Sticker",
       "kind": "card",
       "refersTo": "sticker",
-      "description": "The atom: an Exercise as a die-cut sticker with Skill-hue face, ink line animation, number, ink name plate and peel corner.",
+      "description": "The atom: an Exercise as a die-cut sticker with its face, Steini playing the animation, number, ink name plate and peel corner. The figure in this snippet is a flat stand-in; the real animation is the glossy Steini in content/rive/tipp.",
       "html": "<div class=\"ds-sticker\"><div class=\"ds-face\"><span class=\"ds-no\">#04</span><svg viewBox=\"0 0 260 260\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#0d0f1a\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"130\" cy=\"40\" r=\"21\"/><path d=\"M130 61 L128 132 M128 80 L92 112 M128 80 L166 104 M128 132 L111 180 L98 226 M128 132 L150 180 L160 226\"/></g><circle cx=\"130\" cy=\"232\" r=\"17\" fill=\"#fff\" stroke=\"#0d0f1a\" stroke-width=\"6\"/></svg><div class=\"ds-plate\">Króketta</div></div></div>",
       "css": ":root{--page:#1b2fa8;--page-deep:#14238a;--page-ink:#c9d2ff;--ink:#0d0f1a;--paper:#fff;--peel:#c7ccd6;--rek:#19b36b;--sne:#ffd21f;--lift:0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--slap:cubic-bezier(.16,1,.3,1)}.ds-sticker{font-family:Archivo,system-ui,sans-serif;position:relative;width:180px;aspect-ratio:5/6;background:var(--paper);border-radius:14px;padding:8px;box-shadow:var(--lift);color:var(--ink);transform:rotate(-1.5deg);transition:transform .15s var(--slap)}.ds-sticker:hover{transform:rotate(-1.5deg) translateY(-2px)}.ds-sticker::after{content:'';position:absolute;right:0;bottom:0;width:13%;aspect-ratio:1;background:linear-gradient(135deg,transparent 50%,var(--peel) 50%);border-bottom-right-radius:14px}.ds-face{position:relative;height:100%;border-radius:8px;overflow:hidden;background:var(--rek);display:flex;flex-direction:column}.ds-face svg{flex:1;min-height:0;width:100%;padding:12% 10% 4%}.ds-no{position:absolute;top:6px;right:10px;font-weight:900;font-stretch:110%}.ds-plate{background:var(--ink);color:var(--paper);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:15px;line-height:1;padding:7px 8px}"
     },
@@ -481,10 +481,27 @@
         "name": "The Stuck Or Printed Rule",
         "body": "An element either sits on the page (flat) or is stuck onto it (Sticker lift). There is no third elevation for UI chrome.",
         "section": "elevation"
+      },
+      {
+        "name": "The Vinyl Gloss Rule",
+        "body": "The light comes from the top left, and only two colours paint it. Shade is Print Ink at 30–50% opacity, as a soft inner shadow on the far side (right and bottom). Light is Sticker White: one hard specular spot (with a smaller pip beside it) on the lit side, a soft feathered sheen across it, and a thin white rim just inside the shadowed edge. On white surfaces, like the ball, the hard highlights go on the black panels, where they can be seen. Contact shadows are Print Ink at 30%, soft ovals on the ground line. No hue ever shades or lights the figure, and nothing glows.",
+        "section": "components"
+      },
+      {
+        "name": "The Key Pose Rule",
+        "body": "Frame 0 alone must teach the drill. If the still could be mistaken for another technique, the pose is wrong, whatever the motion does.",
+        "section": "components"
+      },
+      {
+        "name": "The Splash-Free Rule",
+        "body": "Exercise animations are exported from a Rive plan without the splash screen. A watermarked file plays, but its still (rest, pause, reduced motion) renders as a black square.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do put every Exercise on a sticker: white border, Skill-hue face, ink line animation, ink name plate, peel corner.",
+      "Do put every Exercise on a sticker: white border, its face, Steini playing the animation, ink name plate, peel corner.",
+      "Do make frame 0 of every Exercise animation its clearest key pose; it is also the still.",
+      "Do shade the animation's figure and ball in Print Ink at 30–50% and light them in Sticker White, from the top left.",
       "Do colour every Skill by its own hue as a solid fill with ink text, wherever the Skill appears.",
       "Do show \"empty\" as a dashed white outline and \"done\" as solid white; the page filling up is the progress.",
       "Do mark the current or selected item in Sticker White (heavier border, lift, or outline).",
@@ -501,7 +518,10 @@
       "Don't put white text on a Skill hue, or tint a Skill hue down to a pastel.",
       "Don't give \"now\", \"selected\" or \"start\" its own hue; any hue reads as a Skill.",
       "Don't add a third elevation; things are printed on the page or stuck onto it.",
-      "Don't tilt stickers more than 2° at rest."
+      "Don't tilt stickers more than 2° at rest.",
+      "Don't shade Steini outside the Exercise animations, or shade anything in the animations with a hue.",
+      "Don't redraw Steini for an animation; pose his logo geometry and add only legs, shoes and hands.",
+      "Don't ship an Exercise animation exported with the Rive splash screen."
     ]
   }
 }
