@@ -20,9 +20,15 @@
         quadratic, written as a cubic with its handles a third of the way
         along.
 
-        Frame 0 is the key pose: the kick, the instep of the right shoe
-        against the back of the ball (it gives), the leg swung through from
-        the far foot planted behind, the eyes on the wall. With the wall
+        The pass is with the inside of the foot. The right foot turns out on
+        the backswing, so the profile shoe foreshortens (scaleX 0.45, toe
+        still to screen right, lifted a little with the ankle locked); it
+        stays turned through the pass and the follow-through, and turns back
+        to a full profile as it rises for the sole stop.
+
+        Frame 0 is the key pose: the pass, the inside of the turned-out right
+        shoe against the back of the ball (it gives), the shin upright above
+        it, the far foot planted behind, the eyes on the wall. With the wall
         ahead it can only be a pass against the wall; a still of the sole
         stop, a sole on a ball, would read as Rúlla or a stop drill.
     -->
@@ -36,9 +42,9 @@
     <!-- ============ Frame 0: the key pose ============ -->
     <!-- The wall's face at x 286 (it runs to 316), so the ball meets it at 261 and travels 91 each way. -->
     <Pose objectId="1:710" x="286"/>
-    <!-- The right instep on the back of the ball; the left foot planted behind, under him. -->
+    <!-- The inside of the turned-out right foot on the back of the ball; the left foot planted behind, under him. -->
     <Pose objectId="1:100" x="104" y="212"/>
-    <Pose objectId="1:200" x="130" y="283" rotation="-0.08"/>
+    <Pose objectId="1:200" x="138" y="283" rotation="-0.1" scaleX="0.45"/>
     <Pose objectId="1:210" x="82" y="287"/>
     <Pose objectId="1:400" x="170" scaleX="0.94"/>
     <Pose objectId="1:430" rotation="0"/>
@@ -47,7 +53,7 @@
     <Pose objectId="1:160" rotation="0.1"/>
     <!-- Hips and ankles: the near leg swung forward to the ball, the far leg standing back. -->
     <Pose objectId="1:301" x="110" y="206" outRotation="1.3" outDistance="22"/>
-    <Pose objectId="1:302" x="130" y="283" inRotation="-1.9" inDistance="16"/>
+    <Pose objectId="1:302" x="138" y="283" inRotation="-1.7" inDistance="16"/>
     <Pose objectId="1:311" x="98" y="206" outRotation="1.75" outDistance="20"/>
     <Pose objectId="1:312" x="82" y="287" inRotation="-1.4" inDistance="14"/>
     <!-- Contact shadows under the left shoe and the ball; the right shoe is off the ground. -->
@@ -125,7 +131,7 @@
         -->
         <KeyedObject objectId="1:200">
             <KeyedProperty property="x">
-                <KeyFrameDouble value="130" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="138" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="150" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="142" frame="16" interpolationType="hold"/>
                 <KeyFrameDouble value="142" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
@@ -136,7 +142,7 @@
                 <KeyFrameDouble value="166" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="132" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.3" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="88" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
-                <KeyFrameDouble value="130" frame="120"/>
+                <KeyFrameDouble value="138" frame="120"/>
             </KeyedProperty>
             <KeyedProperty property="y">
                 <KeyFrameDouble value="283" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
@@ -153,7 +159,7 @@
                 <KeyFrameDouble value="283" frame="120"/>
             </KeyedProperty>
             <KeyedProperty property="rotation">
-                <KeyFrameDouble value="-0.08" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="-0.12" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="0" frame="16" interpolationType="hold"/>
                 <KeyFrameDouble value="0" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
@@ -163,13 +169,22 @@
                 <KeyFrameDouble value="0" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="-0.08" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="0.05" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                <KeyFrameDouble value="0.4" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
-                <KeyFrameDouble value="-0.08" frame="120"/>
+                <KeyFrameDouble value="0.15" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
+                <KeyFrameDouble value="-0.1" frame="120"/>
+            </KeyedProperty>
+            <!-- Turned out for the pass, the inside of the foot to the ball: the profile shoe foreshortens. Back to a profile for the sole stop. -->
+            <KeyedProperty property="scaleX">
+                <KeyFrameDouble value="0.45" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="0.45" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="1" frame="38" interpolationType="hold"/>
+                <KeyFrameDouble value="1" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="0.45" frame="100" interpolationType="hold"/>
+                <KeyFrameDouble value="0.45" frame="120"/>
             </KeyedProperty>
         </KeyedObject>
         <KeyedObject objectId="1:302">
             <KeyedProperty property="x">
-                <KeyFrameDouble value="130" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble value="138" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="150" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="142" frame="16" interpolationType="hold"/>
                 <KeyFrameDouble value="142" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
@@ -180,7 +195,7 @@
                 <KeyFrameDouble value="166" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="132" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0.3" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="88" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble>
-                <KeyFrameDouble value="130" frame="120"/>
+                <KeyFrameDouble value="138" frame="120"/>
             </KeyedProperty>
             <KeyedProperty property="y">
                 <KeyFrameDouble value="283" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.6" x2="0.4" y2="1"/></KeyFrameDouble>
@@ -198,12 +213,12 @@
             </KeyedProperty>
             <!-- The knee bends forward as the foot comes up over the ball. -->
             <KeyedProperty property="inRotation">
-                <KeyFrameDouble value="-1.9" frame="0" interpolationType="hold"/>
+                <KeyFrameDouble value="-1.7" frame="0" interpolationType="hold"/>
                 <KeyFrameDouble value="-1.9" frame="26" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="-2.6" frame="38" interpolationType="hold"/>
                 <KeyFrameDouble value="-2.6" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
                 <KeyFrameDouble value="-1.2" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                <KeyFrameDouble value="-1.9" frame="120"/>
+                <KeyFrameDouble value="-1.7" frame="120"/>
             </KeyedProperty>
         </KeyedObject>
         <KeyedObject objectId="1:301">
