@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { assembleExercise, KeyOfUnchosenPart, PoseOfMissingPart, RmlSyntaxError } from './assemble.ts';
+import {
+  assembleExercise,
+  KeyOfUnchosenPart,
+  PoseOfMissingPart,
+  RmlSyntaxError,
+  UnknownBallDesign,
+  UnknownPart,
+} from './assemble.ts';
 
 const rig = `
 <Rive version="1" kind="fragment">
@@ -115,6 +122,12 @@ describe('assembling an Exercise from the Rig', () => {
     expect(() => assembleExercise({ rig, exercise: posingAHat })).toThrow(new PoseOfMissingPart('1:130'));
   });
 
+  it('fails, naming the part, when the Exercise chooses a part the Rig does not have', () => {
+    const choosingAHat = exercise.replace('<Part name="Ball"/>', '<Part name="Ball"/><Part name="Hat"/>');
+
+    expect(() => assembleExercise({ rig, exercise: choosingAHat })).toThrow(new UnknownPart('Hat'));
+  });
+
   it('keeps the hash for unchanged sources and changes it when the Rig or the Exercise changes', () => {
     const hashOf = (sources: { rig: string; exercise: string }) => assembleExercise(sources).hash;
     const before = hashOf({ rig, exercise });
@@ -141,5 +154,57 @@ describe('assembling an Exercise from the Rig', () => {
     );
 
     expect(() => assembleExercise({ rig, exercise: unclosed })).toThrow(RmlSyntaxError);
+  });
+});
+
+/** A Rig with two ball designs, the classic one current. */
+const rigWithBallDesigns = `
+<Rive version="1" kind="fragment" currentBall="Classic">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Node y="237" name="Foot R" id="1:200"/>
+        <Node y="296" name="Ball" id="1:400" part="Ball" ballDesign="Classic">
+            <Shape name="Leather"><Ellipse width="52" height="52" name="Path"/></Shape>
+        </Node>
+        <Node y="296" name="Ball" id="1:400" part="Ball" ballDesign="Gold">
+            <Shape name="Leather"><Ellipse width="52" height="52" name="Path"/><Fill name="Gold"/></Shape>
+        </Node>
+        <Shape y="296" name="Shadow Ball" id="1:520" part="Ball"/>
+    </Artboard>
+</Rive>`;
+
+const ballTaps = `
+<Exercise>
+    <Part name="Ball"/>
+    <Pose objectId="1:400" x="160"/>
+</Exercise>`;
+
+describe("the Rig's ball designs", () => {
+  it('assembles only the current ball design, posed', () => {
+    expect(squash(assembleExercise({ rig: rigWithBallDesigns, exercise: ballTaps }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Node y="237" name="Foot R" id="1:200"/>
+        <Node y="296" name="Ball" id="1:400" x="160">
+            <Shape name="Leather"><Ellipse width="52" height="52" name="Path"/></Shape>
+        </Node>
+        <Shape y="296" name="Shadow Ball" id="1:520"/>
+    </Artboard>
+</Rive>`),
+    );
+  });
+
+  it('changes the hash of an Exercise with the ball when the current ball changes, and not of one without it', () => {
+    const goldBall = rigWithBallDesigns.replace('currentBall="Classic"', 'currentBall="Gold"');
+    const hashes = (rig: string) => [ballTaps, kneeUps].map((exercise) => assembleExercise({ rig, exercise }).hash);
+    const [withBall, withoutBall] = hashes(rigWithBallDesigns);
+
+    expect(hashes(goldBall)).toEqual([expect.not.stringMatching(withBall ?? ''), withoutBall]);
+  });
+
+  it("fails, naming the design, when the current ball is not one of the Rig's designs", () => {
+    const missing = rigWithBallDesigns.replace('currentBall="Classic"', 'currentBall="World Cup"');
+
+    expect(() => assembleExercise({ rig: missing, exercise: ballTaps })).toThrow(new UnknownBallDesign('World Cup'));
   });
 });

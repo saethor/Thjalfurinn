@@ -7,7 +7,10 @@ import { parseRml, printRml, type RmlElement } from './rml.ts';
 export { RmlSyntaxError } from './rml.ts';
 
 export type ExerciseSources = {
-  /** The Rig's RML: one `<Artboard>` holding Steini, with the ids every Exercise keys. */
+  /**
+   * The Rig's RML: one `<Artboard>` holding Steini, with the ids every Exercise keys. Its ball designs
+   * are marked `ballDesign="…"`, and `currentBall="…"` on its `<Rive>` names the one every Exercise gets.
+   */
   rig: string;
   /**
    * One Exercise's RML: an `<Exercise>` of the optional parts it chooses (`<Part name="Ball"/>`), its
@@ -55,6 +58,28 @@ export class KeyOfUnchosenPart extends Error {
   }
 }
 
+export class UnknownPart extends Error {
+  override name = 'UnknownPart';
+
+  readonly part: string;
+
+  constructor(part: string) {
+    super(`The Exercise chooses the ${part}, but the Rig has no part="${part}"`);
+    this.part = part;
+  }
+}
+
+export class UnknownBallDesign extends Error {
+  override name = 'UnknownBallDesign';
+
+  readonly design: string;
+
+  constructor(design: string) {
+    super(`The Rig's current ball is ${design}, but no ball in the Rig has ballDesign="${design}"`);
+    this.design = design;
+  }
+}
+
 export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   const rig = parseRml(sources.rig);
   const artboard = artboardOf(rig);
@@ -62,7 +87,10 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   if (exercise.name !== 'Exercise')
     throw new NotAnExercise(`An Exercise's RML is an <Exercise>, not <${exercise.name}>`);
 
+  includeCurrentBall(rig, artboard);
   const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
+  const optional = optionalParts(artboard);
+  for (const part of chosen) if (!optional.has(part)) throw new UnknownPart(part);
   const leftOut = includeChosenParts(artboard, chosen);
   for (const objectId of objectIdsKeyedBy(exercise)) {
     const part = leftOut.get(objectId);
@@ -85,6 +113,37 @@ function artboardOf(rig: RmlElement): RmlElement {
     throw new RigWithoutArtboard("The Rig's RML is a <Rive> holding one <Artboard>");
   }
   return artboard;
+}
+
+/**
+ * Keeps only the ball design the Rig's `currentBall` names, without its mark, so no Exercise can have
+ * another one. Every design keeps the ball's ids, so an Exercise keys whichever one is current.
+ */
+function includeCurrentBall(rig: RmlElement, artboard: RmlElement): void {
+  const current = rig.attributes.get('currentBall');
+  rig.attributes.delete('currentBall');
+  const kept = keepOnlyDesign(artboard, current);
+  if (current !== undefined && kept === 0) throw new UnknownBallDesign(current);
+}
+
+/** Leaves out every ball design but `current`, and returns how many it kept. */
+function keepOnlyDesign(element: RmlElement, current: string | undefined): number {
+  let kept = 0;
+  element.children = element.children.filter((child) => {
+    const design = child.attributes.get('ballDesign');
+    child.attributes.delete('ballDesign');
+    if (design !== undefined && design === current) kept += 1;
+    return design === undefined || design === current;
+  });
+  for (const child of element.children) kept += keepOnlyDesign(child, current);
+  return kept;
+}
+
+function optionalParts(element: RmlElement, parts = new Set<string>()): Set<string> {
+  const part = element.attributes.get('part');
+  if (part !== undefined) parts.add(part);
+  for (const child of element.children) optionalParts(child, parts);
+  return parts;
 }
 
 function partName(part: RmlElement): string {
