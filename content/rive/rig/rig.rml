@@ -360,7 +360,8 @@
                     well toward the stone's right side and narrowed, as a face
                     turning away foreshortens, with the nose and mouth leading
                     toward screen right. It stays on the stone. The far ear
-                    (Ear R) is hidden behind the turned head in this View.
+                    (Ear R) is hidden behind the turned head in this View, and
+                    the near one (Ear L) moves onto the side of the head.
                 -->
                 <Node x="166" y="146" scaleX="0.7" scaleY="0.92" name="Face" view="Side">
                     <Node name="Gaze" id="1:120">
@@ -560,6 +561,27 @@
                     </Node>
                 </Node>
 
+                <!--
+                    Side View: the near ear, on the side of his head behind the
+                    turned face, pointing back and a little up.
+                -->
+                <Shape x="112" y="162" rotation="0.12" name="Ear L" view="Side">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
+                        <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
+                        <CubicDetachedVertex x="22" y="26" inRotation="-2.60117" inDistance="23.3238"/>
+                    </PointsPath>
+                    <Fill name="Peel Grey">
+                        <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
+                    </Fill>
+                    <Fill name="Shade">
+                        <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
+                    </Fill>
+                    <Stroke thickness="6" cap="round" join="round" name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Stroke>
+                </Shape>
+
                 <!-- Gloss on the stone: a translucent sheen and two specular dots, lit from top left. -->
                 <Shape x="64" y="142" rotation="0.5" name="Spec dot">
                     <Ellipse width="10" height="15" originX="0.5" originY="0.5" name="Path"/>
@@ -698,7 +720,7 @@
                     The far ear is shaded all over: its feathered shade wound the
                     other way, and the app drew it whole, with no crescent.
                 -->
-                <Shape x="44" y="126" name="Ear L">
+                <Shape x="44" y="126" name="Ear L" view="Front">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
                         <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
