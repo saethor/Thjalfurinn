@@ -142,9 +142,13 @@ describe('assembling an Exercise from the Rig', () => {
     </Artboard>
 </Rive>`),
     );
-    expect(() => assembleExercise({ moves: [], rig: rigWithKnees, exercise: '<Exercise><Pose objectId="1:303" x="150"/></Exercise>' })).toThrow(
-      new KeyOfUnchosenPart('Knees', '1:303'),
-    );
+    expect(() =>
+      assembleExercise({
+        moves: [],
+        rig: rigWithKnees,
+        exercise: '<Exercise><Pose objectId="1:303" x="150"/></Exercise>',
+      }),
+    ).toThrow(new KeyOfUnchosenPart('Knees', '1:303'));
   });
 
   it('fails, naming the part, when the Exercise poses or animates a part it did not choose', () => {
