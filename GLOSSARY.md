@@ -46,6 +46,14 @@ _Avoid_: Owner, superuser
 The elf who coaches every **Player** in the app: he shows each **Exercise** in its animation and speaks to the **Player** during a **Session Run**. Not a person, and not a **Coach**.
 _Avoid_: Elf, mascot, coach, Þjálfurinn (the app's name)
 
+**Rig**:
+**Steini** with his legs, shoes, mittens and ball, drawn once and shared by every **Exercise** animation, which poses him and uses only the parts it needs. A change to the **Rig** shows up in every **Exercise** animation.
+_Avoid_: Figure, component, puppet, character
+
+**Move**:
+A named piece of the **Rig's** motion, such as a hop, a squash or a blink, defined once and used by every **Exercise** animation that needs it. The **Move** decides how the motion looks; the **Exercise** decides when it happens.
+_Avoid_: Clip, tween, animation
+
 ### Training
 
 **Exercise**:
