@@ -67,8 +67,11 @@ export function movesByName(sources: string[]): Map<string, RmlElement> {
   return moves;
 }
 
-/** What a Move's offsets of one property of one Rig part are added to. */
-export type PosedValue = (objectId: string, property: string) => number;
+/** One property of one Rig part, which a Move or an Exercise keys. */
+export type Track = { objectId: string; property: string };
+
+/** What a Move's offsets on one track are added to. */
+export type PosedValue = (track: Track) => number;
 
 /** Replaces each `<Move>` placed in the Exercise's animations with its keyframes, added to the pose. */
 export function placeMoves(exercise: RmlElement, moves: Map<string, RmlElement>, posed: PosedValue): void {
@@ -86,20 +89,21 @@ function placeMovesIn(animation: RmlElement, moves: Map<string, RmlElement>, pos
     const move = moves.get(name);
     if (move === undefined) throw new UnknownMove(name);
     const frame = Number(requiredAttribute(placement, 'frame'));
-    for (const { objectId, property, keyFrames } of tracksOf(move)) {
-      const pose = posed(objectId, property);
+    for (const { track, keyFrames } of tracksOf(move)) {
+      const { objectId, property } = track;
+      const pose = posed(track);
       const moved = keyFrames.map((keyFrame) => placed(keyFrame, frame, pose));
       const span = spanOf(name, moved);
-      const track = keyedPropertyOf(animation, objectId, property);
-      const spans = placedOn.get(track) ?? [];
+      const keyed = keyedPropertyOf(animation, track);
+      const spans = placedOn.get(keyed) ?? [];
       const other = spans.find(({ first, last }) => first <= span.last && span.first <= last);
       if (other !== undefined) throw new MovesOverlap(other.move, name, objectId, property);
       // Any key already within the span is the Exercise's own: another Move's would have overlapped above.
-      if (track.children.some((key) => frameOf(key) >= span.first && frameOf(key) <= span.last)) {
+      if (keyed.children.some((key) => frameOf(key) >= span.first && frameOf(key) <= span.last)) {
         throw new MoveOverlapsExerciseKeys(name, requiredAttribute(animation, 'name'), objectId, property);
       }
-      track.children = [...track.children, ...moved].sort((a, b) => frameOf(a) - frameOf(b));
-      placedOn.set(track, [...spans, span]);
+      keyed.children = [...keyed.children, ...moved].sort((a, b) => frameOf(a) - frameOf(b));
+      placedOn.set(keyed, [...spans, span]);
     }
   }
 }
@@ -112,11 +116,13 @@ function spanOf(move: string, keyFrames: RmlElement[]): Span {
   return { move, first: Math.min(...frames), last: Math.max(...frames) };
 }
 
-function tracksOf(move: RmlElement): { objectId: string; property: string; keyFrames: RmlElement[] }[] {
+function tracksOf(move: RmlElement): { track: Track; keyFrames: RmlElement[] }[] {
   return move.children.flatMap((keyedObject) =>
     keyedObject.children.map((keyedProperty) => ({
-      objectId: requiredAttribute(keyedObject, 'objectId'),
-      property: requiredAttribute(keyedProperty, 'property'),
+      track: {
+        objectId: requiredAttribute(keyedObject, 'objectId'),
+        property: requiredAttribute(keyedProperty, 'property'),
+      },
       keyFrames: keyedProperty.children,
     })),
   );
@@ -139,7 +145,7 @@ function round(value: number): number {
   return Number(value.toFixed(6));
 }
 
-function keyedPropertyOf(animation: RmlElement, objectId: string, property: string): RmlElement {
+function keyedPropertyOf(animation: RmlElement, { objectId, property }: Track): RmlElement {
   const keyedObject = childWith(animation, 'KeyedObject', 'objectId', objectId);
   return childWith(keyedObject, 'KeyedProperty', 'property', property);
 }

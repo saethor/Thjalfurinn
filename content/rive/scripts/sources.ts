@@ -19,9 +19,14 @@ export function exercisesBuiltFromTheRig(): string[] {
 export function assemble(exerciseId: string): AssembledExercise {
   return assembleExercise({
     rig: readFileSync(join(riveContent, 'rig', 'rig.rml'), 'utf8'),
-    exercise: readFileSync(join(riveContent, exerciseId, `${exerciseId}.rml`), 'utf8'),
+    exercise: exerciseSource(exerciseId),
     moves: rigMoves(),
   });
+}
+
+/** The Exercise's own RML: its parts, its Pose and its animation. */
+export function exerciseSource(exerciseId: string): string {
+  return readFileSync(join(riveContent, exerciseId, `${exerciseId}.rml`), 'utf8');
 }
 
 function rigMoves(): string[] {

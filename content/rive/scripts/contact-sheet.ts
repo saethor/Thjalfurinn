@@ -8,10 +8,10 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
 
-import { parseRml, type RmlElement } from '../assembler/rml.ts';
+import { parseRml } from '../assembler/rml.ts';
 
-/** An Exercise's built `.riv` and its assembled RML, which says how long its drill's loop is. */
-export type BuiltExercise = { exerciseId: string; riv: string; rml: string };
+/** An Exercise's built `.riv` and its own RML, whose animations say how long its loop is. */
+export type BuiltExercise = { exerciseId: string; riv: string; exercise: string };
 
 const origin = 'https://contact-sheet.local';
 const player = dirname(createRequire(import.meta.url).resolve('@rive-app/canvas-lite'));
@@ -27,10 +27,10 @@ export async function writeContactSheet(exercises: BuiltExercise[], output: stri
     '/rive.wasm': { body: readFileSync(join(player, 'rive.wasm')), contentType: 'application/wasm' },
     '/exercises.json': {
       body: JSON.stringify(
-        exercises.map(({ exerciseId, rml }) => ({
+        exercises.map(({ exerciseId, exercise }) => ({
           id: exerciseId,
           file: `${exerciseId}.riv`,
-          loopSeconds: drillLoopSeconds(exerciseId, rml),
+          loopSeconds: loopSecondsOf(exerciseId, exercise),
         })),
       ),
       contentType: 'application/json',
@@ -58,17 +58,12 @@ export async function writeContactSheet(exercises: BuiltExercise[], output: stri
   }
 }
 
-/** The drill is every animation but the Rig's blink; the longest one sets the loop. */
-function drillLoopSeconds(exerciseId: string, rml: string): number {
-  const seconds = animationsIn(parseRml(rml))
-    .filter((animation) => animation.attributes.get('name') !== 'Blink')
+/** The longest of the Exercise's own animations sets the loop; the Rig's blink plays beside it. */
+function loopSecondsOf(exerciseId: string, exercise: string): number {
+  const seconds = parseRml(exercise)
+    .children.filter((element) => element.name === 'LinearAnimation')
     .map((animation) => Number(animation.attributes.get('duration')) / Number(animation.attributes.get('fps') ?? 60));
   const longest = Math.max(0, ...seconds);
-  if (!(longest > 0)) throw new Error(`${exerciseId} has no drill animation for its contact sheet`);
+  if (!(longest > 0)) throw new Error(`${exerciseId} has no animation of its own for its contact sheet`);
   return longest;
-}
-
-function animationsIn(element: RmlElement): RmlElement[] {
-  const own = element.name === 'LinearAnimation' ? [element] : [];
-  return [...own, ...element.children.flatMap(animationsIn)];
 }

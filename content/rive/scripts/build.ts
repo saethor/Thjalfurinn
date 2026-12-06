@@ -9,9 +9,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { writeContactSheet } from './contact-sheet.ts';
 import { animationKey, anyAnimationKeyOf } from '../assembler/animation-key.ts';
-import { assemble, exercisesBuiltFromTheRig, riveContent } from './sources.ts';
+import { writeContactSheet } from './contact-sheet.ts';
+import { assemble, exerciseSource, exercisesBuiltFromTheRig, riveContent } from './sources.ts';
 
 const output = join(riveContent, 'build');
 const requested = process.argv.slice(2);
@@ -36,8 +36,8 @@ for (const exerciseId of exerciseIds) {
 const contactSheet = join(output, 'contact-sheet.png');
 await writeContactSheet(
   exercisesBuiltFromTheRig().map((exerciseId) => {
-    const { rml, hash } = assemble(exerciseId);
-    return { exerciseId, riv: join(output, `${exerciseId}.${hash}.riv`), rml };
+    const { hash } = assemble(exerciseId);
+    return { exerciseId, riv: join(output, `${exerciseId}.${hash}.riv`), exercise: exerciseSource(exerciseId) };
   }),
   contactSheet,
 );

@@ -2,8 +2,8 @@
 // A pure function over text, used by the local build and by `pnpm check`'s staleness step.
 
 import { versionOf } from './animation-key.ts';
-import { movesByName, placeMoves } from './moves.ts';
-import { parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
+import { movesByName, placeMoves, type Track } from './moves.ts';
+import { elementsIn, parseRml, printRml, type RmlElement, requiredAttribute } from './rml.ts';
 
 export { MoveOverlapsExerciseKeys, MovesOverlap, NotAMove, UnknownMove } from './moves.ts';
 export { MissingAttribute, RmlSyntaxError } from './rml.ts';
@@ -130,11 +130,7 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
   refuseFeathers([rig, ...moves.values(), exercise]);
 
   includeCurrentBall(rig, artboard);
-  const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
-  const optional = optionalParts(artboard);
-  for (const part of chosen) if (!optional.has(part)) throw new UnknownPart(part);
-  const leftOut = includeChosenParts(artboard, chosen);
-
+  const leftOut = chooseParts(artboard, exercise);
   const parts = partsById(artboard);
   const keyed = (objectId: string) => partKeyed(parts, leftOut, objectId);
   for (const objectId of objectIdsKeyedBy(exercise)) keyed(objectId);
@@ -145,7 +141,7 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
     else if (element.name !== 'Part') artboard.children.push(element);
   }
   if (exerciseLayers.length > 0) stateMachineOf(artboard).children.unshift(...exerciseLayers);
-  placeMoves(exercise, moves, (objectId, property) => posedValue(keyed(objectId), objectId, property));
+  placeMoves(exercise, moves, (track) => posedValue(keyed(track.objectId), track));
 
   const rml = printRml(rig);
   return { rml, hash: versionOf(rml) };
@@ -153,12 +149,12 @@ export function assembleExercise(sources: ExerciseSources): AssembledExercise {
 
 /** Fails on the first `Feather` in any of `elements`, naming the fill that holds it. */
 function refuseFeathers(elements: RmlElement[]): void {
-  for (const element of elements) {
-    if (element.children.some((child) => child.name === 'Feather')) {
-      throw new FeatheredFill(element.attributes.get('name') ?? `<${element.name}>`);
-    }
-    refuseFeathers(element.children);
-  }
+  const feathered = elements.flatMap(elementsIn).find((element) => element.children.some(isFeather));
+  if (feathered !== undefined) throw new FeatheredFill(feathered.attributes.get('name') ?? `<${feathered.name}>`);
+}
+
+function isFeather(element: RmlElement): boolean {
+  return element.name === 'Feather';
 }
 
 function artboardOf(rig: RmlElement): RmlElement {
@@ -193,11 +189,15 @@ function keepOnlyDesign(element: RmlElement, current: string | undefined): numbe
   return kept;
 }
 
-function optionalParts(element: RmlElement, parts = new Set<string>()): Set<string> {
-  const part = element.attributes.get('part');
-  if (part !== undefined) parts.add(part);
-  for (const child of element.children) optionalParts(child, parts);
-  return parts;
+/**
+ * Includes the Rig's optional parts the Exercise chooses (`<Part name="Ball"/>`) and leaves out the rest.
+ * Returns the ids left out, each with the name of its part.
+ */
+function chooseParts(artboard: RmlElement, exercise: RmlElement): Map<string, string> {
+  const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
+  const optional = new Set(elementsIn(artboard).flatMap((element) => element.attributes.get('part') ?? []));
+  for (const part of chosen) if (!optional.has(part)) throw new UnknownPart(part);
+  return includeChosenParts(artboard, chosen);
 }
 
 /** The Rig's `Exercise` state machine, the artboard's default; its own layers (the blink) play under every Exercise's. */
@@ -239,16 +239,17 @@ function includeChosenParts(
 }
 
 /** Every id the Exercise poses or animates. */
-function objectIdsKeyedBy(element: RmlElement): string[] {
-  const objectId = element.attributes.get('objectId');
-  return [...(objectId === undefined ? [] : [objectId]), ...element.children.flatMap(objectIdsKeyedBy)];
+function objectIdsKeyedBy(exercise: RmlElement): string[] {
+  return elementsIn(exercise).flatMap((element) => element.attributes.get('objectId') ?? []);
 }
 
-function partsById(element: RmlElement, parts = new Map<string, RmlElement>()): Map<string, RmlElement> {
-  const id = element.attributes.get('id');
-  if (id !== undefined) parts.set(id, element);
-  for (const child of element.children) partsById(child, parts);
-  return parts;
+function partsById(element: RmlElement): Map<string, RmlElement> {
+  return new Map(
+    elementsIn(element).flatMap((part) => {
+      const id = part.attributes.get('id');
+      return id === undefined ? [] : [[id, part] as const];
+    }),
+  );
 }
 
 /** The Rig part the Exercise keys with `objectId`, which the assembled Rig must have. */
@@ -275,7 +276,7 @@ function poseOf(element: RmlElement): { objectId: string; attributes: Map<string
 }
 
 /** What a Move adds its offsets to: the Exercise's pose of a Rig part's property, or the Rig's own. */
-function posedValue(part: RmlElement, objectId: string, property: string): number {
+function posedValue(part: RmlElement, { objectId, property }: Track): number {
   const value = part.attributes.get(property) ?? unsetValues.get(property);
   if (value === undefined) throw new MoveOfUnposedProperty(objectId, property);
   return Number(value);

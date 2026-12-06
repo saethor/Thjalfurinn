@@ -68,6 +68,11 @@ function attributesOf(text: string): Map<string, string> {
   return new Map(Array.from(text.matchAll(attribute), ([, name = '', value = '']) => [name, value]));
 }
 
+/** The element and everything in it, in source order. */
+export function elementsIn(element: RmlElement): RmlElement[] {
+  return [element, ...element.children.flatMap(elementsIn)];
+}
+
 export function printRml(element: RmlElement): string {
   return `${printElement(element, '')}\n`;
 }
