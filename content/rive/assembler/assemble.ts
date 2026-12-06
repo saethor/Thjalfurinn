@@ -225,7 +225,12 @@ function keepOnlyMarked(element: RmlElement, mark: string, value: string | undef
  */
 function chooseParts(artboard: RmlElement, exercise: RmlElement): Map<string, string> {
   const chosen = new Set(exercise.children.filter((element) => element.name === 'Part').map(partName));
-  const optional = new Set(elementsIn(artboard).flatMap((element) => element.attributes.get('part') ?? []));
+  const optional = new Set(
+    elementsIn(artboard).flatMap((element) => {
+      const part = element.attributes.get('part');
+      return part === undefined ? [] : [partMarked(part).name];
+    }),
+  );
   for (const part of chosen) if (!optional.has(part)) throw new UnknownPart(part);
   return includeChosenParts(artboard, chosen);
 }
@@ -257,15 +262,24 @@ function includeChosenParts(
   leftOut = new Map<string, string>(),
 ): Map<string, string> {
   element.children = element.children.filter((child) => {
-    const part = child.attributes.get('part');
-    if (part === undefined) return true;
+    const mark = child.attributes.get('part');
+    if (mark === undefined) return true;
     child.attributes.delete('part');
-    if (chosen.has(part)) return true;
-    for (const objectId of partsById(child).keys()) leftOut.set(objectId, part);
+    const { name, standIn } = partMarked(mark);
+    if (chosen.has(name) !== standIn) return true;
+    for (const objectId of partsById(child).keys()) leftOut.set(objectId, name);
     return false;
   });
   for (const child of element.children) includeChosenParts(child, chosen, leftOut);
   return leftOut;
+}
+
+/**
+ * A `part="…"` mark: `part="Knees"` is drawn only for an Exercise that chooses the Knees, and
+ * `part="!Knees"` is its stand-in, drawn only for one that doesn't (a straight leg in place of a bent one).
+ */
+function partMarked(mark: string): { name: string; standIn: boolean } {
+  return mark.startsWith('!') ? { name: mark.slice(1), standIn: true } : { name: mark, standIn: false };
 }
 
 /** Every id the Exercise poses or animates. */
@@ -284,11 +298,11 @@ function partsById(element: RmlElement): Map<string, RmlElement> {
 
 /** The Rig part the Exercise keys with `objectId`, which the assembled Rig must have. */
 function partKeyed(parts: Map<string, RmlElement>, leftOut: Map<string, string>, objectId: string): RmlElement {
+  const part = parts.get(objectId);
+  if (part !== undefined) return part;
   const leftOutOf = leftOut.get(objectId);
   if (leftOutOf !== undefined) throw new KeyOfUnchosenPart(leftOutOf, objectId);
-  const part = parts.get(objectId);
-  if (part === undefined) throw new KeyOfMissingPart(objectId);
-  return part;
+  throw new KeyOfMissingPart(objectId);
 }
 
 /** Sets a Rig part's attributes to the Exercise's frame-0 pose. */

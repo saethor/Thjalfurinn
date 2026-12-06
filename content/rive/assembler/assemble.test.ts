@@ -107,6 +107,46 @@ describe('assembling an Exercise from the Rig', () => {
     );
   });
 
+  it('keeps a drawing marked as the stand-in for an optional part only while the Exercise does not choose that part', () => {
+    const rigWithKnees = `
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Shape name="Leg R" part="!Knees">
+            <PointsPath name="Path"><CubicDetachedVertex id="1:301"/><CubicDetachedVertex id="1:302"/></PointsPath>
+        </Shape>
+        <Shape name="Leg R" part="Knees">
+            <PointsPath name="Path"><CubicDetachedVertex id="1:301"/><CubicDetachedVertex id="1:303"/><CubicDetachedVertex id="1:302"/></PointsPath>
+        </Shape>
+    </Artboard>
+</Rive>`;
+    const straight = '<Exercise><Pose objectId="1:302" x="154"/></Exercise>';
+    const bent = '<Exercise><Part name="Knees"/><Pose objectId="1:303" x="150"/></Exercise>';
+
+    expect(squash(assembleExercise({ moves: [], rig: rigWithKnees, exercise: straight }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Shape name="Leg R">
+            <PointsPath name="Path"><CubicDetachedVertex id="1:301"/><CubicDetachedVertex id="1:302" x="154"/></PointsPath>
+        </Shape>
+    </Artboard>
+</Rive>`),
+    );
+    expect(squash(assembleExercise({ moves: [], rig: rigWithKnees, exercise: bent }).rml)).toBe(
+      squash(`
+<Rive version="1" kind="fragment">
+    <Artboard width="320" height="320" name="Steini" id="1:1">
+        <Shape name="Leg R">
+            <PointsPath name="Path"><CubicDetachedVertex id="1:301"/><CubicDetachedVertex id="1:303" x="150"/><CubicDetachedVertex id="1:302"/></PointsPath>
+        </Shape>
+    </Artboard>
+</Rive>`),
+    );
+    expect(() => assembleExercise({ moves: [], rig: rigWithKnees, exercise: '<Exercise><Pose objectId="1:303" x="150"/></Exercise>' })).toThrow(
+      new KeyOfUnchosenPart('Knees', '1:303'),
+    );
+  });
+
   it('fails, naming the part, when the Exercise poses or animates a part it did not choose', () => {
     const posingTheBall = kneeUps.replace('</Exercise>', '<Pose objectId="1:400" x="160"/></Exercise>');
     const squashingTheBall = kneeUps.replace(
