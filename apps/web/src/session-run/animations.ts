@@ -4,14 +4,16 @@ import { queryOptions, useQuery } from '@tanstack/react-query';
 import { ANIMATIONS_CACHE } from '../offline/caches.ts';
 import { fetchOrCouldNotReach } from '../offline/could-not-reach.ts';
 
-// The Exercises' Rive animations (ADR 0002, ADR 0013). The runtime's WASM is served with the app,
-// so the service worker precaches it, and never from Rive's CDN, which a run with no wifi can't reach.
+// The Exercises' Rive animations (ADR 0002, ADR 0013, ADR 0022). The runtime's WASM is served with the
+// app, so the service worker precaches it, and never from Rive's CDN, which a run with no wifi can't
+// reach.
 RuntimeLoader.setWasmUrl(wasmUrl);
 RuntimeLoader.setWasmFallbackUrl(null);
 
 /**
- * An Exercise's `.riv`, kept on the device first. Versioned by name (ADR 0013), so a kept one is
- * never asked for again. Fetched with CORS from the animations bucket, so the bytes can be read.
+ * An Exercise's `.riv`, kept on the device first. Versioned by the hash in its name (ADR 0022), so a
+ * kept one is never asked for again. Fetched with CORS from the animations bucket, so the bytes can be
+ * read.
  */
 async function keepAnimation(url: string): Promise<Response> {
   const request = new Request(url, { mode: 'cors' });

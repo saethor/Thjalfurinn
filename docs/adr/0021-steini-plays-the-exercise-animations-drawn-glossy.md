@@ -19,6 +19,6 @@ This replaces two parts of ADR 0013's contract and keeps the rest (RML in the re
 
 - Animations are exported from a paid Rive plan. A file with the Free plan's splash screen plays, but its still frame (rest, pause and reduced motion) renders as a black square. This replaces ADR 0013's note that the skeleton could ship on Free.
 - The shared figure parts under `content/rive/figure/` and the shared project that held them are gone, now that no **Exercise** uses the ink line figure.
-- Each Steini **Exercise** is its own Rive project (`content/rive/tipp/` for Tipp-tapp, `content/rive/rulla/` for Rúlla). Its `.riv` holds only that **Exercise**.
+- Each Steini **Exercise** has its own folder (`content/rive/tipp/` for Tipp-tapp, `content/rive/rulla/` for Rúlla), built from the **Rig** in `content/rive/rig/` ([ADR 0022](./0022-exercise-animations-are-assembled-from-one-rig.md)). Its `.riv` holds only that **Exercise**.
 - Each animation costs more to author: shading layers and a fuller pose per **Exercise**.
 - The Run sticker's face is Deep Cobalt, the same family as Steini's cobalt hat. The ink outline and the hat's white gloss keep them apart, but the hat stands out less there than on a Skill hue.
