@@ -12,6 +12,6 @@ export const draga: Exercise = {
       why: 'Til að snúa frá varnarmanni. Yamal dregur boltann til baka og finnur nýtt pláss.',
     },
   },
-  animation: { key: 'exercises/draga.51b6f7fc.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/draga.5eeafbe7.riv', stateMachine: 'Exercise' },
   retired: false,
 };

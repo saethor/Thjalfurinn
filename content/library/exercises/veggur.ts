@@ -12,6 +12,6 @@ export const veggur: Exercise = {
       why: 'Góð fyrsta snerting. Yamal tekur boltann vel niður og er strax tilbúinn í næstu hreyfingu.',
     },
   },
-  animation: { key: 'exercises/veggur.45a54b92.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/veggur.7a49ee4f.riv', stateMachine: 'Exercise' },
   retired: false,
 };

@@ -12,6 +12,6 @@ export const lyfta: Exercise = {
       why: 'Mjúk boltameðferð. Yamal stjórnar boltanum sama hvernig hann kemur – á jörðinni eða í loftinu.',
     },
   },
-  animation: { key: 'exercises/lyfta.e91601dc.riv', stateMachine: 'Exercise' },
+  animation: { key: 'exercises/lyfta.ebeb7275.riv', stateMachine: 'Exercise' },
   retired: false,
 };
