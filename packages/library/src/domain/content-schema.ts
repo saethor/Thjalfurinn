@@ -21,8 +21,10 @@ const exercise = z.strictObject({
     .max(3)
     .refine((list) => new Set(list).size === list.length, 'a Skill is listed once'),
   text: localized(exerciseText),
+  // `exercises/<id>.<hash>.riv`, the hash of its assembled source (ADR 0022). Rúlla keeps its
+  // hand-bumped `.<n>.riv` (ADR 0013) until it is built from the Rig.
   animation: z
-    .strictObject({ key: z.string().regex(/^exercises\/[a-z0-9-]+\.\d+\.riv$/), stateMachine: text })
+    .strictObject({ key: z.string().regex(/^exercises\/[a-z0-9-]+\.(\d+|[0-9a-f]{8})\.riv$/), stateMachine: text })
     .nullable(),
   retired: z.boolean(),
 });

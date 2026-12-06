@@ -22,7 +22,7 @@ export type Localized<T> = { is: T; en?: T };
 /** What a Player reads during an Exercise. `why` is told through the Hero. */
 export type ExerciseText = { name: string; steps: string[]; why: string };
 
-/** Where an Exercise's Rive animation is: its R2 key (`exercises/<id>.<n>.riv`, ADR 0013) and state machine. */
+/** Where an Exercise's Rive animation is: its R2 key (`exercises/<id>.<hash>.riv`, ADR 0022) and state machine. */
 export type Animation = { key: string; stateMachine: string };
 
 export type Exercise = {
