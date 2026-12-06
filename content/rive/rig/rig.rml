@@ -417,6 +417,28 @@
                     </Shape>
                 </Node>
 
+                <!--
+                    Side View: the near ear, on the side of his head behind the
+                    turned face, level with the ears from the front and drawn over
+                    the hat band, pointing back and up.
+                -->
+                <Shape x="98" y="126" rotation="0.12" name="Ear L" view="Side">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
+                        <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
+                        <CubicDetachedVertex x="22" y="26" inRotation="-2.60117" inDistance="23.3238"/>
+                    </PointsPath>
+                    <Fill name="Peel Grey">
+                        <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
+                    </Fill>
+                    <Fill name="Shade">
+                        <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
+                    </Fill>
+                    <Stroke thickness="6" cap="round" join="round" name="Ink">
+                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
+                    </Stroke>
+                </Shape>
+
                 <!-- The hat. Only the cone and its football sway, from the band. -->
                 <Node x="6" y="-8" name="Hat">
                     <Shape x="120" y="113" name="Band outline">
@@ -561,26 +583,6 @@
                     </Node>
                 </Node>
 
-                <!--
-                    Side View: the near ear, on the side of his head behind the
-                    turned face, pointing back and a little up.
-                -->
-                <Shape x="96" y="146" rotation="0.12" scaleX="0.75" scaleY="0.75" name="Ear L" view="Side">
-                    <PointsPath isClosed="true" name="Path">
-                        <CubicDetachedVertex x="22" y="2" outRotation="-2.70918" outDistance="19.0904"/>
-                        <CubicDetachedVertex x="-22" y="-26" inRotation="0.726642" inDistance="16.0555" outRotation="1.18019" outDistance="24.513"/>
-                        <CubicDetachedVertex x="22" y="26" inRotation="-2.60117" inDistance="23.3238"/>
-                    </PointsPath>
-                    <Fill name="Peel Grey">
-                        <SolidColor colorValue="FFC7CCD6" name="Peel Grey"/>
-                    </Fill>
-                    <Fill name="Shade">
-                        <SolidColor colorValue="4D0D0F1A" name="Print Ink"/>
-                    </Fill>
-                    <Stroke thickness="6" cap="round" join="round" name="Ink">
-                        <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
-                    </Stroke>
-                </Shape>
 
                 <!-- Gloss on the stone: a translucent sheen and two specular dots, lit from top left. -->
                 <Shape x="64" y="142" rotation="0.5" name="Spec dot">
