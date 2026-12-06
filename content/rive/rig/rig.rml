@@ -357,10 +357,12 @@
 
                 <!--
                     Side View: the same face, turned to screen right: moved
-                    toward the stone's right side and narrowed, as a face turning
-                    away foreshortens. It stays on the stone.
+                    well toward the stone's right side and narrowed, as a face
+                    turning away foreshortens, with the nose and mouth leading
+                    toward screen right. It stays on the stone. The far ear
+                    (Ear R) is hidden behind the turned head in this View.
                 -->
-                <Node x="148" y="146" scaleX="0.8" scaleY="0.92" name="Face" view="Side">
+                <Node x="166" y="146" scaleX="0.7" scaleY="0.92" name="Face" view="Side">
                     <Node name="Gaze" id="1:120">
                         <Node name="Eyes" id="1:121">
                             <Shape name="Shines">
@@ -394,7 +396,7 @@
                             <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                         </Stroke>
                     </Shape>
-                    <Shape x="0" y="13" name="Nose">
+                    <Shape x="10" y="13" name="Nose">
                         <Ellipse width="12" height="10" originX="0.5" originY="0.5" name="Path"/>
                         <Fill name="Tint">
                             <SolidColor colorValue="FFC9D2FF" name="Cobalt Ink Tint"/>
@@ -403,7 +405,7 @@
                             <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                         </Stroke>
                     </Shape>
-                    <Shape x="0" y="27.5" name="Mouth">
+                    <Shape x="5" y="27.5" name="Mouth">
                         <PointsPath name="Path">
                             <CubicDetachedVertex x="-18" y="-3.5" outRotation="0.661043" outDistance="15.2023"/>
                             <CubicDetachedVertex x="18" y="-3.5" inRotation="2.48055" inDistance="15.2023"/>
@@ -654,7 +656,7 @@
                     </Fill>
                 </Shape>
 
-                <Shape x="204" y="126" name="Ear R outline">
+                <Shape x="204" y="126" name="Ear R outline" view="Front">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
                         <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
@@ -664,7 +666,7 @@
                         <SolidColor colorValue="FF0D0F1A" name="Print Ink"/>
                     </Stroke>
                 </Shape>
-                <Node x="204" y="126" name="Ear R shading">
+                <Node x="204" y="126" name="Ear R shading" view="Front">
                     <ClippingShape sourceId="1:604" name="Inside the ear"/>
                     <Shape name="Shade">
                         <PointsPath isClosed="true" name="Path">
@@ -682,7 +684,7 @@
                         </Fill>
                     </Shape>
                 </Node>
-                <Shape x="204" y="126" name="Ear R" id="1:604">
+                <Shape x="204" y="126" name="Ear R" id="1:604" view="Front">
                     <PointsPath isClosed="true" name="Path">
                         <CubicDetachedVertex x="-22" y="2" outRotation="-0.432408" outDistance="19.0904"/>
                         <CubicDetachedVertex x="22" y="-26" inRotation="2.41495" inDistance="16.0555" outRotation="1.9614" outDistance="24.513"/>
